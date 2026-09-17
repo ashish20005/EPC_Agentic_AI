@@ -1,0 +1,29 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Dependencies and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+# Generated output and runtime data
+dist/
+dist-ssr/
+logs/
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+# Local machine files
+Favorites/
+.DS_Store
+Thumbs.db
+/1
+/2
+/s

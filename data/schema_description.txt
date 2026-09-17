@@ -1,0 +1,109 @@
+TABLE: construction_activities
+COLUMNS:
+- activity_id INTEGER PRIMARY KEY
+- project_id INTEGER NOT NULL
+- contractor_id INTEGER NOT NULL
+- activity_name TEXT NOT NULL
+- planned_start_date TEXT NOT NULL
+- planned_end_date TEXT NOT NULL
+- actual_start_date TEXT
+- actual_end_date TEXT
+- completion_percentage REAL NOT NULL
+- activity_status TEXT NOT NULL
+- delay_reason TEXT
+FOREIGN KEYS:
+- contractor_id REFERENCES contractors.contractor_id
+- project_id REFERENCES projects.project_id
+
+TABLE: contractors
+COLUMNS:
+- contractor_id INTEGER PRIMARY KEY
+- contractor_name TEXT NOT NULL
+- specialisation TEXT NOT NULL
+- contact_email TEXT
+
+TABLE: material_deliveries
+COLUMNS:
+- delivery_id INTEGER PRIMARY KEY
+- po_item_id INTEGER NOT NULL
+- actual_delivery_date TEXT
+- delivered_quantity REAL NOT NULL
+- inspection_status TEXT NOT NULL
+- delivery_status TEXT NOT NULL
+FOREIGN KEYS:
+- po_item_id REFERENCES purchase_order_items.po_item_id
+
+TABLE: materials
+COLUMNS:
+- material_id INTEGER PRIMARY KEY
+- material_name TEXT NOT NULL
+- material_category TEXT NOT NULL
+- unit TEXT NOT NULL
+- standard_cost REAL NOT NULL
+
+TABLE: project_expenses
+COLUMNS:
+- expense_id INTEGER PRIMARY KEY
+- project_id INTEGER NOT NULL
+- expense_category TEXT NOT NULL
+- expense_date TEXT NOT NULL
+- amount REAL NOT NULL
+- description TEXT
+FOREIGN KEYS:
+- project_id REFERENCES projects.project_id
+
+TABLE: project_milestones
+COLUMNS:
+- milestone_id INTEGER PRIMARY KEY
+- project_id INTEGER NOT NULL
+- milestone_name TEXT NOT NULL
+- planned_date TEXT NOT NULL
+- actual_date TEXT
+- milestone_status TEXT NOT NULL
+FOREIGN KEYS:
+- project_id REFERENCES projects.project_id
+
+TABLE: projects
+COLUMNS:
+- project_id INTEGER PRIMARY KEY
+- project_name TEXT NOT NULL
+- client_name TEXT NOT NULL
+- location TEXT NOT NULL
+- start_date TEXT NOT NULL
+- planned_end_date TEXT NOT NULL
+- actual_end_date TEXT
+- approved_budget REAL NOT NULL
+- project_status TEXT NOT NULL
+
+TABLE: purchase_order_items
+COLUMNS:
+- po_item_id INTEGER PRIMARY KEY
+- po_id INTEGER NOT NULL
+- material_id INTEGER NOT NULL
+- ordered_quantity REAL NOT NULL
+- unit_price REAL NOT NULL
+FOREIGN KEYS:
+- material_id REFERENCES materials.material_id
+- po_id REFERENCES purchase_orders.po_id
+
+TABLE: purchase_orders
+COLUMNS:
+- po_id INTEGER PRIMARY KEY
+- po_number TEXT NOT NULL
+- project_id INTEGER NOT NULL
+- vendor_id INTEGER NOT NULL
+- order_date TEXT NOT NULL
+- expected_delivery_date TEXT NOT NULL
+- total_amount REAL NOT NULL
+- po_status TEXT NOT NULL
+FOREIGN KEYS:
+- vendor_id REFERENCES vendors.vendor_id
+- project_id REFERENCES projects.project_id
+
+TABLE: vendors
+COLUMNS:
+- vendor_id INTEGER PRIMARY KEY
+- vendor_name TEXT NOT NULL
+- vendor_category TEXT NOT NULL
+- contact_email TEXT
+- performance_rating REAL
