@@ -102,12 +102,12 @@ There are ten tables, defined in [app/database/schema.sql](app/database/schema.s
 Run from the repository root:
 
 ```bash
+uv sync                            # creates .venv from pyproject.toml + uv.lock (Python >= 3.12)
+# or, without uv:
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt pytest ruff
 ```
-
-> `requirements.txt` is saved as UTF-16 (it looks like it was generated from PowerShell). pip reads it, but if another tool complains, re-save it as UTF-8.
 
 ### 2. Configure the LLM
 
@@ -184,18 +184,18 @@ All settings are optional environment variables, read from `.env` or the shell.
 | `ALPHASQL_ACTION_TRACE` | `true` | Write per-action traces to `logs/alpha_sql/` |
 | `ALPHASQL_ACTION_TRACE_DIR` | `logs/alpha_sql` | Trace output folder |
 
-The `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` values in `config.py` are left over from an earlier local-model (llama.cpp / Qwen) setup. The current client does not use them. The full list of variables is in [docs/PROCESS_FLOW.md](docs/PROCESS_FLOW.md#14-configuration-reference).
+Copy `.env.example` to `.env` and set `WRENCH_CHAT_URL` (and the other `WRENCH_CHAT_*` values if needed). Every environment variable is read in `app/settings.py`; the full list is in [docs/PROCESS_FLOW.md](docs/PROCESS_FLOW.md#14-configuration-reference).
 
 ## Tests
 
-`scripts/test_*.py` are standalone scripts, not a pytest suite (pytest isn't in `requirements.txt`). Run them from the repository root as modules:
+The test suite is pytest and runs fully offline (fake LLM, deterministic embedder, private seeded database):
 
 ```bash
-python -m scripts.test_sql_validator
-python -m scripts.legacy.test_epc_semantic_benchmark
+python -m scripts.check            # ruff lint + offline tests  (or: make check)
+python -m scripts.check --gate     # also repeats tests under 3 PYTHONHASHSEED values
 ```
 
-Many of them (the semantic validator, intent, planner and reward tests) are deterministic. About a third call the live LLM or the full MCTS search, so they need a working `.env` and a seeded database.
+`tests/golden/` holds characterization snapshots that must stay byte-identical during the refactoring (see [docs/REFACTORING_PLAN.md](docs/REFACTORING_PLAN.md)). Tests that need the real LLM or embedding model are skipped unless you pass `--run-live-llm` / `--run-embeddings`. The old standalone scripts are in `scripts/` and `scripts/legacy/`.
 
 ## Observability
 

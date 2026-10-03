@@ -32,8 +32,7 @@ The refactoring will be carried out on a machine that **does** have the real LLM
 ## First session: establish a baseline before changing anything
 
 1. **Environment.**
-   - Python **3.12+** is required (`numpy 2.5.x`); `uv venv --python 3.13` works.
-   - `requirements.txt` is **UTF-16**. Convert a copy for uv: `iconv -f UTF-16 -t UTF-8 requirements.txt | tr -d '\r' > req.txt`.
+   - Python **3.12+** is required (`numpy 2.5.x`). `uv sync` builds `.venv` from `pyproject.toml` + `uv.lock` (`requirements.txt` is kept, UTF-8, for pip users).
    - Then: frontend `npm install`.
 2. **Configuration.**
    - Create `.env` with the real endpoint (`WRENCH_CHAT_URL`, `WRENCH_CHAT_MODEL`, `WRENCH_CHAT_API_KEY`, `WRENCH_CHAT_SEND_OPTIONAL_PARAMS`). Never commit it.
@@ -90,8 +89,7 @@ Keep organisation-specific artefacts in a git-ignored folder (e.g. `tests/fixtur
 
 ```bash
 # setup
-uv venv --python 3.13 .venv && source .venv/bin/activate
-iconv -f UTF-16 -t UTF-8 requirements.txt | tr -d '\r' > /tmp/req.txt && uv pip install -r /tmp/req.txt
+uv sync && source .venv/bin/activate
 
 # stand-in database (for sanitised tests only)
 python -m scripts.create_database && python -m scripts.seed_database
@@ -100,14 +98,15 @@ python -m scripts.create_database && python -m scripts.seed_database
 uvicorn app.main:app --reload --port 8000
 cd frontend && npm run dev
 
-# existing tests (until Phase 0 introduces pytest)
-python -m scripts.test_sql_validator
+# tests: lint + offline suite; --gate repeats under 3 PYTHONHASHSEEDs
+python -m scripts.check
+python -m scripts.check --gate
 
 # offline mode for the regression gate: no network calls, no model download
 export WRENCH_CHAT_URL=http://127.0.0.1:9/chat HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 ```
 
-After Phase 0 the single entry point should be `make check` (lint + offline test suite).
+The single entry point is `python -m scripts.check` (or `make check`): lint + offline test suite.
 
 ## Known gotchas
 
