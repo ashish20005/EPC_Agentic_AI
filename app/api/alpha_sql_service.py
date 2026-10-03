@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-import os
 import threading
 import time
 from uuid import uuid4
@@ -39,6 +38,7 @@ from app.api.alpha_sql_store import (
 from app.database.schema_reader import (
     format_schema_for_llm,
 )
+from app.settings import env_checked_float, env_positive_int
 from app.llm.client import (
     LLMDeadlineExceeded,
     clear_search_deadline,
@@ -67,30 +67,12 @@ def get_integer_environment_value(
     default: int,
 ) -> int:
     """
-    Read a positive integer from an environment variable.
+    Read a positive integer setting (see ``app.settings``).
 
     The default value is used when the variable is missing.
     """
 
-    raw_value = os.getenv(name)
-
-    if raw_value is None:
-        return default
-
-    try:
-        parsed_value = int(raw_value)
-
-    except ValueError as error:
-        raise ValueError(
-            f"{name} must contain an integer."
-        ) from error
-
-    if parsed_value <= 0:
-        raise ValueError(
-            f"{name} must be greater than zero."
-        )
-
-    return parsed_value
+    return env_positive_int(name, default)
 
 
 def get_float_environment_value(
@@ -98,22 +80,10 @@ def get_float_environment_value(
     default: float,
 ) -> float:
     """
-    Read a floating-point value from an
-    environment variable.
+    Read a floating-point setting (see ``app.settings``).
     """
 
-    raw_value = os.getenv(name)
-
-    if raw_value is None:
-        return default
-
-    try:
-        return float(raw_value)
-
-    except ValueError as error:
-        raise ValueError(
-            f"{name} must contain a number."
-        ) from error
+    return env_checked_float(name, default)
 
 
 def convert_candidate_to_response(

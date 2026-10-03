@@ -11,7 +11,7 @@ from sentence_transformers import SentenceTransformer
 from app.value_retrieval.index import (
     ValueLSHIndex,
     build_value_lsh_index,
-    normalize_text,
+    normalize_value_text,
 )
 from app.value_retrieval.models import (
     DatabaseValue,
@@ -260,7 +260,7 @@ def tokenize_text(
     Convert text into normalized tokens.
     """
 
-    normalized = normalize_text(text)
+    normalized = normalize_value_text(text)
 
     return {
         token
@@ -279,7 +279,7 @@ def tokenize_question(
     Extract meaningful ordered tokens.
     """
 
-    normalized = normalize_text(question)
+    normalized = normalize_value_text(question)
 
     return [
         token
@@ -322,8 +322,8 @@ def _controlled_schema_token_close(
     retrieval pipeline.
     """
 
-    user_token = normalize_text(user_token)
-    canonical_token = normalize_text(canonical_token)
+    user_token = normalize_value_text(user_token)
+    canonical_token = normalize_value_text(canonical_token)
 
     if user_token == canonical_token:
         return True
@@ -360,7 +360,7 @@ def _fuzzy_table_alias_spans(
 ) -> list[tuple[int, int, int, int, str, str]]:
     """Return typo-tolerant matches for the controlled table vocabulary."""
 
-    normalized_question = normalize_text(question)
+    normalized_question = normalize_value_text(question)
     word_matches = list(re.finditer(r"[a-z0-9]+", normalized_question))
     if not word_matches:
         return []
@@ -369,7 +369,7 @@ def _fuzzy_table_alias_spans(
 
     for table_name, aliases in TABLE_PHRASE_ALIASES.items():
         for alias in aliases:
-            normalized_alias = normalize_text(alias)
+            normalized_alias = normalize_value_text(alias)
             alias_tokens = normalized_alias.split()
             width = len(alias_tokens)
             if not alias_tokens or width > len(word_matches):
@@ -423,7 +423,7 @@ def detect_referenced_tables(
     also contained a longer phrase such as ``purchase order item``.
     """
 
-    normalized_question = normalize_text(question)
+    normalized_question = normalize_value_text(question)
 
     if not normalized_question:
         return set()
@@ -433,13 +433,13 @@ def detect_referenced_tables(
 
     for table_name, aliases in TABLE_PHRASE_ALIASES.items():
         for alias in aliases:
-            normalized_alias = normalize_text(alias)
+            normalized_alias = normalize_value_text(alias)
 
             if not normalized_alias:
                 continue
 
             # Word boundaries prevent short aliases such as ``po`` from
-            # matching inside unrelated words.  ``normalize_text`` leaves only
+            # matching inside unrelated words.  ``normalize_value_text`` leaves only
             # letters/digits/spaces, so an escaped literal pattern is enough.
             pattern = (
                 r"(?<![a-z0-9])"
@@ -574,8 +574,8 @@ def is_explicit_database_value_mention(
     "construction activity" are not present in the question.
     """
 
-    normalized_question = normalize_text(question)
-    normalized_value = normalize_text(str(database_value.value))
+    normalized_question = normalize_value_text(question)
+    normalized_value = normalize_value_text(str(database_value.value))
 
     if not normalized_question or not normalized_value:
         return False
@@ -908,11 +908,11 @@ def calculate_token_prefix_similarity(
     This complements Levenshtein distance instead of replacing it.
     """
 
-    query_tokens = normalize_text(
+    query_tokens = normalize_value_text(
         query_phrase
     ).split()
 
-    candidate_tokens = normalize_text(
+    candidate_tokens = normalize_value_text(
         candidate_value
     ).split()
 
@@ -1045,11 +1045,11 @@ def calculate_edit_metrics(
     The stronger lexical signal is used for thresholding/ranking.
     """
 
-    normalized_query = normalize_text(
+    normalized_query = normalize_value_text(
         query_phrase
     )
 
-    normalized_candidate = normalize_text(
+    normalized_candidate = normalize_value_text(
         candidate_value
     )
 
@@ -1109,8 +1109,8 @@ def is_strong_multi_token_lexical_match(
     qualify only when it is an exact normalized value match.
     """
 
-    matched_phrase = normalize_text(candidate.matched_phrase)
-    value_text = normalize_text(str(candidate.value))
+    matched_phrase = normalize_value_text(candidate.matched_phrase)
+    value_text = normalize_value_text(str(candidate.value))
     phrase_tokens = matched_phrase.split()
 
     if candidate.edit_similarity < minimum_similarity:

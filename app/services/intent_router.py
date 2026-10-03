@@ -81,7 +81,7 @@ CLASSIFICATION_PATTERNS = {
 }
 
 
-def normalize_message(message: str) -> str:
+def normalize_routing_message(message: str) -> str:
     """
     Normalize a message before intent detection.
     """
@@ -124,7 +124,7 @@ def is_classification_request(
     Detect requests intended for the classification workflow.
     """
 
-    normalized = normalize_message(message)
+    normalized = normalize_routing_message(message)
 
     return contains_phrase(
         normalized,
@@ -139,7 +139,7 @@ def is_database_query(
     Detect questions that require actual EPC database records.
     """
 
-    normalized = normalize_message(message)
+    normalized = normalize_routing_message(message)
 
     has_database_keyword = contains_phrase(
         normalized,

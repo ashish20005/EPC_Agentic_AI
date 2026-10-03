@@ -159,7 +159,7 @@ def test_intent_router():
             "classify_message": run(intent_router.classify_message, message),
             "is_database_query": run(intent_router.is_database_query, message),
             "is_classification_request": run(intent_router.is_classification_request, message),
-            "normalize_message": run(intent_router.normalize_message, message),
+            "normalize_message": run(intent_router.normalize_routing_message, message),
             "chat.looks_like_epc_database_query": run(
                 chat_api.looks_like_epc_database_query, message
             ),
@@ -171,7 +171,7 @@ def test_general_chat_instant_replies():
     snapshot = {}
     for message in all_messages():
         snapshot[message] = {
-            "normalize_message": run(general_chat.normalize_message, message),
+            "normalize_message": run(general_chat.normalize_chat_message, message),
             "get_instant_application_reply": run(
                 general_chat.get_instant_application_reply, message
             ),

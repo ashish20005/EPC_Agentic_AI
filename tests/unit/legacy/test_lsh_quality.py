@@ -14,7 +14,7 @@ import pytest
 
 from app.value_retrieval.index import (
     build_value_lsh_index,
-    normalize_text,
+    normalize_value_text,
 )
 
 pytestmark = pytest.mark.unit
@@ -46,7 +46,7 @@ TEST_CASES = [
 
 def normalize(value: object) -> str:
     """Normalize a value for case-insensitive comparison."""
-    return normalize_text(str(value))
+    return normalize_value_text(str(value))
 
 
 def candidate_values(candidates) -> list[str]:

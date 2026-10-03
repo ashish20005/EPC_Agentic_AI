@@ -128,7 +128,7 @@ def describe_sql_structure(sql: str) -> dict:
         per_expression = expressions
 
     return {
-        "normalize_text": call_safely(sv.normalize_text, sql),
+        "normalize_text": call_safely(sv.normalize_sql_fragment, sql),
         "extract_select_clause": select_clause,
         "split_select_expressions": per_expression,
         "extract_where_clause": call_safely(sv.extract_where_clause, sql),
@@ -244,10 +244,10 @@ def test_text_helpers():
     )
     results = {
         "normalize_text": {
-            question: call_safely(semantic_validator.normalize_text, question)
+            question: call_safely(semantic_validator.normalize_sql_fragment, question)
             for question in questions
         },
-        "normalize_text_none": call_safely(semantic_validator.normalize_text, None),
+        "normalize_text_none": call_safely(semantic_validator.normalize_sql_fragment, None),
         "extract_filter_requirements": {
             values: call_safely(semantic_validator.extract_filter_requirements, values)
             for values in identified_values

@@ -55,7 +55,7 @@ def get_samples_for_action(
     return 1
 
 
-def normalize_text(
+def normalize_state_output(
     value: str | None,
 ) -> str:
     """
@@ -82,11 +82,11 @@ def create_state_fingerprint(
     latest_output = ""
 
     if state.reasoning_history:
-        latest_output = normalize_text(
+        latest_output = normalize_state_output(
             state.reasoning_history[-1].output
         )
 
-    current_sql = normalize_text(
+    current_sql = normalize_state_output(
         state.current_sql()
     )
 
@@ -94,7 +94,7 @@ def create_state_fingerprint(
         latest_output,
         current_sql,
         state.is_terminal,
-        normalize_text(
+        normalize_state_output(
             state.execution_error
         ),
     )

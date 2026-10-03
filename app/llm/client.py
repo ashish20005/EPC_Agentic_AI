@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import atexit
 import logging
-import os
 import threading
 import time
 from typing import Any
@@ -10,6 +9,7 @@ from typing import Any
 import httpx
 
 from app.config import LLM_TIMEOUT_SECONDS
+from app.settings import WRENCH_CHAT_URL_PLACEHOLDER, settings
 
 
 logger = logging.getLogger(__name__)
@@ -23,32 +23,19 @@ logger = logging.getLogger(__name__)
 # These use NEW environment variable names on purpose so an old .env entry
 # such as LLM_BASE_URL=http://127.0.0.1:8001/v1 or LLM_MODEL=qwen...
 # cannot silently route the project back to llama.cpp/Qwen.
-# The real endpoint is organisation-specific and must be supplied via .env
-# (see .env.example). The placeholder below is deliberately unroutable.
-_WRENCH_CHAT_URL_PLACEHOLDER = "https://llm-endpoint.invalid/chat"
+WRENCH_CHAT_URL = settings.wrench_chat_url
 
-WRENCH_CHAT_URL = os.getenv(
-    "WRENCH_CHAT_URL",
-    _WRENCH_CHAT_URL_PLACEHOLDER,
-).strip()
-
-if WRENCH_CHAT_URL == _WRENCH_CHAT_URL_PLACEHOLDER:
+if WRENCH_CHAT_URL == WRENCH_CHAT_URL_PLACEHOLDER:
     logger.warning(
         "WRENCH_CHAT_URL is not set; LLM calls will fail until it is "
         "configured in .env (see .env.example)."
     )
 
-WRENCH_CHAT_MODEL = os.getenv(
-    "WRENCH_CHAT_MODEL",
-    "gpt-5.2-chat",
-).strip()
+WRENCH_CHAT_MODEL = settings.wrench_chat_model
 
 # The supplied curl request has no Authorization header.
 # Leave this blank unless the server later requires a bearer token.
-WRENCH_CHAT_API_KEY = os.getenv(
-    "WRENCH_CHAT_API_KEY",
-    "",
-).strip()
+WRENCH_CHAT_API_KEY = settings.wrench_chat_api_key
 
 # The supplied API contract only demonstrates:
 #   {"model": "...", "messages": [...]}
@@ -56,15 +43,7 @@ WRENCH_CHAT_API_KEY = os.getenv(
 # Therefore optional OpenAI-style fields such as temperature/max_tokens are
 # NOT sent by default. If the server is later confirmed to support them, set:
 #   WRENCH_CHAT_SEND_OPTIONAL_PARAMS=true
-WRENCH_CHAT_SEND_OPTIONAL_PARAMS = (
-    os.getenv(
-        "WRENCH_CHAT_SEND_OPTIONAL_PARAMS",
-        "false",
-    )
-    .strip()
-    .lower()
-    in {"1", "true", "yes", "on"}
-)
+WRENCH_CHAT_SEND_OPTIONAL_PARAMS = settings.wrench_chat_send_optional_params
 
 
 class LLMConnectionError(Exception):
@@ -176,18 +155,34 @@ def _build_default_headers() -> dict[str, str]:
     return headers
 
 
-_http_client = httpx.Client(
-    limits=httpx.Limits(
-        max_connections=10,
-        max_keepalive_connections=5,
-        keepalive_expiry=60.0,
-    ),
-    headers=_build_default_headers(),
-)
+_http_client: httpx.Client | None = None
+_http_client_lock = threading.Lock()
+
+
+def _get_http_client() -> httpx.Client:
+    """Create the persistent HTTP client on first use, never on import."""
+
+    global _http_client
+
+    with _http_client_lock:
+        if _http_client is None:
+            _http_client = httpx.Client(
+                limits=httpx.Limits(
+                    max_connections=10,
+                    max_keepalive_connections=5,
+                    keepalive_expiry=60.0,
+                ),
+                headers=_build_default_headers(),
+            )
+
+        return _http_client
 
 
 def close_llm_client() -> None:
     """Close the persistent HTTP client when Python exits."""
+
+    if _http_client is None:
+        return
 
     try:
         _http_client.close()
@@ -524,7 +519,7 @@ def generate_chat_completion(
         )
 
         try:
-            response = _http_client.post(
+            response = _get_http_client().post(
                 endpoint,
                 json=payload,
                 timeout=request_timeout,

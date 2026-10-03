@@ -1,13 +1,11 @@
-import os
-from pathlib import Path
+"""
+Project paths and import-time MCTS policy values.
 
-from dotenv import load_dotenv    #stores the project settings in one place
+Environment variables are read in ``app.settings`` (the only module that may
+read them); the values here are captured once at import, exactly as before.
+"""
 
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-load_dotenv(BASE_DIR / ".env")
-
+from app.settings import BASE_DIR, settings
 
 DATABASE_PATH = BASE_DIR / "data" / "epc_database.db"
 
@@ -18,34 +16,7 @@ SCHEMA_PATH = (
     / "schema.sql"
 )
 
-
-MCTS_ROLLOUTS = 12
-MCTS_EXPANSION_SAMPLES = 3
-MCTS_REWARD_SAMPLES = 5
-MCTS_EXPLORATION_CONSTANT = 1.414
-
-
-LLM_BASE_URL = os.getenv(
-    "LLM_BASE_URL",
-    "http://127.0.0.1:8001/v1",
-)
-
-LLM_MODEL = os.getenv(
-    "LLM_MODEL",
-    "qwen2.5-coder",
-)
-
-LLM_API_KEY = os.getenv(
-    "LLM_API_KEY",
-    "local",
-)
-
-LLM_TIMEOUT_SECONDS = float(
-    os.getenv(
-        "LLM_TIMEOUT_SECONDS",
-        "120",
-    )
-)
+LLM_TIMEOUT_SECONDS = settings.llm_timeout_seconds
 
 # ------------------------------------------------------------------
 # Alpha-SQL latency policy (v7)
@@ -54,38 +25,29 @@ LLM_TIMEOUT_SECONDS = float(
 # prewritten SQL or bypassing semantic/value grounding. 12 remains the
 # maximum complex-query rollout budget; early stopping is allowed only
 # after several high-quality terminal results agree.
+MCTS_RUNTIME_EXPANSION_SAMPLES = settings.mcts_runtime_expansion_samples
 
-def _env_bool(name: str, default: bool) -> bool:
-    raw = os.getenv(name)
-    if raw is None:
-        return default
-    return raw.strip().lower() in {"1", "true", "yes", "on"}
+MCTS_COMPLEX_EARLY_STOP_ENABLED = settings.mcts_complex_early_stop_enabled
 
+MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS = settings.mcts_complex_early_stop_min_rollouts
 
-MCTS_RUNTIME_EXPANSION_SAMPLES = int(
-    os.getenv("MCTS_RUNTIME_EXPANSION_SAMPLES", "1")
+MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING = settings.mcts_complex_early_stop_min_matching
+
+MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO = settings.mcts_complex_early_stop_min_match_ratio
+
+MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY = (
+    settings.mcts_complex_early_stop_min_semantic_quality
 )
 
-MCTS_COMPLEX_EARLY_STOP_ENABLED = _env_bool(
+__all__ = [
+    "BASE_DIR",
+    "DATABASE_PATH",
+    "SCHEMA_PATH",
+    "LLM_TIMEOUT_SECONDS",
+    "MCTS_RUNTIME_EXPANSION_SAMPLES",
     "MCTS_COMPLEX_EARLY_STOP_ENABLED",
-    True,
-)
-
-MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS = int(
-    os.getenv("MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS", "5")
-)
-
-MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING = int(
-    os.getenv("MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING", "3")
-)
-
-MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO = float(
-    os.getenv("MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO", "0.60")
-)
-
-MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY = float(
-    os.getenv(
-        "MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY",
-        "0.95",
-    )
-)
+    "MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS",
+    "MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING",
+    "MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO",
+    "MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY",
+]

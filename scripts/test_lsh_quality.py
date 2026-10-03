@@ -3,7 +3,7 @@ from __future__ import annotations
 from app.value_retrieval.index import (
     LSH_THRESHOLD,
     build_value_lsh_index,
-    normalize_text,
+    normalize_value_text,
 )
 
 
@@ -33,7 +33,7 @@ TEST_CASES = [
 
 def normalize(value: object) -> str:
     """Normalize a value for case-insensitive comparison."""
-    return normalize_text(str(value))
+    return normalize_value_text(str(value))
 
 
 def candidate_values(candidates) -> list[str]:

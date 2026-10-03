@@ -1,5 +1,8 @@
 import re
 from dataclasses import dataclass
+
+from app.common.sql_text import remove_sql_comments
+
 #checks whether the sql query is safe and the executor runs only when it passes validation
 
 @dataclass
@@ -28,28 +31,6 @@ FORBIDDEN_KEYWORDS = {
     "REINDEX",
     "ANALYZE",
 }
-
-
-def remove_sql_comments(sql: str) -> str:               #It removes comments beginning with -- & comments between /* and */
-    """
-    Remove single-line and block comments from SQL.
-    """
-
-    without_single_line_comments = re.sub(
-        r"--.*?$",
-        "",
-        sql,
-        flags=re.MULTILINE,
-    )
-
-    without_block_comments = re.sub(
-        r"/\*.*?\*/",
-        "",
-        without_single_line_comments,
-        flags=re.DOTALL,
-    )
-
-    return without_block_comments.strip()
 
 
 def contains_multiple_statements(sql: str) -> bool:

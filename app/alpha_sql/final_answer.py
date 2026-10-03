@@ -2,12 +2,12 @@ from __future__ import annotations
 
 
 import json
-import os
 import re
 from collections.abc import Mapping
 from typing import Any
 
 from app.llm.client import generate_chat_completion
+from app.settings import env_bool
 
 
 # ------------------------------------------------------------------
@@ -128,17 +128,7 @@ def _environment_flag(
     name: str,
     default: bool = False,
 ) -> bool:
-    raw_value = os.getenv(name)
-
-    if raw_value is None:
-        return default
-
-    return raw_value.strip().lower() in {
-        "1",
-        "true",
-        "yes",
-        "on",
-    }
+    return env_bool(name, default)
 
 
 def _normalize_question(question: str) -> str:

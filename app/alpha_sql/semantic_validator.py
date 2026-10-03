@@ -120,7 +120,7 @@ ENTITY_IDENTIFIER_COLUMNS: tuple[
 )
 
 
-def normalize_text(
+def normalize_sql_fragment(
     value: str | None,
 ) -> str:
     """
@@ -158,7 +158,7 @@ def strip_table_qualifier(
     Remove a simple table qualifier from a column.
     """
 
-    value = normalize_text(
+    value = normalize_sql_fragment(
         expression
     )
 
@@ -354,7 +354,7 @@ def normalize_select_expression(
     detection.
     """
 
-    normalized = normalize_text(
+    normalized = normalize_sql_fragment(
         expression
     )
 
@@ -485,7 +485,7 @@ def extract_derived_selected_output_aliases(
     aliases: list[str] = []
 
     for expression in split_select_expressions(select_clause):
-        normalized_expression = normalize_text(expression)
+        normalized_expression = normalize_sql_fragment(expression)
 
         alias_match = re.search(
             r"\bas\s+([a-z_][a-z0-9_]*)\s*$",
@@ -887,7 +887,7 @@ def _infer_table_from_sql_filters(sql: str | None) -> str | None:
         return None
 
     aliases = extract_table_aliases(sql)
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
 
     # Prefer qualified filters because projects.client_name directly identifies
     # the target even if the candidate has an unnecessary join.
@@ -1084,7 +1084,7 @@ def selects_required_wildcards(
         return False
 
     expressions = [
-        normalize_text(expression)
+        normalize_sql_fragment(expression)
         for expression in split_select_expressions(select_clause)
     ]
     referenced_tables = extract_referenced_tables(sql)
@@ -1296,7 +1296,7 @@ def detect_required_identifier_columns(
     identify the projects being shown.
     """
 
-    normalized_question = normalize_text(
+    normalized_question = normalize_sql_fragment(
         _direct_output_scope(question)
     )
 
@@ -1398,7 +1398,7 @@ def detect_explicit_output_columns(
     """
 
     normalized_question = (
-        normalize_text(
+        normalize_sql_fragment(
             question
         )
     )
@@ -1478,7 +1478,7 @@ def validate_select_clause(
 
     for expression in expressions:
         normalized_expression = (
-            normalize_text(
+            normalize_sql_fragment(
                 expression
             )
         )
@@ -1509,7 +1509,7 @@ def validate_select_clause(
         # the old duplicate protection for real column/expression repeats.
         alias_match = re.search(
             r"\bas\s+([a-z_][a-z0-9_]*)\s*$",
-            normalize_text(expression),
+            normalize_sql_fragment(expression),
             flags=re.IGNORECASE,
         )
         if (
@@ -1562,7 +1562,7 @@ def validate_required_filters(
     if not requirements:
         return errors
 
-    where_clause = normalize_text(
+    where_clause = normalize_sql_fragment(
         extract_where_clause(
             sql
         )
@@ -1582,12 +1582,12 @@ def validate_required_filters(
         value,
     ) in requirements:
         normalized_column = (
-            normalize_text(
+            normalize_sql_fragment(
                 column_name
             )
         )
 
-        normalized_value = normalize_text(
+        normalized_value = normalize_sql_fragment(
             value
         ).strip("'")
 
@@ -1635,7 +1635,7 @@ def validate_requested_ordering(
         return []
 
     required_target, required_direction = requested_ordering
-    order_by_clause = normalize_text(extract_order_by_clause(sql))
+    order_by_clause = normalize_sql_fragment(extract_order_by_clause(sql))
 
     if not order_by_clause:
         return [
@@ -1704,7 +1704,7 @@ def validate_requested_ordering(
 
 
 def _compact_sql_expression(value: str) -> str:
-    return re.sub(r"\s+", "", normalize_text(value))
+    return re.sub(r"\s+", "", normalize_sql_fragment(value))
 
 
 def sql_has_correct_budget_percentage_expression(sql: str) -> bool:
@@ -1752,7 +1752,7 @@ def _select_expression_satisfies_output(
     """
 
     raw_select_clause = extract_select_clause(sql)
-    select_clause = normalize_text(raw_select_clause)
+    select_clause = normalize_sql_fragment(raw_select_clause)
     simple_columns = set(extract_simple_selected_columns(sql))
 
     if "*" in simple_columns:
@@ -1796,7 +1796,7 @@ def _select_expression_satisfies_output(
             )
 
         for expression in split_select_expressions(raw_select_clause):
-            normalized_expression = normalize_text(expression)
+            normalized_expression = normalize_sql_fragment(expression)
 
             # Remove only the projection alias. The remaining expression must
             # itself be an expense-total expression/reference. This prevents
@@ -1865,7 +1865,7 @@ def detect_direct_requested_output_columns(
         detect_direct_projection_columns(question)
     )
 
-    direct_scope = normalize_text(
+    direct_scope = normalize_sql_fragment(
         _direct_output_scope(question).replace("_", " ")
     )
 
@@ -2051,7 +2051,7 @@ def selects_complete_table_row(
         return False
 
     expressions = [
-        normalize_text(expression)
+        normalize_sql_fragment(expression)
         for expression in split_select_expressions(select_clause)
     ]
 
@@ -2229,7 +2229,7 @@ def validate_required_output_columns(
     if not required_outputs:
         return errors
 
-    select_clause = normalize_text(extract_select_clause(sql))
+    select_clause = normalize_sql_fragment(extract_select_clause(sql))
     if (
         intent.require_project_expense_rows
         and re.fullmatch(
@@ -2268,7 +2268,7 @@ def extract_cte_names(
 ) -> set[str]:
     """Return names declared by WITH ... AS (...) clauses."""
 
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
     names = re.findall(
         r"(?:\bwith\b|,)\s*([a-z_][a-z0-9_]*)\s+as\s*\(",
         normalized_sql,
@@ -2287,7 +2287,7 @@ def extract_referenced_tables(
     table caused valid complex SQL to fail the allowed-table contract.
     """
 
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
     matches = re.findall(
         r"\b(?:from|join)\s+([a-z_][a-z0-9_]*)",
         normalized_sql,
@@ -2308,7 +2308,7 @@ def detect_required_topic_tables(
     an active-projects query.
     """
 
-    q = normalize_text(question)
+    q = normalize_sql_fragment(question)
     required: set[str] = set()
 
     if re.search(
@@ -2401,7 +2401,7 @@ def validate_question_topic_alignment(
     if not required_tables:
         return []
 
-    sql_lower = normalize_text(sql)
+    sql_lower = normalize_sql_fragment(sql)
     referenced_tables = (
         extract_referenced_tables(
             sql
@@ -2449,7 +2449,7 @@ def extract_table_aliases(
     reported as having "no validated foreign-key relationship".
     """
 
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
 
     aliases: dict[str, str] = {}
 
@@ -2523,7 +2523,7 @@ def extract_derived_relation_sources(
     instead of falsely reporting that no foreign-key relationship exists.
     """
 
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
     lower = normalized.lower()
     results: dict[str, set[str]] = {}
 
@@ -2625,7 +2625,7 @@ def extract_cte_relation_sources(
     rejected as an unrelated relation.
     """
 
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
     lower = normalized.lower().lstrip()
     offset = len(normalized) - len(normalized.lstrip())
 
@@ -2923,7 +2923,7 @@ def extract_qualified_column_equalities(
     predicates written in WHERE.
     """
 
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
 
     pattern = re.compile(
         (
@@ -2981,7 +2981,7 @@ def validate_tautological_column_comparisons(
 ) -> list[str]:
     """Reject equality predicates that compare a column with itself."""
 
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
     pattern = re.compile(
         r"(?<![a-z0-9_])"
         r"(?P<left>(?:[a-z_][a-z0-9_]*\.)?[a-z_][a-z0-9_]*)"
@@ -3011,7 +3011,7 @@ def _extract_simple_join_on_clauses(
 ) -> list[tuple[str, str, str]]:
     """Return (joined_table, joined_qualifier, ON-clause) for simple base joins."""
 
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
     join_pattern = re.compile(
         r"\b(?:left\s+(?:outer\s+)?|right\s+(?:outer\s+)?|"
         r"inner\s+|outer\s+|cross\s+)?join\s+"
@@ -3240,7 +3240,7 @@ def detect_required_aggregation(
     Detect unambiguous aggregation requirements.
     """
 
-    q = normalize_text(question)
+    q = normalize_sql_fragment(question)
 
     expense_topic = bool(
         re.search(
@@ -3320,7 +3320,7 @@ def validate_required_aggregation(
         requirement
     )
 
-    normalized_sql = normalize_text(
+    normalized_sql = normalize_sql_fragment(
         sql
     )
 
@@ -3372,7 +3372,7 @@ def detect_project_spending_shape(
         None
     """
 
-    q = normalize_text(
+    q = normalize_sql_fragment(
         question
     )
 
@@ -3476,7 +3476,7 @@ def validate_project_spending_aggregation_shape(
     if shape is None:
         return []
 
-    normalized_sql = normalize_text(
+    normalized_sql = normalize_sql_fragment(
         sql
     )
 
@@ -3502,7 +3502,7 @@ def validate_project_spending_aggregation_shape(
             )
         )
 
-    group_by_clause = normalize_text(
+    group_by_clause = normalize_sql_fragment(
         extract_group_by_clause(
             sql
         )
@@ -3538,7 +3538,7 @@ def validate_project_spending_aggregation_shape(
                 )
             )
 
-    select_clause = normalize_text(
+    select_clause = normalize_sql_fragment(
         extract_select_clause(
             sql
         )
@@ -3570,7 +3570,7 @@ def validate_project_spending_aggregation_shape(
         "highest_total",
         "lowest_total",
     }:
-        order_by_clause = normalize_text(
+        order_by_clause = normalize_sql_fragment(
             extract_order_by_clause(
                 sql
             )
@@ -3650,7 +3650,7 @@ def detect_relative_time_requirement(
     filtering.
     """
 
-    q = normalize_text(question)
+    q = normalize_sql_fragment(question)
 
     if re.search(
         r"\b(last month|previous month)\b",
@@ -3687,8 +3687,8 @@ def validate_relative_time_filter(
     if requirement is None:
         return []
 
-    q = normalize_text(question)
-    normalized_sql = normalize_text(
+    q = normalize_sql_fragment(question)
+    normalized_sql = normalize_sql_fragment(
         sql
     )
 
@@ -3788,8 +3788,8 @@ def validate_forbidden_unrequested_active_filter(
     an unrelated question is answered with Active projects.
     """
 
-    q = normalize_text(question)
-    normalized_sql = normalize_text(
+    q = normalize_sql_fragment(question)
+    normalized_sql = normalize_sql_fragment(
         sql
     )
 
@@ -4094,7 +4094,7 @@ def calculate_semantic_quality(
     has_aggregate_expression = any(
         re.search(
             r"\b(?:count|sum|avg|min|max|group_concat|total)\s*\(",
-            normalize_text(expression),
+            normalize_sql_fragment(expression),
         )
         for expression in select_expressions
     )
@@ -4174,7 +4174,7 @@ def calculate_semantic_quality(
         )
     )
 
-    order_by_clause = normalize_text(
+    order_by_clause = normalize_sql_fragment(
         extract_order_by_clause(
             sql
         )
@@ -4232,7 +4232,7 @@ def _sql_has_required_filter(
     *,
     value_is_text: bool,
 ) -> bool:
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
     bare_column = column.split(".")[-1]
     qualified_column = rf"(?:[a-z_][a-z0-9_]*\.)?{re.escape(bare_column)}"
     operator_pattern = re.escape(operator)
@@ -4296,7 +4296,7 @@ def _validate_contract_filters(sql: str, intent: QuestionIntent) -> list[str]:
             )
 
     if intent.forbid_unrequested_entity_name_filters:
-        where_clause = normalize_text(extract_where_clause(sql))
+        where_clause = normalize_sql_fragment(extract_where_clause(sql))
         if re.search(
             r"\b(project_name|vendor_name|material_name|activity_name|milestone_name)\s*=\s*['\"]",
             where_clause,
@@ -4306,8 +4306,8 @@ def _validate_contract_filters(sql: str, intent: QuestionIntent) -> list[str]:
             )
 
     if intent.forbid_unrequested_filters:
-        where_clause = normalize_text(extract_where_clause(sql))
-        has_having = re.search(r"\bhaving\b", normalize_text(sql)) is not None
+        where_clause = normalize_sql_fragment(extract_where_clause(sql))
+        has_having = re.search(r"\bhaving\b", normalize_sql_fragment(sql)) is not None
         if where_clause or has_having:
             errors.append(
                 "The user requested all rows without a filter, but the SQL adds a WHERE/HAVING condition."
@@ -4318,7 +4318,7 @@ def _validate_contract_filters(sql: str, intent: QuestionIntent) -> list[str]:
 
 def _validate_contract_expense_aggregation(sql: str, intent: QuestionIntent) -> list[str]:
     errors: list[str] = []
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
 
     has_sum_amount = bool(
         re.search(
@@ -4333,7 +4333,7 @@ def _validate_contract_expense_aggregation(sql: str, intent: QuestionIntent) -> 
         )
 
     if intent.require_group_by_project:
-        group_clause = normalize_text(extract_group_by_clause(sql))
+        group_clause = normalize_sql_fragment(extract_group_by_clause(sql))
         if not group_clause:
             errors.append(
                 "The question requires project-level aggregation, but SQL has no GROUP BY."
@@ -4471,7 +4471,7 @@ def _aggregate_rank_uses_correlated_subquery(
         return False
 
     entity_table, entity_id = entity_info
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
 
     # A correlated scalar aggregate requires at least an outer SELECT and one
     # nested SELECT.
@@ -4487,7 +4487,7 @@ def _aggregate_rank_uses_correlated_subquery(
 
     # The source relation must be nested rather than raw-joined into the outer
     # entity query. This prevents a GROUP-BY-free raw join from being accepted.
-    outer_sql = normalize_text(
+    outer_sql = normalize_sql_fragment(
         _top_level_sql_skeleton(sql)
     )
     if source_table in extract_referenced_tables(outer_sql):
@@ -4614,7 +4614,7 @@ def _aggregate_aliases_for_pattern(
     select_clause = extract_select_clause(sql)
 
     for expression in split_select_expressions(select_clause):
-        normalized_expression = normalize_text(expression)
+        normalized_expression = normalize_sql_fragment(expression)
         if not re.search(aggregate_pattern, normalized_expression):
             continue
 
@@ -4635,7 +4635,7 @@ def _aggregate_aliases_for_pattern(
     # Also collect aliases assigned to the requested aggregate anywhere in
     # the SQL text. This intentionally supports CTE/derived-table aggregate
     # aliases while still requiring the exact requested aggregate_pattern.
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
     nested_alias_pattern = re.compile(
         rf"(?:{aggregate_pattern})\s+(?:as\s+)?"
         r"([a-z_][a-z0-9_]*)\b",
@@ -4663,7 +4663,7 @@ def _validate_generic_aggregate_ranking(
     if not intent.require_aggregate_ranking:
         return []
 
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
     errors: list[str] = []
     aggregate_pattern = _aggregate_expression_pattern(intent)
 
@@ -4694,7 +4694,7 @@ def _validate_generic_aggregate_ranking(
 
     # The aggregate must be computed per target entity rather than once over
     # the whole result set.
-    group_clause = normalize_text(
+    group_clause = normalize_sql_fragment(
         extract_group_by_clause(sql)
     )
     group_columns = _aggregate_rank_entity_group_columns(
@@ -4732,7 +4732,7 @@ def _validate_generic_aggregate_ranking(
             "or an equivalent correlated aggregate subquery."
         )
 
-    order_clause = normalize_text(
+    order_clause = normalize_sql_fragment(
         extract_order_by_clause(sql)
     )
     aliases = _aggregate_aliases_for_pattern(
@@ -4773,7 +4773,7 @@ def _validate_generic_aggregate_ranking(
             )
 
     # Singular highest/lowest ranking requests intentionally select one row.
-    top_level = normalize_text(
+    top_level = normalize_sql_fragment(
         _top_level_sql_skeleton(sql)
     )
     if not re.search(r"\blimit\s+1\b", top_level):
@@ -4819,9 +4819,9 @@ def _validate_contract_budget_ratio(
     if intent.budget_ratio_threshold is None:
         return []
 
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
     errors: list[str] = []
-    where_clause = normalize_text(
+    where_clause = normalize_sql_fragment(
         extract_where_clause(sql)
     )
 
@@ -4963,8 +4963,8 @@ def _validate_contract_distinct_projects(sql: str, intent: QuestionIntent) -> li
     if not intent.require_distinct_projects:
         return []
 
-    normalized_sql = normalize_text(sql)
-    select_clause = normalize_text(extract_select_clause(sql))
+    normalized_sql = normalize_sql_fragment(sql)
+    select_clause = normalize_sql_fragment(extract_select_clause(sql))
     errors: list[str] = []
 
     if "activity_name" in select_clause:
@@ -4973,7 +4973,7 @@ def _validate_contract_distinct_projects(sql: str, intent: QuestionIntent) -> li
         )
 
     has_distinct = bool(re.search(r"\bselect\s+distinct\b", normalized_sql))
-    group_clause = normalize_text(extract_group_by_clause(sql))
+    group_clause = normalize_sql_fragment(extract_group_by_clause(sql))
     groups_project = bool(
         re.search(r"\b(?:[a-z_][a-z0-9_]*\.)?(project_id|project_name)\b", group_clause)
     )
@@ -5028,7 +5028,7 @@ def _validate_budget_percentage_ranking_stage(
     if not intent.rank_by_budget_percentage:
         return []
 
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
     errors: list[str] = []
 
     ranked_by_percentage = bool(
@@ -5069,7 +5069,7 @@ def _validate_top_expense_categories(
     if top_n is None:
         return []
 
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
     errors: list[str] = []
 
     if "expense_category" not in normalized:
@@ -5125,7 +5125,7 @@ def _validate_remaining_budget(
 
     remaining_expression: str | None = None
     for expression in split_select_expressions(select_text):
-        normalized_expression = normalize_text(expression)
+        normalized_expression = normalize_sql_fragment(expression)
         if re.search(r"\bremaining_budget\b", normalized_expression):
             remaining_expression = normalized_expression
             break
@@ -5156,7 +5156,7 @@ def _validate_remaining_budget(
             "remaining_budget must be calculated as approved_budget - total_expenses, not the reverse."
         )
 
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
     if "total_expenses" not in normalized_sql and not re.search(
         r"sum\s*\(\s*(?:[a-z_][a-z0-9_]*\.)?amount\s*\)",
         normalized_sql,
@@ -5183,7 +5183,7 @@ def _validate_current_delivery_problem(
     if not getattr(intent, "require_current_delivery_problem", False):
         return []
 
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
     errors: list[str] = []
 
     # Delivered quantity can have multiple events per PO item.  Require a
@@ -5318,8 +5318,8 @@ def _validate_material_delivery_balance(
     if not intent.require_material_delivery_balance:
         return []
 
-    normalized = normalize_text(sql)
-    select_clause = normalize_text(extract_select_clause(sql))
+    normalized = normalize_sql_fragment(sql)
+    select_clause = normalize_sql_fragment(extract_select_clause(sql))
     errors: list[str] = []
 
     if intent.require_delivery_quantity_aggregation and not re.search(
@@ -5465,7 +5465,7 @@ def _po_expense_difference_expression(
     select_clause = extract_select_clause(sql)
 
     for expression in split_select_expressions(select_clause):
-        normalized_expression = normalize_text(expression)
+        normalized_expression = normalize_sql_fragment(expression)
 
         if (
             re.search(r"\babs\s*\(", normalized_expression)
@@ -5486,7 +5486,7 @@ def _validate_po_expense_preaggregation(
     if not intent.require_separate_po_expense_preaggregation:
         return []
 
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
     errors: list[str] = []
 
     has_po_sum = bool(
@@ -5544,7 +5544,7 @@ def _validate_po_expense_preaggregation(
     #      are brought in with LEFT JOIN;
     #   2. projects is the OUTER driving relation and the two totals are
     #      calculated with correlated scalar subqueries.
-    outer_sql = normalize_text(
+    outer_sql = normalize_sql_fragment(
         _top_level_sql_skeleton(sql)
     )
 
@@ -5632,7 +5632,7 @@ def _validate_lowest_vendor_active_stage(
     if not intent.require_lowest_vendor_active_project_stage:
         return []
 
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
     errors: list[str] = []
 
     for table in ("vendors", "purchase_orders", "projects", "purchase_order_items", "materials"):
@@ -5702,7 +5702,7 @@ def _validate_database_table_listing(
     if not intent.require_database_table_listing:
         return []
 
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
     referenced = extract_referenced_tables(sql)
     selected_columns = set(extract_simple_selected_columns(sql))
     errors: list[str] = []
@@ -5769,7 +5769,7 @@ def _validate_explicit_year_temporal_contract(
     year = int(intent.required_temporal_year)
     next_year = year + 1
 
-    where_clause = normalize_text(
+    where_clause = normalize_sql_fragment(
         extract_where_clause(sql)
     )
     errors: list[str] = []
@@ -5925,7 +5925,7 @@ def _validate_project_expense_row_listing(
     if not intent.require_project_expense_rows:
         return []
 
-    normalized = normalize_text(sql)
+    normalized = normalize_sql_fragment(sql)
     errors: list[str] = []
 
     if re.search(
@@ -5969,7 +5969,7 @@ def _validate_contractor_completion_projection_grain(
     not force DISTINCT.
     """
 
-    normalized_question = normalize_text(question.replace("_", " "))
+    normalized_question = normalize_sql_fragment(question.replace("_", " "))
     completion_filter = bool(
         re.search(
             r"\bcompletion\s+percent(?:age)?\b\s*"
@@ -5987,7 +5987,7 @@ def _validate_contractor_completion_projection_grain(
         return []
 
     errors: list[str] = []
-    select_clause = normalize_text(extract_select_clause(sql))
+    select_clause = normalize_sql_fragment(extract_select_clause(sql))
 
     # completion_percentage is a WHERE/HAVING predicate here, not an answer
     # field, unless the user explicitly placed it in the display projection.
@@ -6017,7 +6017,7 @@ def _validate_contractor_completion_projection_grain(
     if "construction_activities" not in referenced_tables:
         return errors
 
-    normalized_sql = normalize_text(sql)
+    normalized_sql = normalize_sql_fragment(sql)
 
     # A correlated EXISTS naturally preserves one row per contractor without
     # DISTINCT, so do not reject that equivalent formulation.
@@ -6028,7 +6028,7 @@ def _validate_contractor_completion_projection_grain(
         re.search(r"\bselect\s+distinct\b", normalized_sql, flags=re.IGNORECASE)
     )
 
-    group_clause = normalize_text(extract_group_by_clause(sql))
+    group_clause = normalize_sql_fragment(extract_group_by_clause(sql))
     groups_contractor = bool(
         re.search(
             r"\b(?:[a-z_][a-z0-9_]*\.)?contractor_name\b",
@@ -6167,7 +6167,7 @@ def _anchor_tables_from_sql(sql: str) -> set[str]:
         flags=re.IGNORECASE,
     )
 
-    for match in pattern.finditer(normalize_text(sql)):
+    for match in pattern.finditer(normalize_sql_fragment(sql)):
         qualifier = match.group("qualifier")
         column = match.group("column").lower()
 
@@ -6573,7 +6573,7 @@ def _projection_column_names(
     for expression_index, expression in enumerate(
         split_select_expressions(select_clause)
     ):
-        normalized = normalize_text(expression)
+        normalized = normalize_sql_fragment(expression)
         if not normalized:
             continue
 
@@ -6920,7 +6920,7 @@ def validate_scoped_relationship_integrity(
             )
 
     if unsafe and safe_outputs:
-        normalized_sql = normalize_text(sql)
+        normalized_sql = normalize_sql_fragment(sql)
         if not re.search(r"\bunion(?:\s+all)?\b", normalized_sql):
             errors.append(
                 "Relationship-scope separation error: this answer mixes "
@@ -6943,7 +6943,7 @@ def _base_table_reference_count(sql: str, table_name: str) -> int:
     return len(
         re.findall(
             rf"\b(?:from|join)\s+{re.escape(table_name)}\b",
-            normalize_text(sql),
+            normalize_sql_fragment(sql),
             flags=re.IGNORECASE,
         )
     )

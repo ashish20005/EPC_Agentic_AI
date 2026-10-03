@@ -779,7 +779,7 @@ def _strip_terminal_ui_role_artifact(question: str) -> str:
     return cleaned or raw
 
 
-def _normalize(question: str) -> str:
+def _normalize_and_repair_question(question: str) -> str:
     question = _strip_terminal_ui_role_artifact(question)
     normalized = " ".join(question.lower().strip().split())
 
@@ -1380,7 +1380,7 @@ def _direct_output_scope(question: str) -> str:
     spaces so chat-style names such as expense_catogery are still understood.
     """
 
-    normalized = _normalize(question.replace("_", " "))
+    normalized = _normalize_and_repair_question(question.replace("_", " "))
 
     request_match = re.search(
         r"\b(show|list|display|return|give|get|include|find)\b",
@@ -1513,7 +1513,7 @@ def _direct_output_scopes(question: str) -> list[str]:
     trailing INCLUDE/INCLUDING projection can still be recognized.
     """
 
-    normalized = _normalize(question.replace("_", " "))
+    normalized = _normalize_and_repair_question(question.replace("_", " "))
     scopes: list[str] = []
 
     primary = _direct_output_scope(question)
@@ -2001,7 +2001,7 @@ def _detect_numeric_schema_filters(
     The numeric literal is never hard-coded; it is read from the question.
     """
 
-    normalized = _normalize(question.replace("_", " "))
+    normalized = _normalize_and_repair_question(question.replace("_", " "))
     results: list[tuple[str, str, str]] = []
     comparator_pattern = re.compile(
         r"(?P<operator>is|equals?|equal\s+to|==|=|!=|<>|>=|<=|>|<)\s*"
@@ -2115,7 +2115,7 @@ def _detect_text_schema_filters(
     enforced later by the normal Value Retrieval / semantic-validation layer.
     """
 
-    normalized = _normalize(question.replace("_", " "))
+    normalized = _normalize_and_repair_question(question.replace("_", " "))
     results: list[tuple[str, str, str]] = []
 
     # Restrict this deterministic parser to text-valued schema concepts.  Name
@@ -2189,7 +2189,7 @@ def _explicit_only_projection_scope(question: str) -> str | None:
     vocabulary and never hardcodes a project/material/vendor value.
     """
 
-    normalized = _normalize(question.replace("_", " "))
+    normalized = _normalize_and_repair_question(question.replace("_", " "))
     request_match = re.search(
         r"\b(show|list|display|return|give|get|include|find)\b",
         normalized,
@@ -2292,7 +2292,7 @@ def _explicit_requested_projection_scope(question: str) -> str | None:
     leak back into SELECT.
     """
 
-    normalized = _normalize(question.replace("_", " "))
+    normalized = _normalize_and_repair_question(question.replace("_", " "))
     patterns = (
         r"\bonly\s+(?:requested|wanted|needed|required|asked\s+for)\s+",
         r"\b(?:requested|wanted|needed|required|asked\s+for)\s+only\s+",
@@ -2338,7 +2338,7 @@ def detect_negated_projection_columns(question: str) -> set[str]:
     occurs in the text.
     """
 
-    normalized = _normalize(question.replace("_", " "))
+    normalized = _normalize_and_repair_question(question.replace("_", " "))
     spans: list[str] = []
     patterns = (
         # "I didn't ask for A or B ..."
@@ -2381,7 +2381,7 @@ def detect_filter_role_columns(question: str) -> set[str]:
     for the literal value.
     """
 
-    normalized = _normalize(question.replace("_", " "))
+    normalized = _normalize_and_repair_question(question.replace("_", " "))
     columns: set[str] = set()
     introducer = re.compile(
         r"\b(?P<introducer>where|whose|with|for|of|related\s+to|associated\s+with)\b\s+(?:the\s+)?",
@@ -2448,7 +2448,7 @@ def detect_direct_projection_columns(question: str) -> list[str]:
     if not scopes:
         return []
 
-    normalized_question = _normalize(question.replace("_", " "))
+    normalized_question = _normalize_and_repair_question(question.replace("_", " "))
     material_context = bool(
         re.search(r"\bmaterials?\b", normalized_question, flags=re.IGNORECASE)
     )
@@ -2695,7 +2695,7 @@ def _detect_project_expense_vendor_bundle(
     chat, including ``expence amont`` as well as ``expense amount``.
     """
 
-    q = _normalize(question)
+    q = _normalize_and_repair_question(question)
 
     project_match = re.search(
         r"\bproject[_\s]*id\b\s*(?:=|==|is|equals?|of)?\s*"
@@ -2743,7 +2743,7 @@ def _detect_schema_wide_column_lookup(
     to use the existing multi-table wildcard JOIN contract.
     """
 
-    q = _normalize(question)
+    q = _normalize_and_repair_question(question)
 
     if not _is_full_row_wildcard_request(q):
         return None
@@ -2804,7 +2804,7 @@ def _detect_project_date_scope(question: str) -> str | None:
         None when this rule does not apply.
     """
 
-    q = _normalize(question.replace("_", " "))
+    q = _normalize_and_repair_question(question.replace("_", " "))
     if not _contains_project_topic(q):
         return None
 
@@ -2846,7 +2846,7 @@ def _requests_scoped_relationship_integrity(question: str) -> bool:
     supported at that scope.
     """
 
-    q = _normalize(question)
+    q = _normalize_and_repair_question(question)
     return bool(
         _has(
             q,
@@ -2864,7 +2864,7 @@ def _requests_scoped_relationship_integrity(question: str) -> bool:
 def _requests_peer_comparison(question: str) -> bool:
     """Detect explicit target-vs-peer comparison wording."""
 
-    q = _normalize(question)
+    q = _normalize_and_repair_question(question)
     return bool(
         _has(q, r"\bcompar(?:e|ed|ing|ison)\b")
         and _has(
@@ -2887,7 +2887,7 @@ def detect_relational_detail_outputs(question: str) -> set[str]:
     and "its progress".  These are answer requests, not filter values.
     """
 
-    q = _normalize(question.replace("_", " "))
+    q = _normalize_and_repair_question(question.replace("_", " "))
     outputs: set[str] = set()
 
     if _has(
@@ -2979,7 +2979,7 @@ def _finalize_column_role_contract(intent: QuestionIntent) -> QuestionIntent:
 
 def build_question_intent(question: str) -> QuestionIntent:
     clean_question = _strip_terminal_ui_role_artifact(question)
-    q = _normalize(clean_question)
+    q = _normalize_and_repair_question(clean_question)
     intent = QuestionIntent(question=clean_question)
 
     intent.require_scoped_relationship_integrity = (

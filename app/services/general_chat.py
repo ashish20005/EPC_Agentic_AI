@@ -33,7 +33,7 @@ Rules:
 """.strip()
 
 
-def normalize_message(
+def normalize_chat_message(
     message: str,
 ) -> str:
     """
@@ -68,7 +68,7 @@ def get_instant_application_reply(
     describe the application itself.
     """
 
-    normalized = normalize_message(
+    normalized = normalize_chat_message(
         message
     )
 

@@ -14,32 +14,28 @@ owned by this module and are therefore unchanged.
 """
 
 import hashlib
-import os
 import threading
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable
+
+from app.settings import settings
 
 
 _TRACE_LOCAL = threading.local()
 _FILE_LOCK = threading.RLock()
 
 
-def _env_flag(name: str, default: bool) -> bool:
-    raw = os.getenv(name)
-    if raw is None:
-        return default
-    return raw.strip().lower() not in {"0", "false", "no", "off", "disabled"}
-
-
-TRACE_ENABLED = _env_flag("ALPHASQL_ACTION_TRACE", True)
-TRACE_MAX_CHARS = max(1000, int(os.getenv("ALPHASQL_ACTION_TRACE_MAX_CHARS", "8000")))
+TRACE_ENABLED = settings.action_trace_enabled
+TRACE_MAX_CHARS = max(1000, settings.action_trace_max_chars)
 
 # app/alpha_sql/action_trace.py -> project root is parents[2].
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 _DEFAULT_TRACE_DIR = _PROJECT_ROOT / "logs" / "alpha_sql"
-TRACE_DIR = Path(os.getenv("ALPHASQL_ACTION_TRACE_DIR", str(_DEFAULT_TRACE_DIR))).resolve()
-TRACE_DIR.mkdir(parents=True, exist_ok=True)
+_TRACE_DIR_SETTING = settings.action_trace_dir
+TRACE_DIR = Path(
+    _TRACE_DIR_SETTING if _TRACE_DIR_SETTING is not None else str(_DEFAULT_TRACE_DIR)
+).resolve()
 
 LATEST_TRACE_FILE = TRACE_DIR / "latest_query.log"
 SESSION_TRACE_FILE = TRACE_DIR / "all_queries.log"
@@ -48,13 +44,33 @@ SESSION_TRACE_FILE = TRACE_DIR / "all_queries.log"
 # ``all_queries.log`` remains append-only for the current development history.
 # Set ALPHASQL_ACTION_TRACE_SESSION_RESET=true if you prefer it cleared each
 # time the backend process starts.
-if _env_flag("ALPHASQL_ACTION_TRACE_SESSION_RESET", False):
-    SESSION_TRACE_FILE.write_text("", encoding="utf-8")
+TRACE_SESSION_RESET = settings.action_trace_session_reset
 
-if not LATEST_TRACE_FILE.exists():
-    LATEST_TRACE_FILE.write_text("", encoding="utf-8")
-if not SESSION_TRACE_FILE.exists():
-    SESSION_TRACE_FILE.write_text("", encoding="utf-8")
+_trace_files_ready = False
+
+
+def _ensure_trace_files() -> None:
+    """Create the trace folder and files on the first write, never on import.
+
+    Callers must hold ``_FILE_LOCK``.
+    """
+
+    global _trace_files_ready
+
+    if _trace_files_ready:
+        return
+
+    TRACE_DIR.mkdir(parents=True, exist_ok=True)
+
+    if TRACE_SESSION_RESET:
+        SESSION_TRACE_FILE.write_text("", encoding="utf-8")
+
+    if not LATEST_TRACE_FILE.exists():
+        LATEST_TRACE_FILE.write_text("", encoding="utf-8")
+    if not SESSION_TRACE_FILE.exists():
+        SESSION_TRACE_FILE.write_text("", encoding="utf-8")
+
+    _trace_files_ready = True
 
 
 def set_action_trace_context(
@@ -191,6 +207,7 @@ def _write_block(title: str, lines: Iterable[str]) -> None:
         f"{separator}\n"
     )
     with _FILE_LOCK:
+        _ensure_trace_files()
         _append_text(LATEST_TRACE_FILE, block)
         _append_text(SESSION_TRACE_FILE, block)
 
@@ -213,6 +230,7 @@ def _begin_query_trace(question: str) -> None:
         + "\n"
     )
     with _FILE_LOCK:
+        _ensure_trace_files()
         LATEST_TRACE_FILE.write_text(header, encoding="utf-8")
         _append_text(SESSION_TRACE_FILE, "\n" + header)
 

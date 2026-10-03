@@ -26,7 +26,7 @@ TOKEN_PREFIX_WEIGHT = 3
 MAX_DISTINCT_VALUES_PER_COLUMN = 500
 
 
-def normalize_text(text: str) -> str:
+def normalize_value_text(text: str) -> str:
     """
     Normalize text before MinHash, edit-distance
     and embedding comparison.
@@ -64,7 +64,7 @@ def create_character_ngrams(
     by MinHash.
     """
 
-    normalized = normalize_text(text)
+    normalized = normalize_value_text(text)
 
     if not normalized:
         return set()
@@ -99,7 +99,7 @@ def create_lsh_features(text: str) -> set[str]:
     abbreviation evidence for every multi-token value beginning with Solar.
     """
 
-    normalized = normalize_text(text)
+    normalized = normalize_value_text(text)
 
     if not normalized:
         return set()
@@ -178,7 +178,7 @@ def create_minhash(text: str) -> MinHash:
     features = create_lsh_features(text)
 
     if not features:
-        normalized = normalize_text(text)
+        normalized = normalize_value_text(text)
         if normalized:
             features = {f"token:{normalized}"}
 
@@ -302,7 +302,7 @@ def load_database_values() -> list[DatabaseValue]:
             )
 
             for value in values:
-                normalized_value = normalize_text(
+                normalized_value = normalize_value_text(
                     str(value)
                 )
 
@@ -345,7 +345,7 @@ class ValueLSHIndex:
         without scoring or ranking them.
         """
 
-        normalized_phrase = normalize_text(phrase)
+        normalized_phrase = normalize_value_text(phrase)
 
         if not normalized_phrase:
             return []

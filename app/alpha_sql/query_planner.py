@@ -263,7 +263,7 @@ PROJECT_MILESTONE = JoinEdge("projects", "project_id", "project_milestones", "pr
 ITEM_DELIVERY = JoinEdge("purchase_order_items", "po_item_id", "material_deliveries", "po_item_id")
 
 
-def _normalize(question: str) -> str:
+def _normalize_question_text(question: str) -> str:
     return " ".join(question.lower().strip().split())
 
 
@@ -733,7 +733,7 @@ def decompose_question(
         units,
         start=1,
     ):
-        normalized = _normalize(
+        normalized = _normalize_question_text(
             unit
         )
 
@@ -836,7 +836,7 @@ def build_question_decomposition_prompt(
 def build_query_plan(question: str) -> QueryPlan:
     """Return the strongest high-confidence plan for the current EPC question."""
 
-    q = _normalize(question)
+    q = _normalize_question_text(question)
     intent = build_question_intent(question)
 
     # ------------------------------------------------------------------
@@ -1440,7 +1440,7 @@ def build_canonical_sql_candidates(question: str) -> list[str]:
     structure, never from seeded result values.
     """
 
-    q = _normalize(question)
+    q = _normalize_question_text(question)
     plan = build_query_plan(question)
 
     if plan.kind == "project_budget_utilisation_report":
@@ -1564,7 +1564,7 @@ def build_canonical_sql_candidates(question: str) -> list[str]:
     if plan.kind == "material_delivery_balance":
         delivery_status_requested = bool(
             _has(
-                _normalize(plan.question),
+                _normalize_question_text(plan.question),
                 r"\bdelivery\s+status\b|\bstatus\s+of\s+(?:the\s+)?delivery\b",
             )
         )

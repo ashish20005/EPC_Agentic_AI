@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import logging
 import json
-import os
 import random
 import re
 import time
@@ -50,6 +49,8 @@ from app.config import (
     MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY,
     MCTS_RUNTIME_EXPANSION_SAMPLES,
 )
+from app.settings import settings
+from app.common.sql_text import remove_sql_comments
 
 
 logger = logging.getLogger(__name__)
@@ -99,19 +100,16 @@ MCTS_MID_PHASE_MAX_TEMPERATURE = 0.55
 MCTS_LATE_PHASE_MAX_TEMPERATURE = 0.55
 MCTS_RECOVERY_MAX_TEMPERATURE = 0.55
 MCTS_MAX_RECOVERY_ATTEMPTS = 3
-MCTS_PARALLEL_WORKERS = max(1, min(3, int(os.getenv("MCTS_PARALLEL_WORKERS", "3"))))
+MCTS_PARALLEL_WORKERS = max(1, min(3, settings.mcts_parallel_workers))
 MCTS_PARALLEL_ROUND_SIZE = 3
 MCTS_RECOVERY_PARALLEL_WORKERS = max(
     1,
     min(
         MCTS_MAX_RECOVERY_ATTEMPTS,
-        int(os.getenv("MCTS_RECOVERY_PARALLEL_WORKERS", "3")),
+        settings.mcts_recovery_parallel_workers,
     ),
 )
-WRENCH_SAMPLING_PARAMS_ENABLED = os.getenv(
-    "WRENCH_CHAT_SEND_OPTIONAL_PARAMS",
-    "false",
-).strip().lower() in {"1", "true", "yes", "on"}
+WRENCH_SAMPLING_PARAMS_ENABLED = settings.wrench_chat_send_optional_params
 
 # "Healthy" is deliberately weaker than the full confidence early-stop.
 # It only prevents unnecessary temperature escalation while evidence is
@@ -254,30 +252,6 @@ class MCTSResult:
     rollout_results: list[RolloutResult]
     terminal_nodes: list[MCTSNode]
     ranked_candidates: list[RankedCandidate]
-
-
-def remove_sql_comments(
-    sql: str,
-) -> str:
-    """
-    Remove SQL comments before candidate comparison.
-    """
-
-    without_single_line = re.sub(
-        r"--.*?$",
-        "",
-        sql,
-        flags=re.MULTILINE,
-    )
-
-    without_block = re.sub(
-        r"/\*.*?\*/",
-        "",
-        without_single_line,
-        flags=re.DOTALL,
-    )
-
-    return without_block.strip()
 
 
 def get_single_table_reference(

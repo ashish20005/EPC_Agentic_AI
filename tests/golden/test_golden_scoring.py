@@ -851,7 +851,7 @@ def test_expansion_helpers():
     snapshot["get_samples_for_action"] = samples
 
     texts = [None, "", "   ", "  SELECT  A\n FROM\tB ; ", "Mixed CASE text", "a b"]
-    snapshot["normalize_text"] = [[text, expansion.normalize_text(text)] for text in texts]
+    snapshot["normalize_text"] = [[text, expansion.normalize_state_output(text)] for text in texts]
 
     states = {}
     empty = ReasoningState(question="Q", database_schema="")
