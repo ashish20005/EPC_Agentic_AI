@@ -1,13 +1,7 @@
 from __future__ import annotations
 
-print('[AlphaSQL patch] recovery-max12-top3-reward-v4 controller loaded')
-print('[AlphaSQL patch] scope-aware-convergence-v5 controller loaded')
-print('[AlphaSQL patch] round-tree-parallel-v14 controller loaded')
-print('[AlphaSQL patch] fixed-temperature-recovery3-v14 controller loaded')
-print('[AlphaSQL patch] parallel-recovery-v16 controller loaded')
-print('[AlphaSQL patch] full-budget-hitl-fallback-v19 controller loaded')
-print('[AlphaSQL patch] action-observability-v24 controller loaded')
 
+import logging
 import json
 import os
 import random
@@ -56,6 +50,9 @@ from app.config import (
     MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY,
     MCTS_RUNTIME_EXPANSION_SAMPLES,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 DEFAULT_NUMBER_OF_ROLLOUTS = 12
@@ -742,7 +739,7 @@ def build_recovery_terminal_node(
     except LLMDeadlineExceeded:
         raise
     except Exception as error:
-        print(
+        logger.info(
             "[AlphaSQL recovery] "
             f"attempt={recovery_attempt + 1} | generation_error={error}"
         )
@@ -767,7 +764,7 @@ def build_recovery_terminal_node(
         except LLMDeadlineExceeded:
             raise
         except Exception as error:
-            print(
+            logger.info(
                 "[AlphaSQL recovery] "
                 f"attempt={recovery_attempt + 1} | revision_error={error}"
             )
@@ -790,7 +787,7 @@ def build_recovery_terminal_node(
     except LLMDeadlineExceeded:
         raise
     except Exception as error:
-        print(
+        logger.info(
             "[AlphaSQL recovery] "
             f"attempt={recovery_attempt + 1} | termination_error={error}"
         )
@@ -816,7 +813,7 @@ def build_recovery_terminal_node(
                 "Retained for human review after validation failure; "
                 "not valid confidence evidence."
             )
-        print(
+        logger.info(
             "[AlphaSQL recovery] "
             f"attempt={recovery_attempt + 1} | rejected=invalid | "
             "retained_for_hitl_fallback=True"
@@ -1522,7 +1519,7 @@ def run_recovery_until_confident(
     )
 
     batch_started_at = time.perf_counter()
-    print(
+    logger.info(
         "[AlphaSQL recovery parallel] "
         f"attempts={attempt_numbers} | "
         f"workers={min(MCTS_RECOVERY_PARALLEL_WORKERS, len(attempt_numbers))} | "
@@ -1561,7 +1558,7 @@ def run_recovery_until_confident(
     for worker_result in worker_results:
         terminal_node = worker_result.terminal_node
         if terminal_node is None:
-            print(
+            logger.info(
                 "[AlphaSQL recovery parallel] "
                 f"attempt={worker_result.attempt_number} | accepted=False | "
                 f"worker_elapsed={worker_result.elapsed_seconds:.2f}s"
@@ -1587,7 +1584,7 @@ def run_recovery_until_confident(
             else "n/a"
         )
 
-        print(
+        logger.info(
             "[AlphaSQL recovery parallel] "
             f"attempt={worker_result.attempt_number} | "
             f"accepted={recovery_is_valid} | "
@@ -1606,7 +1603,7 @@ def run_recovery_until_confident(
         recovery_nodes=recovery_nodes,
     )
 
-    print(
+    logger.info(
         "[AlphaSQL recovery parallel] batch complete | "
         f"attempts_completed={attempts_completed}/{MCTS_MAX_RECOVERY_ATTEMPTS} | "
         f"valid_recovery_nodes={len(recovery_nodes)} | "
@@ -1614,18 +1611,18 @@ def run_recovery_until_confident(
     )
 
     if stop_recovery:
-        print(
+        logger.info(
             "[AlphaSQL performance] recovery confidence-stop | "
             f"parallel_batch=true | attempts={attempts_completed} | "
             f"elapsed={batch_elapsed:.2f}s | {stop_reason}"
         )
         return True, temperature, attempts_completed
 
-    print(
+    logger.info(
         "[AlphaSQL recovery confidence] "
         f"parallel_batch=true | stop=False | reason={stop_reason}"
     )
-    print(
+    logger.info(
         "[AlphaSQL performance] recovery attempt budget exhausted | "
         f"attempts={attempts_completed}/{MCTS_MAX_RECOVERY_ATTEMPTS} | "
         "confident=False | proceeding_to_candidate_ranking=True"
@@ -2828,7 +2825,7 @@ def run_mcts_search(
         number_of_rollouts=normal_rollout_budget,
     )
     if effective_expansion_samples != expansion_samples:
-        print(
+        logger.info(
             "[AlphaSQL performance] A5 expansion fan-out: "
             f"samples reduced from {expansion_samples} to "
             f"{effective_expansion_samples}."
@@ -2837,7 +2834,7 @@ def run_mcts_search(
     clear_intermediate_action_cache()
     clear_reward_cache()
 
-    print(
+    logger.info(
         "[AlphaSQL performance] rollout policy | "
         f"initial_checkpoint={checkpoint_rollouts} | "
         f"max_mcts_budget={normal_rollout_budget} | "
@@ -2857,23 +2854,23 @@ def run_mcts_search(
     plan_started_at = time.perf_counter()
     shared_plan_ready = prepare_shared_support_plan(initial_state)
     plan_elapsed = time.perf_counter() - plan_started_at
-    print(
+    logger.info(
         "[AlphaSQL performance] shared A1-A4 plan | "
         f"ready={shared_plan_ready} | elapsed={plan_elapsed:.2f}s"
     )
 
-    print(
+    logger.info(
         "[AlphaSQL performance] fixed A5 temperature | "
         "R1-R6=0.25 | R7-R12=0.55 | recovery=0.55"
     )
     if not WRENCH_SAMPLING_PARAMS_ENABLED:
-        print(
+        logger.warning(
             "[AlphaSQL temperature WARNING] WRENCH_CHAT_SEND_OPTIONAL_PARAMS "
             "is disabled. The controller is requesting 0.25/0.55, but the "
             "remote Wrench chat endpoint will not receive temperature/max_tokens "
             "until optional sampling parameters are enabled and supported."
         )
-    print(
+    logger.info(
         "[AlphaSQL performance] round-tree parallel MCTS | "
         "[R1 R2 R3] -> [R4 R5 R6] -> [R7 R8 R9] -> [R10 R11 R12]"
     )
@@ -2929,7 +2926,7 @@ def run_mcts_search(
             for rollout_number in round_rollout_numbers
         }
 
-        print(
+        logger.info(
             "[AlphaSQL parallel] "
             f"round={round_number} | rollouts={round_rollout_numbers} | "
             "starting_from_shared_previous_round_tree=true"
@@ -2981,7 +2978,7 @@ def run_mcts_search(
             )
             adaptive_temperature = temperatures[worker_result.rollout_number]
 
-            print(
+            logger.info(
                 "[AlphaSQL performance] "
                 f"rollout={worker_result.rollout_number}/{normal_rollout_budget} | "
                 f"worker_elapsed={worker_result.elapsed_seconds:.2f}s | "
@@ -2992,7 +2989,7 @@ def run_mcts_search(
 
         completed_rollouts = len(rollout_results)
         round_elapsed = time.perf_counter() - round_started_at
-        print(
+        logger.info(
             "[AlphaSQL parallel] "
             f"round={round_number} complete | "
             f"completed_rollouts={completed_rollouts}/{normal_rollout_budget} | "
@@ -3013,7 +3010,7 @@ def run_mcts_search(
         if stop_early:
             search_confident = True
             confidence_stop_reason = stop_reason
-            print(
+            logger.info(
                 "[AlphaSQL performance] confidence early-stop after "
                 f"{completed_rollouts}/{normal_rollout_budget} rollouts | "
                 f"round={round_number} | {stop_reason}"
@@ -3021,7 +3018,7 @@ def run_mcts_search(
             break
 
         if completed_rollouts >= MCTS_EARLY_STOP_MIN_ROLLOUTS:
-            print(
+            logger.info(
                 "[AlphaSQL confidence] "
                 f"rollouts={completed_rollouts}/{normal_rollout_budget} | "
                 f"stop=False | reason={stop_reason}"
@@ -3032,7 +3029,7 @@ def run_mcts_search(
             and checkpoint_rollouts < normal_rollout_budget
             and completed_rollouts - len(worker_results) < checkpoint_rollouts
         ):
-            print(
+            logger.info(
                 "[AlphaSQL performance] SIMPLE checkpoint reached at "
                 f"rollout {checkpoint_rollouts}; confidence not achieved, "
                 f"continuing normal MCTS through rollout {normal_rollout_budget}. "
@@ -3054,12 +3051,12 @@ def run_mcts_search(
         )
 
         if deadline_monotonic is None:
-            print(
+            logger.info(
                 "[AlphaSQL performance] recovery skipped because no backend "
                 "deadline was supplied to this direct controller call."
             )
         else:
-            print(
+            logger.info(
                 "[AlphaSQL performance] normal MCTS budget exhausted | "
                 f"rollouts={completed_rollouts} | "
                 f"entering recovery mode; max_recovery_attempts="
@@ -3107,7 +3104,7 @@ def run_mcts_search(
 
     if full_fifteen_attempt_budget_finished:
         ranked_candidates = rank_full_budget_hitl_candidates(terminal_nodes)
-        print(
+        logger.info(
             "[AlphaSQL HITL fallback] full 15-attempt budget finished | "
             f"review_candidates={len(ranked_candidates)} | "
             "semantic/value-grounding validity no longer blocks HITL display"
@@ -3122,7 +3119,7 @@ def run_mcts_search(
     total_elapsed = time.perf_counter() - search_started_at
     ranking_elapsed = time.perf_counter() - ranking_started_at
 
-    print(
+    logger.info(
         "[AlphaSQL performance] "
         f"search_total={total_elapsed:.2f}s | "
         f"rollouts_completed={completed_rollouts} | "

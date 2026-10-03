@@ -1,16 +1,7 @@
 from __future__ import annotations
 
-print('[AlphaSQL patch] fail-closed-entity-v2 action_executor loaded')
-print('[AlphaSQL patch] typo-aware-entity-failclosed-v13 action_executor loaded')
-print('[AlphaSQL patch] sql-generation-grounding-v14 action_executor loaded')
-print('[AlphaSQL patch] filter-vs-entity-disambiguation-v15 action_executor loaded')
-print('[AlphaSQL patch] text-predicate-disambiguation-v18 action_executor loaded')
-print('[AlphaSQL patch] sibling-fk-path-prompt-v18 action_executor loaded')
-print('[AlphaSQL patch] universal-result-grain-v1 action_executor loaded')
-print('[AlphaSQL patch] relational-scope-runtime-v4 action_executor loaded')
-print('[AlphaSQL patch] scoped-full-details-runtime-v2 action_executor loaded')
-print('[AlphaSQL patch] action-observability-v24 action_executor loaded')
 
+import logging
 import re
 import threading
 from copy import deepcopy
@@ -54,6 +45,9 @@ from app.value_retrieval.retriever import (
     is_strong_entity_grounding_candidate,
     retrieve_relevant_values,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 # ------------------------------------------------------------------
@@ -496,7 +490,7 @@ def prepare_shared_support_plan(
         _SHARED_SUPPORT_PLAN_CACHE[
             cache_key
         ] = deterministic_plan
-        print(
+        logger.info(
             "[AlphaSQL performance] shared A1-A4 plan | "
             "source=deterministic-complex-plan | llm_call=false"
         )
@@ -533,7 +527,7 @@ def prepare_shared_support_plan(
         )
     except Exception as error:
         _SHARED_SUPPORT_PLAN_FAILED_KEYS.add(cache_key)
-        print(
+        logger.info(
             "[AlphaSQL performance] shared A1-A4 plan unavailable | "
             f"generation_error={error}"
         )
@@ -542,7 +536,7 @@ def prepare_shared_support_plan(
     parsed = _parse_shared_support_plan(response)
     if parsed is None:
         _SHARED_SUPPORT_PLAN_FAILED_KEYS.add(cache_key)
-        print(
+        logger.info(
             "[AlphaSQL performance] shared A1-A4 plan unavailable | "
             "parse_failed=true"
         )
@@ -3859,7 +3853,7 @@ def execute_sql_and_update_state(
         }
         state.execution_error = message
 
-        print(
+        logger.info(
             "[AlphaSQL schema preflight] rejected before SQLite | "
             + " ".join(message.split())
         )
@@ -4157,7 +4151,7 @@ def _execute_action_impl(
         if new_state.execution_result:
             new_state.execution_result["message"] = new_state.execution_error
 
-        print(
+        logger.info(
             "[AlphaSQL A6] skipped: unresolved explicit entity is a "
             "value-retrieval failure, not an SQL-revision target | sql="
             + _compact_sql_for_log(current_sql)
@@ -4186,7 +4180,7 @@ def _execute_action_impl(
         )
         new_state.execution_error = None
 
-        print(
+        logger.info(
             "[AlphaSQL A6] skipped: current SQL has no hard "
             "execution/grounding/semantic error | sql="
             + _compact_sql_for_log(clean_sql)
@@ -4221,7 +4215,7 @@ def _execute_action_impl(
                 state=trial_state,
                 sql=owner_repaired_sql,
             )
-            print(
+            logger.info(
                 "[AlphaSQL A6] deterministic column-owner repair | sql="
                 + _compact_sql_for_log(owner_repaired_sql)
             )
@@ -4307,7 +4301,7 @@ def _execute_action_impl(
                 sql=selective_sql,
             )
 
-            print(
+            logger.info(
                 "[AlphaSQL SQL deterministic] selective project/expense/vendor "
                 "projection | "
                 + _compact_sql_for_log(selective_sql)
@@ -4344,7 +4338,7 @@ def _execute_action_impl(
                 sql=schema_wide_sql,
             )
 
-            print(
+            logger.info(
                 "[AlphaSQL SQL deterministic] schema-wide column lookup | "
                 + _compact_sql_for_log(schema_wide_sql)
             )
@@ -4514,7 +4508,7 @@ def _execute_action_impl(
             )
 
             if normalized_sql != sql.strip().rstrip(";").strip():
-                print(
+                logger.info(
                     "[AlphaSQL SQL normalize] A5 aggregate-clause repair | "
                     "before="
                     + _compact_sql_for_log(sql)
@@ -4529,7 +4523,7 @@ def _execute_action_impl(
                 identified_values=new_state.identified_values,
             )
             if wildcard_sql != sql:
-                print(
+                logger.info(
                     "[AlphaSQL SQL normalize] A5 strict full-row wildcard | "
                     "before=" + _compact_sql_for_log(sql)
                     + " | after=" + _compact_sql_for_log(wildcard_sql)
@@ -4552,11 +4546,11 @@ def _execute_action_impl(
             or "No hard validation error was recorded."
         )
 
-        print(
+        logger.info(
             "[AlphaSQL A6] input | sql="
             + _compact_sql_for_log(previous_sql)
         )
-        print(
+        logger.info(
             "[AlphaSQL A6] feedback | "
             + " ".join(original_feedback.split())
         )
@@ -4570,7 +4564,7 @@ def _execute_action_impl(
                 "A6 first repair could not be parsed as SQL: "
                 f"{extraction_error}"
             )
-            print(
+            logger.info(
                 "[AlphaSQL A6] first repair rejected | "
                 + first_rejection_reason
             )
@@ -4582,7 +4576,7 @@ def _execute_action_impl(
                 original_feedback,
             )
             if owner_repaired_sql != repaired_sql:
-                print(
+                logger.info(
                     "[AlphaSQL A6] schema column-owner normalization | "
                     "before=" + _compact_sql_for_log(repaired_sql)
                     + " | after=" + _compact_sql_for_log(owner_repaired_sql)
@@ -4600,7 +4594,7 @@ def _execute_action_impl(
                 normalized_repaired_sql
                 != repaired_sql.strip().rstrip(";").strip()
             ):
-                print(
+                logger.info(
                     "[AlphaSQL SQL normalize] A6 aggregate-clause repair | "
                     "before="
                     + _compact_sql_for_log(repaired_sql)
@@ -4615,7 +4609,7 @@ def _execute_action_impl(
                 identified_values=new_state.identified_values,
             )
             if wildcard_repaired_sql != repaired_sql:
-                print(
+                logger.info(
                     "[AlphaSQL SQL normalize] A6 strict full-row wildcard | "
                     "before=" + _compact_sql_for_log(repaired_sql)
                     + " | after=" + _compact_sql_for_log(wildcard_repaired_sql)
@@ -4628,7 +4622,7 @@ def _execute_action_impl(
                 sql=repaired_sql,
             )
 
-            print(
+            logger.info(
                 "[AlphaSQL A6] first repair | sql="
                 + _compact_sql_for_log(repaired_sql)
             )
@@ -4647,12 +4641,12 @@ def _execute_action_impl(
                         + first_rejection_reason
                     )
 
-                print(
+                logger.info(
                     "[AlphaSQL A6] first repair rejected | "
                     + " ".join(first_rejection_reason.split())
                 )
             else:
-                print(
+                logger.info(
                     "[AlphaSQL A6] first repair accepted"
                 )
                 output = repaired_sql
@@ -4689,7 +4683,7 @@ def _execute_action_impl(
                     "First repair rejection: "
                     f"{first_rejection_reason}"
                 )
-                print(
+                logger.info(
                     "[AlphaSQL A6] retry rejected | "
                     + " ".join(retry_error_message.split())
                 )
@@ -4709,7 +4703,7 @@ def _execute_action_impl(
                     first_rejection_reason,
                 )
                 if owner_repaired_retry_sql != retry_sql:
-                    print(
+                    logger.info(
                         "[AlphaSQL A6-retry] schema column-owner normalization | "
                         "before=" + _compact_sql_for_log(retry_sql)
                         + " | after=" + _compact_sql_for_log(owner_repaired_retry_sql)
@@ -4727,7 +4721,7 @@ def _execute_action_impl(
                     normalized_retry_sql
                     != retry_sql.strip().rstrip(";").strip()
                 ):
-                    print(
+                    logger.info(
                         "[AlphaSQL SQL normalize] A6-retry aggregate-clause repair | "
                         "before="
                         + _compact_sql_for_log(retry_sql)
@@ -4742,7 +4736,7 @@ def _execute_action_impl(
                     sql=retry_sql,
                 )
 
-                print(
+                logger.info(
                     "[AlphaSQL A6] retry repair | sql="
                     + _compact_sql_for_log(retry_sql)
                 )
@@ -4761,12 +4755,12 @@ def _execute_action_impl(
                             "message"
                         ] = new_state.execution_error
 
-                    print(
+                    logger.info(
                         "[AlphaSQL A6] retry rejected | "
                         + " ".join(new_state.execution_error.split())
                     )
                 else:
-                    print(
+                    logger.info(
                         "[AlphaSQL A6] retry accepted"
                     )
 
@@ -4776,7 +4770,7 @@ def _execute_action_impl(
             # Keep the first failed repair and its deterministic validation
             # feedback.  Do not spend a second LLM call on a planning-level
             # contract that the same prompt is unlikely to resolve.
-            print(
+            logger.info(
                 "[AlphaSQL A6] retry skipped | reason=planning-level semantic "
                 "contract; preserving first repair feedback"
             )

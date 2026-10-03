@@ -1,12 +1,5 @@
 from __future__ import annotations
 
-print('[AlphaSQL patch] semantic-validator-date-scope-v8 loaded')
-print('[AlphaSQL patch] relational-scope-v11 loaded')
-print('[AlphaSQL patch] scoped-full-details-validator-v2 loaded')
-print('[AlphaSQL patch] cte-final-projection-v3 loaded')
-print('[AlphaSQL patch] scoped-semantic-quality-v6 loaded')
-print('[AlphaSQL patch] selective-projection-quality-v10 loaded')
-print('[AlphaSQL patch] distinct-projection-parser-v11 loaded')
 
 import re
 from dataclasses import dataclass, field

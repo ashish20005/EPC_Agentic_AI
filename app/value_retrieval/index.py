@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-print('[AlphaSQL patch] lsh-quality-v1 index loaded')
 
 import re
 from dataclasses import dataclass, field

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-print('[AlphaSQL patch] query-complexity-bugfix-v1 loaded')
 
 import json
 import re

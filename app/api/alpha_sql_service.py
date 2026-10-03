@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import os
 import threading
 import time
@@ -43,6 +44,9 @@ from app.llm.client import (
     clear_search_deadline,
     set_search_deadline,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 _ALPHA_SQL_SEARCH_LOCK = threading.Lock()
@@ -244,7 +248,7 @@ def _run_alpha_sql_search_unlocked(
         .strip()
     )
 
-    print(
+    logger.info(
         "[AlphaSQL complexity] "
         f"class={complexity_result.complexity.value} | "
         f"confidence={complexity_result.confidence:.2f} | "
@@ -254,7 +258,7 @@ def _run_alpha_sql_search_unlocked(
     )
 
     if raw_classifier_response:
-        print(
+        logger.info(
             "[AlphaSQL complexity raw] "
             f"{raw_classifier_response}"
         )
@@ -374,7 +378,7 @@ def run_alpha_sql_search(
             - started_at
         )
 
-        print(
+        logger.info(
             "[AlphaSQL performance] "
             f"backend timeout | elapsed={elapsed:.2f}s | "
             f"limit={timeout_seconds:.2f}s | "

@@ -1,22 +1,5 @@
 from __future__ import annotations
 
-print('[AlphaSQL patch] date-scope-disambiguation-v10 loaded')
-print('[AlphaSQL patch] relational-scope-plan-v3 loaded')
-print('[AlphaSQL patch] scoped-full-details-v2 loaded')
-print('[AlphaSQL patch] typo-tolerant-intent-v1 loaded')
-print('[AlphaSQL patch] selective-projection-v10 loaded')
-print('[AlphaSQL patch] schema-token-transposition-v12 loaded')
-print('[AlphaSQL patch] projection-filter-boundary-v15 loaded')
-print('[AlphaSQL patch] contextual-column-owner-v17 loaded')
-print('[AlphaSQL patch] typo-filter-shorthand-v17 loaded')
-print('[AlphaSQL patch] text-filter-grounding-v18 loaded')
-print('[AlphaSQL patch] terminal-role-artifact-v19 loaded')
-print('[AlphaSQL patch] unit-price-projection-v20 loaded')
-print('[AlphaSQL patch] schema-output-registry-v21 loaded')
-print('[AlphaSQL patch] explicit-only-projection-v23 loaded')
-print('[AlphaSQL patch] sibling-scope-bridge-v18 loaded')
-print('[AlphaSQL patch] role-aware-intent-v26 loaded')
-print('[AlphaSQL patch] predicate-aware-with-v27 loaded')
 
 import re
 from dataclasses import dataclass, field

@@ -12,6 +12,9 @@ import httpx
 from app.config import LLM_TIMEOUT_SECONDS
 
 
+logger = logging.getLogger(__name__)
+
+
 # ------------------------------------------------------------------
 # Remote Wrench chat API
 # ------------------------------------------------------------------
@@ -30,7 +33,7 @@ WRENCH_CHAT_URL = os.getenv(
 ).strip()
 
 if WRENCH_CHAT_URL == _WRENCH_CHAT_URL_PLACEHOLDER:
-    logging.getLogger(__name__).warning(
+    logger.warning(
         "WRENCH_CHAT_URL is not set; LLM calls will fail until it is "
         "configured in .env (see .env.example)."
     )
@@ -602,7 +605,7 @@ def generate_chat_completion(
                 else "not-sent"
             )
 
-            print(
+            logger.info(
                 f"[LLM:{label_text}] "
                 f"{elapsed_seconds:.2f}s | "
                 f"provider=wrench-chat | "

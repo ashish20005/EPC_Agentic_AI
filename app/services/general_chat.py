@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import re
 import unicodedata
 
@@ -7,6 +8,9 @@ from app.llm.client import (
     LLMConnectionError,
     generate_chat_completion,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 GENERAL_CHAT_SYSTEM_PROMPT = """
@@ -361,7 +365,7 @@ def generate_general_reply(
         )
 
     except LLMConnectionError as error:
-        print(
+        logger.info(
             "[GENERAL_CHAT] LLM error: "
             f"{error}"
         )
@@ -378,7 +382,7 @@ def generate_general_reply(
     if is_corrupted_reply(
         cleaned_response
     ):
-        print(
+        logger.info(
             "[GENERAL_CHAT] Corrupted model response "
             "was blocked."
         )

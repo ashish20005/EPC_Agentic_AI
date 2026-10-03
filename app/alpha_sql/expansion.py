@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 from copy import deepcopy
 from typing import Any
@@ -9,6 +10,9 @@ from app.alpha_sql.actions import ActionType
 from app.alpha_sql.node import MCTSNode
 from app.alpha_sql.state import ReasoningState, ReasoningStep
 from app.llm.client import LLMDeadlineExceeded
+
+
+logger = logging.getLogger(__name__)
 
 
 DEFAULT_EXPANSION_SAMPLES = 3
@@ -418,7 +422,7 @@ def expand_action(
                 f"{type(error).__name__}: {error}"
             )
 
-            print(error_message)
+            logger.info(error_message)
 
             if expansion_errors is not None:
                 expansion_errors.append(
@@ -432,7 +436,7 @@ def expand_action(
             action=action,
             state=child_state,
         ):
-            print(
+            logger.info(
                 f"{action.value} sample "
                 f"{sample_number} was skipped "
                 "because it duplicated an existing child."

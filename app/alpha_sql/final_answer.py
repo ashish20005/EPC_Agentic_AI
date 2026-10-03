@@ -1,8 +1,5 @@
 from __future__ import annotations
 
-print("[AlphaSQL patch] final-answer-row-count-v4 loaded")
-print("[AlphaSQL patch] mixed-scope-preview-v3 loaded")
-print("[AlphaSQL patch] explicit-null-display-support-v1 loaded")
 
 import json
 import os

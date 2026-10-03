@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-print('[AlphaSQL patch] a5-single-use-v1 rollout loaded')
 
+import logging
 import random
 from collections.abc import Callable
 from typing import Optional
@@ -28,6 +28,9 @@ from app.alpha_sql.simulation import (
     simulate_from_node,
 )
 from app.alpha_sql.state import ReasoningState
+
+
+logger = logging.getLogger(__name__)
 
 
 ActionExecutor = Callable[
@@ -77,7 +80,7 @@ def choose_expanded_child(
             chosen = generator.choice(
                 sql_generation_children
             )
-            print(
+            logger.info(
                 "[AlphaSQL performance] rollout child selection | "
                 "reusing newly generated A5 child"
             )

@@ -1,0 +1,2 @@
+tests/golden/snapshots/*.json text eol=lf
+tests/fixtures/*.json text eol=lf

@@ -1,3 +1,4 @@
+import logging
 from contextlib import asynccontextmanager
 from time import perf_counter
 from typing import Any
@@ -12,6 +13,7 @@ from app.api.alpha_sql_routes import (
 from app.api.chat import (
     router as chat_router,
 )
+from app.common.logging_config import configure_logging
 from app.database.query_executor import (
     execute_safe_query,
 )
@@ -28,7 +30,8 @@ from app.value_retrieval.retriever import (
 )
 
 
-print("[AlphaSQL patch] retrieval-startup-warm-v1 main loaded")
+configure_logging()
+logger = logging.getLogger(__name__)
 
 
 def _warm_value_retrieval() -> None:
@@ -62,7 +65,7 @@ def _warm_value_retrieval() -> None:
     model_elapsed = perf_counter() - model_started_at
     total_elapsed = perf_counter() - started_at
 
-    print(
+    logger.info(
         "[AlphaSQL startup] value retrieval ready | "
         f"lsh_index={index_elapsed:.2f}s | "
         f"embedding_model={model_elapsed:.2f}s | "
@@ -74,7 +77,7 @@ def _warm_value_retrieval() -> None:
 async def lifespan(_app: FastAPI):
     """Warm expensive retrieval resources once per backend process."""
 
-    print("[AlphaSQL startup] warming value retrieval runtime...")
+    logger.info("[AlphaSQL startup] warming value retrieval runtime...")
     _warm_value_retrieval()
     yield
 

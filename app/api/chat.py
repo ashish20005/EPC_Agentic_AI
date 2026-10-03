@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import re
 from typing import Literal
 
@@ -11,13 +12,15 @@ from app.services.general_chat import generate_general_reply
 from app.services.intent_router import MessageIntent, classify_message
 
 
+logger = logging.getLogger(__name__)
+
+
 router = APIRouter(
     prefix="/chat",
     tags=["Chat"],
 )
 
 
-print("[Conversation patch] history-context-v22 chat loaded")
 
 
 # Routing guard only. This does NOT generate SQL or answer a database question.
@@ -198,13 +201,13 @@ def _resolve_message_with_history(
             timeout_seconds=25,
         )
     except (LLMConnectionError, RuntimeError, TimeoutError) as error:
-        print(
+        logger.info(
             "[Conversation context] resolver fallback | "
             f"reason={type(error).__name__}: {error}"
         )
         return message, False
     except Exception as error:  # Context failure must never block normal routing.
-        print(
+        logger.info(
             "[Conversation context] resolver fallback | "
             f"reason={type(error).__name__}: {error}"
         )
@@ -217,7 +220,7 @@ def _resolve_message_with_history(
 
     context_used = resolved.strip() != message.strip()
 
-    print(
+    logger.info(
         "[Conversation context] resolved | "
         f"history_items={min(len(history), _MAX_HISTORY_ITEMS)} | "
         f"context_used={context_used} | "

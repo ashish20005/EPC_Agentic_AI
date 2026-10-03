@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-print('[AlphaSQL patch] retriever-explicit-entity-v3 loaded')
-print('[AlphaSQL patch] typo-aware-entity-grounding-v5 loaded')
 
 import re
 from functools import lru_cache
