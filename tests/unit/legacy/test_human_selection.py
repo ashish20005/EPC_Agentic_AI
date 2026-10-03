@@ -17,7 +17,7 @@ from app.alpha_sql.actions import (
     ActionType,
 )
 from app.alpha_sql.controller import RankedCandidate
-from app.alpha_sql.human_selection import (
+from research.human_selection import (
     perform_human_selection,
 )
 from app.alpha_sql.node import MCTSNode

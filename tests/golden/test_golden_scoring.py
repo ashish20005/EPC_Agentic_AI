@@ -33,6 +33,7 @@ from app.alpha_sql import controller, expansion, reward, selection
 from app.alpha_sql.actions import ACTION_NAMES, ActionType
 from app.alpha_sql.node import MCTSNode
 from app.alpha_sql.state import ReasoningState
+from research import controller_fallbacks
 from tests.golden.snapshot import assert_golden
 
 pytestmark = pytest.mark.golden
@@ -524,10 +525,10 @@ def test_select_item_helpers_over_corpus():
     for clause in clauses:
         if clause is None or clause in snapshot:
             continue
-        items = controller.split_top_level_select_items(clause)
+        items = controller_fallbacks.split_top_level_select_items(clause)
         snapshot[clause] = {
             "items": items,
-            "simple_column_names": [run(controller.simple_column_name, item) for item in items],
+            "simple_column_names": [run(controller_fallbacks.simple_column_name, item) for item in items],
         }
     assert_golden("scoring__select_item_helpers", snapshot)
 

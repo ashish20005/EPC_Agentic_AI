@@ -33,6 +33,7 @@ from app.database import sql_validator
 from app.llm import client as llm_client
 from app.llm import response_parser
 from app.services import general_chat, intent_router
+from research import rollout_budget
 from tests.golden.snapshot import assert_golden
 
 pytestmark = pytest.mark.golden
@@ -329,7 +330,7 @@ def classify_all(questions: list[str]) -> dict[str, Any]:
     for question in questions:
         result = run(query_complexity.classify_query_complexity, question, SHORT_SCHEMA)
         rollouts = (
-            query_complexity.choose_rollout_count(result)
+            rollout_budget.choose_rollout_count(result)
             if isinstance(result, query_complexity.QueryComplexityResult)
             else None
         )
@@ -392,20 +393,20 @@ def test_choose_rollout_count():
         "simple_0.79": result(simple, 0.79, "r"),
         "complex_1.0": result(complex_, 1.0, "r"),
     }
-    snapshot = {name: query_complexity.choose_rollout_count(value) for name, value in cases.items()}
-    snapshot["custom_budget"] = query_complexity.choose_rollout_count(
+    snapshot = {name: rollout_budget.choose_rollout_count(value) for name, value in cases.items()}
+    snapshot["custom_budget"] = rollout_budget.choose_rollout_count(
         cases["simple_0.79"], simple_rollouts=2, complex_rollouts=4,
         simple_confidence_threshold=0.5,
     )
-    snapshot["bad_simple"] = run(query_complexity.choose_rollout_count, cases["simple_0.95"],
+    snapshot["bad_simple"] = run(rollout_budget.choose_rollout_count, cases["simple_0.95"],
                                  simple_rollouts=0)
-    snapshot["bad_complex"] = run(query_complexity.choose_rollout_count, cases["simple_0.95"],
+    snapshot["bad_complex"] = run(rollout_budget.choose_rollout_count, cases["simple_0.95"],
                                   complex_rollouts=0)
     snapshot["complex_less_than_simple"] = run(
-        query_complexity.choose_rollout_count, cases["simple_0.95"],
+        rollout_budget.choose_rollout_count, cases["simple_0.95"],
         simple_rollouts=8, complex_rollouts=4,
     )
-    snapshot["bad_threshold"] = run(query_complexity.choose_rollout_count, cases["simple_0.95"],
+    snapshot["bad_threshold"] = run(rollout_budget.choose_rollout_count, cases["simple_0.95"],
                                     simple_confidence_threshold=1.5)
     assert_golden("services__choose_rollout_count", snapshot)
 

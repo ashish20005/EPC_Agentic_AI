@@ -3,9 +3,9 @@ from __future__ import annotations
 from app.alpha_sql.query_complexity import (
     QueryComplexity,
     QueryComplexityResult,
-    choose_rollout_count,
     parse_complexity_response,
 )
+from research.rollout_budget import choose_rollout_count
 
 
 def main() -> None:

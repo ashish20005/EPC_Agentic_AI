@@ -22,7 +22,7 @@ def _run(command: list[str], env: dict[str, str] | None = None) -> bool:
 
 
 def main() -> int:
-    ok = _run([sys.executable, "-m", "ruff", "check", "app", "tests"])
+    ok = _run([sys.executable, "-m", "ruff", "check", "app", "tests", "research"])
     ok = _run(OFFLINE_TESTS) and ok
 
     if "--gate" in sys.argv:

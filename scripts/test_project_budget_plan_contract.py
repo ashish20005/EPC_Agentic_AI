@@ -1,7 +1,7 @@
 from app.alpha_sql.query_planner import (
-    build_canonical_sql_candidates,
     build_query_plan_prompt,
 )
+from research.canonical_sql import build_canonical_sql_candidates
 
 
 UNSORTED = (

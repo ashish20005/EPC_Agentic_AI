@@ -15,8 +15,8 @@ from app.alpha_sql.query_complexity import (
     QueryComplexity,
     QueryComplexityResult,
     _apply_complexity_safety_guard,
-    choose_rollout_count,
 )
+from research.rollout_budget import choose_rollout_count
 
 pytestmark = pytest.mark.unit
 
