@@ -2272,6 +2272,29 @@ UNIVERSAL CARDINALITY RULES:
 """.strip()
 
 
+# Prompt-only guidance steps that callers append to reasoning_history before
+# requesting A5: expansion.build_a5_diversity_state (extra A5 samples) and
+# controller.build_recovery_terminal_node (recovery attempts).
+A5_GUIDANCE_STEP_NAMES = (
+    "A5 candidate diversity requirement",
+    "Grounded recovery guidance",
+)
+
+
+def build_a5_candidate_guidance(
+    state: ReasoningState,
+) -> str:
+    """Return any A5 diversity/recovery guidance carried by the state."""
+
+    return "\n\n".join(
+        step.output.strip()
+        for step in state.reasoning_history
+        if step.action_name in A5_GUIDANCE_STEP_NAMES
+        and step.output
+        and step.output.strip()
+    )
+
+
 def build_standard_action_prompt(
     state: ReasoningState,
     action: ActionType,
@@ -2416,6 +2439,16 @@ RULES:
     # A5: keep all correctness-critical context, but remove duplicated full
     # reasoning history and irrelevant latest-SQL/feedback sections.
     retrieved_values = get_value_retrieval_context(state)
+
+    # Only diversity/recovery guidance is surfaced from reasoning_history.
+    # When there is none, the prompt is unchanged.
+    candidate_guidance = build_a5_candidate_guidance(state)
+    candidate_guidance_section = (
+        f"\n\nA5 CANDIDATE GUIDANCE:\n{candidate_guidance}"
+        if candidate_guidance
+        else ""
+    )
+
     return f"""
 ORIGINAL USER QUESTION:
 {question}
@@ -2455,7 +2488,7 @@ A3 REQUIRED FILTERS:
 {state.identified_values or "No filters identified."}
 
 A4 REQUIRED OPERATIONS:
-{state.identified_functions or "No operations identified."}
+{state.identified_functions or "No operations identified."}{candidate_guidance_section}
 
 CURRENT ACTION:
 {action.value} - {ACTION_NAMES[action]}
@@ -3601,11 +3634,29 @@ def normalize_generated_aggregate_filter_shape(
                 suffix,
                 "group by",
             )
-            replacement_group = (
-                ""
-                if existing_group >= 0
-                else required_group + "\n"
-            )
+
+            if existing_group >= 0:
+                # HAVING must follow the existing GROUP BY clause, not
+                # precede it. Insert it where that clause ends.
+                group_end = _next_top_level_clause_position(
+                    suffix,
+                    after=existing_group + len("group by"),
+                    keywords=("order by", "limit", "union"),
+                )
+                rest = suffix[group_end:].lstrip()
+
+                working = (
+                    working[:top_where].rstrip()
+                    + "\n"
+                    + suffix[:group_end].rstrip()
+                    + "\n"
+                    + required_having
+                    + ("\n" + rest if rest else "")
+                )
+
+                return working.strip()
+
+            replacement_group = required_group + "\n"
 
             working = (
                 working[:top_where].rstrip()
@@ -3646,12 +3697,12 @@ def execute_sql_and_update_state(
         )
 
         normalized_actual = re.sub(
-            r"\\s+",
+            r"\s+",
             " ",
             (sql or "").strip(),
         ).lower()
         normalized_expected = re.sub(
-            r"\\s+",
+            r"\s+",
             " ",
             (expected_sql or "").strip(),
         ).lower()

@@ -12,6 +12,37 @@ class SQLParsingError(ValueError):
 
 
 
+# A complete fenced block anywhere in the response, e.g. prose + ```sql ... ```.
+_FENCED_BLOCK_PATTERN = re.compile(
+    r"```(?:sql|sqlite)?[ \t]*\r?\n?(.*?)```",
+    flags=re.IGNORECASE | re.DOTALL,
+)
+
+# SELECT, or WITH only when it starts a real CTE ("WITH name [(cols)] AS (").
+# A bare \bWITH\b would also match prose such as "the query with a join".
+_SQL_START_PATTERN = re.compile(
+    r"\bSELECT\b"
+    r"|\bWITH\s+(?:RECURSIVE\s+)?[\"`\[]?\w+[\"`\]]?\s*(?:\([^()]*\)\s*)?AS\s*\(",
+    flags=re.IGNORECASE,
+)
+
+
+def extract_fenced_sql_block(
+    text: str,
+) -> str | None:
+    """
+    Return the first complete fenced block that contains SELECT/WITH SQL.
+    """
+
+    for match in _FENCED_BLOCK_PATTERN.finditer(text):
+        block = match.group(1).strip()
+
+        if _SQL_START_PATTERN.search(block):
+            return block
+
+    return None
+
+
 def remove_markdown_code_fences(
     text: str,
 ) -> str:
@@ -44,11 +75,7 @@ def strip_leading_explanation(
     Remove leading natural-language text before SELECT/WITH.
     """
 
-    match = re.search(
-        r"\b(SELECT|WITH)\b",
-        text,
-        flags=re.IGNORECASE,
-    )
+    match = _SQL_START_PATTERN.search(text)
 
     if match is None:
         return text.strip()
@@ -140,8 +167,13 @@ def remove_trailing_explanation(
 
         if (
             cleaned_lines
-            and stripped.lower().startswith(
-                explanation_prefixes
+            and (
+                stripped.lower().startswith(
+                    explanation_prefixes
+                )
+                # A stray closing fence ends the SQL; anything after it
+                # is commentary.
+                or stripped.startswith("```")
             )
         ):
             break
@@ -188,8 +220,16 @@ def extract_sql_from_response(
             "LLM response is empty."
         )
 
-    cleaned = remove_markdown_code_fences(
+    # Prefer a complete fenced SQL block when the model wraps the query in
+    # prose; otherwise fall back to stripping fences at the ends.
+    fenced_sql = extract_fenced_sql_block(
         cleaned
+    )
+
+    cleaned = remove_markdown_code_fences(
+        fenced_sql
+        if fenced_sql is not None
+        else cleaned
     )
 
     cleaned = strip_leading_explanation(

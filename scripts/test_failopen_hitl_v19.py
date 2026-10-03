@@ -5,7 +5,7 @@ import importlib.util
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1] / 'app' / 'alpha_sql'
 QI = ROOT / 'question_intent.py'
 CTRL = ROOT / 'controller.py'
 

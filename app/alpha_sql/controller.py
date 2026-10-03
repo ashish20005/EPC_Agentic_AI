@@ -274,7 +274,7 @@ def remove_sql_comments(
     )
 
     without_block = re.sub(
-        r"/\\*.*?\\*/",
+        r"/\*.*?\*/",
         "",
         without_single_line,
         flags=re.DOTALL,
