@@ -1,0 +1,38 @@
+{
+  "alone_after_peer_call(cached)": 0.875,
+  "alone_forced": 1.0,
+  "cached_details": [
+    {
+      "action": "deterministic_runtime_reward",
+      "comparable_semantic_terminals": 1,
+      "consistency": 1.0,
+      "consistency_weight": 0.2,
+      "final_reward": 1.0,
+      "matching_semantic_terminals": 1,
+      "matching_sql_terminals": 1,
+      "messages": [],
+      "semantic_base_weight": 0.75,
+      "semantic_score": 1.0,
+      "sql": "SELECT vendor_name FROM vendors",
+      "sql_support": 1.0,
+      "sql_support_weight": 0.05
+    }
+  ],
+  "choose_representative_node(empty)": {
+    "raised": "ValueError: matching_nodes cannot be empty."
+  },
+  "first_alone": 1.0,
+  "non_terminal": {
+    "calculate_provisional_rollout_reward": {
+      "raised": "ValueError: Reward can only be calculated for a terminal MCTS node."
+    },
+    "calculate_terminal_reward": {
+      "raised": "ValueError: Reward can only be calculated for a terminal MCTS node."
+    },
+    "get_result_fingerprint": null,
+    "get_sql_candidate_fingerprint": null
+  },
+  "rank_full_budget_hitl_candidates(empty)": [],
+  "rank_valid_distinct_candidates(empty)": [],
+  "with_peer": 0.875
+}

@@ -1,0 +1,167 @@
+{
+  "nodes": {
+    "same_0": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 4,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.99,
+          "matching_semantic_terminals": 4,
+          "matching_sql_terminals": 4,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 0.99,
+          "sql": "SELECT 1 AS value;",
+          "sql_support": 1.0,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 0.99,
+      "calculate_provisional_rollout_reward(peers)": 0.99,
+      "calculate_semantic_quality_score": [
+        0.99,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 0.99,
+      "calculate_terminal_reward(peers)": 0.99,
+      "get_result_fingerprint": "[[1]]",
+      "get_sql_candidate_fingerprint": "select 1 as value",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT 1 AS value;"
+    },
+    "same_1": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 4,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.99,
+          "matching_semantic_terminals": 4,
+          "matching_sql_terminals": 4,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 0.99,
+          "sql": "SELECT 1 AS value;",
+          "sql_support": 1.0,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 0.99,
+      "calculate_provisional_rollout_reward(peers)": 0.99,
+      "calculate_semantic_quality_score": [
+        0.99,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 0.99,
+      "calculate_terminal_reward(peers)": 0.99,
+      "get_result_fingerprint": "[[1]]",
+      "get_sql_candidate_fingerprint": "select 1 as value",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT 1 AS value;"
+    },
+    "same_2": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 4,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.99,
+          "matching_semantic_terminals": 4,
+          "matching_sql_terminals": 4,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 0.99,
+          "sql": "SELECT 1 AS value;",
+          "sql_support": 1.0,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 0.99,
+      "calculate_provisional_rollout_reward(peers)": 0.99,
+      "calculate_semantic_quality_score": [
+        0.99,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 0.99,
+      "calculate_terminal_reward(peers)": 0.99,
+      "get_result_fingerprint": "[[1]]",
+      "get_sql_candidate_fingerprint": "select 1 as value",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT 1 AS value;"
+    },
+    "same_3": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 4,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.99,
+          "matching_semantic_terminals": 4,
+          "matching_sql_terminals": 4,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 0.99,
+          "sql": "SELECT 1 AS value;",
+          "sql_support": 1.0,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 0.99,
+      "calculate_provisional_rollout_reward(peers)": 0.99,
+      "calculate_semantic_quality_score": [
+        0.99,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 0.99,
+      "calculate_terminal_reward(peers)": 0.99,
+      "get_result_fingerprint": "[[1]]",
+      "get_sql_candidate_fingerprint": "select 1 as value",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT 1 AS value;"
+    }
+  },
+  "question": "test recovery confidence",
+  "score_terminal_nodes": [
+    [
+      "same_0",
+      0.99
+    ],
+    [
+      "same_1",
+      0.99
+    ],
+    [
+      "same_2",
+      0.99
+    ],
+    [
+      "same_3",
+      0.99
+    ]
+  ]
+}

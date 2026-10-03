@@ -1,0 +1,447 @@
+{
+  "choose_representative_node(all)": [
+    "asc_1",
+    0.84
+  ],
+  "fill_with_independent_valid_rollouts": [
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          },
+          {
+            "vendor_name": "BuildSteel Industries"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "asc_1",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.84,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY vendor_name ASC"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "vendor_name": "BuildSteel Industries"
+          },
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "desc_1",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.84,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY vendor_name DESC"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "third",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.8,
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_id = 1 ORDER BY vendor_name ASC"
+    }
+  ],
+  "is_validated_confidence_healthy": {
+    "1": true,
+    "12": false,
+    "3": true,
+    "6": false,
+    "None": false
+  },
+  "rank_distinct_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          },
+          {
+            "vendor_name": "BuildSteel Industries"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "asc_1",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.84,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY vendor_name ASC"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "vendor_name": "BuildSteel Industries"
+          },
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "desc_1",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.84,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY vendor_name DESC"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "third",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.8,
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_id = 1 ORDER BY vendor_name ASC"
+    }
+  ],
+  "rank_full_budget_hitl_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          },
+          {
+            "vendor_name": "BuildSteel Industries"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "asc_1",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.84,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY vendor_name ASC"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "vendor_name": "BuildSteel Industries"
+          },
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "desc_1",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.84,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY vendor_name DESC"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "third",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.8,
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_id = 1 ORDER BY vendor_name ASC"
+    }
+  ],
+  "rank_valid_distinct_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          },
+          {
+            "vendor_name": "BuildSteel Industries"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "asc_1",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.84,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY vendor_name ASC"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "vendor_name": "BuildSteel Industries"
+          },
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "desc_1",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.84,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY vendor_name DESC"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "third",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.8,
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_id = 1 ORDER BY vendor_name ASC"
+    }
+  ],
+  "should_stop_complex_search_early": {
+    "completed=12,requested=12": [
+      false,
+      "insufficient-result-agreement"
+    ],
+    "completed=4,requested=12": [
+      false,
+      "minimum-rollouts-not-reached"
+    ],
+    "completed=5,requested=12": [
+      false,
+      "minimum-rollouts-not-reached"
+    ],
+    "completed=6,requested=12": [
+      false,
+      "insufficient-result-agreement"
+    ],
+    "completed=6,requested=6": [
+      false,
+      "not-complex-budget"
+    ]
+  },
+  "should_stop_recovery_search_early(recovery=all)": [
+    false,
+    "insufficient-result-agreement | recovery_valid=5 | recovery_high_quality=5 | latest_quality=1.000 | max_quality=1.000 | threshold=0.95 | matching=2/5 | match_ratio=0.40 | distinct_sql=1 | scope_aware=False"
+  ],
+  "should_stop_recovery_search_early(recovery=last)": [
+    false,
+    "insufficient-result-agreement | recovery_valid=1 | recovery_high_quality=1 | latest_quality=1.000 | max_quality=1.000 | threshold=0.95 | matching=2/5 | match_ratio=0.40 | distinct_sql=1 | scope_aware=False"
+  ]
+}

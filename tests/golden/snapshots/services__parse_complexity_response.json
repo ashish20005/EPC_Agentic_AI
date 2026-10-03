@@ -1,0 +1,128 @@
+{
+  "": {
+    "complexity": "complex",
+    "confidence": 0.0,
+    "raw_response": "",
+    "reason": "Classifier response could not be parsed; using the full MCTS budget."
+  },
+  "- COMPLEXITY: SIMPLE\n- CONFIDENCE: 0.99\n- REASON: bullets": {
+    "complexity": "simple",
+    "confidence": 0.99,
+    "raw_response": "- COMPLEXITY: SIMPLE\n- CONFIDENCE: 0.99\n- REASON: bullets",
+    "reason": "bullets"
+  },
+  "Answer: {\"complexity\": \"simple\", \"confidence\": true, \"reason\": \"bool confidence\"} thanks": {
+    "complexity": "simple",
+    "confidence": 0.0,
+    "raw_response": "Answer: {\"complexity\": \"simple\", \"confidence\": true, \"reason\": \"bool confidence\"} thanks",
+    "reason": "bool confidence"
+  },
+  "COMPLEXITY: COMPLEX\nCONFIDENCE: 0.70\nREASON: Several stages.": {
+    "complexity": "complex",
+    "confidence": 0.7,
+    "raw_response": "COMPLEXITY: COMPLEX\nCONFIDENCE: 0.70\nREASON: Several stages.",
+    "reason": "Several stages."
+  },
+  "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.9": {
+    "complexity": "simple",
+    "confidence": 0.9,
+    "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.9",
+    "reason": "Classifier returned no reason."
+  },
+  "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.": {
+    "complexity": "simple",
+    "confidence": 0.95,
+    "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+    "reason": "One clear objective."
+  },
+  "COMPLEXITY: SIMPLE\nCONFIDENCE: 150\nREASON: out of range": {
+    "complexity": "simple",
+    "confidence": 0.0,
+    "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 150\nREASON: out of range",
+    "reason": "out of range"
+  },
+  "COMPLEXITY: SIMPLE\nCONFIDENCE: 95\nREASON: percent without sign": {
+    "complexity": "simple",
+    "confidence": 0.95,
+    "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 95\nREASON: percent without sign",
+    "reason": "percent without sign"
+  },
+  "COMPLEXITY: SIMPLE\nCONFIDENCE: high\nREASON: no number": {
+    "complexity": "simple",
+    "confidence": 0.0,
+    "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: high\nREASON: no number",
+    "reason": "no number"
+  },
+  "COMPLEXITY: SIMPLE\nREASON: no confidence line": {
+    "complexity": "simple",
+    "confidence": 0.0,
+    "raw_response": "COMPLEXITY: SIMPLE\nREASON: no confidence line",
+    "reason": "no confidence line"
+  },
+  "It is either SIMPLE or COMPLEX.": {
+    "complexity": "complex",
+    "confidence": 0.0,
+    "raw_response": "It is either SIMPLE or COMPLEX.",
+    "reason": "Classifier response could not be parsed; using the full MCTS budget."
+  },
+  "This is a COMPLEX question.": {
+    "complexity": "complex",
+    "confidence": 0.0,
+    "raw_response": "This is a COMPLEX question.",
+    "reason": "Classifier confidence could not be parsed; using the full MCTS budget unless the configured threshold permits it."
+  },
+  "This is a SIMPLE question.": {
+    "complexity": "simple",
+    "confidence": 0.0,
+    "raw_response": "This is a SIMPLE question.",
+    "reason": "Classifier confidence could not be parsed; using the full MCTS budget unless the configured threshold permits it."
+  },
+  "[1, 2, 3]": {
+    "complexity": "complex",
+    "confidence": 0.0,
+    "raw_response": "[1, 2, 3]",
+    "reason": "Classifier response could not be parsed; using the full MCTS budget."
+  },
+  "```\nCOMPLEXITY: SIMPLE\nCONFIDENCE: 0.88\nREASON: fenced text\n```": {
+    "complexity": "simple",
+    "confidence": 0.88,
+    "raw_response": "```\nCOMPLEXITY: SIMPLE\nCONFIDENCE: 0.88\nREASON: fenced text\n```",
+    "reason": "fenced text"
+  },
+  "```json\n{\"complexity\": \"complex\", \"confidence\": 0.6, \"reason\": \"fenced\"}\n```": {
+    "complexity": "complex",
+    "confidence": 0.6,
+    "raw_response": "```json\n{\"complexity\": \"complex\", \"confidence\": 0.6, \"reason\": \"fenced\"}\n```",
+    "reason": "fenced"
+  },
+  "complexity = simple\nconfidence - 95%\nreason: lower-case labels": {
+    "complexity": "simple",
+    "confidence": 0.95,
+    "raw_response": "complexity = simple\nconfidence - 95%\nreason: lower-case labels",
+    "reason": "lower-case labels"
+  },
+  "nonsense": {
+    "complexity": "complex",
+    "confidence": 0.0,
+    "raw_response": "nonsense",
+    "reason": "Classifier response could not be parsed; using the full MCTS budget."
+  },
+  "{\"Complexity\": \"COMPLEX\", \"Confidence\": \"85%\"}": {
+    "complexity": "complex",
+    "confidence": 0.85,
+    "raw_response": "{\"Complexity\": \"COMPLEX\", \"Confidence\": \"85%\"}",
+    "reason": "Classifier returned no reason."
+  },
+  "{\"complexity\": \"medium\", \"confidence\": 0.5}": {
+    "complexity": "complex",
+    "confidence": 0.0,
+    "raw_response": "{\"complexity\": \"medium\", \"confidence\": 0.5}",
+    "reason": "Classifier response could not be parsed; using the full MCTS budget."
+  },
+  "{\"complexity\": \"simple\", \"confidence\": 0.91, \"reason\": \"json form\"}": {
+    "complexity": "simple",
+    "confidence": 0.91,
+    "raw_response": "{\"complexity\": \"simple\", \"confidence\": 0.91, \"reason\": \"json form\"}",
+    "reason": "json form"
+  }
+}

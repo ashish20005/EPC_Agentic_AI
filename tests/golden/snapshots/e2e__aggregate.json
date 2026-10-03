@@ -1,0 +1,591 @@
+{
+  "complexity_decision": {
+    "complexity": "simple",
+    "confidence": 0.92,
+    "initial_checkpoint_rollouts": 6,
+    "reason": "One straightforward aggregation."
+  },
+  "llm_calls": {
+    "count_per_label": {
+      "<unlabelled>": 1,
+      "A5": 15,
+      "A6": 15,
+      "PLAN": 1
+    },
+    "sequence": [
+      [
+        "<unlabelled>",
+        "198084ac2fa00ca6d2c01b071cc203e42ec5c20b43a0dafaa6a889f035063395"
+      ],
+      [
+        "PLAN",
+        "458b6e09376a8503eccc9e57445d31f00e59e3148d4905d5d3bdd1e2eb46f053"
+      ],
+      [
+        "A5",
+        "e067ff356905b82054c57532e969e402899dec7bf823df6b7d7e2761aeb3a8e1"
+      ],
+      [
+        "A6",
+        "99d65ec63e09a5fb99af43b38a68b959ed0dd67d86130da38ebe0124bfcf592b"
+      ],
+      [
+        "A5",
+        "e067ff356905b82054c57532e969e402899dec7bf823df6b7d7e2761aeb3a8e1"
+      ],
+      [
+        "A6",
+        "99d65ec63e09a5fb99af43b38a68b959ed0dd67d86130da38ebe0124bfcf592b"
+      ],
+      [
+        "A5",
+        "e067ff356905b82054c57532e969e402899dec7bf823df6b7d7e2761aeb3a8e1"
+      ],
+      [
+        "A6",
+        "99d65ec63e09a5fb99af43b38a68b959ed0dd67d86130da38ebe0124bfcf592b"
+      ],
+      [
+        "A5",
+        "e067ff356905b82054c57532e969e402899dec7bf823df6b7d7e2761aeb3a8e1"
+      ],
+      [
+        "A6",
+        "99d65ec63e09a5fb99af43b38a68b959ed0dd67d86130da38ebe0124bfcf592b"
+      ],
+      [
+        "A5",
+        "8bf4f9da97411192771fb5ab00a7467986c591071310631b4ea7625bbfc1ea48"
+      ],
+      [
+        "A6",
+        "9d5fed2c5922cfdb399b89b6aa0db6d0048d8c9e8d9380351fcb74a941026f7b"
+      ],
+      [
+        "A5",
+        "8bf4f9da97411192771fb5ab00a7467986c591071310631b4ea7625bbfc1ea48"
+      ],
+      [
+        "A6",
+        "9d5fed2c5922cfdb399b89b6aa0db6d0048d8c9e8d9380351fcb74a941026f7b"
+      ],
+      [
+        "A5",
+        "b7c53c774aa4ae472cc0e547d0f8cd7e6eb8808d29c74136f1b6924d491542d3"
+      ],
+      [
+        "A6",
+        "3f1d29af0e244c7c8b370709d16f53bccf2c033e69bafebbd5660083d1f99c5a"
+      ],
+      [
+        "A5",
+        "b7c53c774aa4ae472cc0e547d0f8cd7e6eb8808d29c74136f1b6924d491542d3"
+      ],
+      [
+        "A6",
+        "3f1d29af0e244c7c8b370709d16f53bccf2c033e69bafebbd5660083d1f99c5a"
+      ],
+      [
+        "A5",
+        "0f6e73472bd30a964ae8e617440835f7fadf31a4ec47317a348760d753dd5732"
+      ],
+      [
+        "A6",
+        "e79992cd9ca79d851aac5f22548fb65cce7179e185d098bdaba6e94d87c518c0"
+      ],
+      [
+        "A5",
+        "a89aa75ab684c566c2587b5a58ad4e77a5d4053ab1be99f69644b147df5c7d6e"
+      ],
+      [
+        "A6",
+        "9d5fed2c5922cfdb399b89b6aa0db6d0048d8c9e8d9380351fcb74a941026f7b"
+      ],
+      [
+        "A5",
+        "b7c53c774aa4ae472cc0e547d0f8cd7e6eb8808d29c74136f1b6924d491542d3"
+      ],
+      [
+        "A6",
+        "3f1d29af0e244c7c8b370709d16f53bccf2c033e69bafebbd5660083d1f99c5a"
+      ],
+      [
+        "A5",
+        "5d25f1c08c387aa655d29185c02b384b8cea8e521a63eb930eeaac07db503528"
+      ],
+      [
+        "A6",
+        "2d7aa526f8c17d06f708f2e57e7ed92db0ee14586c8fe690267c6e9142392c6a"
+      ],
+      [
+        "A5",
+        "341e8d693a0c6c0fa10306f820791f42ac4be9c2f150e1f32558359b9a4dfff4"
+      ],
+      [
+        "A6",
+        "e79992cd9ca79d851aac5f22548fb65cce7179e185d098bdaba6e94d87c518c0"
+      ],
+      [
+        "A5",
+        "b4a1b145554f5df3fdd192c1b4a5290f08db29174009dc1e9d9960fd84e00b72"
+      ],
+      [
+        "A6",
+        "99d65ec63e09a5fb99af43b38a68b959ed0dd67d86130da38ebe0124bfcf592b"
+      ],
+      [
+        "A5",
+        "21391ab20ebd22282131aecdc0ccb08b40b28d948bda55c654ae928e1fa17103"
+      ],
+      [
+        "A6",
+        "dee4449b5d9a2a27228aaa56b65e69c1f49be796421a43a341c917723ca5bc71"
+      ]
+    ]
+  },
+  "question": "What is the total approved budget of all projects?",
+  "ranked_candidates": [
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "execution_result": {
+        "columns": [
+          "total_approved_budget"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": true,
+        "message": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+        "row_count": 1,
+        "rows": [
+          {
+            "total_approved_budget": 2735000000.0
+          }
+        ],
+        "semantic_errors": [
+          "Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.",
+          "Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+          "The SELECT list is missing a required output: project_name."
+        ],
+        "semantic_quality_score": 0.0,
+        "semantic_success": false,
+        "semantic_warnings": [
+          "The query exposes unrequested derived output(s): total_approved_budget. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+        ],
+        "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "occurrence_count": 15,
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.0,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "execution_result": {
+        "columns": [
+          "total_approved_budget"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": true,
+        "message": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+        "row_count": 1,
+        "rows": [
+          {
+            "total_approved_budget": 2735000000.0
+          }
+        ],
+        "semantic_errors": [
+          "Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.",
+          "Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+          "The SELECT list is missing a required output: project_name."
+        ],
+        "semantic_quality_score": 0.0,
+        "semantic_success": false,
+        "semantic_warnings": [
+          "The query exposes unrequested derived output(s): total_approved_budget. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+        ],
+        "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "occurrence_count": 15,
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.0,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "execution_result": {
+        "columns": [
+          "total_approved_budget"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": true,
+        "message": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+        "row_count": 1,
+        "rows": [
+          {
+            "total_approved_budget": 2735000000.0
+          }
+        ],
+        "semantic_errors": [
+          "Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.",
+          "Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+          "The SELECT list is missing a required output: project_name."
+        ],
+        "semantic_quality_score": 0.0,
+        "semantic_success": false,
+        "semantic_warnings": [
+          "The query exposes unrequested derived output(s): total_approved_budget. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+        ],
+        "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "occurrence_count": 15,
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    }
+  ],
+  "recovery_attempts": 3,
+  "rollouts": [
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 1,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 2,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 3,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 4,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 5,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 6,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 7,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 8,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A2",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 9,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A2",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 10,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 11,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 12,
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;",
+      "valid": false
+    }
+  ],
+  "rollouts_completed": 12,
+  "terminal_node_count": 15,
+  "terminal_nodes": [
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A2",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A2",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    },
+    {
+      "execution_error": "SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget, project_name.; Exact selective projection error: the final SELECT exposes unrequested output field(s): total_approved_budget. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; The SELECT list is missing a required output: project_name.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT SUM(approved_budget) AS total_approved_budget FROM projects;"
+    }
+  ]
+}

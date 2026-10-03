@@ -1,0 +1,209 @@
+{
+  "approve_again_after_completion": {
+    "request": {
+      "body": {
+        "candidate_rank": 1,
+        "search_id": "<uuid>"
+      },
+      "method": "POST",
+      "path": "/alpha-sql/select"
+    },
+    "response": {
+      "detail": "The Alpha-SQL search was not found or has already been completed."
+    },
+    "status_code": 404
+  },
+  "approve_rank_1": {
+    "request": {
+      "body": {
+        "candidate_rank": 1,
+        "search_id": "<uuid>"
+      },
+      "method": "POST",
+      "path": "/alpha-sql/select"
+    },
+    "response": {
+      "approved": true,
+      "execution_error": null,
+      "execution_result": {
+        "columns": [
+          "vendor_name",
+          "purchase_order_count"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "purchase_order_count": 2,
+            "vendor_name": "ElectroTech Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.88,
+        "semantic_success": true,
+        "semantic_warnings": [
+          "The query exposes unrequested derived output(s): purchase_order_count. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+        ],
+        "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "final_sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+      "message": "The matching vendor is ElectroTech Systems. Purchase order count: 2.",
+      "search_id": "<uuid>",
+      "selected_rank": 1
+    },
+    "status_code": 200
+  },
+  "search": {
+    "request": {
+      "body": {
+        "question": "Which vendor has the most purchase orders?"
+      },
+      "method": "POST",
+      "path": "/alpha-sql/search"
+    },
+    "response": {
+      "candidates": [
+        {
+          "answer_preview": "This candidate returned one database row. The matching vendor is ElectroTech Systems. Purchase order count: 2.",
+          "execution_error": null,
+          "execution_result": {
+            "columns": [
+              "vendor_name",
+              "purchase_order_count"
+            ],
+            "hitl_fallback_eligible": true,
+            "hitl_fallback_full_budget": true,
+            "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+            "hitl_fallback_validation_bypassed": false,
+            "message": "Query executed successfully.",
+            "row_count": 1,
+            "rows": [
+              {
+                "purchase_order_count": 2,
+                "vendor_name": "ElectroTech Systems"
+              }
+            ],
+            "semantic_errors": [],
+            "semantic_quality_score": 0.88,
+            "semantic_success": true,
+            "semantic_warnings": [
+              "The query exposes unrequested derived output(s): purchase_order_count. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+            ],
+            "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+            "success": true,
+            "value_grounding_errors": [],
+            "value_grounding_success": true
+          },
+          "occurrence_count": 9,
+          "rank": 1,
+          "reasoning_path": [
+            "A4",
+            "A5",
+            "A6",
+            "A7"
+          ],
+          "reward": 0.792,
+          "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;"
+        },
+        {
+          "answer_preview": "This candidate returned one database row. The matching vendor is FlowLine Piping Solutions. Po count: 2.",
+          "execution_error": null,
+          "execution_result": {
+            "columns": [
+              "vendor_name",
+              "po_count"
+            ],
+            "hitl_fallback_eligible": true,
+            "hitl_fallback_full_budget": true,
+            "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+            "hitl_fallback_validation_bypassed": false,
+            "message": "Query executed successfully.",
+            "row_count": 1,
+            "rows": [
+              {
+                "po_count": 2,
+                "vendor_name": "FlowLine Piping Solutions"
+              }
+            ],
+            "semantic_errors": [],
+            "semantic_quality_score": 0.88,
+            "semantic_success": true,
+            "semantic_warnings": [
+              "The query exposes unrequested derived output(s): po_count. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+            ],
+            "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1",
+            "success": true,
+            "value_grounding_errors": [],
+            "value_grounding_success": true
+          },
+          "occurrence_count": 6,
+          "rank": 2,
+          "reasoning_path": [
+            "A5",
+            "A7"
+          ],
+          "reward": 0.748,
+          "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1"
+        },
+        {
+          "answer_preview": "This candidate returned one database row. The matching vendor is ElectroTech Systems. Purchase order count: 2.",
+          "execution_error": null,
+          "execution_result": {
+            "columns": [
+              "vendor_name",
+              "purchase_order_count"
+            ],
+            "hitl_fallback_eligible": true,
+            "hitl_fallback_full_budget": true,
+            "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+            "hitl_fallback_validation_bypassed": false,
+            "message": "Query executed successfully.",
+            "row_count": 1,
+            "rows": [
+              {
+                "purchase_order_count": 2,
+                "vendor_name": "ElectroTech Systems"
+              }
+            ],
+            "semantic_errors": [],
+            "semantic_quality_score": 0.88,
+            "semantic_success": true,
+            "semantic_warnings": [
+              "The query exposes unrequested derived output(s): purchase_order_count. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+            ],
+            "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count\nFROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id\nGROUP BY v.vendor_id, v.vendor_name\nORDER BY purchase_order_count DESC\nLIMIT 1;",
+            "success": true,
+            "value_grounding_errors": [],
+            "value_grounding_success": true
+          },
+          "occurrence_count": 9,
+          "rank": 3,
+          "reasoning_path": [
+            "A2",
+            "A5",
+            "A7"
+          ],
+          "reward": 0.792,
+          "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count\nFROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id\nGROUP BY v.vendor_id, v.vendor_name\nORDER BY purchase_order_count DESC\nLIMIT 1;"
+        }
+      ],
+      "question": "Which vendor has the most purchase orders?",
+      "rollouts_completed": 12,
+      "search_id": "<uuid>"
+    },
+    "status_code": 200
+  },
+  "search_llm_calls_per_label": {
+    "<unlabelled>": 1,
+    "A5": 15,
+    "A6": 5,
+    "PLAN": 1
+  }
+}

@@ -1,0 +1,1072 @@
+{
+  "All latency-v7 policy checks passed.": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Do not add unrelated joins": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Find Sola PV duel and show its material id and correct material name.": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "List active projects ordered by approved budget in descending order.": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Show all active projects ordered by approved budget.": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Show all vendors": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Show me all database table names.": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Show me the PO id and PO number for this material.": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Show project name and contractor name whose activity status is Delayed.": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Show the approved budget and total expenses for every project.": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "What can you do?": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Which material has the largest total ordered quantity across all purchase orders?": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Which projects are active?": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "Which vendor has the highest total value of purchase orders?": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "give me total amount and po statsu for vender nam Electrk sys inside database": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "projects.project_status = 'Active'": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "show me activity name , completion percentage and delay reason": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "show me all values of tables column values whose project_id is 1": {
+    "A5_from_root": {
+      "execution_error": null,
+      "execution_result": {
+        "columns": [],
+        "message": "Schema-wide lookup executed successfully.",
+        "result_sets": [
+          {
+            "columns": [
+              "activity_id",
+              "project_id",
+              "contractor_id",
+              "activity_name",
+              "planned_start_date",
+              "planned_end_date",
+              "actual_start_date",
+              "actual_end_date",
+              "completion_percentage",
+              "activity_status",
+              "delay_reason"
+            ],
+            "row_count": 4,
+            "rows": [
+              {
+                "activity_id": 1,
+                "activity_name": "Site preparation and excavation",
+                "activity_status": "Completed",
+                "actual_end_date": "2025-03-25",
+                "actual_start_date": "2025-01-18",
+                "completion_percentage": 100.0,
+                "contractor_id": 1,
+                "delay_reason": "Heavy rainfall caused a ten-day delay",
+                "planned_end_date": "2025-03-15",
+                "planned_start_date": "2025-01-15",
+                "project_id": 1
+              },
+              {
+                "activity_id": 2,
+                "activity_name": "Structural steel erection",
+                "activity_status": "Delayed",
+                "actual_end_date": null,
+                "actual_start_date": "2025-04-10",
+                "completion_percentage": 58.0,
+                "contractor_id": 2,
+                "delay_reason": "Late reinforcement steel delivery",
+                "planned_end_date": "2025-09-30",
+                "planned_start_date": "2025-04-01",
+                "project_id": 1
+              },
+              {
+                "activity_id": 3,
+                "activity_name": "Process piping installation",
+                "activity_status": "Delayed",
+                "actual_end_date": null,
+                "actual_start_date": "2025-06-20",
+                "completion_percentage": 35.0,
+                "contractor_id": 4,
+                "delay_reason": "Partial pipe and valve delivery",
+                "planned_end_date": "2025-12-15",
+                "planned_start_date": "2025-06-01",
+                "project_id": 1
+              },
+              {
+                "activity_id": 4,
+                "activity_name": "Electrical control-room installation",
+                "activity_status": "Not Started",
+                "actual_end_date": null,
+                "actual_start_date": null,
+                "completion_percentage": 0.0,
+                "contractor_id": 3,
+                "delay_reason": null,
+                "planned_end_date": "2026-01-31",
+                "planned_start_date": "2025-08-01",
+                "project_id": 1
+              }
+            ],
+            "table_name": "construction_activities"
+          },
+          {
+            "columns": [
+              "expense_id",
+              "project_id",
+              "expense_category",
+              "expense_date",
+              "amount",
+              "description"
+            ],
+            "row_count": 4,
+            "rows": [
+              {
+                "amount": 18500000.0,
+                "description": "Process design",
+                "expense_category": "Engineering",
+                "expense_date": "2025-02-28",
+                "expense_id": 1,
+                "project_id": 1
+              },
+              {
+                "amount": 31200000.0,
+                "description": "Steel and piping",
+                "expense_category": "Procurement",
+                "expense_date": "2025-04-30",
+                "expense_id": 2,
+                "project_id": 1
+              },
+              {
+                "amount": 42500000.0,
+                "description": "Civil works",
+                "expense_category": "Construction",
+                "expense_date": "2025-06-30",
+                "expense_id": 3,
+                "project_id": 1
+              },
+              {
+                "amount": 12800000.0,
+                "description": "Site labour",
+                "expense_category": "Labour",
+                "expense_date": "2025-07-31",
+                "expense_id": 4,
+                "project_id": 1
+              }
+            ],
+            "table_name": "project_expenses"
+          },
+          {
+            "columns": [
+              "milestone_id",
+              "project_id",
+              "milestone_name",
+              "planned_date",
+              "actual_date",
+              "milestone_status"
+            ],
+            "row_count": 3,
+            "rows": [
+              {
+                "actual_date": "2025-06-12",
+                "milestone_id": 1,
+                "milestone_name": "Engineering design completion",
+                "milestone_status": "Completed",
+                "planned_date": "2025-05-31",
+                "project_id": 1
+              },
+              {
+                "actual_date": null,
+                "milestone_id": 2,
+                "milestone_name": "Structural works completion",
+                "milestone_status": "Delayed",
+                "planned_date": "2025-12-31",
+                "project_id": 1
+              },
+              {
+                "actual_date": null,
+                "milestone_id": 3,
+                "milestone_name": "Mechanical completion",
+                "milestone_status": "Not Started",
+                "planned_date": "2026-09-30",
+                "project_id": 1
+              }
+            ],
+            "table_name": "project_milestones"
+          },
+          {
+            "columns": [
+              "project_id",
+              "project_name",
+              "client_name",
+              "location",
+              "start_date",
+              "planned_end_date",
+              "actual_end_date",
+              "approved_budget",
+              "project_status"
+            ],
+            "row_count": 1,
+            "rows": [
+              {
+                "actual_end_date": null,
+                "approved_budget": 850000000.0,
+                "client_name": "Kerala Petrochemicals Ltd",
+                "location": "Kochi, Kerala",
+                "planned_end_date": "2027-06-30",
+                "project_id": 1,
+                "project_name": "Project Alpha Refinery Expansion",
+                "project_status": "Active",
+                "start_date": "2025-01-10"
+              }
+            ],
+            "table_name": "projects"
+          },
+          {
+            "columns": [
+              "po_id",
+              "po_number",
+              "project_id",
+              "vendor_id",
+              "order_date",
+              "expected_delivery_date",
+              "total_amount",
+              "po_status"
+            ],
+            "row_count": 3,
+            "rows": [
+              {
+                "expected_delivery_date": "2025-04-15",
+                "order_date": "2025-02-10",
+                "po_id": 1,
+                "po_number": "PO-ALPHA-001",
+                "po_status": "Delivered",
+                "project_id": 1,
+                "total_amount": 14400000.0,
+                "vendor_id": 1
+              },
+              {
+                "expected_delivery_date": "2025-06-01",
+                "order_date": "2025-03-05",
+                "po_id": 2,
+                "po_number": "PO-ALPHA-002",
+                "po_status": "Partially Delivered",
+                "project_id": 1,
+                "total_amount": 8250000.0,
+                "vendor_id": 4
+              },
+              {
+                "expected_delivery_date": "2025-08-15",
+                "order_date": "2025-05-20",
+                "po_id": 3,
+                "po_number": "PO-ALPHA-003",
+                "po_status": "Approved",
+                "project_id": 1,
+                "total_amount": 5900000.0,
+                "vendor_id": 3
+              }
+            ],
+            "table_name": "purchase_orders"
+          }
+        ],
+        "row_count": 15,
+        "rows": [
+          {
+            "activity_id": 1,
+            "activity_name": "Site preparation and excavation",
+            "activity_status": "Completed",
+            "actual_end_date": "2025-03-25",
+            "actual_start_date": "2025-01-18",
+            "completion_percentage": 100.0,
+            "contractor_id": 1,
+            "delay_reason": "Heavy rainfall caused a ten-day delay",
+            "planned_end_date": "2025-03-15",
+            "planned_start_date": "2025-01-15",
+            "project_id": 1,
+            "source_table": "construction_activities"
+          },
+          {
+            "activity_id": 2,
+            "activity_name": "Structural steel erection",
+            "activity_status": "Delayed",
+            "actual_end_date": null,
+            "actual_start_date": "2025-04-10",
+            "completion_percentage": 58.0,
+            "contractor_id": 2,
+            "delay_reason": "Late reinforcement steel delivery",
+            "planned_end_date": "2025-09-30",
+            "planned_start_date": "2025-04-01",
+            "project_id": 1,
+            "source_table": "construction_activities"
+          },
+          {
+            "activity_id": 3,
+            "activity_name": "Process piping installation",
+            "activity_status": "Delayed",
+            "actual_end_date": null,
+            "actual_start_date": "2025-06-20",
+            "completion_percentage": 35.0,
+            "contractor_id": 4,
+            "delay_reason": "Partial pipe and valve delivery",
+            "planned_end_date": "2025-12-15",
+            "planned_start_date": "2025-06-01",
+            "project_id": 1,
+            "source_table": "construction_activities"
+          },
+          {
+            "activity_id": 4,
+            "activity_name": "Electrical control-room installation",
+            "activity_status": "Not Started",
+            "actual_end_date": null,
+            "actual_start_date": null,
+            "completion_percentage": 0.0,
+            "contractor_id": 3,
+            "delay_reason": null,
+            "planned_end_date": "2026-01-31",
+            "planned_start_date": "2025-08-01",
+            "project_id": 1,
+            "source_table": "construction_activities"
+          },
+          {
+            "amount": 18500000.0,
+            "description": "Process design",
+            "expense_category": "Engineering",
+            "expense_date": "2025-02-28",
+            "expense_id": 1,
+            "project_id": 1,
+            "source_table": "project_expenses"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "sql": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "generated_sql": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;",
+      "identified_functions": null,
+      "identified_values": null,
+      "llm_labels": [],
+      "reasoning_history": [
+        {
+          "action": "A5",
+          "action_name": "SQL Generation",
+          "output": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;"
+        }
+      ],
+      "revised_sql": null
+    },
+    "A6_from_failed_sql": {
+      "execution_error": null,
+      "execution_result": {
+        "columns": [],
+        "message": "Schema-wide lookup executed successfully.",
+        "result_sets": [
+          {
+            "columns": [
+              "activity_id",
+              "project_id",
+              "contractor_id",
+              "activity_name",
+              "planned_start_date",
+              "planned_end_date",
+              "actual_start_date",
+              "actual_end_date",
+              "completion_percentage",
+              "activity_status",
+              "delay_reason"
+            ],
+            "row_count": 4,
+            "rows": [
+              {
+                "activity_id": 1,
+                "activity_name": "Site preparation and excavation",
+                "activity_status": "Completed",
+                "actual_end_date": "2025-03-25",
+                "actual_start_date": "2025-01-18",
+                "completion_percentage": 100.0,
+                "contractor_id": 1,
+                "delay_reason": "Heavy rainfall caused a ten-day delay",
+                "planned_end_date": "2025-03-15",
+                "planned_start_date": "2025-01-15",
+                "project_id": 1
+              },
+              {
+                "activity_id": 2,
+                "activity_name": "Structural steel erection",
+                "activity_status": "Delayed",
+                "actual_end_date": null,
+                "actual_start_date": "2025-04-10",
+                "completion_percentage": 58.0,
+                "contractor_id": 2,
+                "delay_reason": "Late reinforcement steel delivery",
+                "planned_end_date": "2025-09-30",
+                "planned_start_date": "2025-04-01",
+                "project_id": 1
+              },
+              {
+                "activity_id": 3,
+                "activity_name": "Process piping installation",
+                "activity_status": "Delayed",
+                "actual_end_date": null,
+                "actual_start_date": "2025-06-20",
+                "completion_percentage": 35.0,
+                "contractor_id": 4,
+                "delay_reason": "Partial pipe and valve delivery",
+                "planned_end_date": "2025-12-15",
+                "planned_start_date": "2025-06-01",
+                "project_id": 1
+              },
+              {
+                "activity_id": 4,
+                "activity_name": "Electrical control-room installation",
+                "activity_status": "Not Started",
+                "actual_end_date": null,
+                "actual_start_date": null,
+                "completion_percentage": 0.0,
+                "contractor_id": 3,
+                "delay_reason": null,
+                "planned_end_date": "2026-01-31",
+                "planned_start_date": "2025-08-01",
+                "project_id": 1
+              }
+            ],
+            "table_name": "construction_activities"
+          },
+          {
+            "columns": [
+              "expense_id",
+              "project_id",
+              "expense_category",
+              "expense_date",
+              "amount",
+              "description"
+            ],
+            "row_count": 4,
+            "rows": [
+              {
+                "amount": 18500000.0,
+                "description": "Process design",
+                "expense_category": "Engineering",
+                "expense_date": "2025-02-28",
+                "expense_id": 1,
+                "project_id": 1
+              },
+              {
+                "amount": 31200000.0,
+                "description": "Steel and piping",
+                "expense_category": "Procurement",
+                "expense_date": "2025-04-30",
+                "expense_id": 2,
+                "project_id": 1
+              },
+              {
+                "amount": 42500000.0,
+                "description": "Civil works",
+                "expense_category": "Construction",
+                "expense_date": "2025-06-30",
+                "expense_id": 3,
+                "project_id": 1
+              },
+              {
+                "amount": 12800000.0,
+                "description": "Site labour",
+                "expense_category": "Labour",
+                "expense_date": "2025-07-31",
+                "expense_id": 4,
+                "project_id": 1
+              }
+            ],
+            "table_name": "project_expenses"
+          },
+          {
+            "columns": [
+              "milestone_id",
+              "project_id",
+              "milestone_name",
+              "planned_date",
+              "actual_date",
+              "milestone_status"
+            ],
+            "row_count": 3,
+            "rows": [
+              {
+                "actual_date": "2025-06-12",
+                "milestone_id": 1,
+                "milestone_name": "Engineering design completion",
+                "milestone_status": "Completed",
+                "planned_date": "2025-05-31",
+                "project_id": 1
+              },
+              {
+                "actual_date": null,
+                "milestone_id": 2,
+                "milestone_name": "Structural works completion",
+                "milestone_status": "Delayed",
+                "planned_date": "2025-12-31",
+                "project_id": 1
+              },
+              {
+                "actual_date": null,
+                "milestone_id": 3,
+                "milestone_name": "Mechanical completion",
+                "milestone_status": "Not Started",
+                "planned_date": "2026-09-30",
+                "project_id": 1
+              }
+            ],
+            "table_name": "project_milestones"
+          },
+          {
+            "columns": [
+              "project_id",
+              "project_name",
+              "client_name",
+              "location",
+              "start_date",
+              "planned_end_date",
+              "actual_end_date",
+              "approved_budget",
+              "project_status"
+            ],
+            "row_count": 1,
+            "rows": [
+              {
+                "actual_end_date": null,
+                "approved_budget": 850000000.0,
+                "client_name": "Kerala Petrochemicals Ltd",
+                "location": "Kochi, Kerala",
+                "planned_end_date": "2027-06-30",
+                "project_id": 1,
+                "project_name": "Project Alpha Refinery Expansion",
+                "project_status": "Active",
+                "start_date": "2025-01-10"
+              }
+            ],
+            "table_name": "projects"
+          },
+          {
+            "columns": [
+              "po_id",
+              "po_number",
+              "project_id",
+              "vendor_id",
+              "order_date",
+              "expected_delivery_date",
+              "total_amount",
+              "po_status"
+            ],
+            "row_count": 3,
+            "rows": [
+              {
+                "expected_delivery_date": "2025-04-15",
+                "order_date": "2025-02-10",
+                "po_id": 1,
+                "po_number": "PO-ALPHA-001",
+                "po_status": "Delivered",
+                "project_id": 1,
+                "total_amount": 14400000.0,
+                "vendor_id": 1
+              },
+              {
+                "expected_delivery_date": "2025-06-01",
+                "order_date": "2025-03-05",
+                "po_id": 2,
+                "po_number": "PO-ALPHA-002",
+                "po_status": "Partially Delivered",
+                "project_id": 1,
+                "total_amount": 8250000.0,
+                "vendor_id": 4
+              },
+              {
+                "expected_delivery_date": "2025-08-15",
+                "order_date": "2025-05-20",
+                "po_id": 3,
+                "po_number": "PO-ALPHA-003",
+                "po_status": "Approved",
+                "project_id": 1,
+                "total_amount": 5900000.0,
+                "vendor_id": 3
+              }
+            ],
+            "table_name": "purchase_orders"
+          }
+        ],
+        "row_count": 15,
+        "rows": [
+          {
+            "activity_id": 1,
+            "activity_name": "Site preparation and excavation",
+            "activity_status": "Completed",
+            "actual_end_date": "2025-03-25",
+            "actual_start_date": "2025-01-18",
+            "completion_percentage": 100.0,
+            "contractor_id": 1,
+            "delay_reason": "Heavy rainfall caused a ten-day delay",
+            "planned_end_date": "2025-03-15",
+            "planned_start_date": "2025-01-15",
+            "project_id": 1,
+            "source_table": "construction_activities"
+          },
+          {
+            "activity_id": 2,
+            "activity_name": "Structural steel erection",
+            "activity_status": "Delayed",
+            "actual_end_date": null,
+            "actual_start_date": "2025-04-10",
+            "completion_percentage": 58.0,
+            "contractor_id": 2,
+            "delay_reason": "Late reinforcement steel delivery",
+            "planned_end_date": "2025-09-30",
+            "planned_start_date": "2025-04-01",
+            "project_id": 1,
+            "source_table": "construction_activities"
+          },
+          {
+            "activity_id": 3,
+            "activity_name": "Process piping installation",
+            "activity_status": "Delayed",
+            "actual_end_date": null,
+            "actual_start_date": "2025-06-20",
+            "completion_percentage": 35.0,
+            "contractor_id": 4,
+            "delay_reason": "Partial pipe and valve delivery",
+            "planned_end_date": "2025-12-15",
+            "planned_start_date": "2025-06-01",
+            "project_id": 1,
+            "source_table": "construction_activities"
+          },
+          {
+            "activity_id": 4,
+            "activity_name": "Electrical control-room installation",
+            "activity_status": "Not Started",
+            "actual_end_date": null,
+            "actual_start_date": null,
+            "completion_percentage": 0.0,
+            "contractor_id": 3,
+            "delay_reason": null,
+            "planned_end_date": "2026-01-31",
+            "planned_start_date": "2025-08-01",
+            "project_id": 1,
+            "source_table": "construction_activities"
+          },
+          {
+            "amount": 18500000.0,
+            "description": "Process design",
+            "expense_category": "Engineering",
+            "expense_date": "2025-02-28",
+            "expense_id": 1,
+            "project_id": 1,
+            "source_table": "project_expenses"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "sql": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "generated_sql": "SELECT invalid_column FROM projects;",
+      "identified_functions": null,
+      "identified_values": null,
+      "llm_labels": [],
+      "reasoning_history": [
+        {
+          "action": "A6",
+          "action_name": "SQL Revision",
+          "output": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;"
+        }
+      ],
+      "revised_sql": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;"
+    }
+  },
+  "show me entire database table names": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  },
+  "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "A5_from_root": {
+      "execution_error": null,
+      "execution_result": {
+        "columns": [
+          "expense_category",
+          "expense_date",
+          "location"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "expense_category": "Engineering",
+            "expense_date": "2025-05-31",
+            "location": "Palakkad, Kerala"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "sql": "SELECT pe.expense_category, pe.expense_date, p.location\nFROM project_expenses AS pe\nJOIN projects AS p ON pe.project_id = p.project_id\nWHERE p.project_id = 2\n  AND pe.amount = 8700000\n  AND EXISTS (\n      SELECT 1\n      FROM purchase_orders AS po\n      WHERE po.project_id = p.project_id\n        AND po.vendor_id = 6\n  )",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "generated_sql": "SELECT pe.expense_category, pe.expense_date, p.location\nFROM project_expenses AS pe\nJOIN projects AS p ON pe.project_id = p.project_id\nWHERE p.project_id = 2\n  AND pe.amount = 8700000\n  AND EXISTS (\n      SELECT 1\n      FROM purchase_orders AS po\n      WHERE po.project_id = p.project_id\n        AND po.vendor_id = 6\n  )",
+      "identified_functions": null,
+      "identified_values": null,
+      "llm_labels": [],
+      "reasoning_history": [
+        {
+          "action": "A5",
+          "action_name": "SQL Generation",
+          "output": "SELECT pe.expense_category, pe.expense_date, p.location\nFROM project_expenses AS pe\nJOIN projects AS p ON pe.project_id = p.project_id\nWHERE p.project_id = 2\n  AND pe.amount = 8700000\n  AND EXISTS (\n      SELECT 1\n      FROM purchase_orders AS po\n      WHERE po.project_id = p.project_id\n        AND po.vendor_id = 6\n  )"
+        }
+      ],
+      "revised_sql": null
+    },
+    "A6_from_failed_sql": {
+      "execution_error": null,
+      "execution_result": {
+        "columns": [
+          "expense_category",
+          "expense_date",
+          "location"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "expense_category": "Engineering",
+            "expense_date": "2025-05-31",
+            "location": "Palakkad, Kerala"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "sql": "SELECT pe.expense_category, pe.expense_date, p.location\nFROM project_expenses AS pe\nJOIN projects AS p ON pe.project_id = p.project_id\nWHERE p.project_id = 2\n  AND pe.amount = 8700000\n  AND EXISTS (\n      SELECT 1\n      FROM purchase_orders AS po\n      WHERE po.project_id = p.project_id\n        AND po.vendor_id = 6\n  )",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "generated_sql": "SELECT invalid_column FROM projects;",
+      "identified_functions": null,
+      "identified_values": null,
+      "llm_labels": [],
+      "reasoning_history": [
+        {
+          "action": "A6",
+          "action_name": "SQL Revision",
+          "output": "SELECT pe.expense_category, pe.expense_date, p.location\nFROM project_expenses AS pe\nJOIN projects AS p ON pe.project_id = p.project_id\nWHERE p.project_id = 2\n  AND pe.amount = 8700000\n  AND EXISTS (\n      SELECT 1\n      FROM purchase_orders AS po\n      WHERE po.project_id = p.project_id\n        AND po.vendor_id = 6\n  )"
+        }
+      ],
+      "revised_sql": "SELECT pe.expense_category, pe.expense_date, p.location\nFROM project_expenses AS pe\nJOIN projects AS p ON pe.project_id = p.project_id\nWHERE p.project_id = 2\n  AND pe.amount = 8700000\n  AND EXISTS (\n      SELECT 1\n      FROM purchase_orders AS po\n      WHERE po.project_id = p.project_id\n        AND po.vendor_id = 6\n  )"
+    }
+  },
+  "show project name for approved budget > 100000": {
+    "A5_from_root": {
+      "llm_labels": [
+        "A5"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    },
+    "A6_from_failed_sql": {
+      "llm_labels": [
+        "A6"
+      ],
+      "raised": "LLMConnectionError: Offline test run: no LLM endpoint."
+    }
+  }
+}

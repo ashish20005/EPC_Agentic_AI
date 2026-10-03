@@ -1,0 +1,932 @@
+{
+  "All latency-v7 policy checks passed.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "All metadata-grounding checks passed.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Are you a chatbot?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Do NOT add DISTINCT blindly": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Do not add any percentage output": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Do not add unrelated joins": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Do not collapse legitimate detail-level multiplicity": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Do not expose a helper metric": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Do not keep sorting merely because": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Find Sola PV duel and show its material id and correct material name.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Find the material called Structural Steel Beam and show its material id and name.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Find vendor whose vendor id is 6.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+    "deterministic_plan": {
+      "A1": "REPHRASED_QUESTION:\nDecompose and satisfy every instruction below as one database answer:\nExecute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: For each project, compare the total purchase order amount with the total recorded project expenses | roles=condition/filter, aggregation | outputs=project_name | tables=projects | SQL=SELECT project_name; SUM required measure\nClause 2: Which project has the largest difference | roles=output/selection, derived-value, ordering/ranking | outputs=project_name | tables=projects | SQL=SELECT project_name; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner\n\nCONDITIONS:\n- None",
+      "A2": "TABLES:\n- project_expenses\n- projects\n- purchase_orders\n\nCOLUMNS / OWNERSHIP:\n- project_name -> projects.project_name\n- total_po_amount -> SUM(purchase_orders.total_amount) GROUP BY purchase_orders.project_id [aggregate independently before joining project_expenses totals]\n- total_expenses -> SUM(project_expenses.amount) GROUP BY project_expenses.project_id [aggregate independently before joining purchase_orders totals]\n- difference -> ABS(COALESCE(total_po_amount, 0) - COALESCE(total_expenses, 0)) [derived after both child-table totals are at project grain]\n\nRELATIONSHIPS:\n- projects.project_id = purchase_orders.project_id\n- projects.project_id = project_expenses.project_id\n\nPLANNER HARD CONTRACT:\nRESULT GRAIN: one project after purchase-order totals and expense totals have each been aggregated independently by project_id; the final ranking returns the single largest difference\nCOLUMN OWNERSHIP / DERIVATIONS:\n- project_name -> projects.project_name\n- total_po_amount -> SUM(purchase_orders.total_amount) GROUP BY purchase_orders.project_id [aggregate independently before joining project_expenses totals]\n- total_expenses -> SUM(project_expenses.amount) GROUP BY project_expenses.project_id [aggregate independently before joining purchase_orders totals]\n- difference -> ABS(COALESCE(total_po_amount, 0) - COALESCE(total_expenses, 0)) [derived after both child-table totals are at project grain]\nAGGREGATION RULE: pre-aggregate independent child tables separately before joining their totals.\nSTAGING RULE: use a real CTE/subquery when required to preserve aggregation grain; never use a dummy/marker CTE.",
+      "A3": "FILTERS:\n- None",
+      "A4": "FUNCTIONS:\n- SUM(total_amount) GROUP BY project_id\n- SUM(amount) GROUP BY project_id\n- LEFT JOIN both totals to projects\n- COALESCE missing totals to 0\n- ABS(total_po_amount - total_expenses) AS difference\n- ORDER BY difference DESC\n- LIMIT 1\n\nPLANNER HARD CONTRACT:\nRESULT GRAIN: one project after purchase-order totals and expense totals have each been aggregated independently by project_id; the final ranking returns the single largest difference\nCOLUMN OWNERSHIP / DERIVATIONS:\n- project_name -> projects.project_name\n- total_po_amount -> SUM(purchase_orders.total_amount) GROUP BY purchase_orders.project_id [aggregate independently before joining project_expenses totals]\n- total_expenses -> SUM(project_expenses.amount) GROUP BY project_expenses.project_id [aggregate independently before joining purchase_orders totals]\n- difference -> ABS(COALESCE(total_po_amount, 0) - COALESCE(total_expenses, 0)) [derived after both child-table totals are at project grain]\nAGGREGATION RULE: pre-aggregate independent child tables separately before joining their totals.\nSTAGING RULE: use a real CTE/subquery when required to preserve aggregation grain; never use a dummy/marker CTE."
+    },
+    "first_call": true,
+    "llm_labels": [],
+    "second_call": true
+  },
+  "Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "How's your day going?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "List active projects ordered by approved budget descending.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "List active projects ordered by approved budget in descending order.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "List all active projects ordered by approved budget descending.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "List vendor names ordered alphabetically.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show activities that are behind schedule.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show all active projects": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show all active projects ordered by approved budget.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show all active projects.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show all projects": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show all purchase orders placed in 2026 with the project name and vendor name.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show all vendors": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show all vendors.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show each project with its approved budget, total expenses, and remaining budget.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show each project with its approved budget.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me all active projects.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me all database table names.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me all project expenses.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me all the details of the vendor whose vendor name is ElectroTech Systems": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me all vendors.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me the PO id and PO number for this material.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me the PO item ids for this material.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me the entire database table names.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show me the purchase order item ids for this material.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show project name and contractor name whose activity status is Delayed.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show project names and approved budgets ordered from highest to lowest budget.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show purchase orders along with their contractor/vendor and project details.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show purchase orders along with their vendor and project details.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show purchase orders placed on 2025-02-10.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show the approved budget and total expenses for every project.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show the purchase order item id and purchase order number.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Show vendor ids.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Tell me about it": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "What are the names of all vendors?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "What can you do?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "What is the total expense for each project?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which active project has the most delayed construction activities?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which material had the highest total ordered quantity?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which material has the largest total ordered quantity across all purchase orders?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": {
+    "deterministic_plan": {
+      "A1": "REPHRASED_QUESTION:\nDecompose and satisfy every instruction below as one database answer:\nExecute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which materials have not been fully delivered | roles=output/selection, condition/filter, aggregation | outputs=material_name | tables=materials, purchase_order_items, material_deliveries | SQL=SELECT material_name; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; FILTER COALESCE(delivered_quantity, 0) < purchase_order_items.ordered_quantity\nClause 2: Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity | roles=output/selection, aggregation, derived-value | outputs=project_name, po_number, vendor_name, ordered_quantity, delivered_quantity, remaining_quantity | tables=projects, purchase_orders, vendors, purchase_order_items, material_deliveries | SQL=SELECT project_name, po_number, vendor_name, ordered_quantity, delivered_quantity, remaining_quantity; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; CALCULATE remaining_quantity = purchase_order_items.ordered_quantity - COALESCE(delivered_quantity, 0)\n\nCONDITIONS:\n- None",
+      "A2": "TABLES:\n- material_deliveries\n- materials\n- projects\n- purchase_order_items\n- purchase_orders\n- vendors\n\nCOLUMNS / OWNERSHIP:\n- project_name -> projects.project_name\n- po_number -> purchase_orders.po_number\n- vendor_name -> vendors.vendor_name\n- material_name -> materials.material_name\n- ordered_quantity -> purchase_order_items.ordered_quantity [direct PO-item value; NEVER purchase_orders.ordered_quantity]\n- delivered_quantity -> SUM(material_deliveries.delivered_quantity) GROUP BY material_deliveries.po_item_id [aggregate all delivery events for the PO item; COALESCE to 0 after LEFT JOIN]\n- remaining_quantity -> purchase_order_items.ordered_quantity - COALESCE(aggregated delivered_quantity, 0) [derived only after delivered quantity is aggregated to po_item_id grain]\n- delivery_join_key -> purchase_order_items.po_item_id = material_deliveries.po_item_id [schema-declared relationship; never join delivery po_item_id to purchase_orders.po_id]\n\nRELATIONSHIPS:\n- projects.project_id = purchase_orders.project_id\n- purchase_orders.vendor_id = vendors.vendor_id\n- purchase_orders.po_id = purchase_order_items.po_id\n- purchase_order_items.material_id = materials.material_id\n- purchase_order_items.po_item_id = material_deliveries.po_item_id\n\nPLANNER HARD CONTRACT:\nRESULT GRAIN: one row per purchase_order_items.po_item_id after all material_deliveries rows for that po_item_id are aggregated\nCOLUMN OWNERSHIP / DERIVATIONS:\n- project_name -> projects.project_name\n- po_number -> purchase_orders.po_number\n- vendor_name -> vendors.vendor_name\n- material_name -> materials.material_name\n- ordered_quantity -> purchase_order_items.ordered_quantity [direct PO-item value; NEVER purchase_orders.ordered_quantity]\n- delivered_quantity -> SUM(material_deliveries.delivered_quantity) GROUP BY material_deliveries.po_item_id [aggregate all delivery events for the PO item; COALESCE to 0 after LEFT JOIN]\n- remaining_quantity -> purchase_order_items.ordered_quantity - COALESCE(aggregated delivered_quantity, 0) [derived only after delivered quantity is aggregated to po_item_id grain]\n- delivery_join_key -> purchase_order_items.po_item_id = material_deliveries.po_item_id [schema-declared relationship; never join delivery po_item_id to purchase_orders.po_id]\nSTAGING RULE: use a real CTE/subquery when required to preserve aggregation grain; never use a dummy/marker CTE.",
+      "A3": "FILTERS:\n- None",
+      "A4": "FUNCTIONS:\n- SUM(delivered_quantity) GROUP BY po_item_id\n- LEFT JOIN delivery totals\n- delivered_quantity = COALESCE(total delivered, 0)\n- remaining_quantity = ordered_quantity - delivered_quantity\n- filter delivered_quantity < ordered_quantity\n\nPLANNER HARD CONTRACT:\nRESULT GRAIN: one row per purchase_order_items.po_item_id after all material_deliveries rows for that po_item_id are aggregated\nCOLUMN OWNERSHIP / DERIVATIONS:\n- project_name -> projects.project_name\n- po_number -> purchase_orders.po_number\n- vendor_name -> vendors.vendor_name\n- material_name -> materials.material_name\n- ordered_quantity -> purchase_order_items.ordered_quantity [direct PO-item value; NEVER purchase_orders.ordered_quantity]\n- delivered_quantity -> SUM(material_deliveries.delivered_quantity) GROUP BY material_deliveries.po_item_id [aggregate all delivery events for the PO item; COALESCE to 0 after LEFT JOIN]\n- remaining_quantity -> purchase_order_items.ordered_quantity - COALESCE(aggregated delivered_quantity, 0) [derived only after delivered quantity is aggregated to po_item_id grain]\n- delivery_join_key -> purchase_order_items.po_item_id = material_deliveries.po_item_id [schema-declared relationship; never join delivery po_item_id to purchase_orders.po_id]\nSTAGING RULE: use a real CTE/subquery when required to preserve aggregation grain; never use a dummy/marker CTE."
+    },
+    "first_call": true,
+    "llm_labels": [],
+    "second_call": true
+  },
+  "Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": {
+    "deterministic_plan": {
+      "A1": "REPHRASED_QUESTION:\nDecompose and satisfy every instruction below as one database answer:\nExecute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which materials have not been fully delivered | roles=output/selection, condition/filter, aggregation | outputs=material_name | tables=materials, purchase_order_items, material_deliveries | SQL=SELECT material_name; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; FILTER COALESCE(delivered_quantity, 0) < purchase_order_items.ordered_quantity\nClause 2: Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status | roles=output/selection, aggregation, derived-value | outputs=project_name, po_number, vendor_name, material_name, ordered_quantity, delivered_quantity, remaining_quantity | tables=projects, purchase_orders, vendors, materials, purchase_order_items, material_deliveries | SQL=SELECT project_name, po_number, vendor_name, material_name, ordered_quantity, delivered_quantity, remaining_quantity; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; CALCULATE remaining_quantity = purchase_order_items.ordered_quantity - COALESCE(delivered_quantity, 0)\n\nCONDITIONS:\n- None",
+      "A2": "TABLES:\n- material_deliveries\n- materials\n- projects\n- purchase_order_items\n- purchase_orders\n- vendors\n\nCOLUMNS / OWNERSHIP:\n- project_name -> projects.project_name\n- po_number -> purchase_orders.po_number\n- vendor_name -> vendors.vendor_name\n- material_name -> materials.material_name\n- ordered_quantity -> purchase_order_items.ordered_quantity [direct PO-item value; NEVER purchase_orders.ordered_quantity]\n- delivered_quantity -> SUM(material_deliveries.delivered_quantity) GROUP BY material_deliveries.po_item_id [aggregate all delivery events for the PO item; COALESCE to 0 after LEFT JOIN]\n- remaining_quantity -> purchase_order_items.ordered_quantity - COALESCE(aggregated delivered_quantity, 0) [derived only after delivered quantity is aggregated to po_item_id grain]\n- delivery_join_key -> purchase_order_items.po_item_id = material_deliveries.po_item_id [schema-declared relationship; never join delivery po_item_id to purchase_orders.po_id]\n\nRELATIONSHIPS:\n- projects.project_id = purchase_orders.project_id\n- purchase_orders.vendor_id = vendors.vendor_id\n- purchase_orders.po_id = purchase_order_items.po_id\n- purchase_order_items.material_id = materials.material_id\n- purchase_order_items.po_item_id = material_deliveries.po_item_id\n\nPLANNER HARD CONTRACT:\nRESULT GRAIN: one row per purchase_order_items.po_item_id after all material_deliveries rows for that po_item_id are aggregated\nCOLUMN OWNERSHIP / DERIVATIONS:\n- project_name -> projects.project_name\n- po_number -> purchase_orders.po_number\n- vendor_name -> vendors.vendor_name\n- material_name -> materials.material_name\n- ordered_quantity -> purchase_order_items.ordered_quantity [direct PO-item value; NEVER purchase_orders.ordered_quantity]\n- delivered_quantity -> SUM(material_deliveries.delivered_quantity) GROUP BY material_deliveries.po_item_id [aggregate all delivery events for the PO item; COALESCE to 0 after LEFT JOIN]\n- remaining_quantity -> purchase_order_items.ordered_quantity - COALESCE(aggregated delivered_quantity, 0) [derived only after delivered quantity is aggregated to po_item_id grain]\n- delivery_join_key -> purchase_order_items.po_item_id = material_deliveries.po_item_id [schema-declared relationship; never join delivery po_item_id to purchase_orders.po_id]\nSTAGING RULE: use a real CTE/subquery when required to preserve aggregation grain; never use a dummy/marker CTE.",
+      "A3": "FILTERS:\n- None",
+      "A4": "FUNCTIONS:\n- SUM(delivered_quantity) GROUP BY po_item_id\n- rank delivery events by actual_delivery_date and delivery_id DESC\n- LEFT JOIN delivery totals\n- delivered_quantity = COALESCE(total delivered, 0)\n- remaining_quantity = ordered_quantity - delivered_quantity\n- filter delivered_quantity < ordered_quantity\n\nPLANNER HARD CONTRACT:\nRESULT GRAIN: one row per purchase_order_items.po_item_id after all material_deliveries rows for that po_item_id are aggregated\nCOLUMN OWNERSHIP / DERIVATIONS:\n- project_name -> projects.project_name\n- po_number -> purchase_orders.po_number\n- vendor_name -> vendors.vendor_name\n- material_name -> materials.material_name\n- ordered_quantity -> purchase_order_items.ordered_quantity [direct PO-item value; NEVER purchase_orders.ordered_quantity]\n- delivered_quantity -> SUM(material_deliveries.delivered_quantity) GROUP BY material_deliveries.po_item_id [aggregate all delivery events for the PO item; COALESCE to 0 after LEFT JOIN]\n- remaining_quantity -> purchase_order_items.ordered_quantity - COALESCE(aggregated delivered_quantity, 0) [derived only after delivered quantity is aggregated to po_item_id grain]\n- delivery_join_key -> purchase_order_items.po_item_id = material_deliveries.po_item_id [schema-declared relationship; never join delivery po_item_id to purchase_orders.po_id]\nSTAGING RULE: use a real CTE/subquery when required to preserve aggregation grain; never use a dummy/marker CTE."
+    },
+    "first_call": true,
+    "llm_labels": [],
+    "second_call": true
+  },
+  "Which materials were delivered late for Project Alpha Refinery Expansion?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which materials were delivered late?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+    "deterministic_plan": {
+      "A1": "REPHRASED_QUESTION:\nDecompose and satisfy every instruction below as one database answer:\nExecute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories | roles=output/selection, derived-value, ordering/ranking | outputs=project_name, approved_budget, expense_category | tables=projects, project_expenses | SQL=SELECT project_name, approved_budget, expense_category; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships\n\nCONDITIONS:\n- None",
+      "A2": "TABLES:\n- project_expenses\n- projects\n\nCOLUMNS / OWNERSHIP:\n- approved_budget\n- category_expense\n- expense_category\n- percentage_spent\n- project_name\n\nRELATIONSHIPS:\n- projects.project_id = project_expenses.project_id\n\nPLANNER HARD CONTRACT:\nSTAGING RULE: use a real CTE/subquery when required to preserve aggregation grain; never use a dummy/marker CTE.",
+      "A3": "FILTERS:\n- None",
+      "A4": "FUNCTIONS:\n- LEFT JOIN project_expenses\n- SUM(project_expenses.amount) by project\n- COALESCE missing totals to 0\n- percentage_spent = total_expenses * 100.0 / approved_budget\n- ORDER BY percentage_spent DESC\n- LIMIT 1\n- GROUP BY expense_category\n- SUM(amount) AS category_expense\n- ORDER BY category_expense DESC\n- top 3\n\nPLANNER HARD CONTRACT:\nSTAGING RULE: use a real CTE/subquery when required to preserve aggregation grain; never use a dummy/marker CTE."
+    },
+    "first_call": true,
+    "llm_labels": [],
+    "second_call": true
+  },
+  "Which project has spent the highest percentage of its approved budget?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which project has the largest difference between total purchase order amount and total recorded expenses?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which project has the largest number of purchase orders?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which projects are active?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which projects are currently behind schedule?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which projects have delayed activities? Show the project name.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which projects have spent more than 80% of their approved budget?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which vendor has the highest performance rating?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which vendor has the highest total value of purchase orders?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": {
+    "deterministic_plan": {
+      "A1": "REPHRASED_QUESTION:\nDecompose and satisfy every instruction below as one database answer:\nExecute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, vendor_name, material_name, performance_rating | tables=projects, vendors, materials | SQL=SELECT project_name, vendor_name, material_name, performance_rating; ORDER BY ranking metric ASC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships\n\nCONDITIONS:\n- project_status = 'Active'",
+      "A2": "TABLES:\n- materials\n- projects\n- purchase_order_items\n- purchase_orders\n- vendors\n\nCOLUMNS / OWNERSHIP:\n- material_name\n- performance_rating\n- po_number\n- project_name\n- vendor_name\n\nRELATIONSHIPS:\n- projects.project_id = purchase_orders.project_id\n- purchase_orders.vendor_id = vendors.vendor_id\n- purchase_orders.po_id = purchase_order_items.po_id\n- purchase_order_items.material_id = materials.material_id\n\nPLANNER HARD CONTRACT:\nSTAGING RULE: use a real CTE/subquery when required to preserve aggregation grain; never use a dummy/marker CTE.",
+      "A3": "FILTERS:\n- project_status = 'Active'",
+      "A4": "FUNCTIONS:\n- deduplicate vendors\n- ORDER BY performance_rating ASC\n- LIMIT 1\n\nPLANNER HARD CONTRACT:\nSTAGING RULE: use a real CTE/subquery when required to preserve aggregation grain; never use a dummy/marker CTE."
+    },
+    "first_call": true,
+    "llm_labels": [],
+    "second_call": true
+  },
+  "Which vendor has the most purchase orders?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which vendor supplies the greatest total purchase order value for active projects?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "Which vendors missed delivery dates?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "do not enumerate": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "does NOT imply ORDER BY that column": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "does NOT itself imply ORDER BY": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "give me contact email for contrackot name VoltPro Contractors": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "give me contractor name and specialisation for completion percentage = 100": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "give me contractor name and specilisation for completion percent is 100": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "give me contractor name, specialisation and completion percent where completion percent is 100": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "give me order data , delivy date and po status of orded quantit is 20": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "give me total amount and po statsu for vender nam Electrk sys inside database": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "give me vendor name and contact email for performance rating 4.5": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "projects AS p": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "projects(project_name, approved_budget, project_status)": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "projects.project_id = 2": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "projects.project_status = 'Active'": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show active projects": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show all active projects": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show material name for standard cost is 68000": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show me activity id and delay reason for expense catogry is labour U": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show me activity name , completion percentage and delay reason": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show me activity name , completion percentage and delay reason for location kochi , kerala": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show me all values of Kerala Petrochemicals Ltd inside the database": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show me all values of tables column values whose project_id is 1": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show me entire database table names": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "deterministic_plan": {
+      "A1": "REPHRASED_QUESTION:\nReturn only the explicitly requested expense/project fields for a row satisfying all three relational filters.\n\nOUTPUTS:\n- expense_category\n- expense_date\n- location\n\nCONDITIONS:\n- projects.project_id = 2\n- project_expenses.amount = 8700000\n- purchase_orders.vendor_id = 6",
+      "A2": "TABLES:\n- project_expenses\n- projects\n- purchase_orders\n\nCOLUMNS / OWNERSHIP:\n- expense_category -> project_expenses.expense_category\n- expense_date -> project_expenses.expense_date\n- location -> projects.location\n- project_id filter -> projects.project_id\n- expense amount filter -> project_expenses.amount\n- vendor_id filter -> purchase_orders.vendor_id\n\nRELATIONSHIPS:\n- project_expenses.project_id = projects.project_id\n- vendor existence uses purchase_orders.project_id = projects.project_id\n- do not join project_expenses directly to vendors",
+      "A3": "FILTERS:\n- projects.project_id = 2\n- project_expenses.amount = 8700000\n- purchase_orders.vendor_id = 6",
+      "A4": "FUNCTIONS:\n- relational existence filter through purchase_orders\n- no aggregation\n- no ordering\n- no wildcard projection"
+    },
+    "first_call": true,
+    "llm_labels": [],
+    "second_call": true
+  },
+  "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show me the unit price for the material Gate Valve": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show ordered quantity for Gate Valve": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show project name for approved budget > 100000": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show vendor names for performance rating >= 4": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "show vendors with performance rating above 3": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  },
+  "what about unit price?": {
+    "deterministic_plan": null,
+    "first_call": false,
+    "llm_labels": [
+      "PLAN"
+    ],
+    "second_call": false
+  }
+}

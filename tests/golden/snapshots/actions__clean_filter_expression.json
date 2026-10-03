@@ -1,0 +1,9 @@
+{
+  "  amount > 100   ": "amount > 100",
+  "ORDER BY x DESC": "ORDER BY",
+  "project_status = 'Active' AND ORDER BY approved_budget DESC": "project_status = 'Active'",
+  "project_status = 'Active' AND approved_budget DESC": "project_status = 'Active'",
+  "project_status = 'Active' ORDER BY approved_budget": "project_status = 'Active'",
+  "projects.project_status = 'Active' projects.approved_budget asc": "projects.project_status = 'Active'",
+  "vendor_name = 'ElectroTech Systems'": "vendor_name = 'ElectroTech Systems'"
+}

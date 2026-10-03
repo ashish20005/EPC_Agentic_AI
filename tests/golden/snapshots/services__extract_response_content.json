@@ -1,0 +1,40 @@
+{
+  "answer": "answer field",
+  "content": "content field",
+  "content_not_string": "fallback response",
+  "empty_dict": {
+    "raised": "LLMConnectionError: The Wrench chat API returned valid JSON but no assistant text could be found in the response."
+  },
+  "empty_string": {
+    "raised": "LLMConnectionError: The Wrench chat API returned an unexpected response format."
+  },
+  "key_priority": "content wins?",
+  "list": {
+    "raised": "LLMConnectionError: The Wrench chat API returned an unexpected response format."
+  },
+  "message_object": "message content",
+  "message_string": {
+    "raised": "LLMConnectionError: The Wrench chat API returned valid JSON but no assistant text could be found in the response."
+  },
+  "nested_data_answer": "nested answer",
+  "nested_data_content": "nested content",
+  "nested_data_message": "nested message",
+  "nested_data_too_deep": {
+    "raised": "LLMConnectionError: The Wrench chat API returned valid JSON but no assistant text could be found in the response."
+  },
+  "none": {
+    "raised": "LLMConnectionError: The Wrench chat API returned an unexpected response format."
+  },
+  "number": {
+    "raised": "LLMConnectionError: The Wrench chat API returned an unexpected response format."
+  },
+  "openai_chat": "hi",
+  "openai_chat_empty_content_then_text": "from text",
+  "openai_choice_not_dict": "reply field",
+  "openai_completion_text": "completion text",
+  "openai_empty_choices_then_content": "top-level content",
+  "plain_string": "SELECT 1",
+  "reply": "reply field",
+  "response": "response field",
+  "text": "text field"
+}

@@ -1,0 +1,1794 @@
+{
+  "All latency-v7 policy checks passed.": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "All metadata-grounding checks passed.": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Are you a chatbot?": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Do NOT add DISTINCT blindly": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Do not add any percentage output": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Do not add unrelated joins": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Do not collapse legitimate detail-level multiplicity": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Do not expose a helper metric": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Do not keep sorting merely because": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- vendors.vendor_name = 'FlowLine Piping Solutions' (matched user phrase 'flowle pip solutons'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- vendors.vendor_name = 'FlowLine Piping Solutions' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "vendor_name": [
+        "FlowLine Piping Solutions"
+      ],
+      "vendors.vendor_name": [
+        "FlowLine Piping Solutions"
+      ]
+    }
+  },
+  "Find Sola PV duel and show its material id and correct material name.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- materials.material_name = 'Solar PV Module' (matched user phrase 'sola pv'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- materials.material_name = 'Solar PV Module' [edit_rank=1, embedding_rank=2, schema_rank=1, combined_score=1.0000]",
+      "- materials.material_category = 'Solar' [edit_rank=2, embedding_rank=1, schema_rank=2, combined_score=0.9935]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "material_category": [
+        "Solar"
+      ],
+      "material_name": [
+        "Solar PV Module"
+      ],
+      "materials.material_category": [
+        "Solar"
+      ],
+      "materials.material_name": [
+        "Solar PV Module"
+      ]
+    }
+  },
+  "Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- materials.material_name = 'Solar PV Module' (matched user phrase 'solar pv mod'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- materials.material_category = 'Solar' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- materials.material_name = 'Solar PV Module' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "material_category": [
+        "Solar"
+      ],
+      "material_name": [
+        "Solar PV Module"
+      ],
+      "materials.material_category": [
+        "Solar"
+      ],
+      "materials.material_name": [
+        "Solar PV Module"
+      ]
+    }
+  },
+  "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- materials.material_name = 'Structural Steel Beam' (matched user phrase 'structral steal beam'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- materials.material_name = 'Structural Steel Beam' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- vendors.vendor_category = 'Structural Steel' [edit_rank=2, embedding_rank=3, schema_rank=2, combined_score=0.9792]",
+      "- materials.material_category = 'Structural' [edit_rank=3, embedding_rank=2, schema_rank=3, combined_score=0.9729]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "material_category": [
+        "Structural"
+      ],
+      "material_name": [
+        "Structural Steel Beam"
+      ],
+      "materials.material_category": [
+        "Structural"
+      ],
+      "materials.material_name": [
+        "Structural Steel Beam"
+      ],
+      "vendor_category": [
+        "Structural Steel"
+      ],
+      "vendors.vendor_category": [
+        "Structural Steel"
+      ]
+    }
+  },
+  "Find the material called Structural Steel Beam and show its material id and name.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- materials.material_name = 'Structural Steel Beam' (matched user phrase 'Structural Steel Beam'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- materials.material_name = 'Structural Steel Beam' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- materials.material_category = 'Structural' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "- vendors.vendor_category = 'Structural Steel' [edit_rank=3, embedding_rank=3, schema_rank=3, combined_score=0.9683]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "material_category": [
+        "Structural"
+      ],
+      "material_name": [
+        "Structural Steel Beam"
+      ],
+      "materials.material_category": [
+        "Structural"
+      ],
+      "materials.material_name": [
+        "Structural Steel Beam"
+      ],
+      "vendor_category": [
+        "Structural Steel"
+      ],
+      "vendors.vendor_category": [
+        "Structural Steel"
+      ]
+    }
+  },
+  "Find vendor whose vendor id is 6.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): project_expenses, projects, purchase_orders. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- materials.material_name = 'Reinforcement Bar' (matched user phrase 'reinf barr'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- materials.material_name = 'Reinforcement Bar' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "material_name": [
+        "Reinforcement Bar"
+      ],
+      "materials.material_name": [
+        "Reinforcement Bar"
+      ]
+    }
+  },
+  "How's your day going?": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=2, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- project_expenses.expense_category = 'Procurement' [edit_rank=1, embedding_rank=2, schema_rank=4, combined_score=0.9812]",
+      "- purchase_orders.po_status = 'Delivered' [edit_rank=3, embedding_rank=3, schema_rank=2, combined_score=0.9792]",
+      "- purchase_orders.po_status = 'Partially Delivered' [edit_rank=4, embedding_rank=4, schema_rank=3, combined_score=0.9638]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "expense_category": [
+        "Procurement"
+      ],
+      "po_status": [
+        "Delivered",
+        "Partially Delivered"
+      ],
+      "project_expenses.expense_category": [
+        "Procurement"
+      ],
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ],
+      "purchase_orders.po_status": [
+        "Delivered",
+        "Partially Delivered"
+      ]
+    }
+  },
+  "List active projects ordered by approved budget descending.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "List active projects ordered by approved budget in descending order.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "List all active projects ordered by approved budget descending.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "List vendor names ordered alphabetically.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show activities that are behind schedule.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): construction_activities. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show all active projects": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ]
+    }
+  },
+  "Show all active projects ordered by approved budget.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "Show all active projects.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ]
+    }
+  },
+  "Show all projects": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show all purchase orders placed in 2026 with the project name and vendor name.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.planned_end_date = '2026-03-31' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- projects.planned_end_date = '2026-12-31' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "planned_end_date": [
+        "2026-03-31",
+        "2026-12-31"
+      ],
+      "projects.planned_end_date": [
+        "2026-03-31",
+        "2026-12-31"
+      ]
+    }
+  },
+  "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Delivered' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- purchase_orders.po_status = 'Partially Delivered' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Delivered",
+        "Partially Delivered"
+      ],
+      "purchase_orders.po_status": [
+        "Delivered",
+        "Partially Delivered"
+      ]
+    }
+  },
+  "Show all vendors": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show all vendors.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show each project with its approved budget, total expenses, and remaining budget.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "Show each project with its approved budget.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "Show me all active projects.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ]
+    }
+  },
+  "Show me all database table names.": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Show me all project expenses.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): project_expenses. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- vendors.vendor_name = 'ElectroTech Systems' (matched user phrase 'ElectroTech Systems'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- vendors.vendor_name = 'ElectroTech Systems' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- vendors.contact_email = 'sales@electrotech.example' [edit_rank=2, embedding_rank=3, schema_rank=2, combined_score=0.9792]",
+      "- vendors.vendor_name = 'AquaPure Systems' [edit_rank=3, embedding_rank=2, schema_rank=3, combined_score=0.9729]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "contact_email": [
+        "sales@electrotech.example"
+      ],
+      "vendor_name": [
+        "AquaPure Systems",
+        "ElectroTech Systems"
+      ],
+      "vendors.contact_email": [
+        "sales@electrotech.example"
+      ],
+      "vendors.vendor_name": [
+        "AquaPure Systems",
+        "ElectroTech Systems"
+      ]
+    }
+  },
+  "Show me all the details of the vendor whose vendor name is ElectroTech Systems": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- vendors.vendor_name = 'ElectroTech Systems' (matched user phrase 'ElectroTech Systems'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- vendors.vendor_name = 'ElectroTech Systems' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- vendors.contact_email = 'sales@electrotech.example' [edit_rank=2, embedding_rank=3, schema_rank=2, combined_score=0.9792]",
+      "- vendors.vendor_name = 'AquaPure Systems' [edit_rank=3, embedding_rank=2, schema_rank=3, combined_score=0.9729]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "contact_email": [
+        "sales@electrotech.example"
+      ],
+      "vendor_name": [
+        "AquaPure Systems",
+        "ElectroTech Systems"
+      ],
+      "vendors.contact_email": [
+        "sales@electrotech.example"
+      ],
+      "vendors.vendor_name": [
+        "AquaPure Systems",
+        "ElectroTech Systems"
+      ]
+    }
+  },
+  "Show me all vendors.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show me the PO id and PO number for this material.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): materials, purchase_orders. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show me the PO item ids for this material.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): materials, purchase_order_items. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- contractors.contractor_name = 'FoundationWorks India' (matched user phrase 'foundtionworks inda'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- contractors.contractor_name = 'FoundationWorks India' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "contractor_name": [
+        "FoundationWorks India"
+      ],
+      "contractors.contractor_name": [
+        "FoundationWorks India"
+      ]
+    }
+  },
+  "Show me the entire database table names.": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "Show me the purchase order item ids for this material.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): materials, purchase_order_items. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show project name and contractor name whose activity status is Delayed.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- construction_activities.activity_status = 'Delayed' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- material_deliveries.delivery_status = 'Delayed' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "- project_milestones.milestone_status = 'Delayed' [edit_rank=3, embedding_rank=3, schema_rank=3, combined_score=0.9683]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "activity_status": [
+        "Delayed"
+      ],
+      "construction_activities.activity_status": [
+        "Delayed"
+      ],
+      "delivery_status": [
+        "Delayed"
+      ],
+      "material_deliveries.delivery_status": [
+        "Delayed"
+      ],
+      "milestone_status": [
+        "Delayed"
+      ],
+      "project_milestones.milestone_status": [
+        "Delayed"
+      ]
+    }
+  },
+  "Show project names and approved budgets ordered from highest to lowest budget.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "Show purchase orders along with their contractor/vendor and project details.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): contractors, projects, purchase_orders, vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show purchase orders along with their vendor and project details.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects, purchase_orders, vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show purchase orders placed on 2025-02-10.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.order_date = '2025-02-10' [edit_rank=2, embedding_rank=2, schema_rank=1, combined_score=1.0000]",
+      "- material_deliveries.actual_delivery_date = '2025-02-10' [edit_rank=1, embedding_rank=1, schema_rank=14, combined_score=0.9388]",
+      "- purchase_orders.order_date = '2025-01-10' [edit_rank=3, embedding_rank=4, schema_rank=2, combined_score=0.9794]",
+      "- purchase_orders.order_date = '2025-05-20' [edit_rank=6, embedding_rank=3, schema_rank=5, combined_score=0.9523]",
+      "- purchase_orders.order_date = '2025-06-10' [edit_rank=4, embedding_rank=6, schema_rank=6, combined_score=0.9420]",
+      "- purchase_orders.order_date = '2025-03-05' [edit_rank=10, embedding_rank=7, schema_rank=3, combined_score=0.9309]",
+      "- purchase_orders.order_date = '2025-05-01' [edit_rank=11, embedding_rank=8, schema_rank=4, combined_score=0.9170]",
+      "- purchase_orders.expected_delivery_date = '2025-09-10' [edit_rank=5, embedding_rank=5, schema_rank=12, combined_score=0.9108]",
+      "- purchase_orders.expected_delivery_date = '2025-03-15' [edit_rank=7, embedding_rank=10, schema_rank=8, combined_score=0.9021]",
+      "- purchase_orders.expected_delivery_date = '2025-01-31' [edit_rank=12, embedding_rank=9, schema_rank=7, combined_score=0.8922]",
+      "- purchase_orders.expected_delivery_date = '2025-04-15' [edit_rank=8, embedding_rank=11, schema_rank=9, combined_score=0.8891]",
+      "- purchase_orders.expected_delivery_date = '2025-08-15' [edit_rank=9, embedding_rank=13, schema_rank=11, combined_score=0.8680]",
+      "- purchase_orders.expected_delivery_date = '2025-06-01' [edit_rank=13, embedding_rank=12, schema_rank=10, combined_score=0.8618]",
+      "- purchase_orders.expected_delivery_date = '2025-07-31' [edit_rank=14, embedding_rank=14, schema_rank=13, combined_score=0.8369]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "actual_delivery_date": [
+        "2025-02-10"
+      ],
+      "expected_delivery_date": [
+        "2025-01-31",
+        "2025-03-15",
+        "2025-04-15",
+        "2025-06-01",
+        "2025-07-31",
+        "2025-08-15",
+        "2025-09-10"
+      ],
+      "material_deliveries.actual_delivery_date": [
+        "2025-02-10"
+      ],
+      "order_date": [
+        "2025-01-10",
+        "2025-02-10",
+        "2025-03-05",
+        "2025-05-01",
+        "2025-05-20",
+        "2025-06-10"
+      ],
+      "purchase_orders.expected_delivery_date": [
+        "2025-01-31",
+        "2025-03-15",
+        "2025-04-15",
+        "2025-06-01",
+        "2025-07-31",
+        "2025-08-15",
+        "2025-09-10"
+      ],
+      "purchase_orders.order_date": [
+        "2025-01-10",
+        "2025-02-10",
+        "2025-03-05",
+        "2025-05-01",
+        "2025-05-20",
+        "2025-06-10"
+      ]
+    }
+  },
+  "Show the approved budget and total expenses for every project.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "Show the purchase order item id and purchase order number.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): purchase_order_items, purchase_orders. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Show vendor ids.": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Tell me about it": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "What are the names of all vendors?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "What can you do?": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "What is the total expense for each project?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Which active project has the most delayed construction activities?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- construction_activities.activity_status = 'Delayed' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- material_deliveries.delivery_status = 'Delayed' [edit_rank=2, embedding_rank=2, schema_rank=3, combined_score=0.9776]",
+      "- projects.project_status = 'Active' [edit_rank=5, embedding_rank=4, schema_rank=2, combined_score=0.9610]",
+      "- project_expenses.expense_category = 'Construction' [edit_rank=3, embedding_rank=5, schema_rank=4, combined_score=0.9533]",
+      "- project_milestones.milestone_status = 'Delayed' [edit_rank=4, embedding_rank=3, schema_rank=5, combined_score=0.9518]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "activity_status": [
+        "Delayed"
+      ],
+      "construction_activities.activity_status": [
+        "Delayed"
+      ],
+      "delivery_status": [
+        "Delayed"
+      ],
+      "expense_category": [
+        "Construction"
+      ],
+      "material_deliveries.delivery_status": [
+        "Delayed"
+      ],
+      "milestone_status": [
+        "Delayed"
+      ],
+      "project_expenses.expense_category": [
+        "Construction"
+      ],
+      "project_milestones.milestone_status": [
+        "Delayed"
+      ],
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ]
+    }
+  },
+  "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- construction_activities.activity_status = 'Delayed' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- project_milestones.milestone_status = 'Delayed' [edit_rank=3, embedding_rank=3, schema_rank=2, combined_score=0.9745]",
+      "- material_deliveries.delivery_status = 'Delayed' [edit_rank=2, embedding_rank=2, schema_rank=4, combined_score=0.9716]",
+      "- contractors.contractor_name = 'VoltPro Contractors' [edit_rank=4, embedding_rank=4, schema_rank=3, combined_score=0.9592]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "activity_status": [
+        "Delayed"
+      ],
+      "construction_activities.activity_status": [
+        "Delayed"
+      ],
+      "contractor_name": [
+        "VoltPro Contractors"
+      ],
+      "contractors.contractor_name": [
+        "VoltPro Contractors"
+      ],
+      "delivery_status": [
+        "Delayed"
+      ],
+      "material_deliveries.delivery_status": [
+        "Delayed"
+      ],
+      "milestone_status": [
+        "Delayed"
+      ],
+      "project_milestones.milestone_status": [
+        "Delayed"
+      ]
+    }
+  },
+  "Which material had the highest total ordered quantity?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): materials. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Which material has the largest total ordered quantity across all purchase orders?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): materials, purchase_orders. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Delivered' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- purchase_orders.po_status = 'Partially Delivered' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Delivered",
+        "Partially Delivered"
+      ],
+      "purchase_orders.po_status": [
+        "Delivered",
+        "Partially Delivered"
+      ]
+    }
+  },
+  "Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Delivered' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- purchase_orders.po_status = 'Partially Delivered' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Delivered",
+        "Partially Delivered"
+      ],
+      "purchase_orders.po_status": [
+        "Delivered",
+        "Partially Delivered"
+      ]
+    }
+  },
+  "Which materials were delivered late for Project Alpha Refinery Expansion?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- projects.project_name = 'Project Alpha Refinery Expansion' (matched user phrase 'Project Alpha Refinery Expansion'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- projects.project_name = 'Project Alpha Refinery Expansion' [edit_rank=1, embedding_rank=2, schema_rank=1, combined_score=1.0000]",
+      "- purchase_orders.po_status = 'Delivered' [edit_rank=2, embedding_rank=1, schema_rank=2, combined_score=0.9935]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Delivered"
+      ],
+      "project_name": [
+        "Project Alpha Refinery Expansion"
+      ],
+      "projects.project_name": [
+        "Project Alpha Refinery Expansion"
+      ],
+      "purchase_orders.po_status": [
+        "Delivered"
+      ]
+    }
+  },
+  "Which materials were delivered late?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Delivered' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Delivered"
+      ],
+      "purchase_orders.po_status": [
+        "Delivered"
+      ]
+    }
+  },
+  "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "Which project has spent the highest percentage of its approved budget?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "Which project has the largest difference between total purchase order amount and total recorded expenses?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects, purchase_orders. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Which project has the largest number of purchase orders?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects, purchase_orders. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Which projects are active?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ]
+    }
+  },
+  "Which projects are currently behind schedule?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Which projects have delayed activities? Show the project name.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- construction_activities.activity_status = 'Delayed' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- material_deliveries.delivery_status = 'Delayed' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "- project_milestones.milestone_status = 'Delayed' [edit_rank=3, embedding_rank=3, schema_rank=3, combined_score=0.9683]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "activity_status": [
+        "Delayed"
+      ],
+      "construction_activities.activity_status": [
+        "Delayed"
+      ],
+      "delivery_status": [
+        "Delayed"
+      ],
+      "material_deliveries.delivery_status": [
+        "Delayed"
+      ],
+      "milestone_status": [
+        "Delayed"
+      ],
+      "project_milestones.milestone_status": [
+        "Delayed"
+      ]
+    }
+  },
+  "Which projects have spent more than 80% of their approved budget?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "Which vendor has the highest performance rating?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Which vendor has the highest total value of purchase orders?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): purchase_orders, vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ]
+    }
+  },
+  "Which vendor has the most purchase orders?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): purchase_orders, vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "Which vendor supplies the greatest total purchase order value for active projects?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ]
+    }
+  },
+  "Which vendors missed delivery dates?": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "[handwritten context]": {
+    "context_lines": [
+      "- material_deliveries.delivery_status = 'Delayed'",
+      "  [edit_rank=1]",
+      "  - vendor_name = \"ElectroTech Systems\"",
+      "- projects.project_status='Active'",
+      "- bad line without value",
+      "* projects.location = 'Kochi'",
+      "- a.b.c = 'x'"
+    ],
+    "value_map": {
+      "delivery_status": [
+        "Delayed"
+      ],
+      "material_deliveries.delivery_status": [
+        "Delayed"
+      ],
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ],
+      "vendor_name": [
+        "ElectroTech Systems"
+      ]
+    }
+  },
+  "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- construction_activities.activity_name = 'Site preparation and excavation' (matched user phrase 'Site preparation and excavation'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- construction_activities.activity_name = 'Site preparation and excavation' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "activity_name": [
+        "Site preparation and excavation"
+      ],
+      "construction_activities.activity_name": [
+        "Site preparation and excavation"
+      ]
+    }
+  },
+  "do not enumerate": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "does NOT imply ORDER BY that column": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "does NOT itself imply ORDER BY": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "give me contact email for contrackot name VoltPro Contractors": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- contractors.contractor_name = 'VoltPro Contractors' (matched user phrase 'VoltPro Contractors'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- contractors.contractor_name = 'VoltPro Contractors' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- contractors.contact_email = 'admin@voltpro.example' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "contact_email": [
+        "admin@voltpro.example"
+      ],
+      "contractor_name": [
+        "VoltPro Contractors"
+      ],
+      "contractors.contact_email": [
+        "admin@voltpro.example"
+      ],
+      "contractors.contractor_name": [
+        "VoltPro Contractors"
+      ]
+    }
+  },
+  "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): contractors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "give me contractor name and specialisation for completion percentage = 100": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): contractors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "give me contractor name and specilisation for completion percent is 100": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): contractors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "give me contractor name, specialisation and completion percent where completion percent is 100": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): contractors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "give me order data , delivy date and po status of orded quantit is 20": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): purchase_orders. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "give me total amount and po statsu for vender nam Electrk sys inside database": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- vendors.vendor_name = 'ElectroTech Systems' (matched user phrase 'electrk sys'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- vendors.vendor_name = 'ElectroTech Systems' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "vendor_name": [
+        "ElectroTech Systems"
+      ],
+      "vendors.vendor_name": [
+        "ElectroTech Systems"
+      ]
+    }
+  },
+  "give me vendor name and contact email for performance rating 4.5": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "projects AS p": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "projects(project_name, approved_budget, project_status)": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "projects.project_id = 2": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "projects.project_status = 'Active'": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ]
+    }
+  },
+  "show active projects": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ]
+    }
+  },
+  "show all active projects": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.project_status = 'Active' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "project_status": [
+        "Active"
+      ],
+      "projects.project_status": [
+        "Active"
+      ]
+    }
+  },
+  "show material name for standard cost is 68000": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): materials. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "show me activity id and delay reason for expense catogry is labour U": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- project_expenses.expense_category = 'Labour' [edit_rank=1, embedding_rank=1, schema_rank=2, combined_score=1.0000]",
+      "- construction_activities.activity_status = 'Delayed' [edit_rank=2, embedding_rank=2, schema_rank=1, combined_score=0.9968]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "activity_status": [
+        "Delayed"
+      ],
+      "construction_activities.activity_status": [
+        "Delayed"
+      ],
+      "expense_category": [
+        "Labour"
+      ],
+      "project_expenses.expense_category": [
+        "Labour"
+      ]
+    }
+  },
+  "show me activity name , completion percentage and delay reason": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- construction_activities.activity_status = 'Delayed' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "activity_status": [
+        "Delayed"
+      ],
+      "construction_activities.activity_status": [
+        "Delayed"
+      ]
+    }
+  },
+  "show me activity name , completion percentage and delay reason for location kochi , kerala": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.location = 'Kochi, Kerala' [edit_rank=1, embedding_rank=1, schema_rank=2, combined_score=1.0000]",
+      "- construction_activities.activity_status = 'Delayed' [edit_rank=2, embedding_rank=2, schema_rank=1, combined_score=0.9968]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "activity_status": [
+        "Delayed"
+      ],
+      "construction_activities.activity_status": [
+        "Delayed"
+      ],
+      "location": [
+        "Kochi, Kerala"
+      ],
+      "projects.location": [
+        "Kochi, Kerala"
+      ]
+    }
+  },
+  "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects, vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "show me all values of Kerala Petrochemicals Ltd inside the database": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- projects.client_name = 'Kerala Petrochemicals Ltd' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "- projects.location = 'Kochi, Kerala' [edit_rank=2, embedding_rank=2, schema_rank=2, combined_score=0.9839]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "client_name": [
+        "Kerala Petrochemicals Ltd"
+      ],
+      "location": [
+        "Kochi, Kerala"
+      ],
+      "projects.client_name": [
+        "Kerala Petrochemicals Ltd"
+      ],
+      "projects.location": [
+        "Kochi, Kerala"
+      ]
+    }
+  },
+  "show me all values of tables column values whose project_id is 1": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "show me entire database table names": {
+    "context_lines": [
+      "No database value passed the LSH, edit-distance, embedding and schema-context checks."
+    ],
+    "value_map": {}
+  },
+  "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): projects, vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- contractors.contractor_name = 'FoundationWorks India' (matched user phrase 'foundworks inda'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- contractors.contractor_name = 'FoundationWorks India' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "contractor_name": [
+        "FoundationWorks India"
+      ],
+      "contractors.contractor_name": [
+        "FoundationWorks India"
+      ]
+    }
+  },
+  "show me the unit price for the material Gate Valve": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- materials.material_name = 'Gate Valve' (matched user phrase 'Gate Valve'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- materials.material_name = 'Gate Valve' [edit_rank=1, embedding_rank=2, schema_rank=1, combined_score=1.0000]",
+      "- materials.unit = 'unit' [edit_rank=2, embedding_rank=1, schema_rank=2, combined_score=0.9935]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "material_name": [
+        "Gate Valve"
+      ],
+      "materials.material_name": [
+        "Gate Valve"
+      ],
+      "materials.unit": [
+        "unit"
+      ],
+      "unit": [
+        "unit"
+      ]
+    }
+  },
+  "show ordered quantity for Gate Valve": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "",
+      "STRONG MULTI-TOKEN ENTITY GROUNDING:",
+      "- materials.material_name = 'Gate Valve' (matched user phrase 'Gate Valve'; prefer this full entity match over weaker one-word category/topic matches).",
+      "",
+      "FULL RANKED VALUE LIST:",
+      "- materials.material_name = 'Gate Valve' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "material_name": [
+        "Gate Valve"
+      ],
+      "materials.material_name": [
+        "Gate Valve"
+      ]
+    }
+  },
+  "show project name for approved budget > 100000": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- purchase_orders.po_status = 'Approved' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "po_status": [
+        "Approved"
+      ],
+      "purchase_orders.po_status": [
+        "Approved"
+      ]
+    }
+  },
+  "show vendor names for performance rating >= 4": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "show vendors with performance rating above 3": {
+    "context_lines": [
+      "No matching database value was found in the referenced table(s): vendors. Do not invent a filter value."
+    ],
+    "value_map": {}
+  },
+  "what about unit price?": {
+    "context_lines": [
+      "The following real SQLite values were retrieved using MinHash LSH and reranked using edit distance, embedding similarity and schema-context relevance:",
+      "- materials.unit = 'unit' [edit_rank=1, embedding_rank=1, schema_rank=1, combined_score=1.0000]",
+      "",
+      "Use only relevant values from this ranked list.",
+      "Copy their spelling and capitalization exactly.",
+      "Do not use values from unrelated tables.",
+      "If no matching value exists in the requested table, do not invent one."
+    ],
+    "value_map": {
+      "materials.unit": [
+        "unit"
+      ],
+      "unit": [
+        "unit"
+      ]
+    }
+  }
+}

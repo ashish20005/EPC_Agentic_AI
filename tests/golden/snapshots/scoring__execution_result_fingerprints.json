@@ -1,0 +1,210 @@
+{
+  "dict_rows_columns": {
+    "controller.is_valid_real_execution_result": true,
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [
+      [
+        1.12345679,
+        2
+      ],
+      [
+        0.5,
+        1
+      ]
+    ],
+    "normalize_execution_result(ordered)": "[[1.12345679, 2], [0.5, 1]]",
+    "normalize_execution_result(unordered)": "[[0.5, 1], [1.12345679, 2]]"
+  },
+  "dict_rows_no_columns": {
+    "controller.is_valid_real_execution_result": true,
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [
+      [
+        1,
+        null
+      ]
+    ],
+    "normalize_execution_result(ordered)": "[[1, null]]",
+    "normalize_execution_result(unordered)": "[[1, null]]"
+  },
+  "dict_without_success": {
+    "controller.is_valid_real_execution_result": false,
+    "execution_result_is_valid": false,
+    "extract_execution_answer": null,
+    "normalize_execution_result(ordered)": null,
+    "normalize_execution_result(unordered)": null
+  },
+  "duplicate_column_labels": {
+    "controller.is_valid_real_execution_result": true,
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "normalize_execution_result(ordered)": "[[2, 1], [1, 3]]",
+    "normalize_execution_result(unordered)": "[[1, 3], [2, 1]]"
+  },
+  "empty_rows": {
+    "controller.is_valid_real_execution_result": true,
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [],
+    "normalize_execution_result(ordered)": "[]",
+    "normalize_execution_result(unordered)": "[]"
+  },
+  "grounding_false": {
+    "controller.is_valid_real_execution_result": false,
+    "execution_result_is_valid": false,
+    "extract_execution_answer": null,
+    "normalize_execution_result(ordered)": null,
+    "normalize_execution_result(unordered)": null
+  },
+  "legacy_bool": {
+    "execution_result_is_valid": true,
+    "extract_execution_answer": true,
+    "normalize_execution_result(ordered)": "true",
+    "normalize_execution_result(unordered)": "true"
+  },
+  "legacy_float": {
+    "execution_result_is_valid": true,
+    "extract_execution_answer": 1.12345679,
+    "normalize_execution_result(ordered)": "1.12345679",
+    "normalize_execution_result(unordered)": "1.12345679"
+  },
+  "legacy_int": {
+    "execution_result_is_valid": true,
+    "extract_execution_answer": 7,
+    "normalize_execution_result(ordered)": "7",
+    "normalize_execution_result(unordered)": "7"
+  },
+  "legacy_list": {
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [
+      {
+        "a": 1
+      },
+      {
+        "a": 2
+      }
+    ],
+    "normalize_execution_result(ordered)": "[{\"a\": 1}, {\"a\": 2}]",
+    "normalize_execution_result(unordered)": "[{\"a\": 1}, {\"a\": 2}]"
+  },
+  "legacy_set": {
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [
+      1,
+      2,
+      3
+    ],
+    "normalize_execution_result(ordered)": "[1, 2, 3]",
+    "normalize_execution_result(unordered)": "[1, 2, 3]"
+  },
+  "legacy_string": {
+    "execution_result_is_valid": true,
+    "extract_execution_answer": "abc",
+    "normalize_execution_result(ordered)": "\"abc\"",
+    "normalize_execution_result(unordered)": "\"abc\""
+  },
+  "legacy_tuple": {
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [
+      2,
+      1
+    ],
+    "normalize_execution_result(ordered)": "[2, 1]",
+    "normalize_execution_result(unordered)": "[1, 2]"
+  },
+  "list_rows_columns": {
+    "controller.is_valid_real_execution_result": true,
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [
+      [
+        1,
+        2
+      ],
+      [
+        0.5,
+        1
+      ]
+    ],
+    "normalize_execution_result(ordered)": "[[1, 2], [0.5, 1]]",
+    "normalize_execution_result(unordered)": "[[0.5, 1], [1, 2]]"
+  },
+  "nested_values": {
+    "controller.is_valid_real_execution_result": true,
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [
+      [
+        {
+          "k": [
+            1,
+            2
+          ]
+        },
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "normalize_execution_result(ordered)": "[[{\"k\": [1, 2]}, [1, 2]]]",
+    "normalize_execution_result(unordered)": "[[{\"k\": [1, 2]}, [1, 2]]]"
+  },
+  "none": {
+    "execution_result_is_valid": false,
+    "extract_execution_answer": null,
+    "normalize_execution_result(ordered)": null,
+    "normalize_execution_result(unordered)": null
+  },
+  "row_length_mismatch": {
+    "controller.is_valid_real_execution_result": true,
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "normalize_execution_result(ordered)": "[[1, 2, 3]]",
+    "normalize_execution_result(unordered)": "[[1, 2, 3]]"
+  },
+  "scalar_rows": {
+    "controller.is_valid_real_execution_result": true,
+    "execution_result_is_valid": true,
+    "extract_execution_answer": [
+      3,
+      1,
+      2
+    ],
+    "normalize_execution_result(ordered)": "[3, 1, 2]",
+    "normalize_execution_result(unordered)": "[1, 2, 3]"
+  },
+  "semantic_errors_only": {
+    "controller.is_valid_real_execution_result": false,
+    "execution_result_is_valid": false,
+    "extract_execution_answer": null,
+    "normalize_execution_result(ordered)": null,
+    "normalize_execution_result(unordered)": null
+  },
+  "semantic_false": {
+    "controller.is_valid_real_execution_result": false,
+    "execution_result_is_valid": false,
+    "extract_execution_answer": null,
+    "normalize_execution_result(ordered)": null,
+    "normalize_execution_result(unordered)": null
+  },
+  "success_false": {
+    "controller.is_valid_real_execution_result": false,
+    "execution_result_is_valid": false,
+    "extract_execution_answer": null,
+    "normalize_execution_result(ordered)": null,
+    "normalize_execution_result(unordered)": null
+  }
+}

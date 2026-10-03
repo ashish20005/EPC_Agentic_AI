@@ -1,0 +1,47 @@
+[
+  {
+    "phrase": "Active",
+    "result": true,
+    "sql": "SELECT * FROM projects WHERE project_status = 'Active'"
+  },
+  {
+    "phrase": "active",
+    "result": true,
+    "sql": "SELECT * FROM projects WHERE project_status = \"Active\""
+  },
+  {
+    "phrase": " Active ",
+    "result": true,
+    "sql": "SELECT * FROM projects WHERE project_status = 'Active'"
+  },
+  {
+    "phrase": "Active",
+    "result": false,
+    "sql": "SELECT * FROM projects WHERE project_status = 'Inactive'"
+  },
+  {
+    "phrase": "Kochi, Kerala",
+    "result": true,
+    "sql": "SELECT * FROM projects WHERE name = 'Kochi, Kerala'"
+  },
+  {
+    "phrase": "Kochi",
+    "result": false,
+    "sql": "SELECT * FROM projects WHERE name LIKE '%Kochi%'"
+  },
+  {
+    "phrase": "x.y",
+    "result": true,
+    "sql": "SELECT * FROM t WHERE a = 'x.y'"
+  },
+  {
+    "phrase": "x.y",
+    "result": false,
+    "sql": "SELECT * FROM t WHERE a = 'xzy'"
+  },
+  {
+    "phrase": "",
+    "result": false,
+    "sql": "SELECT * FROM t"
+  }
+]

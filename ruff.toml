@@ -1,0 +1,11 @@
+# Project lint configuration (plan step 0.8: lint only, no reformat yet).
+# Starts with pyflakes + syntax errors; widen the rule set in later phases.
+target-version = "py312"
+extend-exclude = ["scripts", "frontend", ".venv"]
+
+[lint]
+select = ["F", "E9"]
+
+[lint.per-file-ignores]
+# Unused import kept until Phase 1 hygiene (it may be re-exported).
+"app/alpha_sql/semantic_validator.py" = ["F401"]

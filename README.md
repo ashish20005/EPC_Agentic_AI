@@ -192,7 +192,7 @@ The `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` values in `config.py` are left
 
 ```bash
 python -m scripts.test_sql_validator
-python -m scripts.test_epc_semantic_benchmark
+python -m scripts.legacy.test_epc_semantic_benchmark
 ```
 
 Many of them (the semantic validator, intent, planner and reward tests) are deterministic. About a third call the live LLM or the full MCTS search, so they need a working `.env` and a seeded database.

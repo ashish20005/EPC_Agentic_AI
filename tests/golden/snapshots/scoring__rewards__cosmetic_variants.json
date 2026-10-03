@@ -1,0 +1,207 @@
+{
+  "nodes": {
+    "alias": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 5,
+          "consistency": 0.6,
+          "consistency_weight": 0.2,
+          "final_reward": 0.88,
+          "matching_semantic_terminals": 3,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT v.vendor_name FROM vendors AS v",
+          "sql_support": 0.2,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.2,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.92,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.88,
+      "get_result_fingerprint": "[[\"AquaPure Systems\"], [\"BuildSteel Industries\"]]",
+      "get_sql_candidate_fingerprint": "select v.vendor_name from vendors as v",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name FROM vendors AS v"
+    },
+    "only_1": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 5,
+          "consistency": 0.2,
+          "consistency_weight": 0.2,
+          "final_reward": 0.8,
+          "matching_semantic_terminals": 1,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT vendor_name FROM vendors WHERE vendor_id = 1",
+          "sql_support": 0.2,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.2,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.84,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.8,
+      "get_result_fingerprint": "[[\"AquaPure Systems\"]]",
+      "get_sql_candidate_fingerprint": "select vendor_name from vendors where vendor_id = 1",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_id = 1"
+    },
+    "only_2": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 5,
+          "consistency": 0.2,
+          "consistency_weight": 0.2,
+          "final_reward": 0.8,
+          "matching_semantic_terminals": 1,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT vendor_name FROM vendors WHERE vendor_id = 2",
+          "sql_support": 0.2,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.2,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.84,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.8,
+      "get_result_fingerprint": "[[\"BuildSteel Industries\"]]",
+      "get_sql_candidate_fingerprint": "select vendor_name from vendors where vendor_id = 2",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_id = 2"
+    },
+    "plain": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 5,
+          "consistency": 0.6,
+          "consistency_weight": 0.2,
+          "final_reward": 0.88,
+          "matching_semantic_terminals": 3,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT vendor_name FROM vendors",
+          "sql_support": 0.2,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.4,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.92,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.88,
+      "get_result_fingerprint": "[[\"AquaPure Systems\"], [\"BuildSteel Industries\"]]",
+      "get_sql_candidate_fingerprint": "select vendor_name from vendors",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendor_name FROM vendors"
+    },
+    "qualified": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 5,
+          "consistency": 0.6,
+          "consistency_weight": 0.2,
+          "final_reward": 0.88,
+          "matching_semantic_terminals": 3,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT vendors.vendor_name FROM vendors",
+          "sql_support": 0.2,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.4,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.92,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.88,
+      "get_result_fingerprint": "[[\"AquaPure Systems\"], [\"BuildSteel Industries\"]]",
+      "get_sql_candidate_fingerprint": "select vendors.vendor_name from vendors",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendors.vendor_name FROM vendors"
+    }
+  },
+  "question": "What are the names of all vendors?",
+  "score_terminal_nodes": [
+    [
+      "plain",
+      0.88
+    ],
+    [
+      "alias",
+      0.88
+    ],
+    [
+      "qualified",
+      0.88
+    ],
+    [
+      "only_1",
+      0.8
+    ],
+    [
+      "only_2",
+      0.8
+    ]
+  ]
+}

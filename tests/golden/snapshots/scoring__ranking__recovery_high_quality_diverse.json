@@ -1,0 +1,333 @@
+{
+  "choose_representative_node(all)": [
+    "one",
+    0.9735
+  ],
+  "fill_with_independent_valid_rollouts": [
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.99,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "one",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.9735,
+      "sql": "SELECT 1 AS value;"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.99,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "cast",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.957,
+      "sql": "SELECT CAST(1 AS INTEGER) AS value;"
+    }
+  ],
+  "is_validated_confidence_healthy": {
+    "1": true,
+    "12": false,
+    "3": true,
+    "6": true,
+    "None": true
+  },
+  "rank_distinct_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.99,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "one",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.9735,
+      "sql": "SELECT 1 AS value;"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.99,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "cast",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.957,
+      "sql": "SELECT CAST(1 AS INTEGER) AS value;"
+    }
+  ],
+  "rank_full_budget_hitl_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.99,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "one",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.9735,
+      "sql": "SELECT 1 AS value;"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.99,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "cast",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.957,
+      "sql": "SELECT CAST(1 AS INTEGER) AS value;"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.99,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "one_again",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.9735,
+      "sql": "SELECT 1 AS value;"
+    }
+  ],
+  "rank_valid_distinct_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.99,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "one",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.9735,
+      "sql": "SELECT 1 AS value;"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.99,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "cast",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.957,
+      "sql": "SELECT CAST(1 AS INTEGER) AS value;"
+    }
+  ],
+  "should_stop_complex_search_early": {
+    "completed=12,requested=12": [
+      false,
+      "agreement-ratio-too-low"
+    ],
+    "completed=4,requested=12": [
+      false,
+      "minimum-rollouts-not-reached"
+    ],
+    "completed=5,requested=12": [
+      false,
+      "minimum-rollouts-not-reached"
+    ],
+    "completed=6,requested=12": [
+      false,
+      "agreement-ratio-too-low"
+    ],
+    "completed=6,requested=6": [
+      false,
+      "not-complex-budget"
+    ]
+  },
+  "should_stop_recovery_search_early(recovery=all)": [
+    true,
+    "recovery_valid=3 | recovery_high_quality=3 | latest_quality=0.990 | max_quality=0.990 | threshold=0.95 | matching=3/3 | match_ratio=1.00 | distinct_sql=2 | scope_aware=False"
+  ],
+  "should_stop_recovery_search_early(recovery=last)": [
+    true,
+    "recovery_valid=1 | recovery_high_quality=1 | latest_quality=0.990 | max_quality=0.990 | threshold=0.95 | matching=3/3 | match_ratio=1.00 | distinct_sql=2 | scope_aware=False"
+  ]
+}

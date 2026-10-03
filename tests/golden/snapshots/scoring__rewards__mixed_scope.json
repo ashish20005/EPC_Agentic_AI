@@ -1,0 +1,167 @@
+{
+  "nodes": {
+    "narrow": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 4,
+          "consistency": 0.5,
+          "consistency_weight": 0.2,
+          "final_reward": 0.8625,
+          "matching_semantic_terminals": 2,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT 'target_entity_details' AS result_scope ... UNION ALL ...",
+          "sql_support": 0.25,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.5,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.9,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.8625,
+      "get_result_fingerprint": "[[\"Foundation Work\", 40, null, \"target_entity_details\"], [\"Piping\", 60, null, \"peer_comparison\"], [\"Steel Erection\", 75, null, \"peer_comparison\"]]",
+      "get_sql_candidate_fingerprint": "select 'target_entity_details' as result_scope ... union all ...",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT 'target_entity_details' AS result_scope ... UNION ALL ..."
+    },
+    "narrow_again": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 4,
+          "consistency": 0.5,
+          "consistency_weight": 0.2,
+          "final_reward": 0.8625,
+          "matching_semantic_terminals": 2,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "WITH t AS (...) SELECT 'target_entity_details' AS result_scope",
+          "sql_support": 0.25,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.5,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.9,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.8625,
+      "get_result_fingerprint": "[[\"Foundation Work\", 40, null, \"target_entity_details\"], [\"Piping\", 60, null, \"peer_comparison\"], [\"Steel Erection\", 75, null, \"peer_comparison\"]]",
+      "get_sql_candidate_fingerprint": "with t as (...) select 'target_entity_details' as result_scope",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "WITH t AS (...) SELECT 'target_entity_details' AS result_scope"
+    },
+    "other_cardinality": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 4,
+          "consistency": 0.25,
+          "consistency_weight": 0.2,
+          "final_reward": 0.8125,
+          "matching_semantic_terminals": 1,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT 'target' AS result_scope ... LIMIT 1",
+          "sql_support": 0.25,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.25,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.85,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.8125,
+      "get_result_fingerprint": "[[\"Foundation Work\", 40, null, \"target_entity_details\"], [\"Steel Erection\", 75, null, \"peer_comparison\"]]",
+      "get_sql_candidate_fingerprint": "select 'target' as result_scope ... limit 1",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT 'target' AS result_scope ... LIMIT 1"
+    },
+    "wider": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 4,
+          "consistency": 0.25,
+          "consistency_weight": 0.2,
+          "final_reward": 0.8125,
+          "matching_semantic_terminals": 1,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT 'target' AS result_scope, contractor_name ... UNION ALL ...",
+          "sql_support": 0.25,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.25,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.85,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.8125,
+      "get_result_fingerprint": "[[\"Foundation Work\", 40, \"BuildCo\", \"target\"], [\"Piping\", 60, \"PipeCo\", \"peer comparison\"], [\"Steel Erection\", 75, \"SteelCo\", \"peer comparison\"]]",
+      "get_sql_candidate_fingerprint": "select 'target' as result_scope, contractor_name ... union all ...",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT 'target' AS result_scope, contractor_name ... UNION ALL ..."
+    }
+  },
+  "question": "Show the target activity and compare its progress with other activities.",
+  "score_terminal_nodes": [
+    [
+      "narrow",
+      0.8625
+    ],
+    [
+      "narrow_again",
+      0.8625
+    ],
+    [
+      "wider",
+      0.8125
+    ],
+    [
+      "other_cardinality",
+      0.8125
+    ]
+  ]
+}

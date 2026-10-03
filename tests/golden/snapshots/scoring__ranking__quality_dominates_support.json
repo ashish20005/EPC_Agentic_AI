@@ -1,0 +1,369 @@
+{
+  "choose_representative_node(all)": [
+    "clean",
+    0.958333
+  ],
+  "fill_with_independent_valid_rollouts": [
+    {
+      "execution_result": {
+        "columns": [
+          "project_name",
+          "total_expenses",
+          "percentage_spent"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "Project Delta",
+            130250000,
+            74.43
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "clean",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.958333,
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_c"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "project_name",
+          "total_expenses",
+          "percentage_spent"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "Project Delta",
+            130250000,
+            74.43
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.9,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "low_0",
+      "occurrence_count": 5,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.8925,
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_b"
+    }
+  ],
+  "is_validated_confidence_healthy": {
+    "1": false,
+    "12": false,
+    "3": false,
+    "6": false,
+    "None": false
+  },
+  "rank_distinct_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "project_name",
+          "total_expenses",
+          "percentage_spent"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "Project Delta",
+            130250000,
+            74.43
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "clean",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.958333,
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_c"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "project_name",
+          "total_expenses",
+          "percentage_spent"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "Project Delta",
+            130250000,
+            74.43
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.9,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "low_0",
+      "occurrence_count": 5,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.8925,
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_b"
+    }
+  ],
+  "rank_full_budget_hitl_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "project_name",
+          "total_expenses",
+          "percentage_spent"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "Project Delta",
+            130250000,
+            74.43
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "clean",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.958333,
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_c"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "project_name",
+          "total_expenses",
+          "percentage_spent"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "Project Delta",
+            130250000,
+            74.43
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.9,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "low_0",
+      "occurrence_count": 5,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.8925,
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_b"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "project_name",
+          "total_expenses",
+          "percentage_spent"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "Project Delta",
+            130250000,
+            74.43
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.9,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "low_1",
+      "occurrence_count": 5,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.8925,
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_b"
+    }
+  ],
+  "rank_valid_distinct_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "project_name",
+          "total_expenses",
+          "percentage_spent"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "Project Delta",
+            130250000,
+            74.43
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "clean",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.958333,
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_c"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "project_name",
+          "total_expenses",
+          "percentage_spent"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "Project Delta",
+            130250000,
+            74.43
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.9,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "low_0",
+      "occurrence_count": 5,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.8925,
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_b"
+    }
+  ],
+  "should_stop_complex_search_early": {
+    "completed=12,requested=12": [
+      false,
+      "insufficient-result-agreement"
+    ],
+    "completed=4,requested=12": [
+      false,
+      "minimum-rollouts-not-reached"
+    ],
+    "completed=5,requested=12": [
+      false,
+      "minimum-rollouts-not-reached"
+    ],
+    "completed=6,requested=12": [
+      false,
+      "insufficient-result-agreement"
+    ],
+    "completed=6,requested=6": [
+      false,
+      "not-complex-budget"
+    ]
+  },
+  "should_stop_recovery_search_early(recovery=all)": [
+    false,
+    "insufficient-result-agreement | recovery_valid=6 | recovery_high_quality=1 | latest_quality=1.000 | max_quality=1.000 | threshold=0.95 | matching=1/1 | match_ratio=1.00 | distinct_sql=1 | scope_aware=False"
+  ],
+  "should_stop_recovery_search_early(recovery=last)": [
+    false,
+    "insufficient-result-agreement | recovery_valid=1 | recovery_high_quality=1 | latest_quality=1.000 | max_quality=1.000 | threshold=0.95 | matching=1/1 | match_ratio=1.00 | distinct_sql=1 | scope_aware=False"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "": [
+    null,
+    "No SELECT or WITH query was found in the LLM response. Parser error: LLM response is empty."
+  ],
+  "   ": [
+    null,
+    "No SELECT or WITH query was found in the LLM response. Parser error: LLM response is empty."
+  ],
+  "DELETE FROM vendors": [
+    null,
+    "No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response."
+  ],
+  "Here is the query:\nSELECT vendor_name FROM vendors WHERE vendor_id = 1;\nThis returns the vendor.": [
+    "SELECT vendor_name FROM vendors WHERE vendor_id = 1;",
+    null
+  ],
+  "I cannot answer that.": [
+    null,
+    "No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response."
+  ],
+  "SELECT * FROM projects": [
+    "SELECT * FROM projects",
+    null
+  ],
+  "SELECT * FROM projects;\nDELETE FROM vendors;": [
+    "SELECT * FROM projects;",
+    null
+  ],
+  "```\nSELECT 1\n```\n```sql\nSELECT 2\n```": [
+    "SELECT 1",
+    null
+  ],
+  "```sql\nSELECT project_name FROM projects;\n```": [
+    "SELECT project_name FROM projects;",
+    null
+  ],
+  "with x as (select 1 as a) select a from x": [
+    "with x as (select 1 as a) select a from x",
+    null
+  ]
+}

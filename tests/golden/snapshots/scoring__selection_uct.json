@@ -1,0 +1,41 @@
+{
+  "select_best_child(c=0)x5": [
+    "A2",
+    "A1",
+    "A1",
+    "A1",
+    "A1"
+  ],
+  "select_best_child(default)": "A4",
+  "select_best_child(no_children)": {
+    "raised": "ValueError: Cannot select from a node with no children."
+  },
+  "select_node_for_expansion(samples=0)": {
+    "raised": "ValueError: samples_per_action must be greater than zero."
+  },
+  "select_node_for_expansion(samples=1)": "A4",
+  "select_node_for_expansion(samples=2)": "root",
+  "uct(c=0.0)": {
+    "A1": 0.7999999999999999,
+    "A2": 0.7999999999999999,
+    "A3": 0.25,
+    "A4": 0.5,
+    "A5": 0.0
+  },
+  "uct(c=1.0)": {
+    "A1": 1.6760869616261553,
+    "A2": 1.6760869616261553,
+    "A3": 1.3229830131446736,
+    "A4": 2.0174271293851467,
+    "A5": 1.5174271293851465
+  },
+  "uct(c=1.4142135623730951)": {
+    "A1": 2.038974062949946,
+    "A2": 2.038974062949946,
+    "A3": 1.7674271293851465,
+    "A4": 2.6459660262893476,
+    "A5": 2.1459660262893476
+  },
+  "uct_unvisited_child": "inf",
+  "uct_unvisited_parent": "inf"
+}

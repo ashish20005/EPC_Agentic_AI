@@ -1,0 +1,2944 @@
+{
+  "All latency-v7 policy checks passed.": {
+    "clause_prompts": [
+      "Clause 1: All latency-v7 policy checks passed"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "All latency-v7 policy checks passed"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: All latency-v7 policy checks passed"
+  },
+  "All metadata-grounding checks passed.": {
+    "clause_prompts": [
+      "Clause 1: All metadata-grounding checks passed"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "All metadata-grounding checks passed"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: All metadata-grounding checks passed"
+  },
+  "Are you a chatbot?": {
+    "clause_prompts": [
+      "Clause 1: Are you a chatbot"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Are you a chatbot"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Are you a chatbot"
+  },
+  "Do NOT add DISTINCT blindly": {
+    "clause_prompts": [
+      "Clause 1: Do NOT add DISTINCT blindly"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Do NOT add DISTINCT blindly"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Do NOT add DISTINCT blindly"
+  },
+  "Do not add any percentage output": {
+    "clause_prompts": [
+      "Clause 1: Do not add any percentage output | roles=derived-value"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [
+          "derived-value"
+        ],
+        "sql_operations": [],
+        "text": "Do not add any percentage output"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Do not add any percentage output | roles=derived-value"
+  },
+  "Do not add unrelated joins": {
+    "clause_prompts": [
+      "Clause 1: Do not add unrelated joins"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Do not add unrelated joins"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Do not add unrelated joins"
+  },
+  "Do not collapse legitimate detail-level multiplicity": {
+    "clause_prompts": [
+      "Clause 1: Do not collapse legitimate detail-level multiplicity"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Do not collapse legitimate detail-level multiplicity"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Do not collapse legitimate detail-level multiplicity"
+  },
+  "Do not expose a helper metric": {
+    "clause_prompts": [
+      "Clause 1: Do not expose a helper metric"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Do not expose a helper metric"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Do not expose a helper metric"
+  },
+  "Do not keep sorting merely because": {
+    "clause_prompts": [
+      "Clause 1: Do not keep sorting merely because"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Do not keep sorting merely because"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Do not keep sorting merely because"
+  },
+  "Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": {
+    "clause_prompts": [
+      "Clause 1: Find FlowLe Pip Solutons",
+      "Clause 2: show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor | roles=output/selection | outputs=po_number, vendor_name, material_name | tables=purchase_orders, vendors, materials | SQL=SELECT po_number, vendor_name, material_name; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Find FlowLe Pip Solutons"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "po_number",
+          "vendor_name",
+          "material_name"
+        ],
+        "required_tables": [
+          "purchase_orders",
+          "vendors",
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT po_number, vendor_name, material_name",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Find FlowLe Pip Solutons\nClause 2: show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor | roles=output/selection | outputs=po_number, vendor_name, material_name | tables=purchase_orders, vendors, materials | SQL=SELECT po_number, vendor_name, material_name; JOIN required tables only through schema-declared relationships"
+  },
+  "Find Sola PV duel and show its material id and correct material name.": {
+    "clause_prompts": [
+      "Clause 1: Find Sola PV duel",
+      "Clause 2: show its material id and correct material name | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Find Sola PV duel"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "show its material id and correct material name"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Find Sola PV duel\nClause 2: show its material id and correct material name | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name"
+  },
+  "Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": {
+    "clause_prompts": [
+      "Clause 1: Find Solar PV Mod and show its material id and correct material name | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name",
+      "Clause 2: Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material | roles=output/selection | outputs=project_name, po_number, vendor_name, material_name | tables=projects, purchase_orders, vendors, materials | SQL=SELECT project_name, po_number, vendor_name, material_name; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "Find Solar PV Mod and show its material id and correct material name"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "project_name",
+          "po_number",
+          "vendor_name",
+          "material_name"
+        ],
+        "required_tables": [
+          "projects",
+          "purchase_orders",
+          "vendors",
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT project_name, po_number, vendor_name, material_name",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Find Solar PV Mod and show its material id and correct material name | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name\nClause 2: Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material | roles=output/selection | outputs=project_name, po_number, vendor_name, material_name | tables=projects, purchase_orders, vendors, materials | SQL=SELECT project_name, po_number, vendor_name, material_name; JOIN required tables only through schema-declared relationships"
+  },
+  "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": {
+    "clause_prompts": [
+      "Clause 1: Find the material called Structral Steal Beam | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name",
+      "Clause 2: Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders | roles=output/selection, condition/filter | outputs=po_number, vendor_name, material_name | tables=purchase_orders, vendors, materials | SQL=SELECT po_number, vendor_name, material_name; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "Find the material called Structral Steal Beam"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "po_number",
+          "vendor_name",
+          "material_name"
+        ],
+        "required_tables": [
+          "purchase_orders",
+          "vendors",
+          "materials"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT po_number, vendor_name, material_name",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Find the material called Structral Steal Beam | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name\nClause 2: Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders | roles=output/selection, condition/filter | outputs=po_number, vendor_name, material_name | tables=purchase_orders, vendors, materials | SQL=SELECT po_number, vendor_name, material_name; JOIN required tables only through schema-declared relationships"
+  },
+  "Find the material called Structural Steel Beam and show its material id and name.": {
+    "clause_prompts": [
+      "Clause 1: Find the material called Structural Steel Beam | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name",
+      "Clause 2: show its material id and name | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "Find the material called Structural Steel Beam"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "show its material id and name"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Find the material called Structural Steel Beam | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name\nClause 2: show its material id and name | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name"
+  },
+  "Find vendor whose vendor id is 6.": {
+    "clause_prompts": [
+      "Clause 1: Find vendor whose vendor id is 6 | roles=output/selection, condition/filter | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "Find vendor whose vendor id is 6"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Find vendor whose vendor id is 6 | roles=output/selection, condition/filter | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+    "clause_prompts": [
+      "Clause 1: For each project, compare the total purchase order amount with the total recorded project expenses | roles=condition/filter, aggregation | outputs=project_name | tables=projects | SQL=SELECT project_name; SUM required measure",
+      "Clause 2: Which project has the largest difference | roles=output/selection, derived-value, ordering/ranking | outputs=project_name | tables=projects | SQL=SELECT project_name; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "condition/filter",
+          "aggregation"
+        ],
+        "sql_operations": [
+          "SELECT project_name",
+          "SUM required measure"
+        ],
+        "text": "For each project, compare the total purchase order amount with the total recorded project expenses"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "derived-value",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner"
+        ],
+        "text": "Which project has the largest difference"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: For each project, compare the total purchase order amount with the total recorded project expenses | roles=condition/filter, aggregation | outputs=project_name | tables=projects | SQL=SELECT project_name; SUM required measure\nClause 2: Which project has the largest difference | roles=output/selection, derived-value, ordering/ranking | outputs=project_name | tables=projects | SQL=SELECT project_name; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+  },
+  "Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": {
+    "clause_prompts": [
+      "Clause 1: Give me the material id, correct material name and standard cost of Reinf Barr, | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name",
+      "Clause 2: show the purchase order item ids where this material was ordered | roles=output/selection, condition/filter | outputs=material_name | tables=materials | SQL=SELECT material_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "Give me the material id, correct material name and standard cost of Reinf Barr,"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "show the purchase order item ids where this material was ordered"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Give me the material id, correct material name and standard cost of Reinf Barr, | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name\nClause 2: show the purchase order item ids where this material was ordered | roles=output/selection, condition/filter | outputs=material_name | tables=materials | SQL=SELECT material_name"
+  },
+  "How's your day going?": {
+    "clause_prompts": [
+      "Clause 1: How's your day going"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "How's your day going"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: How's your day going"
+  },
+  "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": {
+    "clause_prompts": [
+      "Clause 1: Identify active projects that currently have procurement-related delivery problems | roles=condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name",
+      "Clause 2: For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status | roles=output/selection, aggregation | outputs=project_name, material_name, ordered_quantity, delivered_quantity | tables=projects, materials, purchase_order_items, material_deliveries | SQL=SELECT project_name, material_name, ordered_quantity, delivered_quantity; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Identify active projects that currently have procurement-related delivery problems"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "project_name",
+          "material_name",
+          "ordered_quantity",
+          "delivered_quantity"
+        ],
+        "required_tables": [
+          "projects",
+          "materials",
+          "purchase_order_items",
+          "material_deliveries"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation"
+        ],
+        "sql_operations": [
+          "SELECT project_name, material_name, ordered_quantity, delivered_quantity",
+          "SUM(material_deliveries.delivered_quantity) per po_item_id",
+          "GROUP BY material_deliveries.po_item_id",
+          "LEFT JOIN aggregated delivery totals so zero-delivery PO items survive"
+        ],
+        "text": "For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Identify active projects that currently have procurement-related delivery problems | roles=condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name\nClause 2: For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status | roles=output/selection, aggregation | outputs=project_name, material_name, ordered_quantity, delivered_quantity | tables=projects, materials, purchase_order_items, material_deliveries | SQL=SELECT project_name, material_name, ordered_quantity, delivered_quantity; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive"
+  },
+  "List active projects ordered by approved budget descending.": {
+    "clause_prompts": [
+      "Clause 1: List active projects ordered by approved budget descending | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY requested field DESC"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget",
+          "ORDER BY requested field DESC"
+        ],
+        "text": "List active projects ordered by approved budget descending"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: List active projects ordered by approved budget descending | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY requested field DESC"
+  },
+  "List active projects ordered by approved budget in descending order.": {
+    "clause_prompts": [
+      "Clause 1: List active projects ordered by approved budget in descending order | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY requested field DESC"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget",
+          "ORDER BY requested field DESC"
+        ],
+        "text": "List active projects ordered by approved budget in descending order"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: List active projects ordered by approved budget in descending order | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY requested field DESC"
+  },
+  "List all active projects ordered by approved budget descending.": {
+    "clause_prompts": [
+      "Clause 1: List all active projects ordered by approved budget descending | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY requested field DESC"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget",
+          "ORDER BY requested field DESC"
+        ],
+        "text": "List all active projects ordered by approved budget descending"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: List all active projects ordered by approved budget descending | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY requested field DESC"
+  },
+  "List vendor names ordered alphabetically.": {
+    "clause_prompts": [
+      "Clause 1: List vendor names ordered alphabetically | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "List vendor names ordered alphabetically"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: List vendor names ordered alphabetically | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "Show activities that are behind schedule.": {
+    "clause_prompts": [
+      "Clause 1: Show activities that are behind schedule"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Show activities that are behind schedule"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show activities that are behind schedule"
+  },
+  "Show all active projects": {
+    "clause_prompts": [
+      "Clause 1: Show all active projects | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Show all active projects"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show all active projects | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "Show all active projects ordered by approved budget.": {
+    "clause_prompts": [
+      "Clause 1: Show all active projects ordered by approved budget | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY requested field as requested"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget",
+          "ORDER BY requested field as requested"
+        ],
+        "text": "Show all active projects ordered by approved budget"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show all active projects ordered by approved budget | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY requested field as requested"
+  },
+  "Show all active projects.": {
+    "clause_prompts": [
+      "Clause 1: Show all active projects | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Show all active projects"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show all active projects | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "Show all projects": {
+    "clause_prompts": [
+      "Clause 1: Show all projects | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Show all projects"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show all projects | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "Show all purchase orders placed in 2026 with the project name and vendor name.": {
+    "clause_prompts": [
+      "Clause 1: Show all purchase orders placed in 2026 with the project name and vendor name | roles=output/selection, condition/filter | outputs=project_name, vendor_name | tables=projects, vendors | SQL=SELECT project_name, vendor_name; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "vendor_name"
+        ],
+        "required_tables": [
+          "projects",
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name, vendor_name",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Show all purchase orders placed in 2026 with the project name and vendor name"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show all purchase orders placed in 2026 with the project name and vendor name | roles=output/selection, condition/filter | outputs=project_name, vendor_name | tables=projects, vendors | SQL=SELECT project_name, vendor_name; JOIN required tables only through schema-declared relationships"
+  },
+  "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": {
+    "clause_prompts": [
+      "Clause 1: Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity | roles=output/selection, condition/filter, aggregation | outputs=po_number, material_name, ordered_quantity, delivered_quantity | tables=purchase_orders, materials, purchase_order_items, material_deliveries | SQL=SELECT po_number, material_name, ordered_quantity, delivered_quantity; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "po_number",
+          "material_name",
+          "ordered_quantity",
+          "delivered_quantity"
+        ],
+        "required_tables": [
+          "purchase_orders",
+          "materials",
+          "purchase_order_items",
+          "material_deliveries"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "aggregation"
+        ],
+        "sql_operations": [
+          "SELECT po_number, material_name, ordered_quantity, delivered_quantity",
+          "SUM(material_deliveries.delivered_quantity) per po_item_id",
+          "GROUP BY material_deliveries.po_item_id",
+          "LEFT JOIN aggregated delivery totals so zero-delivery PO items survive"
+        ],
+        "text": "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity | roles=output/selection, condition/filter, aggregation | outputs=po_number, material_name, ordered_quantity, delivered_quantity | tables=purchase_orders, materials, purchase_order_items, material_deliveries | SQL=SELECT po_number, material_name, ordered_quantity, delivered_quantity; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive"
+  },
+  "Show all vendors": {
+    "clause_prompts": [
+      "Clause 1: Show all vendors | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "Show all vendors"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show all vendors | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "Show all vendors.": {
+    "clause_prompts": [
+      "Clause 1: Show all vendors | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "Show all vendors"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show all vendors | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "Show each project with its approved budget, total expenses, and remaining budget.": {
+    "clause_prompts": [
+      "Clause 1: Show each project with its approved budget, total expenses, and remaining budget | roles=output/selection, condition/filter, aggregation | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; SUM required measure"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "aggregation"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget",
+          "SUM required measure"
+        ],
+        "text": "Show each project with its approved budget, total expenses, and remaining budget"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show each project with its approved budget, total expenses, and remaining budget | roles=output/selection, condition/filter, aggregation | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; SUM required measure"
+  },
+  "Show each project with its approved budget.": {
+    "clause_prompts": [
+      "Clause 1: Show each project with its approved budget | roles=output/selection, condition/filter | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget"
+        ],
+        "text": "Show each project with its approved budget"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show each project with its approved budget | roles=output/selection, condition/filter | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget"
+  },
+  "Show me all active projects.": {
+    "clause_prompts": [
+      "Clause 1: Show me all active projects | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Show me all active projects"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me all active projects | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "Show me all database table names.": {
+    "clause_prompts": [
+      "Clause 1: Show me all database table names"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Show me all database table names"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me all database table names"
+  },
+  "Show me all project expenses.": {
+    "clause_prompts": [
+      "Clause 1: Show me all project expenses | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Show me all project expenses"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me all project expenses | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": {
+    "clause_prompts": [
+      "Clause 1: Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\" | roles=output/selection, condition/filter | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\""
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\" | roles=output/selection, condition/filter | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "Show me all the details of the vendor whose vendor name is ElectroTech Systems": {
+    "clause_prompts": [
+      "Clause 1: Show me all the details of the vendor whose vendor name is ElectroTech Systems | roles=output/selection, condition/filter | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "Show me all the details of the vendor whose vendor name is ElectroTech Systems"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me all the details of the vendor whose vendor name is ElectroTech Systems | roles=output/selection, condition/filter | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "Show me all vendors.": {
+    "clause_prompts": [
+      "Clause 1: Show me all vendors | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "Show me all vendors"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me all vendors | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "Show me the PO id and PO number for this material.": {
+    "clause_prompts": [
+      "Clause 1: Show me the PO id and PO number for this material | roles=output/selection | outputs=po_number, material_name | tables=purchase_orders, materials | SQL=SELECT po_number, material_name; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "po_number",
+          "material_name"
+        ],
+        "required_tables": [
+          "purchase_orders",
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT po_number, material_name",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Show me the PO id and PO number for this material"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me the PO id and PO number for this material | roles=output/selection | outputs=po_number, material_name | tables=purchase_orders, materials | SQL=SELECT po_number, material_name; JOIN required tables only through schema-declared relationships"
+  },
+  "Show me the PO item ids for this material.": {
+    "clause_prompts": [
+      "Clause 1: Show me the PO item ids for this material | roles=output/selection | outputs=po_number, material_name | tables=purchase_orders, materials | SQL=SELECT po_number, material_name; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "po_number",
+          "material_name"
+        ],
+        "required_tables": [
+          "purchase_orders",
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT po_number, material_name",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Show me the PO item ids for this material"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me the PO item ids for this material | roles=output/selection | outputs=po_number, material_name | tables=purchase_orders, materials | SQL=SELECT po_number, material_name; JOIN required tables only through schema-declared relationships"
+  },
+  "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": {
+    "clause_prompts": [
+      "Clause 1: Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids"
+  },
+  "Show me the entire database table names.": {
+    "clause_prompts": [
+      "Clause 1: Show me the entire database table names"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Show me the entire database table names"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me the entire database table names"
+  },
+  "Show me the purchase order item ids for this material.": {
+    "clause_prompts": [
+      "Clause 1: Show me the purchase order item ids for this material | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "Show me the purchase order item ids for this material"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show me the purchase order item ids for this material | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name"
+  },
+  "Show project name and contractor name whose activity status is Delayed.": {
+    "clause_prompts": [
+      "Clause 1: Show project name and contractor name whose activity status is Delayed | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Show project name and contractor name whose activity status is Delayed"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show project name and contractor name whose activity status is Delayed | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "Show project names and approved budgets ordered from highest to lowest budget.": {
+    "clause_prompts": [
+      "Clause 1: Show project names and approved budgets ordered from highest to lowest budget | roles=output/selection, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; ORDER BY ranking metric ASC"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner",
+          "ORDER BY ranking metric ASC"
+        ],
+        "text": "Show project names and approved budgets ordered from highest to lowest budget"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show project names and approved budgets ordered from highest to lowest budget | roles=output/selection, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; ORDER BY ranking metric ASC"
+  },
+  "Show purchase orders along with their contractor/vendor and project details.": {
+    "clause_prompts": [
+      "Clause 1: Show purchase orders along with their contractor/vendor and project details | roles=output/selection, condition/filter | outputs=project_name, vendor_name | tables=projects, vendors | SQL=SELECT project_name, vendor_name; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "vendor_name"
+        ],
+        "required_tables": [
+          "projects",
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name, vendor_name",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Show purchase orders along with their contractor/vendor and project details"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show purchase orders along with their contractor/vendor and project details | roles=output/selection, condition/filter | outputs=project_name, vendor_name | tables=projects, vendors | SQL=SELECT project_name, vendor_name; JOIN required tables only through schema-declared relationships"
+  },
+  "Show purchase orders along with their vendor and project details.": {
+    "clause_prompts": [
+      "Clause 1: Show purchase orders along with their vendor and project details | roles=output/selection, condition/filter | outputs=project_name, vendor_name | tables=projects, vendors | SQL=SELECT project_name, vendor_name; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "vendor_name"
+        ],
+        "required_tables": [
+          "projects",
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name, vendor_name",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Show purchase orders along with their vendor and project details"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show purchase orders along with their vendor and project details | roles=output/selection, condition/filter | outputs=project_name, vendor_name | tables=projects, vendors | SQL=SELECT project_name, vendor_name; JOIN required tables only through schema-declared relationships"
+  },
+  "Show purchase orders placed on 2025-02-10.": {
+    "clause_prompts": [
+      "Clause 1: Show purchase orders placed on 2025-02-10"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Show purchase orders placed on 2025-02-10"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show purchase orders placed on 2025-02-10"
+  },
+  "Show the approved budget and total expenses for every project.": {
+    "clause_prompts": [
+      "Clause 1: Show the approved budget and total expenses for every project | roles=output/selection, aggregation | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; SUM required measure"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget",
+          "SUM required measure"
+        ],
+        "text": "Show the approved budget and total expenses for every project"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show the approved budget and total expenses for every project | roles=output/selection, aggregation | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; SUM required measure"
+  },
+  "Show the purchase order item id and purchase order number.": {
+    "clause_prompts": [
+      "Clause 1: Show the purchase order item id and purchase order number | roles=output/selection | outputs=po_number | tables=purchase_orders | SQL=SELECT po_number"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "po_number"
+        ],
+        "required_tables": [
+          "purchase_orders"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT po_number"
+        ],
+        "text": "Show the purchase order item id and purchase order number"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show the purchase order item id and purchase order number | roles=output/selection | outputs=po_number | tables=purchase_orders | SQL=SELECT po_number"
+  },
+  "Show vendor ids.": {
+    "clause_prompts": [
+      "Clause 1: Show vendor ids | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "Show vendor ids"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Show vendor ids | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "Tell me about it": {
+    "clause_prompts": [
+      "Clause 1: Tell me about it"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "Tell me about it"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Tell me about it"
+  },
+  "What are the names of all vendors?": {
+    "clause_prompts": [
+      "Clause 1: What are the names of all vendors | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "What are the names of all vendors"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: What are the names of all vendors | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "What can you do?": {
+    "clause_prompts": [
+      "Clause 1: What can you do"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "What can you do"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: What can you do"
+  },
+  "What is the total expense for each project?": {
+    "clause_prompts": [
+      "Clause 1: What is the total expense for each project | roles=output/selection, aggregation | outputs=project_name | tables=projects | SQL=SELECT project_name; SUM required measure"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation"
+        ],
+        "sql_operations": [
+          "SELECT project_name",
+          "SUM required measure"
+        ],
+        "text": "What is the total expense for each project"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: What is the total expense for each project | roles=output/selection, aggregation | outputs=project_name | tables=projects | SQL=SELECT project_name; SUM required measure"
+  },
+  "Which active project has the most delayed construction activities?": {
+    "clause_prompts": [
+      "Clause 1: Which active project has the most delayed construction activities | roles=output/selection, condition/filter, aggregation, ordering/ranking | outputs=project_name | tables=projects | SQL=SELECT project_name; COUNT relevant rows per requested entity; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "aggregation",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name",
+          "COUNT relevant rows per requested entity",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner"
+        ],
+        "text": "Which active project has the most delayed construction activities"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which active project has the most delayed construction activities | roles=output/selection, condition/filter, aggregation, ordering/ranking | outputs=project_name | tables=projects | SQL=SELECT project_name; COUNT relevant rows per requested entity; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+  },
+  "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": {
+    "clause_prompts": [
+      "Clause 1: Which contractors are responsible for delayed activities on projects that also have delayed milestones | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name",
+      "Clause 2: Show project, contractor, activity and milestone | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Which contractors are responsible for delayed activities on projects that also have delayed milestones"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Show project, contractor, activity and milestone"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which contractors are responsible for delayed activities on projects that also have delayed milestones | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name\nClause 2: Show project, contractor, activity and milestone | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "Which material had the highest total ordered quantity?": {
+    "clause_prompts": [
+      "Clause 1: Which material had the highest total ordered quantity | roles=output/selection, aggregation, ordering/ranking | outputs=material_name, ordered_quantity | tables=materials, purchase_order_items | SQL=SELECT material_name, ordered_quantity; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name",
+          "ordered_quantity"
+        ],
+        "required_tables": [
+          "materials",
+          "purchase_order_items"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT material_name, ordered_quantity",
+          "SUM required measure",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Which material had the highest total ordered quantity"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which material had the highest total ordered quantity | roles=output/selection, aggregation, ordering/ranking | outputs=material_name, ordered_quantity | tables=materials, purchase_order_items | SQL=SELECT material_name, ordered_quantity; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships"
+  },
+  "Which material has the largest total ordered quantity across all purchase orders?": {
+    "clause_prompts": [
+      "Clause 1: Which material has the largest total ordered quantity across all purchase orders | roles=output/selection, aggregation, ordering/ranking | outputs=material_name, ordered_quantity | tables=materials, purchase_order_items | SQL=SELECT material_name, ordered_quantity; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name",
+          "ordered_quantity"
+        ],
+        "required_tables": [
+          "materials",
+          "purchase_order_items"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT material_name, ordered_quantity",
+          "SUM required measure",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Which material has the largest total ordered quantity across all purchase orders"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which material has the largest total ordered quantity across all purchase orders | roles=output/selection, aggregation, ordering/ranking | outputs=material_name, ordered_quantity | tables=materials, purchase_order_items | SQL=SELECT material_name, ordered_quantity; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships"
+  },
+  "Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": {
+    "clause_prompts": [
+      "Clause 1: Which materials have not been fully delivered | roles=output/selection, condition/filter, aggregation | outputs=material_name | tables=materials, purchase_order_items, material_deliveries | SQL=SELECT material_name; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; FILTER COALESCE(delivered_quantity, 0) < purchase_order_items.ordered_quantity",
+      "Clause 2: Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity | roles=output/selection, aggregation, derived-value | outputs=project_name, po_number, vendor_name, ordered_quantity, delivered_quantity, remaining_quantity | tables=projects, purchase_orders, vendors, purchase_order_items, material_deliveries | SQL=SELECT project_name, po_number, vendor_name, ordered_quantity, delivered_quantity, remaining_quantity; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; CALCULATE remaining_quantity = purchase_order_items.ordered_quantity - COALESCE(delivered_quantity, 0)"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials",
+          "purchase_order_items",
+          "material_deliveries"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "aggregation"
+        ],
+        "sql_operations": [
+          "SELECT material_name",
+          "SUM(material_deliveries.delivered_quantity) per po_item_id",
+          "GROUP BY material_deliveries.po_item_id",
+          "LEFT JOIN aggregated delivery totals so zero-delivery PO items survive",
+          "FILTER COALESCE(delivered_quantity, 0) < purchase_order_items.ordered_quantity"
+        ],
+        "text": "Which materials have not been fully delivered"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "project_name",
+          "po_number",
+          "vendor_name",
+          "ordered_quantity",
+          "delivered_quantity",
+          "remaining_quantity"
+        ],
+        "required_tables": [
+          "projects",
+          "purchase_orders",
+          "vendors",
+          "purchase_order_items",
+          "material_deliveries"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation",
+          "derived-value"
+        ],
+        "sql_operations": [
+          "SELECT project_name, po_number, vendor_name, ordered_quantity, delivered_quantity, remaining_quantity",
+          "SUM(material_deliveries.delivered_quantity) per po_item_id",
+          "GROUP BY material_deliveries.po_item_id",
+          "LEFT JOIN aggregated delivery totals so zero-delivery PO items survive",
+          "CALCULATE remaining_quantity = purchase_order_items.ordered_quantity - COALESCE(delivered_quantity, 0)"
+        ],
+        "text": "Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which materials have not been fully delivered | roles=output/selection, condition/filter, aggregation | outputs=material_name | tables=materials, purchase_order_items, material_deliveries | SQL=SELECT material_name; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; FILTER COALESCE(delivered_quantity, 0) < purchase_order_items.ordered_quantity\nClause 2: Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity | roles=output/selection, aggregation, derived-value | outputs=project_name, po_number, vendor_name, ordered_quantity, delivered_quantity, remaining_quantity | tables=projects, purchase_orders, vendors, purchase_order_items, material_deliveries | SQL=SELECT project_name, po_number, vendor_name, ordered_quantity, delivered_quantity, remaining_quantity; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; CALCULATE remaining_quantity = purchase_order_items.ordered_quantity - COALESCE(delivered_quantity, 0)"
+  },
+  "Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": {
+    "clause_prompts": [
+      "Clause 1: Which materials have not been fully delivered | roles=output/selection, condition/filter, aggregation | outputs=material_name | tables=materials, purchase_order_items, material_deliveries | SQL=SELECT material_name; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; FILTER COALESCE(delivered_quantity, 0) < purchase_order_items.ordered_quantity",
+      "Clause 2: Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status | roles=output/selection, aggregation, derived-value | outputs=project_name, po_number, vendor_name, material_name, ordered_quantity, delivered_quantity, remaining_quantity | tables=projects, purchase_orders, vendors, materials, purchase_order_items, material_deliveries | SQL=SELECT project_name, po_number, vendor_name, material_name, ordered_quantity, delivered_quantity, remaining_quantity; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; CALCULATE remaining_quantity = purchase_order_items.ordered_quantity - COALESCE(delivered_quantity, 0)"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials",
+          "purchase_order_items",
+          "material_deliveries"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "aggregation"
+        ],
+        "sql_operations": [
+          "SELECT material_name",
+          "SUM(material_deliveries.delivered_quantity) per po_item_id",
+          "GROUP BY material_deliveries.po_item_id",
+          "LEFT JOIN aggregated delivery totals so zero-delivery PO items survive",
+          "FILTER COALESCE(delivered_quantity, 0) < purchase_order_items.ordered_quantity"
+        ],
+        "text": "Which materials have not been fully delivered"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "project_name",
+          "po_number",
+          "vendor_name",
+          "material_name",
+          "ordered_quantity",
+          "delivered_quantity",
+          "remaining_quantity"
+        ],
+        "required_tables": [
+          "projects",
+          "purchase_orders",
+          "vendors",
+          "materials",
+          "purchase_order_items",
+          "material_deliveries"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation",
+          "derived-value"
+        ],
+        "sql_operations": [
+          "SELECT project_name, po_number, vendor_name, material_name, ordered_quantity, delivered_quantity, remaining_quantity",
+          "SUM(material_deliveries.delivered_quantity) per po_item_id",
+          "GROUP BY material_deliveries.po_item_id",
+          "LEFT JOIN aggregated delivery totals so zero-delivery PO items survive",
+          "CALCULATE remaining_quantity = purchase_order_items.ordered_quantity - COALESCE(delivered_quantity, 0)"
+        ],
+        "text": "Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which materials have not been fully delivered | roles=output/selection, condition/filter, aggregation | outputs=material_name | tables=materials, purchase_order_items, material_deliveries | SQL=SELECT material_name; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; FILTER COALESCE(delivered_quantity, 0) < purchase_order_items.ordered_quantity\nClause 2: Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status | roles=output/selection, aggregation, derived-value | outputs=project_name, po_number, vendor_name, material_name, ordered_quantity, delivered_quantity, remaining_quantity | tables=projects, purchase_orders, vendors, materials, purchase_order_items, material_deliveries | SQL=SELECT project_name, po_number, vendor_name, material_name, ordered_quantity, delivered_quantity, remaining_quantity; SUM(material_deliveries.delivered_quantity) per po_item_id; GROUP BY material_deliveries.po_item_id; LEFT JOIN aggregated delivery totals so zero-delivery PO items survive; CALCULATE remaining_quantity = purchase_order_items.ordered_quantity - COALESCE(delivered_quantity, 0)"
+  },
+  "Which materials were delivered late for Project Alpha Refinery Expansion?": {
+    "clause_prompts": [
+      "Clause 1: Which materials were delivered late for Project Alpha Refinery Expansion | roles=output/selection, condition/filter | outputs=project_name, material_name | tables=projects, materials | SQL=SELECT project_name, material_name; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "material_name"
+        ],
+        "required_tables": [
+          "projects",
+          "materials"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name, material_name",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Which materials were delivered late for Project Alpha Refinery Expansion"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which materials were delivered late for Project Alpha Refinery Expansion | roles=output/selection, condition/filter | outputs=project_name, material_name | tables=projects, materials | SQL=SELECT project_name, material_name; JOIN required tables only through schema-declared relationships"
+  },
+  "Which materials were delivered late?": {
+    "clause_prompts": [
+      "Clause 1: Which materials were delivered late | roles=output/selection, condition/filter | outputs=material_name | tables=materials | SQL=SELECT material_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "Which materials were delivered late"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which materials were delivered late | roles=output/selection, condition/filter | outputs=material_name | tables=materials | SQL=SELECT material_name"
+  },
+  "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+    "clause_prompts": [
+      "Clause 1: Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories | roles=output/selection, derived-value, ordering/ranking | outputs=project_name, approved_budget, expense_category | tables=projects, project_expenses | SQL=SELECT project_name, approved_budget, expense_category; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget",
+          "expense_category"
+        ],
+        "required_tables": [
+          "projects",
+          "project_expenses"
+        ],
+        "roles": [
+          "output/selection",
+          "derived-value",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget, expense_category",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories | roles=output/selection, derived-value, ordering/ranking | outputs=project_name, approved_budget, expense_category | tables=projects, project_expenses | SQL=SELECT project_name, approved_budget, expense_category; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships"
+  },
+  "Which project has spent the highest percentage of its approved budget?": {
+    "clause_prompts": [
+      "Clause 1: Which project has spent the highest percentage of its approved budget | roles=output/selection, derived-value, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "derived-value",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner"
+        ],
+        "text": "Which project has spent the highest percentage of its approved budget"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which project has spent the highest percentage of its approved budget | roles=output/selection, derived-value, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+  },
+  "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": {
+    "clause_prompts": [
+      "Clause 1: Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage | roles=output/selection, aggregation, derived-value, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation",
+          "derived-value",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget",
+          "SUM required measure",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner"
+        ],
+        "text": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage | roles=output/selection, aggregation, derived-value, ordering/ranking | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+  },
+  "Which project has the largest difference between total purchase order amount and total recorded expenses?": {
+    "clause_prompts": [
+      "Clause 1: Which project has the largest difference between total purchase order amount and total recorded expenses | roles=output/selection, aggregation, derived-value, ordering/ranking | outputs=project_name | tables=projects | SQL=SELECT project_name; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation",
+          "derived-value",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name",
+          "SUM required measure",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner"
+        ],
+        "text": "Which project has the largest difference between total purchase order amount and total recorded expenses"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which project has the largest difference between total purchase order amount and total recorded expenses | roles=output/selection, aggregation, derived-value, ordering/ranking | outputs=project_name | tables=projects | SQL=SELECT project_name; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+  },
+  "Which project has the largest number of purchase orders?": {
+    "clause_prompts": [
+      "Clause 1: Which project has the largest number of purchase orders | roles=output/selection, ordering/ranking | outputs=project_name | tables=projects | SQL=SELECT project_name; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner"
+        ],
+        "text": "Which project has the largest number of purchase orders"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which project has the largest number of purchase orders | roles=output/selection, ordering/ranking | outputs=project_name | tables=projects | SQL=SELECT project_name; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+  },
+  "Which projects are active?": {
+    "clause_prompts": [
+      "Clause 1: Which projects are active | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Which projects are active"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which projects are active | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "Which projects are currently behind schedule?": {
+    "clause_prompts": [
+      "Clause 1: Which projects are currently behind schedule | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Which projects are currently behind schedule"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which projects are currently behind schedule | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "Which projects have delayed activities? Show the project name.": {
+    "clause_prompts": [
+      "Clause 1: Which projects have delayed activities | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name",
+      "Clause 2: Show the project name | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Which projects have delayed activities"
+      },
+      {
+        "index": 2,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "Show the project name"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which projects have delayed activities | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name\nClause 2: Show the project name | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "Which projects have spent more than 80% of their approved budget?": {
+    "clause_prompts": [
+      "Clause 1: Which projects have spent more than 80% of their approved budget | roles=output/selection, condition/filter | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget"
+        ],
+        "text": "Which projects have spent more than 80% of their approved budget"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which projects have spent more than 80% of their approved budget | roles=output/selection, condition/filter | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget"
+  },
+  "Which vendor has the highest performance rating?": {
+    "clause_prompts": [
+      "Clause 1: Which vendor has the highest performance rating | roles=output/selection, ordering/ranking | outputs=vendor_name, performance_rating | tables=vendors | SQL=SELECT vendor_name, performance_rating; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name",
+          "performance_rating"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name, performance_rating",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner"
+        ],
+        "text": "Which vendor has the highest performance rating"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which vendor has the highest performance rating | roles=output/selection, ordering/ranking | outputs=vendor_name, performance_rating | tables=vendors | SQL=SELECT vendor_name, performance_rating; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+  },
+  "Which vendor has the highest total value of purchase orders?": {
+    "clause_prompts": [
+      "Clause 1: Which vendor has the highest total value of purchase orders | roles=output/selection, aggregation, ordering/ranking | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name",
+          "SUM required measure",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner"
+        ],
+        "text": "Which vendor has the highest total value of purchase orders"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which vendor has the highest total value of purchase orders | roles=output/selection, aggregation, ordering/ranking | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+  },
+  "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": {
+    "clause_prompts": [
+      "Clause 1: Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, vendor_name, material_name, performance_rating | tables=projects, vendors, materials | SQL=SELECT project_name, vendor_name, material_name, performance_rating; ORDER BY ranking metric ASC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "vendor_name",
+          "material_name",
+          "performance_rating"
+        ],
+        "required_tables": [
+          "projects",
+          "vendors",
+          "materials"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name, vendor_name, material_name, performance_rating",
+          "ORDER BY ranking metric ASC",
+          "LIMIT 1 when the question asks for one winner",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor | roles=output/selection, condition/filter, ordering/ranking | outputs=project_name, vendor_name, material_name, performance_rating | tables=projects, vendors, materials | SQL=SELECT project_name, vendor_name, material_name, performance_rating; ORDER BY ranking metric ASC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships"
+  },
+  "Which vendor has the most purchase orders?": {
+    "clause_prompts": [
+      "Clause 1: Which vendor has the most purchase orders | roles=output/selection, aggregation, ordering/ranking | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name; COUNT relevant rows per requested entity; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name",
+          "COUNT relevant rows per requested entity",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner"
+        ],
+        "text": "Which vendor has the most purchase orders"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which vendor has the most purchase orders | roles=output/selection, aggregation, ordering/ranking | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name; COUNT relevant rows per requested entity; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner"
+  },
+  "Which vendor supplies the greatest total purchase order value for active projects?": {
+    "clause_prompts": [
+      "Clause 1: Which vendor supplies the greatest total purchase order value for active projects | roles=output/selection, condition/filter, aggregation, ordering/ranking | outputs=project_name, vendor_name | tables=projects, vendors | SQL=SELECT project_name, vendor_name; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "vendor_name"
+        ],
+        "required_tables": [
+          "projects",
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter",
+          "aggregation",
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "SELECT project_name, vendor_name",
+          "SUM required measure",
+          "ORDER BY ranking metric DESC",
+          "LIMIT 1 when the question asks for one winner",
+          "JOIN required tables only through schema-declared relationships"
+        ],
+        "text": "Which vendor supplies the greatest total purchase order value for active projects"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which vendor supplies the greatest total purchase order value for active projects | roles=output/selection, condition/filter, aggregation, ordering/ranking | outputs=project_name, vendor_name | tables=projects, vendors | SQL=SELECT project_name, vendor_name; SUM required measure; ORDER BY ranking metric DESC; LIMIT 1 when the question asks for one winner; JOIN required tables only through schema-declared relationships"
+  },
+  "Which vendors missed delivery dates?": {
+    "clause_prompts": [
+      "Clause 1: Which vendors missed delivery dates | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "Which vendors missed delivery dates"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: Which vendors missed delivery dates | roles=output/selection | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+    "clause_prompts": [
+      "Clause 1: can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress | roles=output/selection, condition/filter | outputs=material_name | tables=materials | SQL=SELECT material_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress | roles=output/selection, condition/filter | outputs=material_name | tables=materials | SQL=SELECT material_name"
+  },
+  "do not enumerate": {
+    "clause_prompts": [
+      "Clause 1: do not enumerate"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "do not enumerate"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: do not enumerate"
+  },
+  "does NOT imply ORDER BY that column": {
+    "clause_prompts": [
+      "Clause 1: does NOT imply ORDER BY that column | roles=ordering/ranking | SQL=ORDER BY requested field as requested"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "ORDER BY requested field as requested"
+        ],
+        "text": "does NOT imply ORDER BY that column"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: does NOT imply ORDER BY that column | roles=ordering/ranking | SQL=ORDER BY requested field as requested"
+  },
+  "does NOT itself imply ORDER BY": {
+    "clause_prompts": [
+      "Clause 1: does NOT itself imply ORDER BY | roles=ordering/ranking | SQL=ORDER BY requested field as requested"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [
+          "ordering/ranking"
+        ],
+        "sql_operations": [
+          "ORDER BY requested field as requested"
+        ],
+        "text": "does NOT itself imply ORDER BY"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: does NOT itself imply ORDER BY | roles=ordering/ranking | SQL=ORDER BY requested field as requested"
+  },
+  "give me contact email for contrackot name VoltPro Contractors": {
+    "clause_prompts": [
+      "Clause 1: give me contact email for contrackot name VoltPro Contractors"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "give me contact email for contrackot name VoltPro Contractors"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: give me contact email for contrackot name VoltPro Contractors"
+  },
+  "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+    "clause_prompts": [
+      "Clause 1: give me contrackot name and cpntack email for completion percentag 72 inside database"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "give me contrackot name and cpntack email for completion percentag 72 inside database"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: give me contrackot name and cpntack email for completion percentag 72 inside database"
+  },
+  "give me contractor name and specialisation for completion percentage = 100": {
+    "clause_prompts": [
+      "Clause 1: give me contractor name and specialisation for completion percentage = 100 | roles=derived-value"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [
+          "derived-value"
+        ],
+        "sql_operations": [],
+        "text": "give me contractor name and specialisation for completion percentage = 100"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: give me contractor name and specialisation for completion percentage = 100 | roles=derived-value"
+  },
+  "give me contractor name and specilisation for completion percent is 100": {
+    "clause_prompts": [
+      "Clause 1: give me contractor name and specilisation for completion percent is 100 | roles=derived-value"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [
+          "derived-value"
+        ],
+        "sql_operations": [],
+        "text": "give me contractor name and specilisation for completion percent is 100"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: give me contractor name and specilisation for completion percent is 100 | roles=derived-value"
+  },
+  "give me contractor name, specialisation and completion percent where completion percent is 100": {
+    "clause_prompts": [
+      "Clause 1: give me contractor name, specialisation and completion percent where completion percent is 100 | roles=condition/filter, derived-value"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [
+          "condition/filter",
+          "derived-value"
+        ],
+        "sql_operations": [],
+        "text": "give me contractor name, specialisation and completion percent where completion percent is 100"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: give me contractor name, specialisation and completion percent where completion percent is 100 | roles=condition/filter, derived-value"
+  },
+  "give me order data , delivy date and po status of orded quantit is 20": {
+    "clause_prompts": [
+      "Clause 1: give me order data , delivy date and po status of orded quantit is 20 | roles=output/selection | outputs=po_number | tables=purchase_orders | SQL=SELECT po_number"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "po_number"
+        ],
+        "required_tables": [
+          "purchase_orders"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT po_number"
+        ],
+        "text": "give me order data , delivy date and po status of orded quantit is 20"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: give me order data , delivy date and po status of orded quantit is 20 | roles=output/selection | outputs=po_number | tables=purchase_orders | SQL=SELECT po_number"
+  },
+  "give me total amount and po statsu for vender nam Electrk sys inside database": {
+    "clause_prompts": [
+      "Clause 1: give me total amount and po statsu for vender nam Electrk sys inside database | roles=output/selection, aggregation | outputs=po_number | tables=purchase_orders | SQL=SELECT po_number; SUM required measure"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "po_number"
+        ],
+        "required_tables": [
+          "purchase_orders"
+        ],
+        "roles": [
+          "output/selection",
+          "aggregation"
+        ],
+        "sql_operations": [
+          "SELECT po_number",
+          "SUM required measure"
+        ],
+        "text": "give me total amount and po statsu for vender nam Electrk sys inside database"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: give me total amount and po statsu for vender nam Electrk sys inside database | roles=output/selection, aggregation | outputs=po_number | tables=purchase_orders | SQL=SELECT po_number; SUM required measure"
+  },
+  "give me vendor name and contact email for performance rating 4.5": {
+    "clause_prompts": [
+      "Clause 1: give me vendor name and contact email for performance rating 4.5 | roles=output/selection | outputs=vendor_name, performance_rating | tables=vendors | SQL=SELECT vendor_name, performance_rating"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name",
+          "performance_rating"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name, performance_rating"
+        ],
+        "text": "give me vendor name and contact email for performance rating 4.5"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: give me vendor name and contact email for performance rating 4.5 | roles=output/selection | outputs=vendor_name, performance_rating | tables=vendors | SQL=SELECT vendor_name, performance_rating"
+  },
+  "projects AS p": {
+    "clause_prompts": [
+      "Clause 1: projects AS p | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "projects AS p"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: projects AS p | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "projects(project_name, approved_budget, project_status)": {
+    "clause_prompts": [
+      "Clause 1: projects(project_name, approved_budget, project_status) | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "projects(project_name, approved_budget, project_status)"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: projects(project_name, approved_budget, project_status) | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "projects.project_id = 2": {
+    "clause_prompts": [
+      "Clause 1: projects.project_id = 2 | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "projects.project_id = 2"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: projects.project_id = 2 | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "projects.project_status = 'Active'": {
+    "clause_prompts": [
+      "Clause 1: projects.project_status = 'Active' | roles=condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "projects.project_status = 'Active'"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: projects.project_status = 'Active' | roles=condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "show active projects": {
+    "clause_prompts": [
+      "Clause 1: show active projects | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "show active projects"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show active projects | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "show all active projects": {
+    "clause_prompts": [
+      "Clause 1: show all active projects | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "show all active projects"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show all active projects | roles=output/selection, condition/filter | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "show material name for standard cost is 68000": {
+    "clause_prompts": [
+      "Clause 1: show material name for standard cost is 68000 | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "show material name for standard cost is 68000"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show material name for standard cost is 68000 | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name"
+  },
+  "show me activity id and delay reason for expense catogry is labour U": {
+    "clause_prompts": [
+      "Clause 1: show me activity id and delay reason for expense catogry is labour U"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "show me activity id and delay reason for expense catogry is labour U"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show me activity id and delay reason for expense catogry is labour U"
+  },
+  "show me activity name , completion percentage and delay reason": {
+    "clause_prompts": [
+      "Clause 1: show me activity name , completion percentage and delay reason | roles=derived-value"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [
+          "derived-value"
+        ],
+        "sql_operations": [],
+        "text": "show me activity name , completion percentage and delay reason"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show me activity name , completion percentage and delay reason | roles=derived-value"
+  },
+  "show me activity name , completion percentage and delay reason for location kochi , kerala": {
+    "clause_prompts": [
+      "Clause 1: show me activity name , completion percentage and delay reason for location kochi , kerala | roles=derived-value"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [
+          "derived-value"
+        ],
+        "sql_operations": [],
+        "text": "show me activity name , completion percentage and delay reason for location kochi , kerala"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show me activity name , completion percentage and delay reason for location kochi , kerala | roles=derived-value"
+  },
+  "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "clause_prompts": [
+      "Clause 1: show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6 | roles=output/selection, condition/filter | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6 | roles=output/selection, condition/filter | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "show me all values of Kerala Petrochemicals Ltd inside the database": {
+    "clause_prompts": [
+      "Clause 1: show me all values of Kerala Petrochemicals Ltd inside the database"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "show me all values of Kerala Petrochemicals Ltd inside the database"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show me all values of Kerala Petrochemicals Ltd inside the database"
+  },
+  "show me all values of tables column values whose project_id is 1": {
+    "clause_prompts": [
+      "Clause 1: show me all values of tables column values whose project_id is 1 | roles=condition/filter"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [
+          "condition/filter"
+        ],
+        "sql_operations": [],
+        "text": "show me all values of tables column values whose project_id is 1"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show me all values of tables column values whose project_id is 1 | roles=condition/filter"
+  },
+  "show me entire database table names": {
+    "clause_prompts": [
+      "Clause 1: show me entire database table names"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "show me entire database table names"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show me entire database table names"
+  },
+  "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "clause_prompts": [
+      "Clause 1: show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6 | roles=output/selection, condition/filter | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name"
+        ],
+        "text": "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6 | roles=output/selection, condition/filter | outputs=vendor_name | tables=vendors | SQL=SELECT vendor_name"
+  },
+  "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": {
+    "clause_prompts": [
+      "Clause 1: show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT project_name"
+        ],
+        "text": "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor | roles=output/selection | outputs=project_name | tables=projects | SQL=SELECT project_name"
+  },
+  "show me the unit price for the material Gate Valve": {
+    "clause_prompts": [
+      "Clause 1: show me the unit price for the material Gate Valve | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "material_name"
+        ],
+        "required_tables": [
+          "materials"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT material_name"
+        ],
+        "text": "show me the unit price for the material Gate Valve"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show me the unit price for the material Gate Valve | roles=output/selection | outputs=material_name | tables=materials | SQL=SELECT material_name"
+  },
+  "show ordered quantity for Gate Valve": {
+    "clause_prompts": [
+      "Clause 1: show ordered quantity for Gate Valve | roles=output/selection | outputs=ordered_quantity | tables=purchase_order_items | SQL=SELECT ordered_quantity"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "ordered_quantity"
+        ],
+        "required_tables": [
+          "purchase_order_items"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT ordered_quantity"
+        ],
+        "text": "show ordered quantity for Gate Valve"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show ordered quantity for Gate Valve | roles=output/selection | outputs=ordered_quantity | tables=purchase_order_items | SQL=SELECT ordered_quantity"
+  },
+  "show project name for approved budget > 100000": {
+    "clause_prompts": [
+      "Clause 1: show project name for approved budget > 100000 | roles=output/selection | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "project_name",
+          "approved_budget"
+        ],
+        "required_tables": [
+          "projects"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT project_name, approved_budget"
+        ],
+        "text": "show project name for approved budget > 100000"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show project name for approved budget > 100000 | roles=output/selection | outputs=project_name, approved_budget | tables=projects | SQL=SELECT project_name, approved_budget"
+  },
+  "show vendor names for performance rating >= 4": {
+    "clause_prompts": [
+      "Clause 1: show vendor names for performance rating >= 4 | roles=output/selection | outputs=vendor_name, performance_rating | tables=vendors | SQL=SELECT vendor_name, performance_rating"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name",
+          "performance_rating"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name, performance_rating"
+        ],
+        "text": "show vendor names for performance rating >= 4"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show vendor names for performance rating >= 4 | roles=output/selection | outputs=vendor_name, performance_rating | tables=vendors | SQL=SELECT vendor_name, performance_rating"
+  },
+  "show vendors with performance rating above 3": {
+    "clause_prompts": [
+      "Clause 1: show vendors with performance rating above 3 | roles=output/selection, condition/filter | outputs=vendor_name, performance_rating | tables=vendors | SQL=SELECT vendor_name, performance_rating"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [
+          "vendor_name",
+          "performance_rating"
+        ],
+        "required_tables": [
+          "vendors"
+        ],
+        "roles": [
+          "output/selection",
+          "condition/filter"
+        ],
+        "sql_operations": [
+          "SELECT vendor_name, performance_rating"
+        ],
+        "text": "show vendors with performance rating above 3"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: show vendors with performance rating above 3 | roles=output/selection, condition/filter | outputs=vendor_name, performance_rating | tables=vendors | SQL=SELECT vendor_name, performance_rating"
+  },
+  "what about unit price?": {
+    "clause_prompts": [
+      "Clause 1: what about unit price"
+    ],
+    "clauses": [
+      {
+        "index": 1,
+        "requested_outputs": [],
+        "required_tables": [],
+        "roles": [],
+        "sql_operations": [],
+        "text": "what about unit price"
+      }
+    ],
+    "decomposition_prompt": "Execute ALL clauses together in ONE final SQL answer.\nA later output-list clause must not erase an earlier condition, aggregation, ranking or filter clause.\nClause 1: what about unit price"
+  }
+}

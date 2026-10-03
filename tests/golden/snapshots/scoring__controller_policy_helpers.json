@@ -1,0 +1,200 @@
+{
+  "config": {
+    "MCTS_COMPLEX_EARLY_STOP_ENABLED": true,
+    "MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING": 3,
+    "MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO": 0.6,
+    "MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS": 5,
+    "MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY": 0.95,
+    "MCTS_RUNTIME_EXPANSION_SAMPLES": 1
+  },
+  "get_rollout_generation_temperatures": {
+    "0": [
+      0.25,
+      0.25
+    ],
+    "1": [
+      0.25,
+      0.25
+    ],
+    "10": [
+      0.55,
+      0.55
+    ],
+    "11": [
+      0.55,
+      0.55
+    ],
+    "12": [
+      0.55,
+      0.55
+    ],
+    "13": [
+      0.55,
+      0.55
+    ],
+    "14": [
+      0.55,
+      0.55
+    ],
+    "15": [
+      0.55,
+      0.55
+    ],
+    "2": [
+      0.25,
+      0.25
+    ],
+    "3": [
+      0.25,
+      0.25
+    ],
+    "4": [
+      0.25,
+      0.25
+    ],
+    "5": [
+      0.25,
+      0.25
+    ],
+    "6": [
+      0.25,
+      0.25
+    ],
+    "7": [
+      0.55,
+      0.55
+    ],
+    "8": [
+      0.55,
+      0.55
+    ],
+    "9": [
+      0.55,
+      0.55
+    ]
+  },
+  "get_runtime_expansion_samples": {
+    "configured=-1,rollouts=12": -1,
+    "configured=-1,rollouts=6": -1,
+    "configured=0,rollouts=12": 0,
+    "configured=0,rollouts=6": 0,
+    "configured=1,rollouts=12": 1,
+    "configured=1,rollouts=6": 1,
+    "configured=3,rollouts=12": 1,
+    "configured=3,rollouts=6": 1,
+    "rollouts=8 | All latency-v7 policy checks passed.": 3,
+    "rollouts=8 | All metadata-grounding checks passed.": 3,
+    "rollouts=8 | Are you a chatbot?": 3,
+    "rollouts=8 | Do NOT add DISTINCT blindly": 3,
+    "rollouts=8 | Do not add any percentage output": 3,
+    "rollouts=8 | Do not add unrelated joins": 3,
+    "rollouts=8 | Do not collapse legitimate detail-level multiplicity": 3,
+    "rollouts=8 | Do not expose a helper metric": 3,
+    "rollouts=8 | Do not keep sorting merely because": 3,
+    "rollouts=8 | Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": 3,
+    "rollouts=8 | Find Sola PV duel and show its material id and correct material name.": 3,
+    "rollouts=8 | Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": 3,
+    "rollouts=8 | Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": 3,
+    "rollouts=8 | Find the material called Structural Steel Beam and show its material id and name.": 3,
+    "rollouts=8 | Find vendor whose vendor id is 6.": 3,
+    "rollouts=8 | For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": 1,
+    "rollouts=8 | Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": 3,
+    "rollouts=8 | How's your day going?": 3,
+    "rollouts=8 | Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": 3,
+    "rollouts=8 | List active projects ordered by approved budget descending.": 3,
+    "rollouts=8 | List active projects ordered by approved budget in descending order.": 3,
+    "rollouts=8 | List all active projects ordered by approved budget descending.": 3,
+    "rollouts=8 | List vendor names ordered alphabetically.": 3,
+    "rollouts=8 | Show activities that are behind schedule.": 3,
+    "rollouts=8 | Show all active projects": 3,
+    "rollouts=8 | Show all active projects ordered by approved budget.": 3,
+    "rollouts=8 | Show all active projects.": 3,
+    "rollouts=8 | Show all projects": 3,
+    "rollouts=8 | Show all purchase orders placed in 2026 with the project name and vendor name.": 1,
+    "rollouts=8 | Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": 3,
+    "rollouts=8 | Show all vendors": 3,
+    "rollouts=8 | Show all vendors.": 3,
+    "rollouts=8 | Show each project with its approved budget, total expenses, and remaining budget.": 1,
+    "rollouts=8 | Show each project with its approved budget.": 3,
+    "rollouts=8 | Show me all active projects.": 3,
+    "rollouts=8 | Show me all database table names.": 3,
+    "rollouts=8 | Show me all project expenses.": 3,
+    "rollouts=8 | Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": 3,
+    "rollouts=8 | Show me all the details of the vendor whose vendor name is ElectroTech Systems": 3,
+    "rollouts=8 | Show me all vendors.": 3,
+    "rollouts=8 | Show me the PO id and PO number for this material.": 3,
+    "rollouts=8 | Show me the PO item ids for this material.": 3,
+    "rollouts=8 | Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": 3,
+    "rollouts=8 | Show me the entire database table names.": 3,
+    "rollouts=8 | Show me the purchase order item ids for this material.": 3,
+    "rollouts=8 | Show project name and contractor name whose activity status is Delayed.": 3,
+    "rollouts=8 | Show project names and approved budgets ordered from highest to lowest budget.": 3,
+    "rollouts=8 | Show purchase orders along with their contractor/vendor and project details.": 1,
+    "rollouts=8 | Show purchase orders along with their vendor and project details.": 1,
+    "rollouts=8 | Show purchase orders placed on 2025-02-10.": 3,
+    "rollouts=8 | Show the approved budget and total expenses for every project.": 1,
+    "rollouts=8 | Show the purchase order item id and purchase order number.": 3,
+    "rollouts=8 | Show vendor ids.": 3,
+    "rollouts=8 | Tell me about it": 3,
+    "rollouts=8 | What are the names of all vendors?": 3,
+    "rollouts=8 | What can you do?": 3,
+    "rollouts=8 | What is the total expense for each project?": 1,
+    "rollouts=8 | Which active project has the most delayed construction activities?": 3,
+    "rollouts=8 | Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": 3,
+    "rollouts=8 | Which material had the highest total ordered quantity?": 3,
+    "rollouts=8 | Which material has the largest total ordered quantity across all purchase orders?": 3,
+    "rollouts=8 | Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": 1,
+    "rollouts=8 | Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": 1,
+    "rollouts=8 | Which materials were delivered late for Project Alpha Refinery Expansion?": 3,
+    "rollouts=8 | Which materials were delivered late?": 3,
+    "rollouts=8 | Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": 1,
+    "rollouts=8 | Which project has spent the highest percentage of its approved budget?": 3,
+    "rollouts=8 | Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": 1,
+    "rollouts=8 | Which project has the largest difference between total purchase order amount and total recorded expenses?": 3,
+    "rollouts=8 | Which project has the largest number of purchase orders?": 3,
+    "rollouts=8 | Which projects are active?": 3,
+    "rollouts=8 | Which projects are currently behind schedule?": 3,
+    "rollouts=8 | Which projects have delayed activities? Show the project name.": 3,
+    "rollouts=8 | Which projects have spent more than 80% of their approved budget?": 1,
+    "rollouts=8 | Which vendor has the highest performance rating?": 3,
+    "rollouts=8 | Which vendor has the highest total value of purchase orders?": 3,
+    "rollouts=8 | Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": 1,
+    "rollouts=8 | Which vendor has the most purchase orders?": 3,
+    "rollouts=8 | Which vendor supplies the greatest total purchase order value for active projects?": 3,
+    "rollouts=8 | Which vendors missed delivery dates?": 3,
+    "rollouts=8 | can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": 3,
+    "rollouts=8 | do not enumerate": 3,
+    "rollouts=8 | does NOT imply ORDER BY that column": 3,
+    "rollouts=8 | does NOT itself imply ORDER BY": 3,
+    "rollouts=8 | give me contact email for contrackot name VoltPro Contractors": 3,
+    "rollouts=8 | give me contrackot name and cpntack email for completion percentag 72 inside database": 3,
+    "rollouts=8 | give me contractor name and specialisation for completion percentage = 100": 3,
+    "rollouts=8 | give me contractor name and specilisation for completion percent is 100": 3,
+    "rollouts=8 | give me contractor name, specialisation and completion percent where completion percent is 100": 3,
+    "rollouts=8 | give me order data , delivy date and po status of orded quantit is 20": 3,
+    "rollouts=8 | give me total amount and po statsu for vender nam Electrk sys inside database": 3,
+    "rollouts=8 | give me vendor name and contact email for performance rating 4.5": 3,
+    "rollouts=8 | projects AS p": 3,
+    "rollouts=8 | projects(project_name, approved_budget, project_status)": 3,
+    "rollouts=8 | projects.project_id = 2": 3,
+    "rollouts=8 | projects.project_status = 'Active'": 3,
+    "rollouts=8 | show active projects": 3,
+    "rollouts=8 | show all active projects": 3,
+    "rollouts=8 | show material name for standard cost is 68000": 3,
+    "rollouts=8 | show me activity id and delay reason for expense catogry is labour U": 3,
+    "rollouts=8 | show me activity name , completion percentage and delay reason": 3,
+    "rollouts=8 | show me activity name , completion percentage and delay reason for location kochi , kerala": 3,
+    "rollouts=8 | show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": 3,
+    "rollouts=8 | show me all values of Kerala Petrochemicals Ltd inside the database": 3,
+    "rollouts=8 | show me all values of tables column values whose project_id is 1": 3,
+    "rollouts=8 | show me entire database table names": 3,
+    "rollouts=8 | show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": 3,
+    "rollouts=8 | show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": 3,
+    "rollouts=8 | show me the unit price for the material Gate Valve": 3,
+    "rollouts=8 | show ordered quantity for Gate Valve": 3,
+    "rollouts=8 | show project name for approved budget > 100000": 3,
+    "rollouts=8 | show vendor names for performance rating >= 4": 3,
+    "rollouts=8 | show vendors with performance rating above 3": 3,
+    "rollouts=8 | what about unit price?": 3
+  }
+}

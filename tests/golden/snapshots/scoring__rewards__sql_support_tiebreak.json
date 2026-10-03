@@ -1,0 +1,247 @@
+{
+  "nodes": {
+    "a1": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 6,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.975,
+          "matching_semantic_terminals": 6,
+          "matching_sql_terminals": 3,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_a",
+          "sql_support": 0.5,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 1.0,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.975,
+      "get_result_fingerprint": "[[74.43, \"Project Delta\", 130250000]]",
+      "get_sql_candidate_fingerprint": "select project_name, total_expenses, percentage_spent from answer_a",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_a"
+    },
+    "a2": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 6,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.975,
+          "matching_semantic_terminals": 6,
+          "matching_sql_terminals": 3,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_a",
+          "sql_support": 0.5,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 1.0,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.975,
+      "get_result_fingerprint": "[[74.43, \"Project Delta\", 130250000]]",
+      "get_sql_candidate_fingerprint": "select project_name, total_expenses, percentage_spent from answer_a",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_a"
+    },
+    "a3": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 6,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.975,
+          "matching_semantic_terminals": 6,
+          "matching_sql_terminals": 3,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_a",
+          "sql_support": 0.5,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 1.0,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.975,
+      "get_result_fingerprint": "[[74.43, \"Project Delta\", 130250000]]",
+      "get_sql_candidate_fingerprint": "select project_name, total_expenses, percentage_spent from answer_a",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_a"
+    },
+    "b1": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 6,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.966667,
+          "matching_semantic_terminals": 6,
+          "matching_sql_terminals": 2,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_b",
+          "sql_support": 0.3333333333333333,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 1.0,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.966667,
+      "get_result_fingerprint": "[[74.43, \"Project Delta\", 130250000]]",
+      "get_sql_candidate_fingerprint": "select project_name, total_expenses, percentage_spent from answer_b",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_b"
+    },
+    "b2": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 6,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.966667,
+          "matching_semantic_terminals": 6,
+          "matching_sql_terminals": 2,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_b",
+          "sql_support": 0.3333333333333333,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 1.0,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.966667,
+      "get_result_fingerprint": "[[74.43, \"Project Delta\", 130250000]]",
+      "get_sql_candidate_fingerprint": "select project_name, total_expenses, percentage_spent from answer_b",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_b"
+    },
+    "c1": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 6,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.958333,
+          "matching_semantic_terminals": 6,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_c",
+          "sql_support": 0.16666666666666666,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 1.0,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.958333,
+      "get_result_fingerprint": "[[74.43, \"Project Delta\", 130250000]]",
+      "get_sql_candidate_fingerprint": "select project_name, total_expenses, percentage_spent from answer_c",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name, total_expenses, percentage_spent FROM answer_c"
+    }
+  },
+  "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+  "score_terminal_nodes": [
+    [
+      "a1",
+      0.975
+    ],
+    [
+      "a2",
+      0.975
+    ],
+    [
+      "a3",
+      0.975
+    ],
+    [
+      "b1",
+      0.966667
+    ],
+    [
+      "b2",
+      0.966667
+    ],
+    [
+      "c1",
+      0.958333
+    ]
+  ]
+}

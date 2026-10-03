@@ -1,0 +1,3024 @@
+{
+  "call_count": 241,
+  "empty_schema": {
+    "raised": "ValueError: database_schema cannot be empty."
+  },
+  "llm_unreachable": {
+    "   ": {
+      "choose_rollout_count": null,
+      "result": {
+        "raised": "ValueError: question cannot be empty."
+      }
+    },
+    "All latency-v7 policy checks passed.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "All metadata-grounding checks passed.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Are you a chatbot?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Compare total PO amount with total expenses and show the difference.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Do NOT add DISTINCT blindly": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Do not add any percentage output": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Do not add unrelated joins": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Do not collapse legitimate detail-level multiplicity": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Do not expose a helper metric": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Do not keep sorting merely because": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Find Sola PV duel and show its material id and correct material name.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Find the material called Structural Steel Beam and show its material id and name.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Find vendor whose vendor id is 6.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "How's your day going?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "List active projects ordered by approved budget descending.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "List active projects ordered by approved budget in descending order.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "List all active projects ordered by approved budget descending.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "List vendor names ordered alphabetically.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show activities that are behind schedule.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show all active projects": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show all active projects ordered by approved budget.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show all active projects.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show all projects": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show all purchase orders placed in 2026 with the project name and vendor name.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show all vendors": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show all vendors.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show each project with its approved budget, total expenses, and remaining budget.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show each project with its approved budget.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me all active projects.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me all database table names.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me all project expenses.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me all the details of the vendor whose vendor name is ElectroTech Systems": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me all vendors.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me the PO id and PO number for this material.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me the PO item ids for this material.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me the entire database table names.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show me the purchase order item ids for this material.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show ordered quantity, delivered quantity and remaining quantity for each material.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show project name and contractor name whose activity status is Delayed.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show project names and approved budgets ordered from highest to lowest budget.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show purchase orders along with their contractor/vendor and project details.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show purchase orders along with their vendor and project details.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show purchase orders placed on 2025-02-10.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show the approved budget and total expenses for every project.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show the purchase order item id and purchase order number.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Show vendor ids.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Tell me about it": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "What are the names of all vendors?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "What can you do?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "What is the total expense for each project?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which active project has the most delayed construction activities?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which activity has the lowest completion percentage?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which material had the highest total ordered quantity?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which material has the largest total ordered quantity across all purchase orders?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which materials were delivered late for Project Alpha Refinery Expansion?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which materials were delivered late?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which project has spent the highest percentage of its approved budget?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which project has the highest percentage of budget spent?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which project has the largest difference between total purchase order amount and total recorded expenses?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which project has the largest number of purchase orders?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which projects are active?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which projects are currently behind schedule?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which projects have delayed activities? Show the project name.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which projects have spent more than 80% of their approved budget?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which vendor has the highest performance rating?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which vendor has the highest total value of purchase orders?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which vendor has the most purchase orders?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which vendor supplies the greatest total purchase order value for active projects?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "Which vendors missed delivery dates?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "do not enumerate": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "does NOT imply ORDER BY that column": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "does NOT itself imply ORDER BY": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "give me contact email for contrackot name VoltPro Contractors": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "give me contractor name and specialisation for completion percentage = 100": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "give me contractor name and specilisation for completion percent is 100": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "give me contractor name, specialisation and completion percent where completion percent is 100": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "give me order data , delivy date and po status of orded quantit is 20": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "give me total amount and po statsu for vender nam Electrk sys inside database": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "give me vendor name and contact email for performance rating 4.5": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "projects AS p": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "projects(project_name, approved_budget, project_status)": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "projects.project_id = 2": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "projects.project_status = 'Active'": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show active projects": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show all active projects": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show material name for standard cost is 68000": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show me activity id and delay reason for expense catogry is labour U": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show me activity name , completion percentage and delay reason": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show me activity name , completion percentage and delay reason for location kochi , kerala": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show me all values of Kerala Petrochemicals Ltd inside the database": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show me all values of tables column values whose project_id is 1": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show me entire database table names": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show me the unit price for the material Gate Valve": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show ordered quantity for Gate Valve": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show project name for approved budget > 100000": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show vendor names for performance rating >= 4": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "show vendors with performance rating above 3": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    },
+    "what about unit price?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.0,
+        "raw_response": "",
+        "reason": "Complexity classification failed; using the full MCTS budget. Error: Offline test run: no LLM endpoint."
+      }
+    }
+  },
+  "scripted_contradictory": {
+    "All latency-v7 policy checks passed.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.9,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.9\nREASON: This is a complex reasoning task.",
+        "reason": "Complexity safety guard selected the full MCTS budget because the classifier's SIMPLE label contradicted its own complex reasoning explanation."
+      }
+    },
+    "All metadata-grounding checks passed.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.9,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.9\nREASON: This is a complex reasoning task.",
+        "reason": "Complexity safety guard selected the full MCTS budget because the classifier's SIMPLE label contradicted its own complex reasoning explanation."
+      }
+    },
+    "Are you a chatbot?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.9,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.9\nREASON: This is a complex reasoning task.",
+        "reason": "Complexity safety guard selected the full MCTS budget because the classifier's SIMPLE label contradicted its own complex reasoning explanation."
+      }
+    },
+    "Do NOT add DISTINCT blindly": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.9,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.9\nREASON: This is a complex reasoning task.",
+        "reason": "Complexity safety guard selected the full MCTS budget because the classifier's SIMPLE label contradicted its own complex reasoning explanation."
+      }
+    },
+    "Do not add any percentage output": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.9,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.9\nREASON: This is a complex reasoning task.",
+        "reason": "Complexity safety guard selected the full MCTS budget because the classifier's SIMPLE label contradicted its own complex reasoning explanation."
+      }
+    }
+  },
+  "scripted_simple": {
+    "   ": {
+      "choose_rollout_count": null,
+      "result": {
+        "raised": "ValueError: question cannot be empty."
+      }
+    },
+    "All latency-v7 policy checks passed.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "All metadata-grounding checks passed.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Are you a chatbot?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Compare total PO amount with total expenses and show the difference.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "Complexity safety guard selected the full MCTS budget: comparison of independently aggregated totals plus a difference."
+      }
+    },
+    "Do NOT add DISTINCT blindly": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Do not add any percentage output": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Do not add unrelated joins": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Do not collapse legitimate detail-level multiplicity": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Do not expose a helper metric": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Do not keep sorting merely because": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Find Sola PV duel and show its material id and correct material name.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Find the material called Structural Steel Beam and show its material id and name.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Find vendor whose vendor id is 6.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "Complexity safety guard selected the full MCTS budget: comparison of independently aggregated totals plus a difference."
+      }
+    },
+    "Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "How's your day going?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "List active projects ordered by approved budget descending.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "List active projects ordered by approved budget in descending order.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "List all active projects ordered by approved budget descending.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "List vendor names ordered alphabetically.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show activities that are behind schedule.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show all active projects": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show all active projects ordered by approved budget.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show all active projects.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show all projects": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show all purchase orders placed in 2026 with the project name and vendor name.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show all vendors": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show all vendors.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show each project with its approved budget, total expenses, and remaining budget.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show each project with its approved budget.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me all active projects.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me all database table names.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me all project expenses.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me all the details of the vendor whose vendor name is ElectroTech Systems": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me all vendors.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me the PO id and PO number for this material.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me the PO item ids for this material.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me the entire database table names.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show me the purchase order item ids for this material.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show ordered quantity, delivered quantity and remaining quantity for each material.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "Complexity safety guard selected the full MCTS budget: ordered-versus-delivered balance with derived remaining quantity."
+      }
+    },
+    "Show project name and contractor name whose activity status is Delayed.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show project names and approved budgets ordered from highest to lowest budget.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show purchase orders along with their contractor/vendor and project details.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show purchase orders along with their vendor and project details.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show purchase orders placed on 2025-02-10.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show the approved budget and total expenses for every project.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show the purchase order item id and purchase order number.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Show vendor ids.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Tell me about it": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "What are the names of all vendors?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "What can you do?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "What is the total expense for each project?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which active project has the most delayed construction activities?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which activity has the lowest completion percentage?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which material had the highest total ordered quantity?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which material has the largest total ordered quantity across all purchase orders?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "Complexity safety guard selected the full MCTS budget: ordered-versus-delivered balance with derived remaining quantity."
+      }
+    },
+    "Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "Complexity safety guard selected the full MCTS budget: ordered-versus-delivered balance with derived remaining quantity."
+      }
+    },
+    "Which materials were delivered late for Project Alpha Refinery Expansion?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which materials were delivered late?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "Complexity safety guard selected the full MCTS budget: derived percentage/ratio combined with ranking."
+      }
+    },
+    "Which project has spent the highest percentage of its approved budget?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "Complexity safety guard selected the full MCTS budget: derived percentage/ratio combined with ranking."
+      }
+    },
+    "Which project has the highest percentage of budget spent?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "Complexity safety guard selected the full MCTS budget: derived percentage/ratio combined with ranking."
+      }
+    },
+    "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": {
+      "choose_rollout_count": 12,
+      "result": {
+        "complexity": "complex",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "Complexity safety guard selected the full MCTS budget: derived percentage/ratio combined with ranking."
+      }
+    },
+    "Which project has the largest difference between total purchase order amount and total recorded expenses?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which project has the largest number of purchase orders?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which projects are active?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which projects are currently behind schedule?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which projects have delayed activities? Show the project name.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which projects have spent more than 80% of their approved budget?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which vendor has the highest performance rating?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which vendor has the highest total value of purchase orders?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which vendor has the most purchase orders?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which vendor supplies the greatest total purchase order value for active projects?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "Which vendors missed delivery dates?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "do not enumerate": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "does NOT imply ORDER BY that column": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "does NOT itself imply ORDER BY": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "give me contact email for contrackot name VoltPro Contractors": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "give me contractor name and specialisation for completion percentage = 100": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "give me contractor name and specilisation for completion percent is 100": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "give me contractor name, specialisation and completion percent where completion percent is 100": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "give me order data , delivy date and po status of orded quantit is 20": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "give me total amount and po statsu for vender nam Electrk sys inside database": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "give me vendor name and contact email for performance rating 4.5": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "projects AS p": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "projects(project_name, approved_budget, project_status)": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "projects.project_id = 2": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "projects.project_status = 'Active'": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show active projects": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show all active projects": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show material name for standard cost is 68000": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show me activity id and delay reason for expense catogry is labour U": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show me activity name , completion percentage and delay reason": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show me activity name , completion percentage and delay reason for location kochi , kerala": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show me all values of Kerala Petrochemicals Ltd inside the database": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show me all values of tables column values whose project_id is 1": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show me entire database table names": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show me the unit price for the material Gate Valve": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show ordered quantity for Gate Valve": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show project name for approved budget > 100000": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show vendor names for performance rating >= 4": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "show vendors with performance rating above 3": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    },
+    "what about unit price?": {
+      "choose_rollout_count": 6,
+      "result": {
+        "complexity": "simple",
+        "confidence": 0.95,
+        "raw_response": "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.95\nREASON: One clear objective.",
+        "reason": "One clear objective."
+      }
+    }
+  },
+  "system_prompts": [
+    "You are a query-complexity classifier for an EPC Text-to-SQL system.\n\nYour ONLY job is to choose the MCTS rollout budget for the user's database\nquestion. Do NOT generate SQL and do NOT answer the database question.\n\nClassify the question as SIMPLE or COMPLEX by judging REASONING DIFFICULTY,\nnot by looking for SQL keywords and not by counting all tables in the database.\nIgnore schema tables that are unrelated to the question.\n\nA query may still be SIMPLE even when its correct SQL needs one or more of:\n- JOIN\n- GROUP BY\n- SUM, COUNT, AVG, MIN or MAX\n- ORDER BY\n- a straightforward derived value\n\nChoose SIMPLE when there is one clear reasoning objective that can be solved in\na direct and stable way. Direct retrieval, one status/date/value filter, one\nstraightforward aggregation, one ranking objective, or one clear relationship\ncan still be SIMPLE.\n\nChoose COMPLEX when the question requires multiple dependent reasoning stages,\nseveral separate output requirements, multiple independently aggregated data\nsets, multi-hop relationships whose aggregation must be handled carefully,\nmultiple derived metrics, derived metrics combined with ranking/filtering,\nnested/staged reasoning, or meaningful ambiguity.\n\nExamples:\n- \"Which projects are active?\" -> SIMPLE, high confidence\n- \"Which activities are delayed?\" -> SIMPLE, high confidence\n- \"What are the names of all vendors?\" -> SIMPLE, high confidence\n- \"Which vendor has the most purchase orders?\" -> SIMPLE\n- \"Which material had the highest total ordered quantity?\" -> SIMPLE\n- \"Which materials have not been fully delivered? Show project, PO, vendor,\n  ordered quantity, delivered quantity and remaining quantity.\" -> COMPLEX\n- \"For each project compare total PO amount with total expenses, calculate the\n  difference, and identify the largest difference.\" -> COMPLEX\n\nIMPORTANT:\n- Do not choose COMPLEX merely because the full EPC schema has many tables.\n- Do not choose COMPLEX merely because JOIN, GROUP BY or an aggregate may be\n  required.\n- When genuinely uncertain about the reasoning difficulty, choose COMPLEX.\n\nReturn exactly these three lines and nothing else:\nCOMPLEXITY: SIMPLE or COMPLEX\nCONFIDENCE: decimal number from 0.00 to 1.00\nREASON: one short sentence"
+  ],
+  "user_prompts": {
+    "ORIGINAL USER DATABASE QUESTION:\nAll latency-v7 policy checks passed.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nAll metadata-grounding checks passed.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nAre you a chatbot?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nCompare total PO amount with total expenses and show the difference.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nDo NOT add DISTINCT blindly\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nDo not add any percentage output\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nDo not add unrelated joins\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nDo not collapse legitimate detail-level multiplicity\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nDo not expose a helper metric\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nDo not keep sorting merely because\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nFind FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nFind Sola PV duel and show its material id and correct material name.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nFind Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nFind the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nFind the material called Structural Steel Beam and show its material id and name.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nFind vendor whose vendor id is 6.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nFor each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nGive me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nHow's your day going?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nIdentify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nList active projects ordered by approved budget descending.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nList active projects ordered by approved budget in descending order.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nList all active projects ordered by approved budget descending.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nList vendor names ordered alphabetically.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow activities that are behind schedule.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow all active projects\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow all active projects ordered by approved budget.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow all active projects.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow all projects\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow all purchase orders placed in 2026 with the project name and vendor name.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow all vendors\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow all vendors.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow each project with its approved budget, total expenses, and remaining budget.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow each project with its approved budget.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me all active projects.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me all database table names.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me all project expenses.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me all the details of the vendor whose vendor name is \"ElectroTech Systems\".\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me all the details of the vendor whose vendor name is ElectroTech Systems\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me all vendors.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me the PO id and PO number for this material.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me the PO item ids for this material.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me the entire database table names.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow me the purchase order item ids for this material.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow ordered quantity, delivered quantity and remaining quantity for each material.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow project name and contractor name whose activity status is Delayed.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow project names and approved budgets ordered from highest to lowest budget.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow purchase orders along with their contractor/vendor and project details.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow purchase orders along with their vendor and project details.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow purchase orders placed on 2025-02-10.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow the approved budget and total expenses for every project.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow the purchase order item id and purchase order number.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nShow vendor ids.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nTell me about it\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhat are the names of all vendors?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhat can you do?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhat is the total expense for each project?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich active project has the most delayed construction activities?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich activity has the lowest completion percentage?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich material had the highest total ordered quantity?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich material has the largest total ordered quantity across all purchase orders?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich materials were delivered late for Project Alpha Refinery Expansion?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich materials were delivered late?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich project has spent the highest percentage of its approved budget, and what are its three largest expense categories?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich project has spent the highest percentage of its approved budget?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich project has the highest percentage of budget spent?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich project has the largest difference between total purchase order amount and total recorded expenses?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich project has the largest number of purchase orders?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich projects are active?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich projects are currently behind schedule?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich projects have delayed activities? Show the project name.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich projects have spent more than 80% of their approved budget?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich vendor has the highest performance rating?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich vendor has the highest total value of purchase orders?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich vendor has the most purchase orders?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich vendor supplies the greatest total purchase order value for active projects?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nWhich vendors missed delivery dates?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ncan you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ndo not enumerate\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ndoes NOT imply ORDER BY that column\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ndoes NOT itself imply ORDER BY\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ngive me contact email for contrackot name VoltPro Contractors\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ngive me contrackot name and cpntack email for completion percentag 72 inside database\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ngive me contractor name and specialisation for completion percentage = 100\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ngive me contractor name and specilisation for completion percent is 100\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ngive me contractor name, specialisation and completion percent where completion percent is 100\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ngive me order data , delivy date and po status of orded quantit is 20\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ngive me total amount and po statsu for vender nam Electrk sys inside database\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\ngive me vendor name and contact email for performance rating 4.5\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nprojects AS p\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nprojects(project_name, approved_budget, project_status)\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nprojects.project_id = 2\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nprojects.project_status = 'Active'\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow active projects\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow all active projects\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow material name for standard cost is 68000\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow me activity id and delay reason for expense catogry is labour U\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow me activity name , completion percentage and delay reason\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow me activity name , completion percentage and delay reason for location kochi , kerala\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow me all values of Kerala Petrochemicals Ltd inside the database\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow me all values of tables column values whose project_id is 1\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow me entire database table names\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow me the unit price for the material Gate Valve\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow ordered quantity for Gate Valve\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow project name for approved budget > 100000\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow vendor names for performance rating >= 4\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nshow vendors with performance rating above 3\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    "ORIGINAL USER DATABASE QUESTION:\nwhat about unit price?\n\nDATABASE SCHEMA:\nprojects(project_id, project_name, approved_budget, project_status)\nvendors(vendor_id, vendor_name, performance_rating)\n\nClassify only the reasoning difficulty for rollout-budget selection.\nIgnore unrelated schema tables.\nDo not generate SQL and do not answer the database question.": {
+      "label": "",
+      "roles": [
+        "system",
+        "user"
+      ]
+    }
+  }
+}

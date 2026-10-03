@@ -1,0 +1,117 @@
+{
+  "baseline_query_scripted_llm": {
+    "request": {
+      "body": {
+        "question": "Which projects are active?"
+      },
+      "method": "POST",
+      "path": "/baseline-query"
+    },
+    "response": {
+      "execution": {
+        "columns": [
+          "project_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 3,
+        "rows": [
+          {
+            "project_name": "Project Alpha Refinery Expansion"
+          },
+          {
+            "project_name": "Project Beta Solar Power Plant"
+          },
+          {
+            "project_name": "Project Gamma Water Treatment Facility"
+          }
+        ],
+        "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';",
+        "success": true
+      },
+      "generated_sql": "SELECT project_name FROM projects WHERE project_status = 'Active';",
+      "message": "Query executed successfully.",
+      "question": "Which projects are active?",
+      "raw_llm_response": "```sql\nSELECT project_name FROM projects WHERE project_status = 'Active';\n```",
+      "success": true
+    },
+    "status_code": 200
+  },
+  "execute_non_select": {
+    "request": {
+      "body": {
+        "sql": "DELETE FROM projects"
+      },
+      "method": "POST",
+      "path": "/execute-sql"
+    },
+    "response": {
+      "columns": [],
+      "message": "Only read-only SELECT queries or WITH queries are allowed.",
+      "row_count": 0,
+      "rows": [],
+      "sql": "DELETE FROM projects",
+      "success": false
+    },
+    "status_code": 200
+  },
+  "execute_select": {
+    "request": {
+      "body": {
+        "sql": "SELECT project_name, project_status FROM projects ORDER BY project_id"
+      },
+      "method": "POST",
+      "path": "/execute-sql"
+    },
+    "response": {
+      "columns": [
+        "project_name",
+        "project_status"
+      ],
+      "message": "Query executed successfully.",
+      "row_count": 5,
+      "rows": [
+        {
+          "project_name": "Project Alpha Refinery Expansion",
+          "project_status": "Active"
+        },
+        {
+          "project_name": "Project Beta Solar Power Plant",
+          "project_status": "Active"
+        },
+        {
+          "project_name": "Project Gamma Water Treatment Facility",
+          "project_status": "Active"
+        },
+        {
+          "project_name": "Project Delta Industrial Warehouse",
+          "project_status": "Completed"
+        },
+        {
+          "project_name": "Project Epsilon Metro Depot",
+          "project_status": "Planning"
+        }
+      ],
+      "sql": "SELECT project_name, project_status FROM projects ORDER BY project_id",
+      "success": true
+    },
+    "status_code": 200
+  },
+  "execute_unknown_table": {
+    "request": {
+      "body": {
+        "sql": "SELECT * FROM warranty_claims"
+      },
+      "method": "POST",
+      "path": "/execute-sql"
+    },
+    "response": {
+      "columns": [],
+      "message": "no such table: warranty_claims",
+      "row_count": 0,
+      "rows": [],
+      "sql": "SELECT * FROM warranty_claims",
+      "success": false
+    },
+    "status_code": 200
+  }
+}

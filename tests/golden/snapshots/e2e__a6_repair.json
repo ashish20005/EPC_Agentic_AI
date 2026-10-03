@@ -1,0 +1,644 @@
+{
+  "complexity_decision": {
+    "complexity": "simple",
+    "confidence": 0.9,
+    "initial_checkpoint_rollouts": 6,
+    "reason": "Single status filter on activities."
+  },
+  "llm_calls": {
+    "count_per_label": {
+      "<unlabelled>": 1,
+      "A5": 15,
+      "A6": 15,
+      "A6-retry": 13,
+      "PLAN": 1
+    },
+    "sequence": [
+      [
+        "<unlabelled>",
+        "66cef535415e7724d2c5322159a5c6456fa17c970117a5c61bc9d697fa45ba4d"
+      ],
+      [
+        "PLAN",
+        "e8d13f0d908306a89c3d8946594492f9ce4ef75d14d433a736f609a0c73535a5"
+      ],
+      [
+        "A5",
+        "b5c405252cac861722fc9adc981d2a28ccb6f0fdcca927905419d9e138798d6e"
+      ],
+      [
+        "A6",
+        "b5c3190efeeed139ea9c63d10cae30b5df3979a3e35fd5479efadee31bcaa349"
+      ],
+      [
+        "A6-retry",
+        "7acd072961e922c65347ec36cc1588a7fe2017a6497964fe45ade895bb806bec"
+      ],
+      [
+        "A5",
+        "b5c405252cac861722fc9adc981d2a28ccb6f0fdcca927905419d9e138798d6e"
+      ],
+      [
+        "A6",
+        "b5c3190efeeed139ea9c63d10cae30b5df3979a3e35fd5479efadee31bcaa349"
+      ],
+      [
+        "A6-retry",
+        "7acd072961e922c65347ec36cc1588a7fe2017a6497964fe45ade895bb806bec"
+      ],
+      [
+        "A5",
+        "b5c405252cac861722fc9adc981d2a28ccb6f0fdcca927905419d9e138798d6e"
+      ],
+      [
+        "A6",
+        "b5c3190efeeed139ea9c63d10cae30b5df3979a3e35fd5479efadee31bcaa349"
+      ],
+      [
+        "A6-retry",
+        "7acd072961e922c65347ec36cc1588a7fe2017a6497964fe45ade895bb806bec"
+      ],
+      [
+        "A5",
+        "b5c405252cac861722fc9adc981d2a28ccb6f0fdcca927905419d9e138798d6e"
+      ],
+      [
+        "A6",
+        "b5c3190efeeed139ea9c63d10cae30b5df3979a3e35fd5479efadee31bcaa349"
+      ],
+      [
+        "A6-retry",
+        "7acd072961e922c65347ec36cc1588a7fe2017a6497964fe45ade895bb806bec"
+      ],
+      [
+        "A5",
+        "57280c0f73e0ceffd6ba152d1a68a9cd578d90002b77181e1d6651a217193f16"
+      ],
+      [
+        "A6",
+        "41d040256ac9a269480b72bea80f52bf54d0f8fe53dd872c425561ebac6f642d"
+      ],
+      [
+        "A6-retry",
+        "a30f306812215890aa45e7934425614ecaa71437fda64e23f2da399e872aa89a"
+      ],
+      [
+        "A5",
+        "57280c0f73e0ceffd6ba152d1a68a9cd578d90002b77181e1d6651a217193f16"
+      ],
+      [
+        "A6",
+        "41d040256ac9a269480b72bea80f52bf54d0f8fe53dd872c425561ebac6f642d"
+      ],
+      [
+        "A6-retry",
+        "a30f306812215890aa45e7934425614ecaa71437fda64e23f2da399e872aa89a"
+      ],
+      [
+        "A5",
+        "bb8f8ef0a567b6514b9ebd8653d9dcb101dbdfc0de39a6760de28c6ac64fd08f"
+      ],
+      [
+        "A6",
+        "4b7b6fdc6bdaf015452e8a56c9959a76a1e6c0d7be4c7edd10037b46b88d9ecc"
+      ],
+      [
+        "A5",
+        "bb8f8ef0a567b6514b9ebd8653d9dcb101dbdfc0de39a6760de28c6ac64fd08f"
+      ],
+      [
+        "A6",
+        "4b7b6fdc6bdaf015452e8a56c9959a76a1e6c0d7be4c7edd10037b46b88d9ecc"
+      ],
+      [
+        "A5",
+        "cca96f4cb738fbc6b48d456b86b41c284bf0b055e69cd331188fd5e7efe2cf93"
+      ],
+      [
+        "A6",
+        "dc019188332037a42d6a2b85768fb8a3bd19599a8d2a4a6749ecf3e232b6892e"
+      ],
+      [
+        "A6-retry",
+        "b6f9e3f6596e11768dc67640acd89a19949dd49351f5a2b81451e71bca213558"
+      ],
+      [
+        "A5",
+        "d29237950609e22fdcdea46d3ad7697222aa562ddf375105c23d1746bd1f9907"
+      ],
+      [
+        "A6",
+        "e75be9bc0d084b8fe72bb3033071703b876b6a8c4b6c487e909f55de8b40f815"
+      ],
+      [
+        "A6-retry",
+        "bbec4b9c600167d9bdc1dc6e158411bc20222730ae464ae920c4e8bfcc570fd5"
+      ],
+      [
+        "A5",
+        "d29237950609e22fdcdea46d3ad7697222aa562ddf375105c23d1746bd1f9907"
+      ],
+      [
+        "A6",
+        "e75be9bc0d084b8fe72bb3033071703b876b6a8c4b6c487e909f55de8b40f815"
+      ],
+      [
+        "A6-retry",
+        "bbec4b9c600167d9bdc1dc6e158411bc20222730ae464ae920c4e8bfcc570fd5"
+      ],
+      [
+        "A5",
+        "5940be41295e6c4f1d7120637c55743d0c88bae9088ae2b47288e3bca4a756b3"
+      ],
+      [
+        "A6",
+        "f83fb3bc3bf85f393f646e5187d2f2c4c9a06d0a665186b8909793eddfac252a"
+      ],
+      [
+        "A6-retry",
+        "70e4e052069d0ab15f69208b02705ce5cce5683712e8aa04a682836847a2fed6"
+      ],
+      [
+        "A5",
+        "6d20f396a356a545af8b2c97fcd0d5c88f19c3d04d27686830d05f82c6b1c644"
+      ],
+      [
+        "A6",
+        "b5c3190efeeed139ea9c63d10cae30b5df3979a3e35fd5479efadee31bcaa349"
+      ],
+      [
+        "A6-retry",
+        "7acd072961e922c65347ec36cc1588a7fe2017a6497964fe45ade895bb806bec"
+      ],
+      [
+        "A5",
+        "686ded9e3e384ce77b40f542e836e994097d603fa84d9ca7073dcd81fe9eff72"
+      ],
+      [
+        "A6",
+        "b5c3190efeeed139ea9c63d10cae30b5df3979a3e35fd5479efadee31bcaa349"
+      ],
+      [
+        "A6-retry",
+        "7acd072961e922c65347ec36cc1588a7fe2017a6497964fe45ade895bb806bec"
+      ],
+      [
+        "A5",
+        "163b4875328aaa383b3d71e24ccf5e3583223be7f9e0bf7074f6dd73598ba833"
+      ],
+      [
+        "A6",
+        "dc019188332037a42d6a2b85768fb8a3bd19599a8d2a4a6749ecf3e232b6892e"
+      ],
+      [
+        "A6-retry",
+        "b6f9e3f6596e11768dc67640acd89a19949dd49351f5a2b81451e71bca213558"
+      ]
+    ]
+  },
+  "question": "Which construction activities are delayed?",
+  "ranked_candidates": [
+    {
+      "execution_error": null,
+      "execution_result": {
+        "columns": [
+          "activity_name"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 3,
+        "rows": [
+          {
+            "activity_name": "Structural steel erection"
+          },
+          {
+            "activity_name": "Process piping installation"
+          },
+          {
+            "activity_name": "Solar module mounting structures"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "occurrence_count": 5,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 1.0,
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';",
+      "valid": true
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+      "execution_result": {
+        "columns": [
+          "activity_name",
+          "delay_reason"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": true,
+        "message": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+        "row_count": 3,
+        "rows": [
+          {
+            "activity_name": "Structural steel erection",
+            "delay_reason": "Late reinforcement steel delivery"
+          },
+          {
+            "activity_name": "Process piping installation",
+            "delay_reason": "Partial pipe and valve delivery"
+          },
+          {
+            "activity_name": "Solar module mounting structures",
+            "delay_reason": "Insufficient solar modules delivered"
+          }
+        ],
+        "semantic_errors": [
+          "Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them."
+        ],
+        "semantic_quality_score": 0.0,
+        "semantic_success": false,
+        "semantic_warnings": [
+          "The query selects unnecessary column(s): delay_reason."
+        ],
+        "sql": "SELECT activity_name, delay_reason FROM construction_activities WHERE activity_status = 'Delayed';",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "occurrence_count": 2,
+      "path": [
+        "A2",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.0,
+      "sql": "SELECT activity_name, delay_reason FROM construction_activities WHERE activity_status = 'Delayed';",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "execution_result": {
+        "columns": [],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": true,
+        "message": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+        "row_count": 0,
+        "rows": [],
+        "semantic_errors": [
+          "Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question."
+        ],
+        "semantic_success": false,
+        "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'",
+        "success": false,
+        "value_grounding_errors": [
+          "Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question."
+        ],
+        "value_grounding_success": false
+      },
+      "occurrence_count": 8,
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'",
+      "valid": false
+    }
+  ],
+  "recovery_attempts": 3,
+  "rollouts": [
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 1,
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 2,
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 3,
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 4,
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'",
+      "valid": false
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 5,
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 6,
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 7,
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 8,
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';",
+      "valid": true
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+      "path": [
+        "A2",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 9,
+      "sql": "SELECT activity_name, delay_reason FROM construction_activities WHERE activity_status = 'Delayed';",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A4",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 10,
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 11,
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'",
+      "valid": false
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A2",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 12,
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';",
+      "valid": true
+    }
+  ],
+  "rollouts_completed": 12,
+  "terminal_node_count": 15,
+  "terminal_nodes": [
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+      "path": [
+        "A2",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name, delay_reason FROM construction_activities WHERE activity_status = 'Delayed';"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A4",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A2",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE activity_status = 'Delayed';"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: Value grounding failed for status_text: SQL used 'Delayed', but that text literal was not found in retrieved database values and is not a deterministic filter required by the user question.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name FROM construction_activities WHERE status_text = 'Delayed'"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.; Retry validation feedback: SQL executed successfully but failed semantic validation: Exact selective projection error: the final SELECT exposes unrequested output field(s): delay_reason. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT activity_name, delay_reason FROM construction_activities WHERE activity_status = 'Delayed';"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "health": {
+    "request": {
+      "body": null,
+      "method": "GET",
+      "path": "/health"
+    },
+    "response": {
+      "database": "connected",
+      "frontend": "configured",
+      "general_chat": "implemented",
+      "human_in_the_loop": "implemented",
+      "intent_router": "implemented",
+      "llm": "configured",
+      "mcts": "implemented",
+      "status": "backend running"
+    },
+    "status_code": 200
+  },
+  "health_llm_offline": {
+    "request": {
+      "body": null,
+      "method": "GET",
+      "path": "/health/llm"
+    },
+    "response": {
+      "detail": "Offline test run: no LLM endpoint.",
+      "status": "error"
+    },
+    "status_code": 200
+  },
+  "health_llm_scripted": {
+    "request": {
+      "body": null,
+      "method": "GET",
+      "path": "/health/llm"
+    },
+    "response": {
+      "sample": "ok",
+      "status": "ok"
+    },
+    "status_code": 200
+  },
+  "root": {
+    "request": {
+      "body": null,
+      "method": "GET",
+      "path": "/"
+    },
+    "response": {
+      "message": "EPC Agentic AI backend is running",
+      "status": "success"
+    },
+    "status_code": 200
+  }
+}

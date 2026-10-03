@@ -1,0 +1,447 @@
+{
+  "choose_representative_node(all)": [
+    "good",
+    0.975
+  ],
+  "fill_with_independent_valid_rollouts": [
+    {
+      "execution_result": {
+        "columns": [
+          "project_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "project_name": "Project Alpha"
+          },
+          {
+            "project_name": "Project Beta"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "good",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.975,
+      "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "project_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 3,
+        "rows": [
+          {
+            "project_name": "Project Alpha"
+          },
+          {
+            "project_name": "Project Beta"
+          },
+          {
+            "project_name": "Project Gamma"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "missing_filter",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.0,
+      "sql": "SELECT project_name FROM projects;"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "wrong_table",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT vendor_name FROM vendors;"
+    }
+  ],
+  "is_validated_confidence_healthy": {
+    "1": false,
+    "12": false,
+    "3": false,
+    "6": false,
+    "None": false
+  },
+  "rank_distinct_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "project_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "project_name": "Project Alpha"
+          },
+          {
+            "project_name": "Project Beta"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "good",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.975,
+      "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "project_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 3,
+        "rows": [
+          {
+            "project_name": "Project Alpha"
+          },
+          {
+            "project_name": "Project Beta"
+          },
+          {
+            "project_name": "Project Gamma"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "missing_filter",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.0,
+      "sql": "SELECT project_name FROM projects;"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "wrong_table",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT vendor_name FROM vendors;"
+    }
+  ],
+  "rank_full_budget_hitl_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "project_name"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "project_name": "Project Alpha"
+          },
+          {
+            "project_name": "Project Beta"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "good",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.975,
+      "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "project_name"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 3,
+        "rows": [
+          {
+            "project_name": "Project Alpha"
+          },
+          {
+            "project_name": "Project Beta"
+          },
+          {
+            "project_name": "Project Gamma"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "missing_filter",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.0,
+      "sql": "SELECT project_name FROM projects;"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "wrong_table",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT vendor_name FROM vendors;"
+    }
+  ],
+  "rank_valid_distinct_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "project_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 2,
+        "rows": [
+          {
+            "project_name": "Project Alpha"
+          },
+          {
+            "project_name": "Project Beta"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "good",
+      "occurrence_count": 2,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.975,
+      "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "project_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 3,
+        "rows": [
+          {
+            "project_name": "Project Alpha"
+          },
+          {
+            "project_name": "Project Beta"
+          },
+          {
+            "project_name": "Project Gamma"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "missing_filter",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.0,
+      "sql": "SELECT project_name FROM projects;"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "vendor_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "vendor_name": "AquaPure Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "wrong_table",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT vendor_name FROM vendors;"
+    }
+  ],
+  "should_stop_complex_search_early": {
+    "completed=12,requested=12": [
+      false,
+      "no-high-quality-valid-results"
+    ],
+    "completed=4,requested=12": [
+      false,
+      "minimum-rollouts-not-reached"
+    ],
+    "completed=5,requested=12": [
+      false,
+      "minimum-rollouts-not-reached"
+    ],
+    "completed=6,requested=12": [
+      false,
+      "no-high-quality-valid-results"
+    ],
+    "completed=6,requested=6": [
+      false,
+      "not-complex-budget"
+    ]
+  },
+  "should_stop_recovery_search_early(recovery=all)": [
+    false,
+    "no-high-quality-recovery-evidence | recovery_valid=0 | recovery_high_quality=0 | latest_quality=n/a | max_quality=n/a | threshold=0.95 | matching=0/0 | match_ratio=0.00 | distinct_sql=0 | scope_aware=False"
+  ],
+  "should_stop_recovery_search_early(recovery=last)": [
+    false,
+    "no-high-quality-recovery-evidence | recovery_valid=0 | recovery_high_quality=0 | latest_quality=n/a | max_quality=n/a | threshold=0.95 | matching=0/0 | match_ratio=0.00 | distinct_sql=0 | scope_aware=False"
+  ]
+}

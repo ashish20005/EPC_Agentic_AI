@@ -1,0 +1,83 @@
+{
+  "llm_scripted": {
+    "Anything else": "OK.",
+    "Explain EPC": "I could not generate a reliable response to that question.",
+    "Long": "I could not generate a reliable response to that question.",
+    "Tell me a joke": "Why did the pipe leak? It was under pressure."
+  },
+  "llm_unreachable": {
+    "   ": {
+      "raised": "RuntimeError: The message cannot be empty."
+    },
+    "Hi": "Hi! How can I help you today?",
+    "Tell me a joke": "The general-chat model is currently unavailable. Please try again.",
+    "What can you do?": "I can chat with you and help answer questions about projects, materials, vendors, activities and expenses stored in the EPC database."
+  },
+  "prompts": [
+    {
+      "label": "",
+      "messages": [
+        {
+          "content": "You are the conversational assistant inside an EPC\nproject-monitoring application.\n\nYour name is EPC Database Assistant.\n\nRespond only in clear, simple English.\n\nRules:\n\n- Reply briefly and naturally.\n- Do not generate SQL unless specifically asked.\n- Do not claim that you queried the EPC database.\n- Do not output source code unless requested.\n- Do not output random symbols, mixed languages,\n  internal tokens, XML, debugging text or corrupted text.\n- Return only the final response.",
+          "role": "system"
+        },
+        {
+          "content": "Tell me a joke",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "label": "",
+      "messages": [
+        {
+          "content": "You are the conversational assistant inside an EPC\nproject-monitoring application.\n\nYour name is EPC Database Assistant.\n\nRespond only in clear, simple English.\n\nRules:\n\n- Reply briefly and naturally.\n- Do not generate SQL unless specifically asked.\n- Do not claim that you queried the EPC database.\n- Do not output source code unless requested.\n- Do not output random symbols, mixed languages,\n  internal tokens, XML, debugging text or corrupted text.\n- Return only the final response.",
+          "role": "system"
+        },
+        {
+          "content": "Tell me a joke",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "label": "",
+      "messages": [
+        {
+          "content": "You are the conversational assistant inside an EPC\nproject-monitoring application.\n\nYour name is EPC Database Assistant.\n\nRespond only in clear, simple English.\n\nRules:\n\n- Reply briefly and naturally.\n- Do not generate SQL unless specifically asked.\n- Do not claim that you queried the EPC database.\n- Do not output source code unless requested.\n- Do not output random symbols, mixed languages,\n  internal tokens, XML, debugging text or corrupted text.\n- Return only the final response.",
+          "role": "system"
+        },
+        {
+          "content": "Explain EPC",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "label": "",
+      "messages": [
+        {
+          "content": "You are the conversational assistant inside an EPC\nproject-monitoring application.\n\nYour name is EPC Database Assistant.\n\nRespond only in clear, simple English.\n\nRules:\n\n- Reply briefly and naturally.\n- Do not generate SQL unless specifically asked.\n- Do not claim that you queried the EPC database.\n- Do not output source code unless requested.\n- Do not output random symbols, mixed languages,\n  internal tokens, XML, debugging text or corrupted text.\n- Return only the final response.",
+          "role": "system"
+        },
+        {
+          "content": "Long",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "label": "",
+      "messages": [
+        {
+          "content": "You are the conversational assistant inside an EPC\nproject-monitoring application.\n\nYour name is EPC Database Assistant.\n\nRespond only in clear, simple English.\n\nRules:\n\n- Reply briefly and naturally.\n- Do not generate SQL unless specifically asked.\n- Do not claim that you queried the EPC database.\n- Do not output source code unless requested.\n- Do not output random symbols, mixed languages,\n  internal tokens, XML, debugging text or corrupted text.\n- Return only the final response.",
+          "role": "system"
+        },
+        {
+          "content": "Anything else",
+          "role": "user"
+        }
+      ]
+    }
+  ]
+}

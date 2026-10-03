@@ -1,0 +1,1517 @@
+{
+  "": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": false,
+    "controller.normalize_sql": "",
+    "controller.remove_final_semicolon": "",
+    "controller.remove_sql_comments": "",
+    "reward.normalize_sql_text": "",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "  SELECT  x FROM t ;;  ": {
+    "controller.get_single_table_reference": [
+      "t",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select x from t",
+    "controller.remove_final_semicolon": "SELECT  x FROM t",
+    "controller.remove_sql_comments": "SELECT  x FROM t ;;",
+    "reward.normalize_sql_text": "select x from t",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "-- comment only\nSELECT p.a FROM projects p -- trailing\n/* block */ WHERE p.b > 5": {
+    "controller.get_single_table_reference": [
+      "projects",
+      "p"
+    ],
+    "controller.is_select_query": false,
+    "controller.normalize_sql": "select a from projects where b > 5",
+    "controller.remove_final_semicolon": "-- comment only\nSELECT p.a FROM projects p -- trailing\n/* block */ WHERE p.b > 5",
+    "controller.remove_sql_comments": "SELECT p.a FROM projects p \n WHERE p.b > 5",
+    "reward.normalize_sql_text": "-- comment only select p.a from projects p -- trailing /* block */ where p.b > 5",
+    "reward.sql_has_numeric_comparison_operator": true
+  },
+  "SELECT\n            p.project_name,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, coalesce(sum(pe.amount), 0) as total_expenses from projects p left join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name",
+    "controller.remove_final_semicolon": "SELECT\n            p.project_name,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name",
+    "controller.remove_sql_comments": "SELECT\n            p.project_name,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name;",
+    "reward.normalize_sql_text": "select p.project_name, coalesce(sum(pe.amount), 0) as total_expenses from projects p left join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n            p.project_name,\n            SUM(pe.amount) AS total_expenses,\n            p.approved_budget,\n            ROUND(SUM(pe.amount) * 100.0 / p.approved_budget, 2)\n                AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY total_expenses DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, sum(pe.amount) as total_expenses, p.approved_budget, round(sum(pe.amount) * 100.0 / p.approved_budget, 2) as percentage_spent from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget order by total_expenses desc limit 1",
+    "controller.remove_final_semicolon": "SELECT\n            p.project_name,\n            SUM(pe.amount) AS total_expenses,\n            p.approved_budget,\n            ROUND(SUM(pe.amount) * 100.0 / p.approved_budget, 2)\n                AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY total_expenses DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT\n            p.project_name,\n            SUM(pe.amount) AS total_expenses,\n            p.approved_budget,\n            ROUND(SUM(pe.amount) * 100.0 / p.approved_budget, 2)\n                AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY total_expenses DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select p.project_name, sum(pe.amount) as total_expenses, p.approved_budget, round(sum(pe.amount) * 100.0 / p.approved_budget, 2) as percentage_spent from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget order by total_expenses desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n            p.project_name,\n            SUM(po.total_amount) AS total_po_amount,\n            SUM(pe.amount) AS total_expenses,\n            ABS(SUM(po.total_amount) - SUM(pe.amount)) AS difference\n        FROM projects p\n        JOIN purchase_orders po ON p.project_id = po.project_id\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY difference DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, sum(po.total_amount) as total_po_amount, sum(pe.amount) as total_expenses, abs(sum(po.total_amount) - sum(pe.amount)) as difference from projects p join purchase_orders po on p.project_id = po.project_id join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name order by difference desc limit 1",
+    "controller.remove_final_semicolon": "SELECT\n            p.project_name,\n            SUM(po.total_amount) AS total_po_amount,\n            SUM(pe.amount) AS total_expenses,\n            ABS(SUM(po.total_amount) - SUM(pe.amount)) AS difference\n        FROM projects p\n        JOIN purchase_orders po ON p.project_id = po.project_id\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY difference DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT\n            p.project_name,\n            SUM(po.total_amount) AS total_po_amount,\n            SUM(pe.amount) AS total_expenses,\n            ABS(SUM(po.total_amount) - SUM(pe.amount)) AS difference\n        FROM projects p\n        JOIN purchase_orders po ON p.project_id = po.project_id\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY difference DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select p.project_name, sum(po.total_amount) as total_po_amount, sum(pe.amount) as total_expenses, abs(sum(po.total_amount) - sum(pe.amount)) as difference from projects p join purchase_orders po on p.project_id = po.project_id join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name order by difference desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n            p.project_name,\n            m.material_name,\n            po.po_number,\n            po.expected_delivery_date,\n            md.actual_delivery_date,\n            md.delivery_status\n        FROM material_deliveries AS md\n        JOIN purchase_order_items AS poi\n            ON md.po_item_id = poi.po_item_id\n        JOIN purchase_orders AS po\n            ON poi.po_id = po.po_id\n        JOIN projects AS p\n            ON po.project_id = p.project_id\n        JOIN materials AS m\n            ON poi.material_id = m.material_id\n        WHERE p.project_name = ?\n          AND md.delivery_status = 'Delayed'\n        ORDER BY md.actual_delivery_date;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, m.material_name, po.po_number, po.expected_delivery_date, md.actual_delivery_date, md.delivery_status from material_deliveries as md join purchase_order_items as poi on md.po_item_id = poi.po_item_id join purchase_orders as po on poi.po_id = po.po_id join projects as p on po.project_id = p.project_id join materials as m on poi.material_id = m.material_id where p.project_name = ? and md.delivery_status = 'delayed' order by md.actual_delivery_date",
+    "controller.remove_final_semicolon": "SELECT\n            p.project_name,\n            m.material_name,\n            po.po_number,\n            po.expected_delivery_date,\n            md.actual_delivery_date,\n            md.delivery_status\n        FROM material_deliveries AS md\n        JOIN purchase_order_items AS poi\n            ON md.po_item_id = poi.po_item_id\n        JOIN purchase_orders AS po\n            ON poi.po_id = po.po_id\n        JOIN projects AS p\n            ON po.project_id = p.project_id\n        JOIN materials AS m\n            ON poi.material_id = m.material_id\n        WHERE p.project_name = ?\n          AND md.delivery_status = 'Delayed'\n        ORDER BY md.actual_delivery_date",
+    "controller.remove_sql_comments": "SELECT\n            p.project_name,\n            m.material_name,\n            po.po_number,\n            po.expected_delivery_date,\n            md.actual_delivery_date,\n            md.delivery_status\n        FROM material_deliveries AS md\n        JOIN purchase_order_items AS poi\n            ON md.po_item_id = poi.po_item_id\n        JOIN purchase_orders AS po\n            ON poi.po_id = po.po_id\n        JOIN projects AS p\n            ON po.project_id = p.project_id\n        JOIN materials AS m\n            ON poi.material_id = m.material_id\n        WHERE p.project_name = ?\n          AND md.delivery_status = 'Delayed'\n        ORDER BY md.actual_delivery_date;",
+    "reward.normalize_sql_text": "select p.project_name, m.material_name, po.po_number, po.expected_delivery_date, md.actual_delivery_date, md.delivery_status from material_deliveries as md join purchase_order_items as poi on md.po_item_id = poi.po_item_id join purchase_orders as po on poi.po_id = po.po_id join projects as p on po.project_id = p.project_id join materials as m on poi.material_id = m.material_id where p.project_name = ? and md.delivery_status = 'delayed' order by md.actual_delivery_date",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n            p.project_name,\n            p.approved_budget * 100.0 / SUM(pe.amount) AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY SUM(pe.amount) DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, p.approved_budget * 100.0 / sum(pe.amount) as percentage_spent from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget order by sum(pe.amount) desc limit 1",
+    "controller.remove_final_semicolon": "SELECT\n            p.project_name,\n            p.approved_budget * 100.0 / SUM(pe.amount) AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY SUM(pe.amount) DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT\n            p.project_name,\n            p.approved_budget * 100.0 / SUM(pe.amount) AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY SUM(pe.amount) DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select p.project_name, p.approved_budget * 100.0 / sum(pe.amount) as percentage_spent from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget order by sum(pe.amount) desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, p.approved_budget, coalesce(sum(pe.amount), 0) as total_expenses from projects p left join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget",
+    "controller.remove_final_semicolon": "SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget",
+    "controller.remove_sql_comments": "SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget;",
+    "reward.normalize_sql_text": "select p.project_name, p.approved_budget, coalesce(sum(pe.amount), 0) as total_expenses from projects p left join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(e.total_expenses, 0) AS total_expenses,\n            p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\n        FROM projects p\n        LEFT JOIN (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        ) e\n          ON p.project_id = e.project_id;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, p.approved_budget, coalesce(e.total_expenses, 0) as total_expenses, p.approved_budget - coalesce(e.total_expenses, 0) as remaining_budget from projects p left join ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) e on p.project_id = e.project_id",
+    "controller.remove_final_semicolon": "SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(e.total_expenses, 0) AS total_expenses,\n            p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\n        FROM projects p\n        LEFT JOIN (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        ) e\n          ON p.project_id = e.project_id",
+    "controller.remove_sql_comments": "SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(e.total_expenses, 0) AS total_expenses,\n            p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\n        FROM projects p\n        LEFT JOIN (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        ) e\n          ON p.project_id = e.project_id;",
+    "reward.normalize_sql_text": "select p.project_name, p.approved_budget, coalesce(e.total_expenses, 0) as total_expenses, p.approved_budget - coalesce(e.total_expenses, 0) as remaining_budget from projects p left join ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) e on p.project_id = e.project_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n            po.po_number,\n            po.order_date,\n            po.total_amount,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select po.po_number, po.order_date, po.total_amount, v.vendor_name, p.project_name from purchase_orders po join vendors v on po.vendor_id = v.vendor_id join projects p on po.project_id = p.project_id",
+    "controller.remove_final_semicolon": "SELECT\n            po.po_number,\n            po.order_date,\n            po.total_amount,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id",
+    "controller.remove_sql_comments": "SELECT\n            po.po_number,\n            po.order_date,\n            po.total_amount,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id;",
+    "reward.normalize_sql_text": "select po.po_number, po.order_date, po.total_amount, v.vendor_name, p.project_name from purchase_orders po join vendors v on po.vendor_id = v.vendor_id join projects p on po.project_id = p.project_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n            po.po_number,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v ON po.vendor_id = v.vendor_id\n        JOIN projects p ON po.project_id = p.project_id;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select po.po_number, v.vendor_name, p.project_name from purchase_orders po join vendors v on po.vendor_id = v.vendor_id join projects p on po.project_id = p.project_id",
+    "controller.remove_final_semicolon": "SELECT\n            po.po_number,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v ON po.vendor_id = v.vendor_id\n        JOIN projects p ON po.project_id = p.project_id",
+    "controller.remove_sql_comments": "SELECT\n            po.po_number,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v ON po.vendor_id = v.vendor_id\n        JOIN projects p ON po.project_id = p.project_id;",
+    "reward.normalize_sql_text": "select po.po_number, v.vendor_name, p.project_name from purchase_orders po join vendors v on po.vendor_id = v.vendor_id join projects p on po.project_id = p.project_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n            project_name,\n            approved_budget\n        FROM projects\n        WHERE project_status = 'Active'\n        ORDER BY approved_budget DESC;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget from projects where project_status = 'active' order by approved_budget desc",
+    "controller.remove_final_semicolon": "SELECT\n            project_name,\n            approved_budget\n        FROM projects\n        WHERE project_status = 'Active'\n        ORDER BY approved_budget DESC",
+    "controller.remove_sql_comments": "SELECT\n            project_name,\n            approved_budget\n        FROM projects\n        WHERE project_status = 'Active'\n        ORDER BY approved_budget DESC;",
+    "reward.normalize_sql_text": "select project_name, approved_budget from projects where project_status = 'active' order by approved_budget desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n        invalid_column\n    FROM projects;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select invalid_column from projects",
+    "controller.remove_final_semicolon": "SELECT\n        invalid_column\n    FROM projects",
+    "controller.remove_sql_comments": "SELECT\n        invalid_column\n    FROM projects;",
+    "reward.normalize_sql_text": "select invalid_column from projects",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n        p.project_name,\n        m.material_name,\n        po.po_number,\n        po.expected_delivery_date,\n        md.actual_delivery_date\n    FROM material_deliveries AS md\n    JOIN purchase_order_items AS poi\n        ON md.po_item_id = poi.po_item_id\n    JOIN purchase_orders AS po\n        ON poi.po_id = po.po_id\n    JOIN projects AS p\n        ON po.project_id = p.project_id\n    JOIN materials AS m\n        ON poi.material_id = m.material_id\n    WHERE md.delivery_status = 'Delayed'\n    ORDER BY p.project_name;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, m.material_name, po.po_number, po.expected_delivery_date, md.actual_delivery_date from material_deliveries as md join purchase_order_items as poi on md.po_item_id = poi.po_item_id join purchase_orders as po on poi.po_id = po.po_id join projects as p on po.project_id = p.project_id join materials as m on poi.material_id = m.material_id where md.delivery_status = 'delayed' order by p.project_name",
+    "controller.remove_final_semicolon": "SELECT\n        p.project_name,\n        m.material_name,\n        po.po_number,\n        po.expected_delivery_date,\n        md.actual_delivery_date\n    FROM material_deliveries AS md\n    JOIN purchase_order_items AS poi\n        ON md.po_item_id = poi.po_item_id\n    JOIN purchase_orders AS po\n        ON poi.po_id = po.po_id\n    JOIN projects AS p\n        ON po.project_id = p.project_id\n    JOIN materials AS m\n        ON poi.material_id = m.material_id\n    WHERE md.delivery_status = 'Delayed'\n    ORDER BY p.project_name",
+    "controller.remove_sql_comments": "SELECT\n        p.project_name,\n        m.material_name,\n        po.po_number,\n        po.expected_delivery_date,\n        md.actual_delivery_date\n    FROM material_deliveries AS md\n    JOIN purchase_order_items AS poi\n        ON md.po_item_id = poi.po_item_id\n    JOIN purchase_orders AS po\n        ON poi.po_id = po.po_id\n    JOIN projects AS p\n        ON po.project_id = p.project_id\n    JOIN materials AS m\n        ON poi.material_id = m.material_id\n    WHERE md.delivery_status = 'Delayed'\n    ORDER BY p.project_name;",
+    "reward.normalize_sql_text": "select p.project_name, m.material_name, po.po_number, po.expected_delivery_date, md.actual_delivery_date from material_deliveries as md join purchase_order_items as poi on md.po_item_id = poi.po_item_id join purchase_orders as po on poi.po_id = po.po_id join projects as p on po.project_id = p.project_id join materials as m on poi.material_id = m.material_id where md.delivery_status = 'delayed' order by p.project_name",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n        p.project_name,\n        p.approved_budget,\n        COALESCE(SUM(pe.amount), 0) AS total_expenses,\n        COALESCE(SUM(pe.amount), 0) - p.approved_budget AS remaining_budget,\n        ROUND(COALESCE(SUM(pe.amount), 0) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent\n    FROM projects p\n    LEFT JOIN project_expenses pe ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name, p.approved_budget\n    ORDER BY percentage_spent DESC;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, p.approved_budget, coalesce(sum(pe.amount), 0) as total_expenses, coalesce(sum(pe.amount), 0) - p.approved_budget as remaining_budget, round(coalesce(sum(pe.amount), 0) * 100.0 / nullif(p.approved_budget, 0), 2) as percentage_spent from projects p left join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget order by percentage_spent desc",
+    "controller.remove_final_semicolon": "SELECT\n        p.project_name,\n        p.approved_budget,\n        COALESCE(SUM(pe.amount), 0) AS total_expenses,\n        COALESCE(SUM(pe.amount), 0) - p.approved_budget AS remaining_budget,\n        ROUND(COALESCE(SUM(pe.amount), 0) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent\n    FROM projects p\n    LEFT JOIN project_expenses pe ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name, p.approved_budget\n    ORDER BY percentage_spent DESC",
+    "controller.remove_sql_comments": "SELECT\n        p.project_name,\n        p.approved_budget,\n        COALESCE(SUM(pe.amount), 0) AS total_expenses,\n        COALESCE(SUM(pe.amount), 0) - p.approved_budget AS remaining_budget,\n        ROUND(COALESCE(SUM(pe.amount), 0) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent\n    FROM projects p\n    LEFT JOIN project_expenses pe ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name, p.approved_budget\n    ORDER BY percentage_spent DESC;",
+    "reward.normalize_sql_text": "select p.project_name, p.approved_budget, coalesce(sum(pe.amount), 0) as total_expenses, coalesce(sum(pe.amount), 0) - p.approved_budget as remaining_budget, round(coalesce(sum(pe.amount), 0) * 100.0 / nullif(p.approved_budget, 0), 2) as percentage_spent from projects p left join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget order by percentage_spent desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n        p.project_name,\n        po.po_number,\n        v.vendor_name,\n        m.material_name,\n        poi.ordered_quantity,\n        md.delivered_quantity,\n        poi.ordered_quantity - md.delivered_quantity AS remaining_quantity,\n        md.delivery_status\n    FROM purchase_order_items poi\n    JOIN purchase_orders po ON poi.po_id = po.po_id\n    JOIN projects p ON po.project_id = p.project_id\n    JOIN vendors v ON po.vendor_id = v.vendor_id\n    JOIN materials m ON poi.material_id = m.material_id\n    JOIN material_deliveries md ON poi.po_item_id = md.po_item_id\n    WHERE md.delivered_quantity < poi.ordered_quantity;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, po.po_number, v.vendor_name, m.material_name, poi.ordered_quantity, md.delivered_quantity, poi.ordered_quantity - md.delivered_quantity as remaining_quantity, md.delivery_status from purchase_order_items poi join purchase_orders po on poi.po_id = po.po_id join projects p on po.project_id = p.project_id join vendors v on po.vendor_id = v.vendor_id join materials m on poi.material_id = m.material_id join material_deliveries md on poi.po_item_id = md.po_item_id where md.delivered_quantity < poi.ordered_quantity",
+    "controller.remove_final_semicolon": "SELECT\n        p.project_name,\n        po.po_number,\n        v.vendor_name,\n        m.material_name,\n        poi.ordered_quantity,\n        md.delivered_quantity,\n        poi.ordered_quantity - md.delivered_quantity AS remaining_quantity,\n        md.delivery_status\n    FROM purchase_order_items poi\n    JOIN purchase_orders po ON poi.po_id = po.po_id\n    JOIN projects p ON po.project_id = p.project_id\n    JOIN vendors v ON po.vendor_id = v.vendor_id\n    JOIN materials m ON poi.material_id = m.material_id\n    JOIN material_deliveries md ON poi.po_item_id = md.po_item_id\n    WHERE md.delivered_quantity < poi.ordered_quantity",
+    "controller.remove_sql_comments": "SELECT\n        p.project_name,\n        po.po_number,\n        v.vendor_name,\n        m.material_name,\n        poi.ordered_quantity,\n        md.delivered_quantity,\n        poi.ordered_quantity - md.delivered_quantity AS remaining_quantity,\n        md.delivery_status\n    FROM purchase_order_items poi\n    JOIN purchase_orders po ON poi.po_id = po.po_id\n    JOIN projects p ON po.project_id = p.project_id\n    JOIN vendors v ON po.vendor_id = v.vendor_id\n    JOIN materials m ON poi.material_id = m.material_id\n    JOIN material_deliveries md ON poi.po_item_id = md.po_item_id\n    WHERE md.delivered_quantity < poi.ordered_quantity;",
+    "reward.normalize_sql_text": "select p.project_name, po.po_number, v.vendor_name, m.material_name, poi.ordered_quantity, md.delivered_quantity, poi.ordered_quantity - md.delivered_quantity as remaining_quantity, md.delivery_status from purchase_order_items poi join purchase_orders po on poi.po_id = po.po_id join projects p on po.project_id = p.project_id join vendors v on po.vendor_id = v.vendor_id join materials m on poi.material_id = m.material_id join material_deliveries md on poi.po_item_id = md.po_item_id where md.delivered_quantity < poi.ordered_quantity",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n        project_name\n    FROM projects\n    WHERE project_status = 'Active';": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects where project_status = 'active'",
+    "controller.remove_final_semicolon": "SELECT\n        project_name\n    FROM projects\n    WHERE project_status = 'Active'",
+    "controller.remove_sql_comments": "SELECT\n        project_name\n    FROM projects\n    WHERE project_status = 'Active';",
+    "reward.normalize_sql_text": "select project_name from projects where project_status = 'active'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n        project_name,\n        approved_budget\n    FROM projects\n    WHERE project_status = \"Active\"\n    ORDER BY approved_budget DESC;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget from projects where project_status = \"active\" order by approved_budget desc",
+    "controller.remove_final_semicolon": "SELECT\n        project_name,\n        approved_budget\n    FROM projects\n    WHERE project_status = \"Active\"\n    ORDER BY approved_budget DESC",
+    "controller.remove_sql_comments": "SELECT\n        project_name,\n        approved_budget\n    FROM projects\n    WHERE project_status = \"Active\"\n    ORDER BY approved_budget DESC;",
+    "reward.normalize_sql_text": "select project_name, approved_budget from projects where project_status = \"active\" order by approved_budget desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n        project_name,\n        approved_budget\n    FROM projects\n    WHERE project_status = 'Active'\n    ORDER BY approved_budget DESC;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget from projects where project_status = 'active' order by approved_budget desc",
+    "controller.remove_final_semicolon": "SELECT\n        project_name,\n        approved_budget\n    FROM projects\n    WHERE project_status = 'Active'\n    ORDER BY approved_budget DESC",
+    "controller.remove_sql_comments": "SELECT\n        project_name,\n        approved_budget\n    FROM projects\n    WHERE project_status = 'Active'\n    ORDER BY approved_budget DESC;",
+    "reward.normalize_sql_text": "select project_name, approved_budget from projects where project_status = 'active' order by approved_budget desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n        project_name,\n        approved_budget,\n        project_status\n    FROM projects\n    WHERE project_status = 'Active'\n    ORDER BY approved_budget DESC;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget, project_status from projects where project_status = 'active' order by approved_budget desc",
+    "controller.remove_final_semicolon": "SELECT\n        project_name,\n        approved_budget,\n        project_status\n    FROM projects\n    WHERE project_status = 'Active'\n    ORDER BY approved_budget DESC",
+    "controller.remove_sql_comments": "SELECT\n        project_name,\n        approved_budget,\n        project_status\n    FROM projects\n    WHERE project_status = 'Active'\n    ORDER BY approved_budget DESC;",
+    "reward.normalize_sql_text": "select project_name, approved_budget, project_status from projects where project_status = 'active' order by approved_budget desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n    p.project_name,\n    ABS(po.total_purchase_order_amount - pe.total_expenses) AS difference\nFROM (\n    SELECT project_id, SUM(total_amount) AS total_purchase_order_amount\n    FROM purchase_orders\n    GROUP BY project_id\n) AS po\nJOIN (\n    SELECT project_id, SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n) AS pe\n    ON po.project_id = pe.project_id\nJOIN projects p\n    ON po.project_id = p.project_id\nORDER BY difference DESC\nLIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, abs(po.total_purchase_order_amount - pe.total_expenses) as difference from ( select project_id, sum(total_amount) as total_purchase_order_amount from purchase_orders group by project_id ) as po join ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) as pe on po.project_id = pe.project_id join projects p on po.project_id = p.project_id order by difference desc limit 1",
+    "controller.remove_final_semicolon": "SELECT\n    p.project_name,\n    ABS(po.total_purchase_order_amount - pe.total_expenses) AS difference\nFROM (\n    SELECT project_id, SUM(total_amount) AS total_purchase_order_amount\n    FROM purchase_orders\n    GROUP BY project_id\n) AS po\nJOIN (\n    SELECT project_id, SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n) AS pe\n    ON po.project_id = pe.project_id\nJOIN projects p\n    ON po.project_id = p.project_id\nORDER BY difference DESC\nLIMIT 1",
+    "controller.remove_sql_comments": "SELECT\n    p.project_name,\n    ABS(po.total_purchase_order_amount - pe.total_expenses) AS difference\nFROM (\n    SELECT project_id, SUM(total_amount) AS total_purchase_order_amount\n    FROM purchase_orders\n    GROUP BY project_id\n) AS po\nJOIN (\n    SELECT project_id, SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n) AS pe\n    ON po.project_id = pe.project_id\nJOIN projects p\n    ON po.project_id = p.project_id\nORDER BY difference DESC\nLIMIT 1;",
+    "reward.normalize_sql_text": "select p.project_name, abs(po.total_purchase_order_amount - pe.total_expenses) as difference from ( select project_id, sum(total_amount) as total_purchase_order_amount from purchase_orders group by project_id ) as po join ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) as pe on po.project_id = pe.project_id join projects p on po.project_id = p.project_id order by difference desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n) AS e\n  ON p.project_id = e.project_id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, p.approved_budget, coalesce(e.total_expenses, 0) as total_expenses, p.approved_budget - coalesce(e.total_expenses, 0) as remaining_budget from projects as p left join ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) as e on p.project_id = e.project_id",
+    "controller.remove_final_semicolon": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n) AS e\n  ON p.project_id = e.project_id",
+    "controller.remove_sql_comments": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n) AS e\n  ON p.project_id = e.project_id",
+    "reward.normalize_sql_text": "select p.project_name, p.approved_budget, coalesce(e.total_expenses, 0) as total_expenses, p.approved_budget - coalesce(e.total_expenses, 0) as remaining_budget from projects as p left join ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) as e on p.project_id = e.project_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(md_total.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    md.actual_delivery_date,\n    md.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity\n    FROM material_deliveries\n    GROUP BY po_item_id\n) md_total\n    ON md_total.po_item_id = poi.po_item_id\nLEFT JOIN material_deliveries md\n    ON md.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND (\n        md.delivery_status IS NOT NULL\n        OR COALESCE(md_total.delivered_quantity, 0) < poi.ordered_quantity\n      );": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, po.po_number, m.material_name, poi.ordered_quantity, coalesce(md_total.delivered_quantity, 0) as delivered_quantity, po.expected_delivery_date, md.actual_delivery_date, md.delivery_status from projects p join purchase_orders po on po.project_id = p.project_id join purchase_order_items poi on poi.po_id = po.po_id join materials m on m.material_id = poi.material_id left join ( select po_item_id, sum(delivered_quantity) as delivered_quantity from material_deliveries group by po_item_id ) md_total on md_total.po_item_id = poi.po_item_id left join material_deliveries md on md.po_item_id = poi.po_item_id where p.project_status = 'active' and ( md.delivery_status is not null or coalesce(md_total.delivered_quantity, 0) < poi.ordered_quantity )",
+    "controller.remove_final_semicolon": "SELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(md_total.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    md.actual_delivery_date,\n    md.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity\n    FROM material_deliveries\n    GROUP BY po_item_id\n) md_total\n    ON md_total.po_item_id = poi.po_item_id\nLEFT JOIN material_deliveries md\n    ON md.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND (\n        md.delivery_status IS NOT NULL\n        OR COALESCE(md_total.delivered_quantity, 0) < poi.ordered_quantity\n      )",
+    "controller.remove_sql_comments": "SELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(md_total.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    md.actual_delivery_date,\n    md.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity\n    FROM material_deliveries\n    GROUP BY po_item_id\n) md_total\n    ON md_total.po_item_id = poi.po_item_id\nLEFT JOIN material_deliveries md\n    ON md.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND (\n        md.delivery_status IS NOT NULL\n        OR COALESCE(md_total.delivered_quantity, 0) < poi.ordered_quantity\n      );",
+    "reward.normalize_sql_text": "select p.project_name, po.po_number, m.material_name, poi.ordered_quantity, coalesce(md_total.delivered_quantity, 0) as delivered_quantity, po.expected_delivery_date, md.actual_delivery_date, md.delivery_status from projects p join purchase_orders po on po.project_id = p.project_id join purchase_order_items poi on poi.po_id = po.po_id join materials m on m.material_id = poi.material_id left join ( select po_item_id, sum(delivered_quantity) as delivered_quantity from material_deliveries group by po_item_id ) md_total on md_total.po_item_id = poi.po_item_id left join material_deliveries md on md.po_item_id = poi.po_item_id where p.project_status = 'active' and ( md.delivery_status is not null or coalesce(md_total.delivered_quantity, 0) < poi.ordered_quantity )",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id where contractors.contractor_id = 2",
+    "controller.remove_final_semicolon": "SELECT * FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2",
+    "controller.remove_sql_comments": "SELECT * FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2",
+    "reward.normalize_sql_text": "select * from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id where contractors.contractor_id = 2",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM construction_activities WHERE contractor_id = contractor_id": {
+    "controller.get_single_table_reference": [
+      "construction_activities",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from construction_activities where contractor_id = contractor_id",
+    "controller.remove_final_semicolon": "SELECT * FROM construction_activities WHERE contractor_id = contractor_id",
+    "controller.remove_sql_comments": "SELECT * FROM construction_activities WHERE contractor_id = contractor_id",
+    "reward.normalize_sql_text": "select * from construction_activities where contractor_id = contractor_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM project_expenses": {
+    "controller.get_single_table_reference": [
+      "project_expenses",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from project_expenses",
+    "controller.remove_final_semicolon": "SELECT * FROM project_expenses",
+    "controller.remove_sql_comments": "SELECT * FROM project_expenses",
+    "reward.normalize_sql_text": "select * from project_expenses",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM project_expenses WHERE expense_category = 'Project Expenses'": {
+    "controller.get_single_table_reference": [
+      "project_expenses",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from project_expenses where expense_category = 'project expenses'",
+    "controller.remove_final_semicolon": "SELECT * FROM project_expenses WHERE expense_category = 'Project Expenses'",
+    "controller.remove_sql_comments": "SELECT * FROM project_expenses WHERE expense_category = 'Project Expenses'",
+    "reward.normalize_sql_text": "select * from project_expenses where expense_category = 'project expenses'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from projects where client_name = 'kerala petrochemicals ltd'",
+    "controller.remove_final_semicolon": "SELECT * FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+    "controller.remove_sql_comments": "SELECT * FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+    "reward.normalize_sql_text": "select * from projects where client_name = 'kerala petrochemicals ltd'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM projects WHERE project_id = 1": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from projects where project_id = 1",
+    "controller.remove_final_semicolon": "SELECT * FROM projects WHERE project_id = 1",
+    "controller.remove_sql_comments": "SELECT * FROM projects WHERE project_id = 1",
+    "reward.normalize_sql_text": "select * from projects where project_id = 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM projects;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from projects",
+    "controller.remove_final_semicolon": "SELECT * FROM projects",
+    "controller.remove_sql_comments": "SELECT * FROM projects;",
+    "reward.normalize_sql_text": "select * from projects",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM projects;\n    DELETE FROM vendors;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from projects; delete from vendors",
+    "controller.remove_final_semicolon": "SELECT * FROM projects;\n    DELETE FROM vendors",
+    "controller.remove_sql_comments": "SELECT * FROM projects;\n    DELETE FROM vendors;",
+    "reward.normalize_sql_text": "select * from projects; delete from vendors",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from vendors join project_expenses on vendors.vendor_id = vendors.vendor_id",
+    "controller.remove_final_semicolon": "SELECT * FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id",
+    "controller.remove_sql_comments": "SELECT * FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id",
+    "reward.normalize_sql_text": "select * from vendors join project_expenses on vendors.vendor_id = vendors.vendor_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM vendors WHERE vendor_id = 6": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from vendors where vendor_id = 6",
+    "controller.remove_final_semicolon": "SELECT * FROM vendors WHERE vendor_id = 6",
+    "controller.remove_sql_comments": "SELECT * FROM vendors WHERE vendor_id = 6",
+    "reward.normalize_sql_text": "select * from vendors where vendor_id = 6",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from vendors where vendor_name = 'electrotech systems'",
+    "controller.remove_final_semicolon": "SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+    "controller.remove_sql_comments": "SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+    "reward.normalize_sql_text": "select * from vendors where vendor_name = 'electrotech systems'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT DISTINCT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE ca.activity_status = 'Delayed';": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select distinct p.project_name from projects p join construction_activities ca on p.project_id = ca.project_id where ca.activity_status = 'delayed'",
+    "controller.remove_final_semicolon": "SELECT DISTINCT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE ca.activity_status = 'Delayed'",
+    "controller.remove_sql_comments": "SELECT DISTINCT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE ca.activity_status = 'Delayed';",
+    "reward.normalize_sql_text": "select distinct p.project_name from projects p join construction_activities ca on p.project_id = ca.project_id where ca.activity_status = 'delayed'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT a FROM t1 JOIN t2 ON t1.id = t2.id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select a from t1 join t2 on t1.id = t2.id",
+    "controller.remove_final_semicolon": "SELECT a FROM t1 JOIN t2 ON t1.id = t2.id",
+    "controller.remove_sql_comments": "SELECT a FROM t1 JOIN t2 ON t1.id = t2.id",
+    "reward.normalize_sql_text": "select a from t1 join t2 on t1.id = t2.id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT amount FROM project_expenses": {
+    "controller.get_single_table_reference": [
+      "project_expenses",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select amount from project_expenses",
+    "controller.remove_final_semicolon": "SELECT amount FROM project_expenses",
+    "controller.remove_sql_comments": "SELECT amount FROM project_expenses",
+    "reward.normalize_sql_text": "select amount from project_expenses",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT c.contractor_name, c.specialisation\n            FROM contractors c\n            JOIN construction_activities ca\n              ON ca.contractor_id = c.contractor_id\n            WHERE ca.completion_percentage = 100;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select c.contractor_name, c.specialisation from contractors c join construction_activities ca on ca.contractor_id = c.contractor_id where ca.completion_percentage = 100",
+    "controller.remove_final_semicolon": "SELECT c.contractor_name, c.specialisation\n            FROM contractors c\n            JOIN construction_activities ca\n              ON ca.contractor_id = c.contractor_id\n            WHERE ca.completion_percentage = 100",
+    "controller.remove_sql_comments": "SELECT c.contractor_name, c.specialisation\n            FROM contractors c\n            JOIN construction_activities ca\n              ON ca.contractor_id = c.contractor_id\n            WHERE ca.completion_percentage = 100;",
+    "reward.normalize_sql_text": "select c.contractor_name, c.specialisation from contractors c join construction_activities ca on ca.contractor_id = c.contractor_id where ca.completion_percentage = 100",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT ca.*, c.* FROM construction_activities AS ca JOIN contractors AS c ON ca.contractor_id = c.contractor_id WHERE c.contractor_id = 2": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select ca.*, c.* from construction_activities as ca join contractors as c on ca.contractor_id = c.contractor_id where c.contractor_id = 2",
+    "controller.remove_final_semicolon": "SELECT ca.*, c.* FROM construction_activities AS ca JOIN contractors AS c ON ca.contractor_id = c.contractor_id WHERE c.contractor_id = 2",
+    "controller.remove_sql_comments": "SELECT ca.*, c.* FROM construction_activities AS ca JOIN contractors AS c ON ca.contractor_id = c.contractor_id WHERE c.contractor_id = 2",
+    "reward.normalize_sql_text": "select ca.*, c.* from construction_activities as ca join contractors as c on ca.contractor_id = c.contractor_id where c.contractor_id = 2",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT ca.activity_name, p.project_name\n        FROM construction_activities ca\n        JOIN projects p\n          ON ca.project_id = p.project_id\n        WHERE ca.activity_status = 'Behind Schedule';": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select ca.activity_name, p.project_name from construction_activities ca join projects p on ca.project_id = p.project_id where ca.activity_status = 'behind schedule'",
+    "controller.remove_final_semicolon": "SELECT ca.activity_name, p.project_name\n        FROM construction_activities ca\n        JOIN projects p\n          ON ca.project_id = p.project_id\n        WHERE ca.activity_status = 'Behind Schedule'",
+    "controller.remove_sql_comments": "SELECT ca.activity_name, p.project_name\n        FROM construction_activities ca\n        JOIN projects p\n          ON ca.project_id = p.project_id\n        WHERE ca.activity_status = 'Behind Schedule';",
+    "reward.normalize_sql_text": "select ca.activity_name, p.project_name from construction_activities ca join projects p on ca.project_id = p.project_id where ca.activity_status = 'behind schedule'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select construction_activities.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id",
+    "controller.remove_final_semicolon": "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id",
+    "controller.remove_sql_comments": "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id",
+    "reward.normalize_sql_text": "select construction_activities.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select construction_activities.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id where construction_activities.contractor_id = 2",
+    "controller.remove_final_semicolon": "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2",
+    "controller.remove_sql_comments": "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2",
+    "reward.normalize_sql_text": "select construction_activities.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id where construction_activities.contractor_id = 2",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select construction_activities.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id where contractors.contractor_id = 2",
+    "controller.remove_final_semicolon": "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2",
+    "controller.remove_sql_comments": "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2",
+    "reward.normalize_sql_text": "select construction_activities.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id where contractors.contractor_id = 2",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select construction_activities.*, contractors.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id",
+    "controller.remove_final_semicolon": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id",
+    "controller.remove_sql_comments": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id",
+    "reward.normalize_sql_text": "select construction_activities.*, contractors.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select construction_activities.*, contractors.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id where construction_activities.contractor_id = 2",
+    "controller.remove_final_semicolon": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2",
+    "controller.remove_sql_comments": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2",
+    "reward.normalize_sql_text": "select construction_activities.*, contractors.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id where construction_activities.contractor_id = 2",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT contractor_id, contractor_name FROM contractors;": {
+    "controller.get_single_table_reference": [
+      "contractors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select contractor_id, contractor_name from contractors",
+    "controller.remove_final_semicolon": "SELECT contractor_id, contractor_name FROM contractors",
+    "controller.remove_sql_comments": "SELECT contractor_id, contractor_name FROM contractors;",
+    "reward.normalize_sql_text": "select contractor_id, contractor_name from contractors",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select contractors.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id where contractors.contractor_id = 2",
+    "controller.remove_final_semicolon": "SELECT contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2",
+    "controller.remove_sql_comments": "SELECT contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2",
+    "reward.normalize_sql_text": "select contractors.* from construction_activities join contractors on construction_activities.contractor_id = contractors.contractor_id where contractors.contractor_id = 2",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT expense_id, project_id, expense_category, amount FROM project_expenses": {
+    "controller.get_single_table_reference": [
+      "project_expenses",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select expense_id, project_id, expense_category, amount from project_expenses",
+    "controller.remove_final_semicolon": "SELECT expense_id, project_id, expense_category, amount FROM project_expenses",
+    "controller.remove_sql_comments": "SELECT expense_id, project_id, expense_category, amount FROM project_expenses",
+    "reward.normalize_sql_text": "select expense_id, project_id, expense_category, amount from project_expenses",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT invalid_column FROM projects;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select invalid_column from projects",
+    "controller.remove_final_semicolon": "SELECT invalid_column FROM projects",
+    "controller.remove_sql_comments": "SELECT invalid_column FROM projects;",
+    "reward.normalize_sql_text": "select invalid_column from projects",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        GROUP BY m.material_id, m.material_name\n        ORDER BY SUM(poi.ordered_quantity) DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select m.material_name from materials m join purchase_order_items poi on m.material_id = poi.material_id group by m.material_id, m.material_name order by sum(poi.ordered_quantity) desc limit 1",
+    "controller.remove_final_semicolon": "SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        GROUP BY m.material_id, m.material_name\n        ORDER BY SUM(poi.ordered_quantity) DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        GROUP BY m.material_id, m.material_name\n        ORDER BY SUM(poi.ordered_quantity) DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select m.material_name from materials m join purchase_order_items poi on m.material_id = poi.material_id group by m.material_id, m.material_name order by sum(poi.ordered_quantity) desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        ORDER BY poi.ordered_quantity DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select m.material_name from materials m join purchase_order_items poi on m.material_id = poi.material_id order by poi.ordered_quantity desc limit 1",
+    "controller.remove_final_semicolon": "SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        ORDER BY poi.ordered_quantity DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        ORDER BY poi.ordered_quantity DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select m.material_name from materials m join purchase_order_items poi on m.material_id = poi.material_id order by poi.ordered_quantity desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT m.material_name\nFROM materials AS m\nJOIN (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n) AS poi\n  ON m.material_id = poi.material_id\nORDER BY poi.total_quantity DESC\nLIMIT 1": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select m.material_name from materials as m join ( select material_id, sum(ordered_quantity) as total_quantity from purchase_order_items group by material_id ) as poi on m.material_id = poi.material_id order by poi.total_quantity desc limit 1",
+    "controller.remove_final_semicolon": "SELECT m.material_name\nFROM materials AS m\nJOIN (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n) AS poi\n  ON m.material_id = poi.material_id\nORDER BY poi.total_quantity DESC\nLIMIT 1",
+    "controller.remove_sql_comments": "SELECT m.material_name\nFROM materials AS m\nJOIN (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n) AS poi\n  ON m.material_id = poi.material_id\nORDER BY poi.total_quantity DESC\nLIMIT 1",
+    "reward.normalize_sql_text": "select m.material_name from materials as m join ( select material_id, sum(ordered_quantity) as total_quantity from purchase_order_items group by material_id ) as poi on m.material_id = poi.material_id order by poi.total_quantity desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT material_name AS name FROM materials ORDER BY material_id LIMIT 1": {
+    "controller.get_single_table_reference": [
+      "materials",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select material_name as name from materials order by material_id limit 1",
+    "controller.remove_final_semicolon": "SELECT material_name AS name FROM materials ORDER BY material_id LIMIT 1",
+    "controller.remove_sql_comments": "SELECT material_name AS name FROM materials ORDER BY material_id LIMIT 1",
+    "reward.normalize_sql_text": "select material_name as name from materials order by material_id limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT material_name FROM materials ORDER BY material_id LIMIT 1": {
+    "controller.get_single_table_reference": [
+      "materials",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select material_name from materials order by material_id limit 1",
+    "controller.remove_final_semicolon": "SELECT material_name FROM materials ORDER BY material_id LIMIT 1",
+    "controller.remove_sql_comments": "SELECT material_name FROM materials ORDER BY material_id LIMIT 1",
+    "reward.normalize_sql_text": "select material_name from materials order by material_id limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT name\n        FROM sqlite_master\n        WHERE type = 'table'\n          AND name NOT LIKE 'sqlite_%';": {
+    "controller.get_single_table_reference": [
+      "sqlite_master",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select name from sqlite_master where type = 'table' and name not like 'sqlite_%'",
+    "controller.remove_final_semicolon": "SELECT name\n        FROM sqlite_master\n        WHERE type = 'table'\n          AND name NOT LIKE 'sqlite_%'",
+    "controller.remove_sql_comments": "SELECT name\n        FROM sqlite_master\n        WHERE type = 'table'\n          AND name NOT LIKE 'sqlite_%';",
+    "reward.normalize_sql_text": "select name from sqlite_master where type = 'table' and name not like 'sqlite_%'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT name\n        FROM sqlite_master\n        WHERE type = 'table';": {
+    "controller.get_single_table_reference": [
+      "sqlite_master",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select name from sqlite_master where type = 'table'",
+    "controller.remove_final_semicolon": "SELECT name\n        FROM sqlite_master\n        WHERE type = 'table'",
+    "controller.remove_sql_comments": "SELECT name\n        FROM sqlite_master\n        WHERE type = 'table';",
+    "reward.normalize_sql_text": "select name from sqlite_master where type = 'table'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT name FROM sqlite_master": {
+    "controller.get_single_table_reference": [
+      "sqlite_master",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select name from sqlite_master",
+    "controller.remove_final_semicolon": "SELECT name FROM sqlite_master",
+    "controller.remove_sql_comments": "SELECT name FROM sqlite_master",
+    "reward.normalize_sql_text": "select name from sqlite_master",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT name FROM sqlite_master WHERE type = 'table'": {
+    "controller.get_single_table_reference": [
+      "sqlite_master",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select name from sqlite_master where type = 'table'",
+    "controller.remove_final_semicolon": "SELECT name FROM sqlite_master WHERE type = 'table'",
+    "controller.remove_sql_comments": "SELECT name FROM sqlite_master WHERE type = 'table'",
+    "reward.normalize_sql_text": "select name from sqlite_master where type = 'table'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'": {
+    "controller.get_single_table_reference": [
+      "sqlite_master",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select name from sqlite_master where type = 'table' and name not like 'sqlite_%'",
+    "controller.remove_final_semicolon": "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+    "controller.remove_sql_comments": "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+    "reward.normalize_sql_text": "select name from sqlite_master where type = 'table' and name not like 'sqlite_%'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.*, pe.*, po.*, v.* FROM projects AS p JOIN project_expenses AS pe ON pe.project_id = p.project_id JOIN purchase_orders AS po ON po.project_id = p.project_id JOIN vendors AS v ON po.vendor_id = v.vendor_id WHERE p.project_id = 2 AND pe.amount = 8700000 AND v.vendor_id = 6": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.*, pe.*, po.*, v.* from projects as p join project_expenses as pe on pe.project_id = p.project_id join purchase_orders as po on po.project_id = p.project_id join vendors as v on po.vendor_id = v.vendor_id where p.project_id = 2 and pe.amount = 8700000 and v.vendor_id = 6",
+    "controller.remove_final_semicolon": "SELECT p.*, pe.*, po.*, v.* FROM projects AS p JOIN project_expenses AS pe ON pe.project_id = p.project_id JOIN purchase_orders AS po ON po.project_id = p.project_id JOIN vendors AS v ON po.vendor_id = v.vendor_id WHERE p.project_id = 2 AND pe.amount = 8700000 AND v.vendor_id = 6",
+    "controller.remove_sql_comments": "SELECT p.*, pe.*, po.*, v.* FROM projects AS p JOIN project_expenses AS pe ON pe.project_id = p.project_id JOIN purchase_orders AS po ON po.project_id = p.project_id JOIN vendors AS v ON po.vendor_id = v.vendor_id WHERE p.project_id = 2 AND pe.amount = 8700000 AND v.vendor_id = 6",
+    "reward.normalize_sql_text": "select p.*, pe.*, po.*, v.* from projects as p join project_expenses as pe on pe.project_id = p.project_id join purchase_orders as po on po.project_id = p.project_id join vendors as v on po.vendor_id = v.vendor_id where p.project_id = 2 and pe.amount = 8700000 and v.vendor_id = 6",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE p.project_status = 'Active'\n          AND ca.activity_status = 'Delayed'\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(*) DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join construction_activities ca on p.project_id = ca.project_id where p.project_status = 'active' and ca.activity_status = 'delayed' group by p.project_id, p.project_name order by count(*) desc limit 1",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE p.project_status = 'Active'\n          AND ca.activity_status = 'Delayed'\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(*) DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE p.project_status = 'Active'\n          AND ca.activity_status = 'Delayed'\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(*) DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select p.project_name from projects p join construction_activities ca on p.project_id = ca.project_id where p.project_status = 'active' and ca.activity_status = 'delayed' group by p.project_id, p.project_name order by count(*) desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        HAVING SUM(pe.amount) > p.approved_budget * 0.8;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget having sum(pe.amount) > p.approved_budget * 0.8",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        HAVING SUM(pe.amount) > p.approved_budget * 0.8",
+    "controller.remove_sql_comments": "SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        HAVING SUM(pe.amount) > p.approved_budget * 0.8;",
+    "reward.normalize_sql_text": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget having sum(pe.amount) > p.approved_budget * 0.8",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        WHERE pe.amount > p.approved_budget * 0.8;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id where pe.amount > p.approved_budget * 0.8",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        WHERE pe.amount > p.approved_budget * 0.8",
+    "controller.remove_sql_comments": "SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        WHERE pe.amount > p.approved_budget * 0.8;",
+    "reward.normalize_sql_text": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id where pe.amount > p.approved_budget * 0.8",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(po.po_id) DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join purchase_orders po on p.project_id = po.project_id group by p.project_id, p.project_name order by count(po.po_id) desc limit 1",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(po.po_id) DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(po.po_id) DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select p.project_name from projects p join purchase_orders po on p.project_id = po.project_id group by p.project_id, p.project_name order by count(po.po_id) desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_name\n        HAVING COUNT(po.po_id) = (\n            SELECT MAX(po_id)\n            FROM purchase_orders\n        );": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join purchase_orders po on p.project_id = po.project_id group by p.project_name having count(po.po_id) = ( select max(po_id) from purchase_orders )",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_name\n        HAVING COUNT(po.po_id) = (\n            SELECT MAX(po_id)\n            FROM purchase_orders\n        )",
+    "controller.remove_sql_comments": "SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_name\n        HAVING COUNT(po.po_id) = (\n            SELECT MAX(po_id)\n            FROM purchase_orders\n        );",
+    "reward.normalize_sql_text": "select p.project_name from projects p join purchase_orders po on p.project_id = po.project_id group by p.project_name having count(po.po_id) = ( select max(po_id) from purchase_orders )",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n        FROM projects p\n        WHERE p.project_status = 'Active'\n          AND EXISTS (\n              SELECT 1\n              FROM construction_activities ca\n              WHERE ca.project_id = p.project_id\n                AND ca.activity_status = 'Delayed'\n          );": {
+    "controller.get_single_table_reference": [
+      "projects",
+      "p"
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects where project_status = 'active' and exists ( select 1 from construction_activities ca where ca.project_id = project_id and ca.activity_status = 'delayed' )",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n        FROM projects p\n        WHERE p.project_status = 'Active'\n          AND EXISTS (\n              SELECT 1\n              FROM construction_activities ca\n              WHERE ca.project_id = p.project_id\n                AND ca.activity_status = 'Delayed'\n          )",
+    "controller.remove_sql_comments": "SELECT p.project_name\n        FROM projects p\n        WHERE p.project_status = 'Active'\n          AND EXISTS (\n              SELECT 1\n              FROM construction_activities ca\n              WHERE ca.project_id = p.project_id\n                AND ca.activity_status = 'Delayed'\n          );",
+    "reward.normalize_sql_text": "select p.project_name from projects p where p.project_status = 'active' and exists ( select 1 from construction_activities ca where ca.project_id = p.project_id and ca.activity_status = 'delayed' )",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    HAVING s.total_expenses > p.approved_budget * 0.8": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) s on p.project_id = s.project_id having s.total_expenses > p.approved_budget * 0.8",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    HAVING s.total_expenses > p.approved_budget * 0.8",
+    "controller.remove_sql_comments": "SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    HAVING s.total_expenses > p.approved_budget * 0.8",
+    "reward.normalize_sql_text": "select p.project_name from projects p join ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) s on p.project_id = s.project_id having s.total_expenses > p.approved_budget * 0.8",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    WHERE s.total_expenses > p.approved_budget * 0.8": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) s on p.project_id = s.project_id where s.total_expenses > p.approved_budget * 0.8",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    WHERE s.total_expenses > p.approved_budget * 0.8",
+    "controller.remove_sql_comments": "SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    WHERE s.total_expenses > p.approved_budget * 0.8",
+    "reward.normalize_sql_text": "select p.project_name from projects p join ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) s on p.project_id = s.project_id where s.total_expenses > p.approved_budget * 0.8",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name\n    HAVING SUM(pe.amount) >\n           (SELECT approved_budget FROM projects) * 0.8": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name having sum(pe.amount) > (select approved_budget from projects) * 0.8",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name\n    HAVING SUM(pe.amount) >\n           (SELECT approved_budget FROM projects) * 0.8",
+    "controller.remove_sql_comments": "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name\n    HAVING SUM(pe.amount) >\n           (SELECT approved_budget FROM projects) * 0.8",
+    "reward.normalize_sql_text": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name having sum(pe.amount) > (select approved_budget from projects) * 0.8",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    HAVING SUM(pe.amount) > p.approved_budget * 0.8": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id having sum(pe.amount) > p.approved_budget * 0.8",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    HAVING SUM(pe.amount) > p.approved_budget * 0.8",
+    "controller.remove_sql_comments": "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    HAVING SUM(pe.amount) > p.approved_budget * 0.8",
+    "reward.normalize_sql_text": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id having sum(pe.amount) > p.approved_budget * 0.8",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    WHERE pe.amount > p.approved_budget * 0.8": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id where pe.amount > p.approved_budget * 0.8",
+    "controller.remove_final_semicolon": "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    WHERE pe.amount > p.approved_budget * 0.8",
+    "controller.remove_sql_comments": "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    WHERE pe.amount > p.approved_budget * 0.8",
+    "reward.normalize_sql_text": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id where pe.amount > p.approved_budget * 0.8",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name FROM projects p": {
+    "controller.get_single_table_reference": [
+      "projects",
+      "p"
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects",
+    "controller.remove_final_semicolon": "SELECT p.project_name FROM projects p",
+    "controller.remove_sql_comments": "SELECT p.project_name FROM projects p",
+    "reward.normalize_sql_text": "select p.project_name from projects p",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name FROM projects p JOIN construction_activities ca ON p.project_id = ca.project_id JOIN project_expenses pe ON p.project_id = pe.project_id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join construction_activities ca on p.project_id = ca.project_id join project_expenses pe on p.project_id = pe.project_id",
+    "controller.remove_final_semicolon": "SELECT p.project_name FROM projects p JOIN construction_activities ca ON p.project_id = ca.project_id JOIN project_expenses pe ON p.project_id = pe.project_id",
+    "controller.remove_sql_comments": "SELECT p.project_name FROM projects p JOIN construction_activities ca ON p.project_id = ca.project_id JOIN project_expenses pe ON p.project_id = pe.project_id",
+    "reward.normalize_sql_text": "select p.project_name from projects p join construction_activities ca on p.project_id = ca.project_id join project_expenses pe on p.project_id = pe.project_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id",
+    "controller.remove_final_semicolon": "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id",
+    "controller.remove_sql_comments": "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id",
+    "reward.normalize_sql_text": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id WHERE pe.expense_category = 'Project Expenses'": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id where pe.expense_category = 'project expenses'",
+    "controller.remove_final_semicolon": "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id WHERE pe.expense_category = 'Project Expenses'",
+    "controller.remove_sql_comments": "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id WHERE pe.expense_category = 'Project Expenses'",
+    "reward.normalize_sql_text": "select p.project_name from projects p join project_expenses pe on p.project_id = pe.project_id where pe.expense_category = 'project expenses'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name, COALESCE(SUM(pe.amount), 0) AS total_expenses FROM projects p LEFT JOIN project_expenses pe ON p.project_id = pe.project_id GROUP BY p.project_id, p.project_name": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, coalesce(sum(pe.amount), 0) as total_expenses from projects p left join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name",
+    "controller.remove_final_semicolon": "SELECT p.project_name, COALESCE(SUM(pe.amount), 0) AS total_expenses FROM projects p LEFT JOIN project_expenses pe ON p.project_id = pe.project_id GROUP BY p.project_id, p.project_name",
+    "controller.remove_sql_comments": "SELECT p.project_name, COALESCE(SUM(pe.amount), 0) AS total_expenses FROM projects p LEFT JOIN project_expenses pe ON p.project_id = pe.project_id GROUP BY p.project_id, p.project_name",
+    "reward.normalize_sql_text": "select p.project_name, coalesce(sum(pe.amount), 0) as total_expenses from projects p left join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_name;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, sum(pe.amount) as total_expenses from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_name",
+    "controller.remove_final_semicolon": "SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_name",
+    "controller.remove_sql_comments": "SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_name;",
+    "reward.normalize_sql_text": "select p.project_name, sum(pe.amount) as total_expenses from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_name",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        JOIN project_milestones pm\n          ON p.project_id = pm.project_id\n        GROUP BY p.project_name;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, sum(pe.amount) as total_expenses from projects p join project_expenses pe on p.project_id = pe.project_id join project_milestones pm on p.project_id = pm.project_id group by p.project_name",
+    "controller.remove_final_semicolon": "SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        JOIN project_milestones pm\n          ON p.project_id = pm.project_id\n        GROUP BY p.project_name",
+    "controller.remove_sql_comments": "SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        JOIN project_milestones pm\n          ON p.project_id = pm.project_id\n        GROUP BY p.project_name;",
+    "reward.normalize_sql_text": "select p.project_name, sum(pe.amount) as total_expenses from projects p join project_expenses pe on p.project_id = pe.project_id join project_milestones pm on p.project_id = pm.project_id group by p.project_name",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY total_expenses DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select p.project_name, sum(pe.amount) as total_expenses from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name order by total_expenses desc limit 1",
+    "controller.remove_final_semicolon": "SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY total_expenses DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY total_expenses DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select p.project_name, sum(pe.amount) as total_expenses from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name order by total_expenses desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT po.po_number, c.contractor_name, p.project_name\n        FROM purchase_orders po\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN construction_activities ca ON p.project_id = ca.project_id\n        JOIN contractors c ON ca.contractor_id = c.contractor_id;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select po.po_number, c.contractor_name, p.project_name from purchase_orders po join projects p on po.project_id = p.project_id join construction_activities ca on p.project_id = ca.project_id join contractors c on ca.contractor_id = c.contractor_id",
+    "controller.remove_final_semicolon": "SELECT po.po_number, c.contractor_name, p.project_name\n        FROM purchase_orders po\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN construction_activities ca ON p.project_id = ca.project_id\n        JOIN contractors c ON ca.contractor_id = c.contractor_id",
+    "controller.remove_sql_comments": "SELECT po.po_number, c.contractor_name, p.project_name\n        FROM purchase_orders po\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN construction_activities ca ON p.project_id = ca.project_id\n        JOIN contractors c ON ca.contractor_id = c.contractor_id;",
+    "reward.normalize_sql_text": "select po.po_number, c.contractor_name, p.project_name from purchase_orders po join projects p on po.project_id = p.project_id join construction_activities ca on p.project_id = ca.project_id join contractors c on ca.contractor_id = c.contractor_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select po.po_number, p.project_name, v.vendor_name from purchase_orders po join projects p on po.project_id = p.project_id join vendors v on po.vendor_id = v.vendor_id",
+    "controller.remove_final_semicolon": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id",
+    "controller.remove_sql_comments": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id",
+    "reward.normalize_sql_text": "select po.po_number, p.project_name, v.vendor_name from purchase_orders po join projects p on po.project_id = p.project_id join vendors v on po.vendor_id = v.vendor_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT po.po_number, v.vendor_name, p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE v.vendor_name = 'Vendor_name';": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select po.po_number, v.vendor_name, p.project_name from purchase_orders po join vendors v on po.vendor_id = v.vendor_id join projects p on po.project_id = p.project_id where v.vendor_name = 'vendor_name'",
+    "controller.remove_final_semicolon": "SELECT po.po_number, v.vendor_name, p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE v.vendor_name = 'Vendor_name'",
+    "controller.remove_sql_comments": "SELECT po.po_number, v.vendor_name, p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE v.vendor_name = 'Vendor_name';",
+    "reward.normalize_sql_text": "select po.po_number, v.vendor_name, p.project_name from purchase_orders po join vendors v on po.vendor_id = v.vendor_id join projects p on po.project_id = p.project_id where v.vendor_name = 'vendor_name'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_expenses.expense_category, project_expenses.expense_date, projects.location, vendors.vendor_name FROM project_expenses JOIN projects ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON projects.project_id = purchase_orders.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_expenses.expense_category, project_expenses.expense_date, projects.location, vendors.vendor_name from project_expenses join projects on project_expenses.project_id = projects.project_id join purchase_orders on projects.project_id = purchase_orders.project_id join vendors on purchase_orders.vendor_id = vendors.vendor_id where projects.project_id = 2 and project_expenses.amount = 8700000 and vendors.vendor_id = 6",
+    "controller.remove_final_semicolon": "SELECT project_expenses.expense_category, project_expenses.expense_date, projects.location, vendors.vendor_name FROM project_expenses JOIN projects ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON projects.project_id = purchase_orders.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+    "controller.remove_sql_comments": "SELECT project_expenses.expense_category, project_expenses.expense_date, projects.location, vendors.vendor_name FROM project_expenses JOIN projects ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON projects.project_id = purchase_orders.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+    "reward.normalize_sql_text": "select project_expenses.expense_category, project_expenses.expense_date, projects.location, vendors.vendor_name from project_expenses join projects on project_expenses.project_id = projects.project_id join purchase_orders on projects.project_id = purchase_orders.project_id join vendors on purchase_orders.vendor_id = vendors.vendor_id where projects.project_id = 2 and project_expenses.amount = 8700000 and vendors.vendor_id = 6",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name\n        FROM projects\n        WHERE project_status = 'Active';": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects where project_status = 'active'",
+    "controller.remove_final_semicolon": "SELECT project_name\n        FROM projects\n        WHERE project_status = 'Active'",
+    "controller.remove_sql_comments": "SELECT project_name\n        FROM projects\n        WHERE project_status = 'Active';",
+    "reward.normalize_sql_text": "select project_name from projects where project_status = 'active'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name\n        FROM projects;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects",
+    "controller.remove_final_semicolon": "SELECT project_name\n        FROM projects",
+    "controller.remove_sql_comments": "SELECT project_name\n        FROM projects;",
+    "reward.normalize_sql_text": "select project_name from projects",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name FROM projects": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects",
+    "controller.remove_final_semicolon": "SELECT project_name FROM projects",
+    "controller.remove_sql_comments": "SELECT project_name FROM projects",
+    "reward.normalize_sql_text": "select project_name from projects",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects where client_name = 'kerala petrochemicals ltd'",
+    "controller.remove_final_semicolon": "SELECT project_name FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+    "controller.remove_sql_comments": "SELECT project_name FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+    "reward.normalize_sql_text": "select project_name from projects where client_name = 'kerala petrochemicals ltd'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name FROM projects WHERE project_status = 'Active'": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects where project_status = 'active'",
+    "controller.remove_final_semicolon": "SELECT project_name FROM projects WHERE project_status = 'Active'",
+    "controller.remove_sql_comments": "SELECT project_name FROM projects WHERE project_status = 'Active'",
+    "reward.normalize_sql_text": "select project_name from projects where project_status = 'active'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name FROM projects WHERE project_status = 'Active';": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects where project_status = 'active'",
+    "controller.remove_final_semicolon": "SELECT project_name FROM projects WHERE project_status = 'Active'",
+    "controller.remove_sql_comments": "SELECT project_name FROM projects WHERE project_status = 'Active';",
+    "reward.normalize_sql_text": "select project_name from projects where project_status = 'active'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name FROM projects;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects",
+    "controller.remove_final_semicolon": "SELECT project_name FROM projects",
+    "controller.remove_sql_comments": "SELECT project_name FROM projects;",
+    "reward.normalize_sql_text": "select project_name from projects",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, 74.4286 AS percentage_spent FROM projects WHERE project_id=4": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, 74.4286 as percentage_spent from projects where project_id=4",
+    "controller.remove_final_semicolon": "SELECT project_name, 74.4286 AS percentage_spent FROM projects WHERE project_id=4",
+    "controller.remove_sql_comments": "SELECT project_name, 74.4286 AS percentage_spent FROM projects WHERE project_id=4",
+    "reward.normalize_sql_text": "select project_name, 74.4286 as percentage_spent from projects where project_id=4",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget ASC;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget from projects order by approved_budget asc",
+    "controller.remove_final_semicolon": "SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget ASC",
+    "controller.remove_sql_comments": "SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget ASC;",
+    "reward.normalize_sql_text": "select project_name, approved_budget from projects order by approved_budget asc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget DESC;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget from projects order by approved_budget desc",
+    "controller.remove_final_semicolon": "SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget DESC",
+    "controller.remove_sql_comments": "SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget DESC;",
+    "reward.normalize_sql_text": "select project_name, approved_budget from projects order by approved_budget desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, approved_budget\n    FROM projects\n    WHERE project_status = 'Active';": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget from projects where project_status = 'active'",
+    "controller.remove_final_semicolon": "SELECT project_name, approved_budget\n    FROM projects\n    WHERE project_status = 'Active'",
+    "controller.remove_sql_comments": "SELECT project_name, approved_budget\n    FROM projects\n    WHERE project_status = 'Active';",
+    "reward.normalize_sql_text": "select project_name, approved_budget from projects where project_status = 'active'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, approved_budget FROM projects ORDER BY approved_budget DESC": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget from projects order by approved_budget desc",
+    "controller.remove_final_semicolon": "SELECT project_name, approved_budget FROM projects ORDER BY approved_budget DESC",
+    "controller.remove_sql_comments": "SELECT project_name, approved_budget FROM projects ORDER BY approved_budget DESC",
+    "reward.normalize_sql_text": "select project_name, approved_budget from projects order by approved_budget desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, approved_budget FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget from projects where client_name = 'kerala petrochemicals ltd'",
+    "controller.remove_final_semicolon": "SELECT project_name, approved_budget FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+    "controller.remove_sql_comments": "SELECT project_name, approved_budget FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+    "reward.normalize_sql_text": "select project_name, approved_budget from projects where client_name = 'kerala petrochemicals ltd'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, approved_budget FROM projects WHERE project_status = \"Active\" ORDER BY approved_budget DESC;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget from projects where project_status = \"active\" order by approved_budget desc",
+    "controller.remove_final_semicolon": "SELECT project_name, approved_budget FROM projects WHERE project_status = \"Active\" ORDER BY approved_budget DESC",
+    "controller.remove_sql_comments": "SELECT project_name, approved_budget FROM projects WHERE project_status = \"Active\" ORDER BY approved_budget DESC;",
+    "reward.normalize_sql_text": "select project_name, approved_budget from projects where project_status = \"active\" order by approved_budget desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, approved_budget FROM projects WHERE project_status = 'Active' ORDER BY approved_budget DESC;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, approved_budget from projects where project_status = 'active' order by approved_budget desc",
+    "controller.remove_final_semicolon": "SELECT project_name, approved_budget FROM projects WHERE project_status = 'Active' ORDER BY approved_budget DESC",
+    "controller.remove_sql_comments": "SELECT project_name, approved_budget FROM projects WHERE project_status = 'Active' ORDER BY approved_budget DESC;",
+    "reward.normalize_sql_text": "select project_name, approved_budget from projects where project_status = 'active' order by approved_budget desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, total_expenses, percentage_spent FROM answer_a": {
+    "controller.get_single_table_reference": [
+      "answer_a",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, total_expenses, percentage_spent from answer_a",
+    "controller.remove_final_semicolon": "SELECT project_name, total_expenses, percentage_spent FROM answer_a",
+    "controller.remove_sql_comments": "SELECT project_name, total_expenses, percentage_spent FROM answer_a",
+    "reward.normalize_sql_text": "select project_name, total_expenses, percentage_spent from answer_a",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, total_expenses, percentage_spent FROM answer_b": {
+    "controller.get_single_table_reference": [
+      "answer_b",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, total_expenses, percentage_spent from answer_b",
+    "controller.remove_final_semicolon": "SELECT project_name, total_expenses, percentage_spent FROM answer_b",
+    "controller.remove_sql_comments": "SELECT project_name, total_expenses, percentage_spent FROM answer_b",
+    "reward.normalize_sql_text": "select project_name, total_expenses, percentage_spent from answer_b",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT project_name, total_expenses, percentage_spent FROM answer_c": {
+    "controller.get_single_table_reference": [
+      "answer_c",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name, total_expenses, percentage_spent from answer_c",
+    "controller.remove_final_semicolon": "SELECT project_name, total_expenses, percentage_spent FROM answer_c",
+    "controller.remove_sql_comments": "SELECT project_name, total_expenses, percentage_spent FROM answer_c",
+    "reward.normalize_sql_text": "select project_name, total_expenses, percentage_spent from answer_c",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT projects.*, project_expenses.*, purchase_orders.*, vendors.* FROM projects JOIN project_expenses ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON purchase_orders.project_id = projects.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select projects.*, project_expenses.*, purchase_orders.*, vendors.* from projects join project_expenses on project_expenses.project_id = projects.project_id join purchase_orders on purchase_orders.project_id = projects.project_id join vendors on purchase_orders.vendor_id = vendors.vendor_id where projects.project_id = 2 and project_expenses.amount = 8700000 and vendors.vendor_id = 6",
+    "controller.remove_final_semicolon": "SELECT projects.*, project_expenses.*, purchase_orders.*, vendors.* FROM projects JOIN project_expenses ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON purchase_orders.project_id = projects.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+    "controller.remove_sql_comments": "SELECT projects.*, project_expenses.*, purchase_orders.*, vendors.* FROM projects JOIN project_expenses ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON purchase_orders.project_id = projects.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+    "reward.normalize_sql_text": "select projects.*, project_expenses.*, purchase_orders.*, vendors.* from projects join project_expenses on project_expenses.project_id = projects.project_id join purchase_orders on purchase_orders.project_id = projects.project_id join vendors on purchase_orders.vendor_id = vendors.vendor_id where projects.project_id = 2 and project_expenses.amount = 8700000 and vendors.vendor_id = 6",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT projects.project_name FROM projects AS projects WHERE projects.x = 1": {
+    "controller.get_single_table_reference": [
+      "projects",
+      "projects"
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select project_name from projects where x = 1",
+    "controller.remove_final_semicolon": "SELECT projects.project_name FROM projects AS projects WHERE projects.x = 1",
+    "controller.remove_sql_comments": "SELECT projects.project_name FROM projects AS projects WHERE projects.x = 1",
+    "reward.normalize_sql_text": "select projects.project_name from projects as projects where projects.x = 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT projects.project_name FROM projects JOIN project_expenses ON projects.project_id = project_expenses.project_id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select projects.project_name from projects join project_expenses on projects.project_id = project_expenses.project_id",
+    "controller.remove_final_semicolon": "SELECT projects.project_name FROM projects JOIN project_expenses ON projects.project_id = project_expenses.project_id",
+    "controller.remove_sql_comments": "SELECT projects.project_name FROM projects JOIN project_expenses ON projects.project_id = project_expenses.project_id",
+    "reward.normalize_sql_text": "select projects.project_name from projects join project_expenses on projects.project_id = project_expenses.project_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT v.* FROM vendors AS v WHERE v.vendor_name = 'ElectroTech Systems'": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      "v"
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from vendors where vendor_name = 'electrotech systems'",
+    "controller.remove_final_semicolon": "SELECT v.* FROM vendors AS v WHERE v.vendor_name = 'ElectroTech Systems'",
+    "controller.remove_sql_comments": "SELECT v.* FROM vendors AS v WHERE v.vendor_name = 'ElectroTech Systems'",
+    "reward.normalize_sql_text": "select v.* from vendors as v where v.vendor_name = 'electrotech systems'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select v.vendor_name from vendors v join purchase_orders po on v.vendor_id = po.vendor_id group by v.vendor_id, v.vendor_name order by sum(po.total_amount) desc limit 1",
+    "controller.remove_final_semicolon": "SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select v.vendor_name from vendors v join purchase_orders po on v.vendor_id = po.vendor_id group by v.vendor_id, v.vendor_name order by sum(po.total_amount) desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select v.vendor_name from vendors v join purchase_orders po on v.vendor_id = po.vendor_id join projects p on po.project_id = p.project_id where p.project_status = 'active' group by v.vendor_id, v.vendor_name order by sum(po.total_amount) desc limit 1",
+    "controller.remove_final_semicolon": "SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select v.vendor_name from vendors v join purchase_orders po on v.vendor_id = po.vendor_id join projects p on po.project_id = p.project_id where p.project_status = 'active' group by v.vendor_id, v.vendor_name order by sum(po.total_amount) desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT v.vendor_name FROM vendors AS v": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      "v"
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors",
+    "controller.remove_final_semicolon": "SELECT v.vendor_name FROM vendors AS v",
+    "controller.remove_sql_comments": "SELECT v.vendor_name FROM vendors AS v",
+    "reward.normalize_sql_text": "select v.vendor_name from vendors as v",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT v.vendor_name FROM vendors AS v ORDER BY v.vendor_name ASC": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      "v"
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors order by vendor_name asc",
+    "controller.remove_final_semicolon": "SELECT v.vendor_name FROM vendors AS v ORDER BY v.vendor_name ASC",
+    "controller.remove_sql_comments": "SELECT v.vendor_name FROM vendors AS v ORDER BY v.vendor_name ASC",
+    "reward.normalize_sql_text": "select v.vendor_name from vendors as v order by v.vendor_name asc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT v.vendor_name FROM vendors AS v ORDER BY v.vendor_name DESC": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      "v"
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors order by vendor_name desc",
+    "controller.remove_final_semicolon": "SELECT v.vendor_name FROM vendors AS v ORDER BY v.vendor_name DESC",
+    "controller.remove_sql_comments": "SELECT v.vendor_name FROM vendors AS v ORDER BY v.vendor_name DESC",
+    "reward.normalize_sql_text": "select v.vendor_name from vendors as v order by v.vendor_name desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT v.vendor_name, po.po_number\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        ORDER BY po.total_amount DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select v.vendor_name, po.po_number from vendors v join purchase_orders po on v.vendor_id = po.vendor_id order by po.total_amount desc limit 1",
+    "controller.remove_final_semicolon": "SELECT v.vendor_name, po.po_number\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        ORDER BY po.total_amount DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT v.vendor_name, po.po_number\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        ORDER BY po.total_amount DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select v.vendor_name, po.po_number from vendors v join purchase_orders po on v.vendor_id = po.vendor_id order by po.total_amount desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT v.vendor_name, v.performance_rating\n        FROM vendors v\n        JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n        ORDER BY v.performance_rating ASC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select v.vendor_name, v.performance_rating from vendors v join purchase_orders po on v.vendor_id = po.vendor_id join projects p on po.project_id = p.project_id where p.project_status = 'active' group by v.vendor_id, v.vendor_name, v.performance_rating order by v.performance_rating asc limit 1",
+    "controller.remove_final_semicolon": "SELECT v.vendor_name, v.performance_rating\n        FROM vendors v\n        JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n        ORDER BY v.performance_rating ASC\n        LIMIT 1",
+    "controller.remove_sql_comments": "SELECT v.vendor_name, v.performance_rating\n        FROM vendors v\n        JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n        ORDER BY v.performance_rating ASC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "select v.vendor_name, v.performance_rating from vendors v join purchase_orders po on v.vendor_id = po.vendor_id join projects p on po.project_id = p.project_id where p.project_status = 'active' group by v.vendor_id, v.vendor_name, v.performance_rating order by v.performance_rating asc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT value FROM demo;": {
+    "controller.get_single_table_reference": [
+      "demo",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select value from demo",
+    "controller.remove_final_semicolon": "SELECT value FROM demo",
+    "controller.remove_sql_comments": "SELECT value FROM demo;",
+    "reward.normalize_sql_text": "select value from demo",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendor_id, vendor_name, vendor_category, contact_email, performance_rating FROM vendors WHERE vendor_name = 'ElectroTech Systems'": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_id, vendor_name, vendor_category, contact_email, performance_rating from vendors where vendor_name = 'electrotech systems'",
+    "controller.remove_final_semicolon": "SELECT vendor_id, vendor_name, vendor_category, contact_email, performance_rating FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+    "controller.remove_sql_comments": "SELECT vendor_id, vendor_name, vendor_category, contact_email, performance_rating FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+    "reward.normalize_sql_text": "select vendor_id, vendor_name, vendor_category, contact_email, performance_rating from vendors where vendor_name = 'electrotech systems'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendor_name FROM vendors": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors",
+    "controller.remove_final_semicolon": "SELECT vendor_name FROM vendors",
+    "controller.remove_sql_comments": "SELECT vendor_name FROM vendors",
+    "reward.normalize_sql_text": "select vendor_name from vendors",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendor_name FROM vendors ORDER BY vendor_name ASC": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors order by vendor_name asc",
+    "controller.remove_final_semicolon": "SELECT vendor_name FROM vendors ORDER BY vendor_name ASC",
+    "controller.remove_sql_comments": "SELECT vendor_name FROM vendors ORDER BY vendor_name ASC",
+    "reward.normalize_sql_text": "select vendor_name from vendors order by vendor_name asc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendor_name FROM vendors ORDER BY vendor_name DESC": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors order by vendor_name desc",
+    "controller.remove_final_semicolon": "SELECT vendor_name FROM vendors ORDER BY vendor_name DESC",
+    "controller.remove_sql_comments": "SELECT vendor_name FROM vendors ORDER BY vendor_name DESC",
+    "reward.normalize_sql_text": "select vendor_name from vendors order by vendor_name desc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendor_name FROM vendors WHERE vendor_id = 1": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors where vendor_id = 1",
+    "controller.remove_final_semicolon": "SELECT vendor_name FROM vendors WHERE vendor_id = 1",
+    "controller.remove_sql_comments": "SELECT vendor_name FROM vendors WHERE vendor_id = 1",
+    "reward.normalize_sql_text": "select vendor_name from vendors where vendor_id = 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendor_name FROM vendors WHERE vendor_id = 1 ORDER BY vendor_name ASC": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors where vendor_id = 1 order by vendor_name asc",
+    "controller.remove_final_semicolon": "SELECT vendor_name FROM vendors WHERE vendor_id = 1 ORDER BY vendor_name ASC",
+    "controller.remove_sql_comments": "SELECT vendor_name FROM vendors WHERE vendor_id = 1 ORDER BY vendor_name ASC",
+    "reward.normalize_sql_text": "select vendor_name from vendors where vendor_id = 1 order by vendor_name asc",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendor_name FROM vendors WHERE vendor_id = 2": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors where vendor_id = 2",
+    "controller.remove_final_semicolon": "SELECT vendor_name FROM vendors WHERE vendor_id = 2",
+    "controller.remove_sql_comments": "SELECT vendor_name FROM vendors WHERE vendor_id = 2",
+    "reward.normalize_sql_text": "select vendor_name from vendors where vendor_id = 2",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors where vendor_name = 'b'",
+    "controller.remove_final_semicolon": "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'",
+    "controller.remove_sql_comments": "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'",
+    "reward.normalize_sql_text": "select vendor_name from vendors where vendor_name = 'b'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendor_name FROM vendors WHERE vendor_name = 'ElectroTech Systems'": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors where vendor_name = 'electrotech systems'",
+    "controller.remove_final_semicolon": "SELECT vendor_name FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+    "controller.remove_sql_comments": "SELECT vendor_name FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+    "reward.normalize_sql_text": "select vendor_name from vendors where vendor_name = 'electrotech systems'",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendor_name, performance_rating FROM vendors": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name, performance_rating from vendors",
+    "controller.remove_final_semicolon": "SELECT vendor_name, performance_rating FROM vendors",
+    "controller.remove_sql_comments": "SELECT vendor_name, performance_rating FROM vendors",
+    "reward.normalize_sql_text": "select vendor_name, performance_rating from vendors",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendors.* from vendors join project_expenses on vendors.vendor_id = vendors.vendor_id join projects on project_expenses.project_id = projects.project_id",
+    "controller.remove_final_semicolon": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id",
+    "controller.remove_sql_comments": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id",
+    "reward.normalize_sql_text": "select vendors.* from vendors join project_expenses on vendors.vendor_id = vendors.vendor_id join projects on project_expenses.project_id = projects.project_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendors.* from vendors join project_expenses on vendors.vendor_id = vendors.vendor_id join projects on project_expenses.project_id = projects.project_id where projects.project_id = 2 and project_expenses.amount = 8700000 and vendors.vendor_id = 6",
+    "controller.remove_final_semicolon": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+    "controller.remove_sql_comments": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+    "reward.normalize_sql_text": "select vendors.* from vendors join project_expenses on vendors.vendor_id = vendors.vendor_id join projects on project_expenses.project_id = projects.project_id where projects.project_id = 2 and project_expenses.amount = 8700000 and vendors.vendor_id = 6",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE vendors.vendor_id = 6 AND projects.project_id = 2 AND project_expenses.amount = 8700000": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendors.* from vendors join project_expenses on vendors.vendor_id = vendors.vendor_id join projects on project_expenses.project_id = projects.project_id where vendors.vendor_id = 6 and projects.project_id = 2 and project_expenses.amount = 8700000",
+    "controller.remove_final_semicolon": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE vendors.vendor_id = 6 AND projects.project_id = 2 AND project_expenses.amount = 8700000",
+    "controller.remove_sql_comments": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE vendors.vendor_id = 6 AND projects.project_id = 2 AND project_expenses.amount = 8700000",
+    "reward.normalize_sql_text": "select vendors.* from vendors join project_expenses on vendors.vendor_id = vendors.vendor_id join projects on project_expenses.project_id = projects.project_id where vendors.vendor_id = 6 and projects.project_id = 2 and project_expenses.amount = 8700000",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "SELECT vendors.vendor_name FROM vendors": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select vendor_name from vendors",
+    "controller.remove_final_semicolon": "SELECT vendors.vendor_name FROM vendors",
+    "controller.remove_sql_comments": "SELECT vendors.vendor_name FROM vendors",
+    "reward.normalize_sql_text": "select vendors.vendor_name from vendors",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "UPDATE projects SET a = 1": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": false,
+    "controller.normalize_sql": "update projects set a = 1",
+    "controller.remove_final_semicolon": "UPDATE projects SET a = 1",
+    "controller.remove_sql_comments": "UPDATE projects SET a = 1",
+    "reward.normalize_sql_text": "update projects set a = 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH active_projects AS (\n        SELECT *\n        FROM projects\n        WHERE project_status = 'Active'\n    )\n    SELECT *\n    FROM active_projects;": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with active_projects as ( select * from projects where project_status = 'active' ) select * from active_projects",
+    "controller.remove_final_semicolon": "WITH active_projects AS (\n        SELECT *\n        FROM projects\n        WHERE project_status = 'Active'\n    )\n    SELECT *\n    FROM active_projects",
+    "controller.remove_sql_comments": "WITH active_projects AS (\n        SELECT *\n        FROM projects\n        WHERE project_status = 'Active'\n    )\n    SELECT *\n    FROM active_projects;",
+    "reward.normalize_sql_text": "with active_projects as ( select * from projects where project_status = 'active' ) select * from active_projects",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH delivery_totals AS (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        MAX(actual_delivery_date) AS actual_delivery_date,\n        MAX(delivery_status) AS delivery_status\n    FROM material_deliveries\n    GROUP BY po_item_id\n)\nSELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(dt.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    dt.actual_delivery_date,\n    dt.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN delivery_totals dt\n    ON dt.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND COALESCE(dt.delivered_quantity, 0) < poi.ordered_quantity\n  AND (\n        po.expected_delivery_date <= DATE('now')\n        OR dt.delivery_status IN ('Delayed', 'Partially Delivered')\n      );": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with delivery_totals as ( select po_item_id, sum(delivered_quantity) as delivered_quantity, max(actual_delivery_date) as actual_delivery_date, max(delivery_status) as delivery_status from material_deliveries group by po_item_id ) select p.project_name, po.po_number, m.material_name, poi.ordered_quantity, coalesce(dt.delivered_quantity, 0) as delivered_quantity, po.expected_delivery_date, dt.actual_delivery_date, dt.delivery_status from projects p join purchase_orders po on po.project_id = p.project_id join purchase_order_items poi on poi.po_id = po.po_id join materials m on m.material_id = poi.material_id left join delivery_totals dt on dt.po_item_id = poi.po_item_id where p.project_status = 'active' and coalesce(dt.delivered_quantity, 0) < poi.ordered_quantity and ( po.expected_delivery_date <= date('now') or dt.delivery_status in ('delayed', 'partially delivered') )",
+    "controller.remove_final_semicolon": "WITH delivery_totals AS (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        MAX(actual_delivery_date) AS actual_delivery_date,\n        MAX(delivery_status) AS delivery_status\n    FROM material_deliveries\n    GROUP BY po_item_id\n)\nSELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(dt.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    dt.actual_delivery_date,\n    dt.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN delivery_totals dt\n    ON dt.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND COALESCE(dt.delivered_quantity, 0) < poi.ordered_quantity\n  AND (\n        po.expected_delivery_date <= DATE('now')\n        OR dt.delivery_status IN ('Delayed', 'Partially Delivered')\n      )",
+    "controller.remove_sql_comments": "WITH delivery_totals AS (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        MAX(actual_delivery_date) AS actual_delivery_date,\n        MAX(delivery_status) AS delivery_status\n    FROM material_deliveries\n    GROUP BY po_item_id\n)\nSELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(dt.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    dt.actual_delivery_date,\n    dt.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN delivery_totals dt\n    ON dt.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND COALESCE(dt.delivered_quantity, 0) < poi.ordered_quantity\n  AND (\n        po.expected_delivery_date <= DATE('now')\n        OR dt.delivery_status IN ('Delayed', 'Partially Delivered')\n      );",
+    "reward.normalize_sql_text": "with delivery_totals as ( select po_item_id, sum(delivered_quantity) as delivered_quantity, max(actual_delivery_date) as actual_delivery_date, max(delivery_status) as delivery_status from material_deliveries group by po_item_id ) select p.project_name, po.po_number, m.material_name, poi.ordered_quantity, coalesce(dt.delivered_quantity, 0) as delivered_quantity, po.expected_delivery_date, dt.actual_delivery_date, dt.delivery_status from projects p join purchase_orders po on po.project_id = p.project_id join purchase_order_items poi on poi.po_id = po.po_id join materials m on m.material_id = poi.material_id left join delivery_totals dt on dt.po_item_id = poi.po_item_id where p.project_status = 'active' and coalesce(dt.delivered_quantity, 0) < poi.ordered_quantity and ( po.expected_delivery_date <= date('now') or dt.delivery_status in ('delayed', 'partially delivered') )",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH expense_totals AS (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN expense_totals AS e\n  ON p.project_id = e.project_id": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with expense_totals as ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) select p.project_name, p.approved_budget, coalesce(e.total_expenses, 0) as total_expenses, p.approved_budget - coalesce(e.total_expenses, 0) as remaining_budget from projects as p left join expense_totals as e on p.project_id = e.project_id",
+    "controller.remove_final_semicolon": "WITH expense_totals AS (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN expense_totals AS e\n  ON p.project_id = e.project_id",
+    "controller.remove_sql_comments": "WITH expense_totals AS (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN expense_totals AS e\n  ON p.project_id = e.project_id",
+    "reward.normalize_sql_text": "with expense_totals as ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) select p.project_name, p.approved_budget, coalesce(e.total_expenses, 0) as total_expenses, p.approved_budget - coalesce(e.total_expenses, 0) as remaining_budget from projects as p left join expense_totals as e on p.project_id = e.project_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH lowest_vendor AS (\n            SELECT v.vendor_id, v.vendor_name, v.performance_rating\n            FROM vendors v\n            JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n            JOIN projects p ON po.project_id = p.project_id\n            WHERE p.project_status = 'Active'\n            GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n            ORDER BY v.performance_rating ASC\n            LIMIT 1\n        )\n        SELECT\n            lv.vendor_name,\n            lv.performance_rating,\n            p.project_name,\n            po.po_number,\n            m.material_name,\n            poi.ordered_quantity\n        FROM lowest_vendor lv\n        JOIN purchase_orders po ON lv.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN purchase_order_items poi ON po.po_id = poi.po_id\n        JOIN materials m ON poi.material_id = m.material_id;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with lowest_vendor as ( select v.vendor_id, v.vendor_name, v.performance_rating from vendors v join purchase_orders po on v.vendor_id = po.vendor_id join projects p on po.project_id = p.project_id where p.project_status = 'active' group by v.vendor_id, v.vendor_name, v.performance_rating order by v.performance_rating asc limit 1 ) select lv.vendor_name, lv.performance_rating, p.project_name, po.po_number, m.material_name, poi.ordered_quantity from lowest_vendor lv join purchase_orders po on lv.vendor_id = po.vendor_id join projects p on po.project_id = p.project_id join purchase_order_items poi on po.po_id = poi.po_id join materials m on poi.material_id = m.material_id",
+    "controller.remove_final_semicolon": "WITH lowest_vendor AS (\n            SELECT v.vendor_id, v.vendor_name, v.performance_rating\n            FROM vendors v\n            JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n            JOIN projects p ON po.project_id = p.project_id\n            WHERE p.project_status = 'Active'\n            GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n            ORDER BY v.performance_rating ASC\n            LIMIT 1\n        )\n        SELECT\n            lv.vendor_name,\n            lv.performance_rating,\n            p.project_name,\n            po.po_number,\n            m.material_name,\n            poi.ordered_quantity\n        FROM lowest_vendor lv\n        JOIN purchase_orders po ON lv.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN purchase_order_items poi ON po.po_id = poi.po_id\n        JOIN materials m ON poi.material_id = m.material_id",
+    "controller.remove_sql_comments": "WITH lowest_vendor AS (\n            SELECT v.vendor_id, v.vendor_name, v.performance_rating\n            FROM vendors v\n            JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n            JOIN projects p ON po.project_id = p.project_id\n            WHERE p.project_status = 'Active'\n            GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n            ORDER BY v.performance_rating ASC\n            LIMIT 1\n        )\n        SELECT\n            lv.vendor_name,\n            lv.performance_rating,\n            p.project_name,\n            po.po_number,\n            m.material_name,\n            poi.ordered_quantity\n        FROM lowest_vendor lv\n        JOIN purchase_orders po ON lv.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN purchase_order_items poi ON po.po_id = poi.po_id\n        JOIN materials m ON poi.material_id = m.material_id;",
+    "reward.normalize_sql_text": "with lowest_vendor as ( select v.vendor_id, v.vendor_name, v.performance_rating from vendors v join purchase_orders po on v.vendor_id = po.vendor_id join projects p on po.project_id = p.project_id where p.project_status = 'active' group by v.vendor_id, v.vendor_name, v.performance_rating order by v.performance_rating asc limit 1 ) select lv.vendor_name, lv.performance_rating, p.project_name, po.po_number, m.material_name, poi.ordered_quantity from lowest_vendor lv join purchase_orders po on lv.vendor_id = po.vendor_id join projects p on po.project_id = p.project_id join purchase_order_items poi on po.po_id = poi.po_id join materials m on poi.material_id = m.material_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH po_totals AS (\n            SELECT project_id, SUM(total_amount) AS total_po_amount\n            FROM purchase_orders\n            GROUP BY project_id\n        ),\n        expense_totals AS (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        )\n        SELECT\n            p.project_name,\n            COALESCE(po.total_po_amount, 0) AS total_po_amount,\n            COALESCE(ex.total_expenses, 0) AS total_expenses,\n            ABS(COALESCE(po.total_po_amount, 0) - COALESCE(ex.total_expenses, 0)) AS difference\n        FROM projects p\n        LEFT JOIN po_totals po ON p.project_id = po.project_id\n        LEFT JOIN expense_totals ex ON p.project_id = ex.project_id\n        ORDER BY difference DESC\n        LIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with po_totals as ( select project_id, sum(total_amount) as total_po_amount from purchase_orders group by project_id ), expense_totals as ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) select p.project_name, coalesce(po.total_po_amount, 0) as total_po_amount, coalesce(ex.total_expenses, 0) as total_expenses, abs(coalesce(po.total_po_amount, 0) - coalesce(ex.total_expenses, 0)) as difference from projects p left join po_totals po on p.project_id = po.project_id left join expense_totals ex on p.project_id = ex.project_id order by difference desc limit 1",
+    "controller.remove_final_semicolon": "WITH po_totals AS (\n            SELECT project_id, SUM(total_amount) AS total_po_amount\n            FROM purchase_orders\n            GROUP BY project_id\n        ),\n        expense_totals AS (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        )\n        SELECT\n            p.project_name,\n            COALESCE(po.total_po_amount, 0) AS total_po_amount,\n            COALESCE(ex.total_expenses, 0) AS total_expenses,\n            ABS(COALESCE(po.total_po_amount, 0) - COALESCE(ex.total_expenses, 0)) AS difference\n        FROM projects p\n        LEFT JOIN po_totals po ON p.project_id = po.project_id\n        LEFT JOIN expense_totals ex ON p.project_id = ex.project_id\n        ORDER BY difference DESC\n        LIMIT 1",
+    "controller.remove_sql_comments": "WITH po_totals AS (\n            SELECT project_id, SUM(total_amount) AS total_po_amount\n            FROM purchase_orders\n            GROUP BY project_id\n        ),\n        expense_totals AS (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        )\n        SELECT\n            p.project_name,\n            COALESCE(po.total_po_amount, 0) AS total_po_amount,\n            COALESCE(ex.total_expenses, 0) AS total_expenses,\n            ABS(COALESCE(po.total_po_amount, 0) - COALESCE(ex.total_expenses, 0)) AS difference\n        FROM projects p\n        LEFT JOIN po_totals po ON p.project_id = po.project_id\n        LEFT JOIN expense_totals ex ON p.project_id = ex.project_id\n        ORDER BY difference DESC\n        LIMIT 1;",
+    "reward.normalize_sql_text": "with po_totals as ( select project_id, sum(total_amount) as total_po_amount from purchase_orders group by project_id ), expense_totals as ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) select p.project_name, coalesce(po.total_po_amount, 0) as total_po_amount, coalesce(ex.total_expenses, 0) as total_expenses, abs(coalesce(po.total_po_amount, 0) - coalesce(ex.total_expenses, 0)) as difference from projects p left join po_totals po on p.project_id = po.project_id left join expense_totals ex on p.project_id = ex.project_id order by difference desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH po_totals AS (\n    SELECT project_id, SUM(total_amount) AS total_po_amount\n    FROM purchase_orders\n    GROUP BY project_id\n),\nexpense_totals AS (\n    SELECT project_id, SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    ABS(\n        COALESCE(po.total_po_amount, 0)\n        - COALESCE(ex.total_expenses, 0)\n    ) AS difference\nFROM projects p\nLEFT JOIN po_totals po\n    ON p.project_id = po.project_id\nLEFT JOIN expense_totals ex\n    ON p.project_id = ex.project_id\nORDER BY difference DESC\nLIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with po_totals as ( select project_id, sum(total_amount) as total_po_amount from purchase_orders group by project_id ), expense_totals as ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) select p.project_name, abs( coalesce(po.total_po_amount, 0) - coalesce(ex.total_expenses, 0) ) as difference from projects p left join po_totals po on p.project_id = po.project_id left join expense_totals ex on p.project_id = ex.project_id order by difference desc limit 1",
+    "controller.remove_final_semicolon": "WITH po_totals AS (\n    SELECT project_id, SUM(total_amount) AS total_po_amount\n    FROM purchase_orders\n    GROUP BY project_id\n),\nexpense_totals AS (\n    SELECT project_id, SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    ABS(\n        COALESCE(po.total_po_amount, 0)\n        - COALESCE(ex.total_expenses, 0)\n    ) AS difference\nFROM projects p\nLEFT JOIN po_totals po\n    ON p.project_id = po.project_id\nLEFT JOIN expense_totals ex\n    ON p.project_id = ex.project_id\nORDER BY difference DESC\nLIMIT 1",
+    "controller.remove_sql_comments": "WITH po_totals AS (\n    SELECT project_id, SUM(total_amount) AS total_po_amount\n    FROM purchase_orders\n    GROUP BY project_id\n),\nexpense_totals AS (\n    SELECT project_id, SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    ABS(\n        COALESCE(po.total_po_amount, 0)\n        - COALESCE(ex.total_expenses, 0)\n    ) AS difference\nFROM projects p\nLEFT JOIN po_totals po\n    ON p.project_id = po.project_id\nLEFT JOIN expense_totals ex\n    ON p.project_id = ex.project_id\nORDER BY difference DESC\nLIMIT 1;",
+    "reward.normalize_sql_text": "with po_totals as ( select project_id, sum(total_amount) as total_po_amount from purchase_orders group by project_id ), expense_totals as ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) select p.project_name, abs( coalesce(po.total_po_amount, 0) - coalesce(ex.total_expenses, 0) ) as difference from projects p left join po_totals po on p.project_id = po.project_id left join expense_totals ex on p.project_id = ex.project_id order by difference desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH po_totals AS (\n    SELECT project_id, SUM(total_amount) AS total_po_amount\n    FROM purchase_orders\n    GROUP BY project_id\n),\nexpense_totals AS (\n    SELECT project_id, SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    ABS(po.total_po_amount - ex.total_expenses) AS difference\nFROM projects p\nLEFT JOIN po_totals po\n    ON p.project_id = po.project_id\nLEFT JOIN expense_totals ex\n    ON p.project_id = ex.project_id\nORDER BY difference DESC\nLIMIT 1;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with po_totals as ( select project_id, sum(total_amount) as total_po_amount from purchase_orders group by project_id ), expense_totals as ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) select p.project_name, abs(po.total_po_amount - ex.total_expenses) as difference from projects p left join po_totals po on p.project_id = po.project_id left join expense_totals ex on p.project_id = ex.project_id order by difference desc limit 1",
+    "controller.remove_final_semicolon": "WITH po_totals AS (\n    SELECT project_id, SUM(total_amount) AS total_po_amount\n    FROM purchase_orders\n    GROUP BY project_id\n),\nexpense_totals AS (\n    SELECT project_id, SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    ABS(po.total_po_amount - ex.total_expenses) AS difference\nFROM projects p\nLEFT JOIN po_totals po\n    ON p.project_id = po.project_id\nLEFT JOIN expense_totals ex\n    ON p.project_id = ex.project_id\nORDER BY difference DESC\nLIMIT 1",
+    "controller.remove_sql_comments": "WITH po_totals AS (\n    SELECT project_id, SUM(total_amount) AS total_po_amount\n    FROM purchase_orders\n    GROUP BY project_id\n),\nexpense_totals AS (\n    SELECT project_id, SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    ABS(po.total_po_amount - ex.total_expenses) AS difference\nFROM projects p\nLEFT JOIN po_totals po\n    ON p.project_id = po.project_id\nLEFT JOIN expense_totals ex\n    ON p.project_id = ex.project_id\nORDER BY difference DESC\nLIMIT 1;",
+    "reward.normalize_sql_text": "with po_totals as ( select project_id, sum(total_amount) as total_po_amount from purchase_orders group by project_id ), expense_totals as ( select project_id, sum(amount) as total_expenses from project_expenses group by project_id ) select p.project_name, abs(po.total_po_amount - ex.total_expenses) as difference from projects p left join po_totals po on p.project_id = po.project_id left join expense_totals ex on p.project_id = ex.project_id order by difference desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH target_activity AS (\n    SELECT\n        ca.activity_id,\n        ca.project_id,\n        ca.contractor_id,\n        ca.activity_name,\n        ca.completion_percentage\n    FROM construction_activities AS ca\n    WHERE ca.activity_name = 'Site preparation and excavation'\n),\npeer_activities AS (\n    SELECT\n        ca.activity_id,\n        ca.project_id,\n        ca.contractor_id,\n        ca.activity_name,\n        ca.completion_percentage\n    FROM construction_activities AS ca\n    JOIN target_activity AS ta\n        ON ca.project_id = ta.project_id\n)\nSELECT\n    pa.activity_name,\n    pa.completion_percentage,\n    c.contractor_name\nFROM peer_activities AS pa\nJOIN contractors AS c\n    ON pa.contractor_id = c.contractor_id;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with target_activity as ( select ca.activity_id, ca.project_id, ca.contractor_id, ca.activity_name, ca.completion_percentage from construction_activities as ca where ca.activity_name = 'site preparation and excavation' ), peer_activities as ( select ca.activity_id, ca.project_id, ca.contractor_id, ca.activity_name, ca.completion_percentage from construction_activities as ca join target_activity as ta on ca.project_id = ta.project_id ) select pa.activity_name, pa.completion_percentage, c.contractor_name from peer_activities as pa join contractors as c on pa.contractor_id = c.contractor_id",
+    "controller.remove_final_semicolon": "WITH target_activity AS (\n    SELECT\n        ca.activity_id,\n        ca.project_id,\n        ca.contractor_id,\n        ca.activity_name,\n        ca.completion_percentage\n    FROM construction_activities AS ca\n    WHERE ca.activity_name = 'Site preparation and excavation'\n),\npeer_activities AS (\n    SELECT\n        ca.activity_id,\n        ca.project_id,\n        ca.contractor_id,\n        ca.activity_name,\n        ca.completion_percentage\n    FROM construction_activities AS ca\n    JOIN target_activity AS ta\n        ON ca.project_id = ta.project_id\n)\nSELECT\n    pa.activity_name,\n    pa.completion_percentage,\n    c.contractor_name\nFROM peer_activities AS pa\nJOIN contractors AS c\n    ON pa.contractor_id = c.contractor_id",
+    "controller.remove_sql_comments": "WITH target_activity AS (\n    SELECT\n        ca.activity_id,\n        ca.project_id,\n        ca.contractor_id,\n        ca.activity_name,\n        ca.completion_percentage\n    FROM construction_activities AS ca\n    WHERE ca.activity_name = 'Site preparation and excavation'\n),\npeer_activities AS (\n    SELECT\n        ca.activity_id,\n        ca.project_id,\n        ca.contractor_id,\n        ca.activity_name,\n        ca.completion_percentage\n    FROM construction_activities AS ca\n    JOIN target_activity AS ta\n        ON ca.project_id = ta.project_id\n)\nSELECT\n    pa.activity_name,\n    pa.completion_percentage,\n    c.contractor_name\nFROM peer_activities AS pa\nJOIN contractors AS c\n    ON pa.contractor_id = c.contractor_id;",
+    "reward.normalize_sql_text": "with target_activity as ( select ca.activity_id, ca.project_id, ca.contractor_id, ca.activity_name, ca.completion_percentage from construction_activities as ca where ca.activity_name = 'site preparation and excavation' ), peer_activities as ( select ca.activity_id, ca.project_id, ca.contractor_id, ca.activity_name, ca.completion_percentage from construction_activities as ca join target_activity as ta on ca.project_id = ta.project_id ) select pa.activity_name, pa.completion_percentage, c.contractor_name from peer_activities as pa join contractors as c on pa.contractor_id = c.contractor_id",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH target_project AS (\n    SELECT project_id\n    FROM construction_activities\n    WHERE activity_name = 'Site preparation and excavation'\n)\nSELECT\n    'activity_or_peer' AS result_scope,\n    ca.activity_name AS activity_name,\n    ca.completion_percentage AS completion_percentage,\n    c.contractor_name AS contractor_name,\n    NULL AS project_material_name,\n    NULL AS project_po_number\nFROM construction_activities AS ca\nJOIN contractors AS c\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.project_id IN (\n    SELECT project_id\n    FROM target_project\n)\n\nUNION ALL\n\nSELECT\n    'project_procurement' AS result_scope,\n    NULL AS activity_name,\n    NULL AS completion_percentage,\n    NULL AS contractor_name,\n    m.material_name AS project_material_name,\n    po.po_number AS project_po_number\nFROM purchase_orders AS po\nJOIN purchase_order_items AS poi\n    ON poi.po_id = po.po_id\nJOIN materials AS m\n    ON m.material_id = poi.material_id\nWHERE po.project_id IN (\n    SELECT project_id\n    FROM target_project\n);": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with target_project as ( select project_id from construction_activities where activity_name = 'site preparation and excavation' ) select 'activity_or_peer' as result_scope, ca.activity_name as activity_name, ca.completion_percentage as completion_percentage, c.contractor_name as contractor_name, null as project_material_name, null as project_po_number from construction_activities as ca join contractors as c on ca.contractor_id = c.contractor_id where ca.project_id in ( select project_id from target_project ) union all select 'project_procurement' as result_scope, null as activity_name, null as completion_percentage, null as contractor_name, m.material_name as project_material_name, po.po_number as project_po_number from purchase_orders as po join purchase_order_items as poi on poi.po_id = po.po_id join materials as m on m.material_id = poi.material_id where po.project_id in ( select project_id from target_project )",
+    "controller.remove_final_semicolon": "WITH target_project AS (\n    SELECT project_id\n    FROM construction_activities\n    WHERE activity_name = 'Site preparation and excavation'\n)\nSELECT\n    'activity_or_peer' AS result_scope,\n    ca.activity_name AS activity_name,\n    ca.completion_percentage AS completion_percentage,\n    c.contractor_name AS contractor_name,\n    NULL AS project_material_name,\n    NULL AS project_po_number\nFROM construction_activities AS ca\nJOIN contractors AS c\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.project_id IN (\n    SELECT project_id\n    FROM target_project\n)\n\nUNION ALL\n\nSELECT\n    'project_procurement' AS result_scope,\n    NULL AS activity_name,\n    NULL AS completion_percentage,\n    NULL AS contractor_name,\n    m.material_name AS project_material_name,\n    po.po_number AS project_po_number\nFROM purchase_orders AS po\nJOIN purchase_order_items AS poi\n    ON poi.po_id = po.po_id\nJOIN materials AS m\n    ON m.material_id = poi.material_id\nWHERE po.project_id IN (\n    SELECT project_id\n    FROM target_project\n)",
+    "controller.remove_sql_comments": "WITH target_project AS (\n    SELECT project_id\n    FROM construction_activities\n    WHERE activity_name = 'Site preparation and excavation'\n)\nSELECT\n    'activity_or_peer' AS result_scope,\n    ca.activity_name AS activity_name,\n    ca.completion_percentage AS completion_percentage,\n    c.contractor_name AS contractor_name,\n    NULL AS project_material_name,\n    NULL AS project_po_number\nFROM construction_activities AS ca\nJOIN contractors AS c\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.project_id IN (\n    SELECT project_id\n    FROM target_project\n)\n\nUNION ALL\n\nSELECT\n    'project_procurement' AS result_scope,\n    NULL AS activity_name,\n    NULL AS completion_percentage,\n    NULL AS contractor_name,\n    m.material_name AS project_material_name,\n    po.po_number AS project_po_number\nFROM purchase_orders AS po\nJOIN purchase_order_items AS poi\n    ON poi.po_id = po.po_id\nJOIN materials AS m\n    ON m.material_id = poi.material_id\nWHERE po.project_id IN (\n    SELECT project_id\n    FROM target_project\n);",
+    "reward.normalize_sql_text": "with target_project as ( select project_id from construction_activities where activity_name = 'site preparation and excavation' ) select 'activity_or_peer' as result_scope, ca.activity_name as activity_name, ca.completion_percentage as completion_percentage, c.contractor_name as contractor_name, null as project_material_name, null as project_po_number from construction_activities as ca join contractors as c on ca.contractor_id = c.contractor_id where ca.project_id in ( select project_id from target_project ) union all select 'project_procurement' as result_scope, null as activity_name, null as completion_percentage, null as contractor_name, m.material_name as project_material_name, po.po_number as project_po_number from purchase_orders as po join purchase_order_items as poi on poi.po_id = po.po_id join materials as m on m.material_id = poi.material_id where po.project_id in ( select project_id from target_project )",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH top_project AS (\n            SELECT\n                p.project_id,\n                p.project_name,\n                p.approved_budget,\n                SUM(pe.amount) AS total_expenses,\n                SUM(pe.amount) * 100.0 / p.approved_budget AS percentage_spent\n            FROM projects p\n            JOIN project_expenses pe ON p.project_id = pe.project_id\n            GROUP BY p.project_id, p.project_name, p.approved_budget\n            ORDER BY percentage_spent DESC\n            LIMIT 1\n        )\n        SELECT\n            tp.project_name,\n            tp.approved_budget,\n            tp.total_expenses,\n            tp.percentage_spent,\n            pe.expense_category,\n            SUM(pe.amount) AS category_expense\n        FROM top_project tp\n        JOIN project_expenses pe ON pe.project_id = tp.project_id\n        GROUP BY tp.project_id, tp.project_name, tp.approved_budget, tp.total_expenses, tp.percentage_spent, pe.expense_category\n        ORDER BY category_expense DESC\n        LIMIT 3;": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with top_project as ( select p.project_id, p.project_name, p.approved_budget, sum(pe.amount) as total_expenses, sum(pe.amount) * 100.0 / p.approved_budget as percentage_spent from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget order by percentage_spent desc limit 1 ) select tp.project_name, tp.approved_budget, tp.total_expenses, tp.percentage_spent, pe.expense_category, sum(pe.amount) as category_expense from top_project tp join project_expenses pe on pe.project_id = tp.project_id group by tp.project_id, tp.project_name, tp.approved_budget, tp.total_expenses, tp.percentage_spent, pe.expense_category order by category_expense desc limit 3",
+    "controller.remove_final_semicolon": "WITH top_project AS (\n            SELECT\n                p.project_id,\n                p.project_name,\n                p.approved_budget,\n                SUM(pe.amount) AS total_expenses,\n                SUM(pe.amount) * 100.0 / p.approved_budget AS percentage_spent\n            FROM projects p\n            JOIN project_expenses pe ON p.project_id = pe.project_id\n            GROUP BY p.project_id, p.project_name, p.approved_budget\n            ORDER BY percentage_spent DESC\n            LIMIT 1\n        )\n        SELECT\n            tp.project_name,\n            tp.approved_budget,\n            tp.total_expenses,\n            tp.percentage_spent,\n            pe.expense_category,\n            SUM(pe.amount) AS category_expense\n        FROM top_project tp\n        JOIN project_expenses pe ON pe.project_id = tp.project_id\n        GROUP BY tp.project_id, tp.project_name, tp.approved_budget, tp.total_expenses, tp.percentage_spent, pe.expense_category\n        ORDER BY category_expense DESC\n        LIMIT 3",
+    "controller.remove_sql_comments": "WITH top_project AS (\n            SELECT\n                p.project_id,\n                p.project_name,\n                p.approved_budget,\n                SUM(pe.amount) AS total_expenses,\n                SUM(pe.amount) * 100.0 / p.approved_budget AS percentage_spent\n            FROM projects p\n            JOIN project_expenses pe ON p.project_id = pe.project_id\n            GROUP BY p.project_id, p.project_name, p.approved_budget\n            ORDER BY percentage_spent DESC\n            LIMIT 1\n        )\n        SELECT\n            tp.project_name,\n            tp.approved_budget,\n            tp.total_expenses,\n            tp.percentage_spent,\n            pe.expense_category,\n            SUM(pe.amount) AS category_expense\n        FROM top_project tp\n        JOIN project_expenses pe ON pe.project_id = tp.project_id\n        GROUP BY tp.project_id, tp.project_name, tp.approved_budget, tp.total_expenses, tp.percentage_spent, pe.expense_category\n        ORDER BY category_expense DESC\n        LIMIT 3;",
+    "reward.normalize_sql_text": "with top_project as ( select p.project_id, p.project_name, p.approved_budget, sum(pe.amount) as total_expenses, sum(pe.amount) * 100.0 / p.approved_budget as percentage_spent from projects p join project_expenses pe on p.project_id = pe.project_id group by p.project_id, p.project_name, p.approved_budget order by percentage_spent desc limit 1 ) select tp.project_name, tp.approved_budget, tp.total_expenses, tp.percentage_spent, pe.expense_category, sum(pe.amount) as category_expense from top_project tp join project_expenses pe on pe.project_id = tp.project_id group by tp.project_id, tp.project_name, tp.approved_budget, tp.total_expenses, tp.percentage_spent, pe.expense_category order by category_expense desc limit 3",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH totals AS (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n)\nSELECT m.material_name\nFROM materials AS m\nJOIN totals AS t\n  ON m.material_id = t.material_id\nORDER BY t.total_quantity DESC\nLIMIT 1": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with totals as ( select material_id, sum(ordered_quantity) as total_quantity from purchase_order_items group by material_id ) select m.material_name from materials as m join totals as t on m.material_id = t.material_id order by t.total_quantity desc limit 1",
+    "controller.remove_final_semicolon": "WITH totals AS (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n)\nSELECT m.material_name\nFROM materials AS m\nJOIN totals AS t\n  ON m.material_id = t.material_id\nORDER BY t.total_quantity DESC\nLIMIT 1",
+    "controller.remove_sql_comments": "WITH totals AS (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n)\nSELECT m.material_name\nFROM materials AS m\nJOIN totals AS t\n  ON m.material_id = t.material_id\nORDER BY t.total_quantity DESC\nLIMIT 1",
+    "reward.normalize_sql_text": "with totals as ( select material_id, sum(ordered_quantity) as total_quantity from purchase_order_items group by material_id ) select m.material_name from materials as m join totals as t on m.material_id = t.material_id order by t.total_quantity desc limit 1",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH vendor_rows AS (SELECT vendor_name FROM vendors) SELECT vendor_name FROM vendor_rows": {
+    "controller.get_single_table_reference": [
+      "vendors",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with vendor_rows as (select vendor_name from vendors) select vendor_name from vendor_rows",
+    "controller.remove_final_semicolon": "WITH vendor_rows AS (SELECT vendor_name FROM vendors) SELECT vendor_name FROM vendor_rows",
+    "controller.remove_sql_comments": "WITH vendor_rows AS (SELECT vendor_name FROM vendors) SELECT vendor_name FROM vendor_rows",
+    "reward.normalize_sql_text": "with vendor_rows as (select vendor_name from vendors) select vendor_name from vendor_rows",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "WITH x AS (SELECT 'Project Delta' AS project_name, 74.4286 AS percentage_spent) SELECT * FROM x": {
+    "controller.get_single_table_reference": [
+      "x",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with x as (select 'project delta' as project_name, 74.4286 as percentage_spent) select * from x",
+    "controller.remove_final_semicolon": "WITH x AS (SELECT 'Project Delta' AS project_name, 74.4286 AS percentage_spent) SELECT * FROM x",
+    "controller.remove_sql_comments": "WITH x AS (SELECT 'Project Delta' AS project_name, 74.4286 AS percentage_spent) SELECT * FROM x",
+    "reward.normalize_sql_text": "with x as (select 'project delta' as project_name, 74.4286 as percentage_spent) select * from x",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "select * from": {
+    "controller.get_single_table_reference": null,
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from",
+    "controller.remove_final_semicolon": "select * from",
+    "controller.remove_sql_comments": "select * from",
+    "reward.normalize_sql_text": "select * from",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "select * from projects where": {
+    "controller.get_single_table_reference": [
+      "projects",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "select * from projects where",
+    "controller.remove_final_semicolon": "select * from projects where",
+    "controller.remove_sql_comments": "select * from projects where",
+    "reward.normalize_sql_text": "select * from projects where",
+    "reward.sql_has_numeric_comparison_operator": false
+  },
+  "with x as (select 1) select * from x": {
+    "controller.get_single_table_reference": [
+      "x",
+      null
+    ],
+    "controller.is_select_query": true,
+    "controller.normalize_sql": "with x as (select 1) select * from x",
+    "controller.remove_final_semicolon": "with x as (select 1) select * from x",
+    "controller.remove_sql_comments": "with x as (select 1) select * from x",
+    "reward.normalize_sql_text": "with x as (select 1) select * from x",
+    "reward.sql_has_numeric_comparison_operator": false
+  }
+}

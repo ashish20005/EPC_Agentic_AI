@@ -1,0 +1,130 @@
+{
+  "child_fingerprint_exists": {
+    "other_action_same_state": false,
+    "same_action_other_state": false,
+    "same_action_same_state": true
+  },
+  "create_state_fingerprint": {
+    "empty": [
+      "",
+      "",
+      false,
+      ""
+    ],
+    "generated_sql": [
+      "select a from projects",
+      "select a from projects",
+      false,
+      ""
+    ],
+    "one_step": [
+      "projects(a, b)",
+      "",
+      false,
+      ""
+    ],
+    "revised_with_error": [
+      "select a from projects",
+      "select b from projects",
+      false,
+      "no such column: a"
+    ],
+    "terminal": [
+      "select a from projects",
+      "select b from projects",
+      true,
+      "no such column: a"
+    ]
+  },
+  "get_samples_for_action": {
+    "A1,configured=-1": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A1,configured=0": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A1,configured=1": 1,
+    "A1,configured=3": 1,
+    "A1,configured=5": 1,
+    "A2,configured=-1": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A2,configured=0": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A2,configured=1": 1,
+    "A2,configured=3": 1,
+    "A2,configured=5": 1,
+    "A3,configured=-1": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A3,configured=0": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A3,configured=1": 1,
+    "A3,configured=3": 1,
+    "A3,configured=5": 1,
+    "A4,configured=-1": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A4,configured=0": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A4,configured=1": 1,
+    "A4,configured=3": 1,
+    "A4,configured=5": 1,
+    "A5,configured=-1": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A5,configured=0": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A5,configured=1": 1,
+    "A5,configured=3": 3,
+    "A5,configured=5": 5,
+    "A6,configured=-1": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A6,configured=0": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A6,configured=1": 1,
+    "A6,configured=3": 1,
+    "A6,configured=5": 1,
+    "A7,configured=-1": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A7,configured=0": {
+      "raised": "ValueError: configured_samples must be greater than zero."
+    },
+    "A7,configured=1": 1,
+    "A7,configured=3": 1,
+    "A7,configured=5": 1
+  },
+  "normalize_text": [
+    [
+      null,
+      ""
+    ],
+    [
+      "",
+      ""
+    ],
+    [
+      "   ",
+      ""
+    ],
+    [
+      "  SELECT  A\n FROM\tB ; ",
+      "select a from b ;"
+    ],
+    [
+      "Mixed CASE text",
+      "mixed case text"
+    ],
+    [
+      "a b",
+      "a b"
+    ]
+  ]
+}

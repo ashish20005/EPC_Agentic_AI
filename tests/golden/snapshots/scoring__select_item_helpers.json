@@ -1,0 +1,896 @@
+{
+  "": {
+    "items": [],
+    "simple_column_names": []
+  },
+  "\n                p.project_id,\n                p.project_name,\n                p.approved_budget,\n                SUM(pe.amount) AS total_expenses,\n                SUM(pe.amount) * 100.0 / p.approved_budget AS percentage_spent\n            ": {
+    "items": [
+      "p.project_id",
+      "p.project_name",
+      "p.approved_budget",
+      "SUM(pe.amount) AS total_expenses",
+      "SUM(pe.amount) * 100.0 / p.approved_budget AS percentage_spent"
+    ],
+    "simple_column_names": [
+      "project_id",
+      "project_name",
+      "approved_budget",
+      null,
+      null
+    ]
+  },
+  "\n            p.project_name,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        ": {
+    "items": [
+      "p.project_name",
+      "COALESCE(SUM(pe.amount), 0) AS total_expenses"
+    ],
+    "simple_column_names": [
+      "project_name",
+      null
+    ]
+  },
+  "\n            p.project_name,\n            SUM(pe.amount) AS total_expenses,\n            p.approved_budget,\n            ROUND(SUM(pe.amount) * 100.0 / p.approved_budget, 2)\n                AS percentage_spent\n        ": {
+    "items": [
+      "p.project_name",
+      "SUM(pe.amount) AS total_expenses",
+      "p.approved_budget",
+      "ROUND(SUM(pe.amount) * 100.0 / p.approved_budget, 2)\n                AS percentage_spent"
+    ],
+    "simple_column_names": [
+      "project_name",
+      null,
+      "approved_budget",
+      null
+    ]
+  },
+  "\n            p.project_name,\n            SUM(po.total_amount) AS total_po_amount,\n            SUM(pe.amount) AS total_expenses,\n            ABS(SUM(po.total_amount) - SUM(pe.amount)) AS difference\n        ": {
+    "items": [
+      "p.project_name",
+      "SUM(po.total_amount) AS total_po_amount",
+      "SUM(pe.amount) AS total_expenses",
+      "ABS(SUM(po.total_amount) - SUM(pe.amount)) AS difference"
+    ],
+    "simple_column_names": [
+      "project_name",
+      null,
+      null,
+      null
+    ]
+  },
+  "\n            p.project_name,\n            m.material_name,\n            po.po_number,\n            po.expected_delivery_date,\n            md.actual_delivery_date,\n            md.delivery_status\n        ": {
+    "items": [
+      "p.project_name",
+      "m.material_name",
+      "po.po_number",
+      "po.expected_delivery_date",
+      "md.actual_delivery_date",
+      "md.delivery_status"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "material_name",
+      "po_number",
+      "expected_delivery_date",
+      "actual_delivery_date",
+      "delivery_status"
+    ]
+  },
+  "\n            p.project_name,\n            p.approved_budget * 100.0 / SUM(pe.amount) AS percentage_spent\n        ": {
+    "items": [
+      "p.project_name",
+      "p.approved_budget * 100.0 / SUM(pe.amount) AS percentage_spent"
+    ],
+    "simple_column_names": [
+      "project_name",
+      null
+    ]
+  },
+  "\n            p.project_name,\n            p.approved_budget,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        ": {
+    "items": [
+      "p.project_name",
+      "p.approved_budget",
+      "COALESCE(SUM(pe.amount), 0) AS total_expenses"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "approved_budget",
+      null
+    ]
+  },
+  "\n            p.project_name,\n            p.approved_budget,\n            COALESCE(e.total_expenses, 0) AS total_expenses,\n            p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\n        ": {
+    "items": [
+      "p.project_name",
+      "p.approved_budget",
+      "COALESCE(e.total_expenses, 0) AS total_expenses",
+      "p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "approved_budget",
+      null,
+      null
+    ]
+  },
+  "\n            po.po_number,\n            po.order_date,\n            po.total_amount,\n            v.vendor_name,\n            p.project_name\n        ": {
+    "items": [
+      "po.po_number",
+      "po.order_date",
+      "po.total_amount",
+      "v.vendor_name",
+      "p.project_name"
+    ],
+    "simple_column_names": [
+      "po_number",
+      "order_date",
+      "total_amount",
+      "vendor_name",
+      "project_name"
+    ]
+  },
+  "\n            po.po_number,\n            v.vendor_name,\n            p.project_name\n        ": {
+    "items": [
+      "po.po_number",
+      "v.vendor_name",
+      "p.project_name"
+    ],
+    "simple_column_names": [
+      "po_number",
+      "vendor_name",
+      "project_name"
+    ]
+  },
+  "\n            project_name,\n            approved_budget\n        ": {
+    "items": [
+      "project_name",
+      "approved_budget"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "approved_budget"
+    ]
+  },
+  "\n        ca.activity_id,\n        ca.project_id,\n        ca.contractor_id,\n        ca.activity_name,\n        ca.completion_percentage\n    ": {
+    "items": [
+      "ca.activity_id",
+      "ca.project_id",
+      "ca.contractor_id",
+      "ca.activity_name",
+      "ca.completion_percentage"
+    ],
+    "simple_column_names": [
+      "activity_id",
+      "project_id",
+      "contractor_id",
+      "activity_name",
+      "completion_percentage"
+    ]
+  },
+  "\n        invalid_column\n    ": {
+    "items": [
+      "invalid_column"
+    ],
+    "simple_column_names": [
+      "invalid_column"
+    ]
+  },
+  "\n        p.project_name,\n        m.material_name,\n        po.po_number,\n        po.expected_delivery_date,\n        md.actual_delivery_date\n    ": {
+    "items": [
+      "p.project_name",
+      "m.material_name",
+      "po.po_number",
+      "po.expected_delivery_date",
+      "md.actual_delivery_date"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "material_name",
+      "po_number",
+      "expected_delivery_date",
+      "actual_delivery_date"
+    ]
+  },
+  "\n        p.project_name,\n        p.approved_budget,\n        COALESCE(SUM(pe.amount), 0) AS total_expenses,\n        COALESCE(SUM(pe.amount), 0) - p.approved_budget AS remaining_budget,\n        ROUND(COALESCE(SUM(pe.amount), 0) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent\n    ": {
+    "items": [
+      "p.project_name",
+      "p.approved_budget",
+      "COALESCE(SUM(pe.amount), 0) AS total_expenses",
+      "COALESCE(SUM(pe.amount), 0) - p.approved_budget AS remaining_budget",
+      "ROUND(COALESCE(SUM(pe.amount), 0) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "approved_budget",
+      null,
+      null,
+      null
+    ]
+  },
+  "\n        p.project_name,\n        po.po_number,\n        v.vendor_name,\n        m.material_name,\n        poi.ordered_quantity,\n        md.delivered_quantity,\n        poi.ordered_quantity - md.delivered_quantity AS remaining_quantity,\n        md.delivery_status\n    ": {
+    "items": [
+      "p.project_name",
+      "po.po_number",
+      "v.vendor_name",
+      "m.material_name",
+      "poi.ordered_quantity",
+      "md.delivered_quantity",
+      "poi.ordered_quantity - md.delivered_quantity AS remaining_quantity",
+      "md.delivery_status"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "po_number",
+      "vendor_name",
+      "material_name",
+      "ordered_quantity",
+      "delivered_quantity",
+      null,
+      "delivery_status"
+    ]
+  },
+  "\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        MAX(actual_delivery_date) AS actual_delivery_date,\n        MAX(delivery_status) AS delivery_status\n    ": {
+    "items": [
+      "po_item_id",
+      "SUM(delivered_quantity) AS delivered_quantity",
+      "MAX(actual_delivery_date) AS actual_delivery_date",
+      "MAX(delivery_status) AS delivery_status"
+    ],
+    "simple_column_names": [
+      "po_item_id",
+      null,
+      null,
+      null
+    ]
+  },
+  "\n        project_id,\n        SUM(amount) AS total_expenses\n    ": {
+    "items": [
+      "project_id",
+      "SUM(amount) AS total_expenses"
+    ],
+    "simple_column_names": [
+      "project_id",
+      null
+    ]
+  },
+  "\n        project_name\n    ": {
+    "items": [
+      "project_name"
+    ],
+    "simple_column_names": [
+      "project_name"
+    ]
+  },
+  "\n        project_name,\n        approved_budget\n    ": {
+    "items": [
+      "project_name",
+      "approved_budget"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "approved_budget"
+    ]
+  },
+  "\n        project_name,\n        approved_budget,\n        project_status\n    ": {
+    "items": [
+      "project_name",
+      "approved_budget",
+      "project_status"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "approved_budget",
+      "project_status"
+    ]
+  },
+  "\n    p.project_name,\n    ABS(po.total_purchase_order_amount - pe.total_expenses) AS difference\n": {
+    "items": [
+      "p.project_name",
+      "ABS(po.total_purchase_order_amount - pe.total_expenses) AS difference"
+    ],
+    "simple_column_names": [
+      "project_name",
+      null
+    ]
+  },
+  "\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\n": {
+    "items": [
+      "p.project_name",
+      "p.approved_budget",
+      "COALESCE(e.total_expenses, 0) AS total_expenses",
+      "p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "approved_budget",
+      null,
+      null
+    ]
+  },
+  "\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(md_total.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    md.actual_delivery_date,\n    md.delivery_status\n": {
+    "items": [
+      "p.project_name",
+      "po.po_number",
+      "m.material_name",
+      "poi.ordered_quantity",
+      "COALESCE(md_total.delivered_quantity, 0) AS delivered_quantity",
+      "po.expected_delivery_date",
+      "md.actual_delivery_date",
+      "md.delivery_status"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "po_number",
+      "material_name",
+      "ordered_quantity",
+      null,
+      "expected_delivery_date",
+      "actual_delivery_date",
+      "delivery_status"
+    ]
+  },
+  "  , a,,b ,": {
+    "items": [
+      "a",
+      "b"
+    ],
+    "simple_column_names": [
+      "a",
+      "b"
+    ]
+  },
+  " 'Project Delta' AS project_name, 74.4286 AS percentage_spent) SELECT * ": {
+    "items": [
+      "'Project Delta' AS project_name",
+      "74.4286 AS percentage_spent) SELECT *"
+    ],
+    "simple_column_names": [
+      null,
+      null
+    ]
+  },
+  " *\n        ": {
+    "items": [
+      "*"
+    ],
+    "simple_column_names": [
+      null
+    ]
+  },
+  " * ": {
+    "items": [
+      "*"
+    ],
+    "simple_column_names": [
+      null
+    ]
+  },
+  " DISTINCT p.project_name\n        ": {
+    "items": [
+      "DISTINCT p.project_name"
+    ],
+    "simple_column_names": [
+      null
+    ]
+  },
+  " amount ": {
+    "items": [
+      "amount"
+    ],
+    "simple_column_names": [
+      "amount"
+    ]
+  },
+  " c.contractor_name, c.specialisation\n            ": {
+    "items": [
+      "c.contractor_name",
+      "c.specialisation"
+    ],
+    "simple_column_names": [
+      "contractor_name",
+      "specialisation"
+    ]
+  },
+  " ca.*, c.* ": {
+    "items": [
+      "ca.*",
+      "c.*"
+    ],
+    "simple_column_names": [
+      null,
+      null
+    ]
+  },
+  " ca.activity_name, p.project_name\n        ": {
+    "items": [
+      "ca.activity_name",
+      "p.project_name"
+    ],
+    "simple_column_names": [
+      "activity_name",
+      "project_name"
+    ]
+  },
+  " construction_activities.* ": {
+    "items": [
+      "construction_activities.*"
+    ],
+    "simple_column_names": [
+      null
+    ]
+  },
+  " construction_activities.*, contractors.* ": {
+    "items": [
+      "construction_activities.*",
+      "contractors.*"
+    ],
+    "simple_column_names": [
+      null,
+      null
+    ]
+  },
+  " contractor_id, contractor_name ": {
+    "items": [
+      "contractor_id",
+      "contractor_name"
+    ],
+    "simple_column_names": [
+      "contractor_id",
+      "contractor_name"
+    ]
+  },
+  " contractors.* ": {
+    "items": [
+      "contractors.*"
+    ],
+    "simple_column_names": [
+      null
+    ]
+  },
+  " expense_id, project_id, expense_category, amount ": {
+    "items": [
+      "expense_id",
+      "project_id",
+      "expense_category",
+      "amount"
+    ],
+    "simple_column_names": [
+      "expense_id",
+      "project_id",
+      "expense_category",
+      "amount"
+    ]
+  },
+  " invalid_column ": {
+    "items": [
+      "invalid_column"
+    ],
+    "simple_column_names": [
+      "invalid_column"
+    ]
+  },
+  " m.material_name\n": {
+    "items": [
+      "m.material_name"
+    ],
+    "simple_column_names": [
+      "material_name"
+    ]
+  },
+  " m.material_name\n        ": {
+    "items": [
+      "m.material_name"
+    ],
+    "simple_column_names": [
+      "material_name"
+    ]
+  },
+  " material_id, SUM(ordered_quantity) AS total_quantity\n    ": {
+    "items": [
+      "material_id",
+      "SUM(ordered_quantity) AS total_quantity"
+    ],
+    "simple_column_names": [
+      "material_id",
+      null
+    ]
+  },
+  " material_name ": {
+    "items": [
+      "material_name"
+    ],
+    "simple_column_names": [
+      "material_name"
+    ]
+  },
+  " material_name AS name ": {
+    "items": [
+      "material_name AS name"
+    ],
+    "simple_column_names": [
+      "material_name"
+    ]
+  },
+  " name\n        ": {
+    "items": [
+      "name"
+    ],
+    "simple_column_names": [
+      "name"
+    ]
+  },
+  " name ": {
+    "items": [
+      "name"
+    ],
+    "simple_column_names": [
+      "name"
+    ]
+  },
+  " p.*, pe.*, po.*, v.* ": {
+    "items": [
+      "p.*",
+      "pe.*",
+      "po.*",
+      "v.*"
+    ],
+    "simple_column_names": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  " p.project_name\n    ": {
+    "items": [
+      "p.project_name"
+    ],
+    "simple_column_names": [
+      "project_name"
+    ]
+  },
+  " p.project_name\n        ": {
+    "items": [
+      "p.project_name"
+    ],
+    "simple_column_names": [
+      "project_name"
+    ]
+  },
+  " p.project_name ": {
+    "items": [
+      "p.project_name"
+    ],
+    "simple_column_names": [
+      "project_name"
+    ]
+  },
+  " p.project_name, COALESCE(SUM(pe.amount), 0) AS total_expenses ": {
+    "items": [
+      "p.project_name",
+      "COALESCE(SUM(pe.amount), 0) AS total_expenses"
+    ],
+    "simple_column_names": [
+      "project_name",
+      null
+    ]
+  },
+  " p.project_name, SUM(pe.amount) AS total_expenses\n        ": {
+    "items": [
+      "p.project_name",
+      "SUM(pe.amount) AS total_expenses"
+    ],
+    "simple_column_names": [
+      "project_name",
+      null
+    ]
+  },
+  " po.po_number, c.contractor_name, p.project_name\n        ": {
+    "items": [
+      "po.po_number",
+      "c.contractor_name",
+      "p.project_name"
+    ],
+    "simple_column_names": [
+      "po_number",
+      "contractor_name",
+      "project_name"
+    ]
+  },
+  " po.po_number, p.project_name, v.vendor_name ": {
+    "items": [
+      "po.po_number",
+      "p.project_name",
+      "v.vendor_name"
+    ],
+    "simple_column_names": [
+      "po_number",
+      "project_name",
+      "vendor_name"
+    ]
+  },
+  " po.po_number, v.vendor_name, p.project_name\n        ": {
+    "items": [
+      "po.po_number",
+      "v.vendor_name",
+      "p.project_name"
+    ],
+    "simple_column_names": [
+      "po_number",
+      "vendor_name",
+      "project_name"
+    ]
+  },
+  " project_expenses.expense_category, project_expenses.expense_date, projects.location, vendors.vendor_name ": {
+    "items": [
+      "project_expenses.expense_category",
+      "project_expenses.expense_date",
+      "projects.location",
+      "vendors.vendor_name"
+    ],
+    "simple_column_names": [
+      "expense_category",
+      "expense_date",
+      "location",
+      "vendor_name"
+    ]
+  },
+  " project_id\n    ": {
+    "items": [
+      "project_id"
+    ],
+    "simple_column_names": [
+      "project_id"
+    ]
+  },
+  " project_id, SUM(total_amount) AS total_po_amount\n    ": {
+    "items": [
+      "project_id",
+      "SUM(total_amount) AS total_po_amount"
+    ],
+    "simple_column_names": [
+      "project_id",
+      null
+    ]
+  },
+  " project_id, SUM(total_amount) AS total_po_amount\n            ": {
+    "items": [
+      "project_id",
+      "SUM(total_amount) AS total_po_amount"
+    ],
+    "simple_column_names": [
+      "project_id",
+      null
+    ]
+  },
+  " project_name\n        ": {
+    "items": [
+      "project_name"
+    ],
+    "simple_column_names": [
+      "project_name"
+    ]
+  },
+  " project_name ": {
+    "items": [
+      "project_name"
+    ],
+    "simple_column_names": [
+      "project_name"
+    ]
+  },
+  " project_name, 74.4286 AS percentage_spent ": {
+    "items": [
+      "project_name",
+      "74.4286 AS percentage_spent"
+    ],
+    "simple_column_names": [
+      "project_name",
+      null
+    ]
+  },
+  " project_name, approved_budget\n    ": {
+    "items": [
+      "project_name",
+      "approved_budget"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "approved_budget"
+    ]
+  },
+  " project_name, approved_budget\n        ": {
+    "items": [
+      "project_name",
+      "approved_budget"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "approved_budget"
+    ]
+  },
+  " project_name, approved_budget ": {
+    "items": [
+      "project_name",
+      "approved_budget"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "approved_budget"
+    ]
+  },
+  " project_name, total_expenses, percentage_spent ": {
+    "items": [
+      "project_name",
+      "total_expenses",
+      "percentage_spent"
+    ],
+    "simple_column_names": [
+      "project_name",
+      "total_expenses",
+      "percentage_spent"
+    ]
+  },
+  " projects.*, project_expenses.*, purchase_orders.*, vendors.* ": {
+    "items": [
+      "projects.*",
+      "project_expenses.*",
+      "purchase_orders.*",
+      "vendors.*"
+    ],
+    "simple_column_names": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  " projects.project_name ": {
+    "items": [
+      "projects.project_name"
+    ],
+    "simple_column_names": [
+      "project_name"
+    ]
+  },
+  " v.* ": {
+    "items": [
+      "v.*"
+    ],
+    "simple_column_names": [
+      null
+    ]
+  },
+  " v.vendor_id, v.vendor_name, v.performance_rating\n            ": {
+    "items": [
+      "v.vendor_id",
+      "v.vendor_name",
+      "v.performance_rating"
+    ],
+    "simple_column_names": [
+      "vendor_id",
+      "vendor_name",
+      "performance_rating"
+    ]
+  },
+  " v.vendor_name\n        ": {
+    "items": [
+      "v.vendor_name"
+    ],
+    "simple_column_names": [
+      "vendor_name"
+    ]
+  },
+  " v.vendor_name ": {
+    "items": [
+      "v.vendor_name"
+    ],
+    "simple_column_names": [
+      "vendor_name"
+    ]
+  },
+  " v.vendor_name, po.po_number\n        ": {
+    "items": [
+      "v.vendor_name",
+      "po.po_number"
+    ],
+    "simple_column_names": [
+      "vendor_name",
+      "po_number"
+    ]
+  },
+  " v.vendor_name, v.performance_rating\n        ": {
+    "items": [
+      "v.vendor_name",
+      "v.performance_rating"
+    ],
+    "simple_column_names": [
+      "vendor_name",
+      "performance_rating"
+    ]
+  },
+  " value ": {
+    "items": [
+      "value"
+    ],
+    "simple_column_names": [
+      "value"
+    ]
+  },
+  " vendor_id, vendor_name, vendor_category, contact_email, performance_rating ": {
+    "items": [
+      "vendor_id",
+      "vendor_name",
+      "vendor_category",
+      "contact_email",
+      "performance_rating"
+    ],
+    "simple_column_names": [
+      "vendor_id",
+      "vendor_name",
+      "vendor_category",
+      "contact_email",
+      "performance_rating"
+    ]
+  },
+  " vendor_name ": {
+    "items": [
+      "vendor_name"
+    ],
+    "simple_column_names": [
+      "vendor_name"
+    ]
+  },
+  " vendor_name, performance_rating ": {
+    "items": [
+      "vendor_name",
+      "performance_rating"
+    ],
+    "simple_column_names": [
+      "vendor_name",
+      "performance_rating"
+    ]
+  },
+  " vendors.* ": {
+    "items": [
+      "vendors.*"
+    ],
+    "simple_column_names": [
+      null
+    ]
+  },
+  " vendors.vendor_name ": {
+    "items": [
+      "vendors.vendor_name"
+    ],
+    "simple_column_names": [
+      "vendor_name"
+    ]
+  },
+  "COALESCE(a, (b)), CASE WHEN x IN (1, 2) THEN 'a,b' END": {
+    "items": [
+      "COALESCE(a, (b))",
+      "CASE WHEN x IN (1, 2) THEN 'a",
+      "b' END"
+    ],
+    "simple_column_names": [
+      null,
+      null,
+      null
+    ]
+  },
+  "a, b AS c, t.d e, COUNT(*), ROUND(SUM(x) * 100.0 / y, 2) AS pct": {
+    "items": [
+      "a",
+      "b AS c",
+      "t.d e",
+      "COUNT(*)",
+      "ROUND(SUM(x) * 100.0 / y, 2) AS pct"
+    ],
+    "simple_column_names": [
+      "a",
+      "b",
+      "d",
+      null,
+      null
+    ]
+  }
+}

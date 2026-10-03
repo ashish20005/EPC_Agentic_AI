@@ -1,0 +1,1890 @@
+{
+  "per_case": [
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\nGROUP BY projects.project_id, projects.project_name\nHAVING SUM(pe.amount) > p.approved_budget * 0.8",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which projects have spent more than 80% of their approved budget?",
+      "sql": "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\nGROUP BY projects.project_id, projects.project_name\nHAVING SUM(pe.amount) > p.approved_budget * 0.8"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    WHERE s.total_expenses > p.approved_budget * 0.8",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which projects have spent more than 80% of their approved budget?",
+      "sql": "SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    WHERE s.total_expenses > p.approved_budget * 0.8"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n    SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    WHERE s.total_expenses > p.approved_budget * 0.8\n    ",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which projects have spent more than 80% of their approved budget?",
+      "sql": "\n    SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    WHERE s.total_expenses > p.approved_budget * 0.8\n    "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n    SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    WHERE pe.amount > p.approved_budget * 0.8\n    ",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which projects have spent more than 80% of their approved budget?",
+      "sql": "\n    SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    WHERE pe.amount > p.approved_budget * 0.8\n    "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n    SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name\n    HAVING SUM(pe.amount) >\n           (SELECT approved_budget FROM projects) * 0.8\n    ",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which projects have spent more than 80% of their approved budget?",
+      "sql": "\n    SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name\n    HAVING SUM(pe.amount) >\n           (SELECT approved_budget FROM projects) * 0.8\n    "
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: vendors. The FINAL SELECT MUST use SELECT * when vendors is the only returned base table, or SELECT vendors.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "force_full_row_wildcard_projection": "SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+      "identified_values": "vendor_name = 'ElectroTech Systems'",
+      "infer_full_row_wildcard_tables": [
+        "vendors"
+      ],
+      "question": "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".",
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_name = 'ElectroTech Systems'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: vendors. The FINAL SELECT MUST use SELECT * when vendors is the only returned base table, or SELECT vendors.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "force_full_row_wildcard_projection": "SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+      "identified_values": "vendor_name = 'ElectroTech Systems'",
+      "infer_full_row_wildcard_tables": [
+        "vendors"
+      ],
+      "question": "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".",
+      "sql": "SELECT vendor_id, vendor_name, vendor_category, contact_email, performance_rating FROM vendors WHERE vendor_name = 'ElectroTech Systems'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: vendors. The FINAL SELECT MUST use SELECT * when vendors is the only returned base table, or SELECT vendors.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "force_full_row_wildcard_projection": "SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+      "identified_values": "vendor_name = 'ElectroTech Systems'",
+      "infer_full_row_wildcard_tables": [
+        "vendors"
+      ],
+      "question": "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".",
+      "sql": "SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: vendors. The FINAL SELECT MUST use SELECT * when vendors is the only returned base table, or SELECT vendors.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "force_full_row_wildcard_projection": "SELECT v.* FROM vendors AS v WHERE v.vendor_name = 'ElectroTech Systems'",
+      "identified_values": "vendor_name = 'ElectroTech Systems'",
+      "infer_full_row_wildcard_tables": [
+        "vendors"
+      ],
+      "question": "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".",
+      "sql": "SELECT v.* FROM vendors AS v WHERE v.vendor_name = 'ElectroTech Systems'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: projects. The FINAL SELECT MUST use SELECT * when projects is the only returned base table, or SELECT projects.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "force_full_row_wildcard_projection": "SELECT * FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+      "identified_values": "client_name = 'Kerala Petrochemicals Ltd'",
+      "infer_full_row_wildcard_tables": [
+        "projects"
+      ],
+      "question": "show me all values of Kerala Petrochemicals Ltd inside the database",
+      "sql": "SELECT project_name FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: projects. The FINAL SELECT MUST use SELECT * when projects is the only returned base table, or SELECT projects.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "force_full_row_wildcard_projection": "SELECT * FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+      "identified_values": "client_name = 'Kerala Petrochemicals Ltd'",
+      "infer_full_row_wildcard_tables": [
+        "projects"
+      ],
+      "question": "show me all values of Kerala Petrochemicals Ltd inside the database",
+      "sql": "SELECT project_name, approved_budget FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: projects. The FINAL SELECT MUST use SELECT * when projects is the only returned base table, or SELECT projects.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "force_full_row_wildcard_projection": "SELECT * FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+      "identified_values": "client_name = 'Kerala Petrochemicals Ltd'",
+      "infer_full_row_wildcard_tables": [
+        "projects"
+      ],
+      "question": "show me all values of Kerala Petrochemicals Ltd inside the database",
+      "sql": "SELECT * FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: construction_activities, contractors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT construction_activities.*, contractors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2",
+      "identified_values": "contractor_id = 2",
+      "infer_full_row_wildcard_tables": [
+        "construction_activities",
+        "contractors"
+      ],
+      "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database",
+      "sql": "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: construction_activities, contractors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT construction_activities.*, contractors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2",
+      "identified_values": "contractor_id = 2",
+      "infer_full_row_wildcard_tables": [
+        "construction_activities",
+        "contractors"
+      ],
+      "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database",
+      "sql": "SELECT contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: construction_activities, contractors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT construction_activities.*, contractors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2",
+      "identified_values": "contractor_id = 2",
+      "infer_full_row_wildcard_tables": [
+        "construction_activities",
+        "contractors"
+      ],
+      "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database",
+      "sql": "SELECT * FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: construction_activities, contractors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT construction_activities.*, contractors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2",
+      "identified_values": "contractor_id = 2",
+      "infer_full_row_wildcard_tables": [
+        "construction_activities",
+        "contractors"
+      ],
+      "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database",
+      "sql": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: construction_activities, contractors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT construction_activities.*, contractors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT ca.*, c.* FROM construction_activities AS ca JOIN contractors AS c ON ca.contractor_id = c.contractor_id WHERE c.contractor_id = 2",
+      "identified_values": "contractor_id = 2",
+      "infer_full_row_wildcard_tables": [
+        "construction_activities",
+        "contractors"
+      ],
+      "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database",
+      "sql": "SELECT ca.*, c.* FROM construction_activities AS ca JOIN contractors AS c ON ca.contractor_id = c.contractor_id WHERE c.contractor_id = 2"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: construction_activities, contractors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT construction_activities.*, contractors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT * FROM construction_activities WHERE contractor_id = contractor_id",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [
+        "construction_activities",
+        "contractors"
+      ],
+      "question": "from tables construction_activities and contractors get me all values whose contractor_id are the same from the database",
+      "sql": "SELECT * FROM construction_activities WHERE contractor_id = contractor_id"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: construction_activities, contractors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT construction_activities.*, contractors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [
+        "construction_activities",
+        "contractors"
+      ],
+      "question": "from tables construction_activities and contractors get me all values whose contractor_id are the same from the database",
+      "sql": "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: construction_activities, contractors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT construction_activities.*, contractors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [
+        "construction_activities",
+        "contractors"
+      ],
+      "question": "from tables construction_activities and contractors get me all values whose contractor_id are the same from the database",
+      "sql": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT * FROM projects WHERE project_id = 1",
+      "identified_values": "project_id = 1",
+      "infer_full_row_wildcard_tables": [],
+      "question": "show me all values of tables column values whose project_id is 1",
+      "sql": "SELECT * FROM projects WHERE project_id = 1"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;",
+      "identified_values": "project_id = 1",
+      "infer_full_row_wildcard_tables": [],
+      "question": "show me all values of tables column values whose project_id is 1",
+      "sql": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: project_expenses, projects, purchase_orders, vendors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT project_expenses.*, projects.*, purchase_orders.*, vendors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE vendors.vendor_id = 6 AND projects.project_id = 2 AND project_expenses.amount = 8700000",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [
+        "project_expenses",
+        "projects",
+        "purchase_orders",
+        "vendors"
+      ],
+      "question": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+      "sql": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE vendors.vendor_id = 6 AND projects.project_id = 2 AND project_expenses.amount = 8700000"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: project_expenses, projects, purchase_orders, vendors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT project_expenses.*, projects.*, purchase_orders.*, vendors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT * FROM vendors WHERE vendor_id = 6",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [
+        "project_expenses",
+        "projects",
+        "purchase_orders",
+        "vendors"
+      ],
+      "question": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+      "sql": "SELECT * FROM vendors WHERE vendor_id = 6"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: project_expenses, projects, purchase_orders, vendors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT project_expenses.*, projects.*, purchase_orders.*, vendors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [
+        "project_expenses",
+        "projects",
+        "purchase_orders",
+        "vendors"
+      ],
+      "question": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+      "sql": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: project_expenses, projects, purchase_orders, vendors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT project_expenses.*, projects.*, purchase_orders.*, vendors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT projects.*, project_expenses.*, purchase_orders.*, vendors.* FROM projects JOIN project_expenses ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON purchase_orders.project_id = projects.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [
+        "project_expenses",
+        "projects",
+        "purchase_orders",
+        "vendors"
+      ],
+      "question": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+      "sql": "SELECT projects.*, project_expenses.*, purchase_orders.*, vendors.* FROM projects JOIN project_expenses ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON purchase_orders.project_id = projects.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: project_expenses, projects, purchase_orders, vendors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT project_expenses.*, projects.*, purchase_orders.*, vendors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "force_full_row_wildcard_projection": "SELECT p.*, pe.*, po.*, v.* FROM projects AS p JOIN project_expenses AS pe ON pe.project_id = p.project_id JOIN purchase_orders AS po ON po.project_id = p.project_id JOIN vendors AS v ON po.vendor_id = v.vendor_id WHERE p.project_id = 2 AND pe.amount = 8700000 AND v.vendor_id = 6",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [
+        "project_expenses",
+        "projects",
+        "purchase_orders",
+        "vendors"
+      ],
+      "question": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+      "sql": "SELECT p.*, pe.*, po.*, v.* FROM projects AS p JOIN project_expenses AS pe ON pe.project_id = p.project_id JOIN purchase_orders AS po ON po.project_id = p.project_id JOIN vendors AS v ON po.vendor_id = v.vendor_id WHERE p.project_id = 2 AND pe.amount = 8700000 AND v.vendor_id = 6"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT pe.expense_category, pe.expense_date, p.location\nFROM project_expenses AS pe\nJOIN projects AS p ON pe.project_id = p.project_id\nWHERE p.project_id = 2\n  AND pe.amount = 8700000\n  AND EXISTS (\n      SELECT 1\n      FROM purchase_orders AS po\n      WHERE po.project_id = p.project_id\n        AND po.vendor_id = 6\n  )",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+      "sql": "SELECT pe.expense_category, pe.expense_date, p.location\nFROM project_expenses AS pe\nJOIN projects AS p ON pe.project_id = p.project_id\nWHERE p.project_id = 2\n  AND pe.amount = 8700000\n  AND EXISTS (\n      SELECT 1\n      FROM purchase_orders AS po\n      WHERE po.project_id = p.project_id\n        AND po.vendor_id = 6\n  )"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT project_expenses.expense_category, project_expenses.expense_date, projects.location, vendors.vendor_name FROM project_expenses JOIN projects ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON projects.project_id = purchase_orders.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+      "sql": "SELECT project_expenses.expense_category, project_expenses.expense_date, projects.location, vendors.vendor_name FROM project_expenses JOIN projects ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON projects.project_id = purchase_orders.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT DISTINCT\n    c.contractor_name,\n    c.specialisation\nFROM contractors AS c\nJOIN construction_activities AS ca\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.completion_percentage = 100;",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "give me contractor name and specilisation for completion percent is 100",
+      "sql": "SELECT DISTINCT\n    c.contractor_name,\n    c.specialisation\nFROM contractors AS c\nJOIN construction_activities AS ca\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.completion_percentage = 100;"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    c.contractor_name,\n    c.specialisation\nFROM contractors AS c\nJOIN construction_activities AS ca\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.completion_percentage = 100;",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "give me contractor name and specilisation for completion percent is 100",
+      "sql": "SELECT\n    c.contractor_name,\n    c.specialisation\nFROM contractors AS c\nJOIN construction_activities AS ca\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.completion_percentage = 100;"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT DISTINCT\n    c.contractor_name,\n    c.specialisation,\n    ca.completion_percentage\nFROM contractors AS c\nJOIN construction_activities AS ca\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.completion_percentage = 100;",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "give me contractor name and specilisation for completion percent is 100",
+      "sql": "SELECT DISTINCT\n    c.contractor_name,\n    c.specialisation,\n    ca.completion_percentage\nFROM contractors AS c\nJOIN construction_activities AS ca\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.completion_percentage = 100;"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    p.project_name,\n    SUM(pe.amount) AS total_expenses,\n    p.approved_budget,\n    ROUND(SUM(pe.amount) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent\nFROM projects p\nJOIN project_expenses pe ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget\nORDER BY total_expenses DESC\nLIMIT 1;",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+      "sql": "SELECT\n    p.project_name,\n    SUM(pe.amount) AS total_expenses,\n    p.approved_budget,\n    ROUND(SUM(pe.amount) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent\nFROM projects p\nJOIN project_expenses pe ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget\nORDER BY total_expenses DESC\nLIMIT 1;"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "WITH project_totals AS (\n    SELECT\n        p.project_id,\n        p.project_name,\n        p.approved_budget,\n        SUM(pe.amount) AS total_expenses\n    FROM projects p\n    JOIN project_expenses pe ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name, p.approved_budget\n)\nSELECT\n    project_name,\n    total_expenses,\n    approved_budget,\n    ROUND(total_expenses * 100.0 / NULLIF(approved_budget, 0), 2) AS percentage_spent\nFROM project_totals\nORDER BY total_expenses DESC\nLIMIT 1;",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+      "sql": "WITH project_totals AS (\n    SELECT\n        p.project_id,\n        p.project_name,\n        p.approved_budget,\n        SUM(pe.amount) AS total_expenses\n    FROM projects p\n    JOIN project_expenses pe ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name, p.approved_budget\n)\nSELECT\n    project_name,\n    total_expenses,\n    approved_budget,\n    ROUND(total_expenses * 100.0 / NULLIF(approved_budget, 0), 2) AS percentage_spent\nFROM project_totals\nORDER BY total_expenses DESC\nLIMIT 1;"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "WITH ranked_projects AS (\n    SELECT\n        p.project_name,\n        p.approved_budget,\n        SUM(pe.amount) AS total_expenses,\n        ROW_NUMBER() OVER (ORDER BY SUM(pe.amount) DESC) AS expense_rank\n    FROM projects p\n    JOIN project_expenses pe ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name, p.approved_budget\n)\nSELECT\n    project_name,\n    total_expenses,\n    approved_budget,\n    ROUND(total_expenses * 100.0 / NULLIF(approved_budget, 0), 2) AS percentage_spent\nFROM ranked_projects\nWHERE expense_rank = 1;",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+      "sql": "WITH ranked_projects AS (\n    SELECT\n        p.project_name,\n        p.approved_budget,\n        SUM(pe.amount) AS total_expenses,\n        ROW_NUMBER() OVER (ORDER BY SUM(pe.amount) DESC) AS expense_rank\n    FROM projects p\n    JOIN project_expenses pe ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name, p.approved_budget\n)\nSELECT\n    project_name,\n    total_expenses,\n    approved_budget,\n    ROUND(total_expenses * 100.0 / NULLIF(approved_budget, 0), 2) AS percentage_spent\nFROM ranked_projects\nWHERE expense_rank = 1;"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "WITH expense_totals AS (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(et.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(et.total_expenses, 0) AS remaining_budget,\n    ROUND(COALESCE(et.total_expenses, 0) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent\nFROM projects p\nLEFT JOIN expense_totals et ON p.project_id = et.project_id\nORDER BY percentage_spent DESC;",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "For each project, show the approved budget, total recorded expenses, remaining budget, and percentage of the approved budget already spent. Order the projects from highest percentage spent to lowest.",
+      "sql": "WITH expense_totals AS (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(et.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(et.total_expenses, 0) AS remaining_budget,\n    ROUND(COALESCE(et.total_expenses, 0) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent\nFROM projects p\nLEFT JOIN expense_totals et ON p.project_id = et.project_id\nORDER BY percentage_spent DESC;"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    COALESCE(SUM(material_deliveries.delivered_quantity), 0) AS delivered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status\nFROM projects\nJOIN purchase_orders\n    ON purchase_orders.project_id = projects.project_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON materials.material_id = purchase_order_items.material_id\nLEFT JOIN material_deliveries\n    ON material_deliveries.po_item_id = purchase_order_items.po_item_id\nWHERE projects.project_status = 'Active'\nAND purchase_orders.po_status = 'Partially Delivered'\nGROUP BY\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status,\n    purchase_order_items.po_item_id;",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.",
+      "sql": "SELECT\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    COALESCE(SUM(material_deliveries.delivered_quantity), 0) AS delivered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status\nFROM projects\nJOIN purchase_orders\n    ON purchase_orders.project_id = projects.project_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON materials.material_id = purchase_order_items.material_id\nLEFT JOIN material_deliveries\n    ON material_deliveries.po_item_id = purchase_order_items.po_item_id\nWHERE projects.project_status = 'Active'\nAND purchase_orders.po_status = 'Partially Delivered'\nGROUP BY\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status,\n    purchase_order_items.po_item_id;"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "WITH delivery_totals AS (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        MAX(actual_delivery_date) AS actual_delivery_date,\n        MAX(delivery_status) AS delivery_status\n    FROM material_deliveries\n    GROUP BY po_item_id\n)\nSELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(dt.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    dt.actual_delivery_date,\n    dt.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN delivery_totals dt\n    ON dt.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND COALESCE(dt.delivered_quantity, 0) < poi.ordered_quantity\n  AND (\n        po.expected_delivery_date <= DATE('now')\n        OR dt.delivery_status IN ('Delayed', 'Partially Delivered')\n      );",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.",
+      "sql": "WITH delivery_totals AS (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        MAX(actual_delivery_date) AS actual_delivery_date,\n        MAX(delivery_status) AS delivery_status\n    FROM material_deliveries\n    GROUP BY po_item_id\n)\nSELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(dt.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    dt.actual_delivery_date,\n    dt.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN delivery_totals dt\n    ON dt.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND COALESCE(dt.delivered_quantity, 0) < poi.ordered_quantity\n  AND (\n        po.expected_delivery_date <= DATE('now')\n        OR dt.delivery_status IN ('Delayed', 'Partially Delivered')\n      );"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(md_total.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    md.actual_delivery_date,\n    md.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity\n    FROM material_deliveries\n    GROUP BY po_item_id\n) md_total\n    ON md_total.po_item_id = poi.po_item_id\nLEFT JOIN material_deliveries md\n    ON md.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND (\n        md.delivery_status IS NOT NULL\n        OR COALESCE(md_total.delivered_quantity, 0) < poi.ordered_quantity\n      );",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.",
+      "sql": "SELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(md_total.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    md.actual_delivery_date,\n    md.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity\n    FROM material_deliveries\n    GROUP BY po_item_id\n) md_total\n    ON md_total.po_item_id = poi.po_item_id\nLEFT JOIN material_deliveries md\n    ON md.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND (\n        md.delivery_status IS NOT NULL\n        OR COALESCE(md_total.delivered_quantity, 0) < poi.ordered_quantity\n      );"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    material_deliveries.delivered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status\nFROM projects\nJOIN purchase_orders\n    ON purchase_orders.project_id = projects.project_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON materials.material_id = purchase_order_items.material_id\nJOIN material_deliveries\n    ON material_deliveries.po_item_id = purchase_order_items.po_item_id\nWHERE projects.project_status = 'Active'\n  AND material_deliveries.delivery_status <> 'Delivered';",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.",
+      "sql": "SELECT\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    material_deliveries.delivered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status\nFROM projects\nJOIN purchase_orders\n    ON purchase_orders.project_id = projects.project_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON materials.material_id = purchase_order_items.material_id\nJOIN material_deliveries\n    ON material_deliveries.po_item_id = purchase_order_items.po_item_id\nWHERE projects.project_status = 'Active'\n  AND material_deliveries.delivery_status <> 'Delivered';"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget DESC;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show project names and approved budgets ordered from highest to lowest budget.",
+      "sql": "\n        SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget DESC;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget ASC;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show project names and approved budgets ordered from highest to lowest budget.",
+      "sql": "\n        SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget ASC;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT project_name\n        FROM projects\n        WHERE project_status = 'Active';\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show all active projects.",
+      "sql": "\n        SELECT project_name\n        FROM projects\n        WHERE project_status = 'Active';\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT DISTINCT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE ca.activity_status = 'Delayed';\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which projects are currently behind schedule?",
+      "sql": "\n        SELECT DISTINCT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE ca.activity_status = 'Delayed';\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT ca.activity_name, p.project_name\n        FROM construction_activities ca\n        JOIN projects p\n          ON ca.project_id = p.project_id\n        WHERE ca.activity_status = 'Behind Schedule';\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which projects are currently behind schedule?",
+      "sql": "\n        SELECT ca.activity_name, p.project_name\n        FROM construction_activities ca\n        JOIN projects p\n          ON ca.project_id = p.project_id\n        WHERE ca.activity_status = 'Behind Schedule';\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT\n            p.project_name,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "What is the total expense for each project?",
+      "sql": "\n        SELECT\n            p.project_name,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_name;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "What is the total expense for each project?",
+      "sql": "\n        SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_name;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show the approved budget and total expenses for every project.",
+      "sql": "\n        SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        JOIN project_milestones pm\n          ON p.project_id = pm.project_id\n        GROUP BY p.project_name;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show the approved budget and total expenses for every project.",
+      "sql": "\n        SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        JOIN project_milestones pm\n          ON p.project_id = pm.project_id\n        GROUP BY p.project_name;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        HAVING SUM(pe.amount) > p.approved_budget * 0.8;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which projects have spent more than 80% of their approved budget?",
+      "sql": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        HAVING SUM(pe.amount) > p.approved_budget * 0.8;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        WHERE pe.amount > p.approved_budget * 0.8;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which projects have spent more than 80% of their approved budget?",
+      "sql": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        WHERE pe.amount > p.approved_budget * 0.8;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT\n            po.po_number,\n            po.order_date,\n            po.total_amount,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show purchase orders along with their vendor and project details.",
+      "sql": "\n        SELECT\n            po.po_number,\n            po.order_date,\n            po.total_amount,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT po.po_number, v.vendor_name, p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE v.vendor_name = 'Vendor_name';\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show purchase orders along with their vendor and project details.",
+      "sql": "\n        SELECT po.po_number, v.vendor_name, p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE v.vendor_name = 'Vendor_name';\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT\n            p.project_name,\n            SUM(pe.amount) AS total_expenses,\n            p.approved_budget,\n            ROUND(SUM(pe.amount) * 100.0 / p.approved_budget, 2)\n                AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY total_expenses DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+      "sql": "\n        SELECT\n            p.project_name,\n            SUM(pe.amount) AS total_expenses,\n            p.approved_budget,\n            ROUND(SUM(pe.amount) * 100.0 / p.approved_budget, 2)\n                AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY total_expenses DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT\n            p.project_name,\n            p.approved_budget * 100.0 / SUM(pe.amount) AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY SUM(pe.amount) DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+      "sql": "\n        SELECT\n            p.project_name,\n            p.approved_budget * 100.0 / SUM(pe.amount) AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY SUM(pe.amount) DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT\n            po.po_number,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v ON po.vendor_id = v.vendor_id\n        JOIN projects p ON po.project_id = p.project_id;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show purchase orders along with their contractor/vendor and project details.",
+      "sql": "\n        SELECT\n            po.po_number,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v ON po.vendor_id = v.vendor_id\n        JOIN projects p ON po.project_id = p.project_id;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT po.po_number, c.contractor_name, p.project_name\n        FROM purchase_orders po\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN construction_activities ca ON p.project_id = ca.project_id\n        JOIN contractors c ON ca.contractor_id = c.contractor_id;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show purchase orders along with their contractor/vendor and project details.",
+      "sql": "\n        SELECT po.po_number, c.contractor_name, p.project_name\n        FROM purchase_orders po\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN construction_activities ca ON p.project_id = ca.project_id\n        JOIN contractors c ON ca.contractor_id = c.contractor_id;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        WITH po_totals AS (\n            SELECT project_id, SUM(total_amount) AS total_po_amount\n            FROM purchase_orders\n            GROUP BY project_id\n        ),\n        expense_totals AS (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        )\n        SELECT\n            p.project_name,\n            COALESCE(po.total_po_amount, 0) AS total_po_amount,\n            COALESCE(ex.total_expenses, 0) AS total_expenses,\n            ABS(COALESCE(po.total_po_amount, 0) - COALESCE(ex.total_expenses, 0)) AS difference\n        FROM projects p\n        LEFT JOIN po_totals po ON p.project_id = po.project_id\n        LEFT JOIN expense_totals ex ON p.project_id = ex.project_id\n        ORDER BY difference DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?",
+      "sql": "\n        WITH po_totals AS (\n            SELECT project_id, SUM(total_amount) AS total_po_amount\n            FROM purchase_orders\n            GROUP BY project_id\n        ),\n        expense_totals AS (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        )\n        SELECT\n            p.project_name,\n            COALESCE(po.total_po_amount, 0) AS total_po_amount,\n            COALESCE(ex.total_expenses, 0) AS total_expenses,\n            ABS(COALESCE(po.total_po_amount, 0) - COALESCE(ex.total_expenses, 0)) AS difference\n        FROM projects p\n        LEFT JOIN po_totals po ON p.project_id = po.project_id\n        LEFT JOIN expense_totals ex ON p.project_id = ex.project_id\n        ORDER BY difference DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT\n            p.project_name,\n            SUM(po.total_amount) AS total_po_amount,\n            SUM(pe.amount) AS total_expenses,\n            ABS(SUM(po.total_amount) - SUM(pe.amount)) AS difference\n        FROM projects p\n        JOIN purchase_orders po ON p.project_id = po.project_id\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY difference DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?",
+      "sql": "\n        SELECT\n            p.project_name,\n            SUM(po.total_amount) AS total_po_amount,\n            SUM(pe.amount) AS total_expenses,\n            ABS(SUM(po.total_amount) - SUM(pe.amount)) AS difference\n        FROM projects p\n        JOIN purchase_orders po ON p.project_id = po.project_id\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY difference DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        WITH top_project AS (\n            SELECT\n                p.project_id,\n                p.project_name,\n                p.approved_budget,\n                SUM(pe.amount) AS total_expenses,\n                SUM(pe.amount) * 100.0 / p.approved_budget AS percentage_spent\n            FROM projects p\n            JOIN project_expenses pe ON p.project_id = pe.project_id\n            GROUP BY p.project_id, p.project_name, p.approved_budget\n            ORDER BY percentage_spent DESC\n            LIMIT 1\n        )\n        SELECT\n            tp.project_name,\n            tp.approved_budget,\n            tp.total_expenses,\n            tp.percentage_spent,\n            pe.expense_category,\n            SUM(pe.amount) AS category_expense\n        FROM top_project tp\n        JOIN project_expenses pe ON pe.project_id = tp.project_id\n        GROUP BY tp.project_id, tp.project_name, tp.approved_budget, tp.total_expenses, tp.percentage_spent, pe.expense_category\n        ORDER BY category_expense DESC\n        LIMIT 3;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?",
+      "sql": "\n        WITH top_project AS (\n            SELECT\n                p.project_id,\n                p.project_name,\n                p.approved_budget,\n                SUM(pe.amount) AS total_expenses,\n                SUM(pe.amount) * 100.0 / p.approved_budget AS percentage_spent\n            FROM projects p\n            JOIN project_expenses pe ON p.project_id = pe.project_id\n            GROUP BY p.project_id, p.project_name, p.approved_budget\n            ORDER BY percentage_spent DESC\n            LIMIT 1\n        )\n        SELECT\n            tp.project_name,\n            tp.approved_budget,\n            tp.total_expenses,\n            tp.percentage_spent,\n            pe.expense_category,\n            SUM(pe.amount) AS category_expense\n        FROM top_project tp\n        JOIN project_expenses pe ON pe.project_id = tp.project_id\n        GROUP BY tp.project_id, tp.project_name, tp.approved_budget, tp.total_expenses, tp.percentage_spent, pe.expense_category\n        ORDER BY category_expense DESC\n        LIMIT 3;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY total_expenses DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?",
+      "sql": "\n        SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY total_expenses DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        WITH lowest_vendor AS (\n            SELECT v.vendor_id, v.vendor_name, v.performance_rating\n            FROM vendors v\n            JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n            JOIN projects p ON po.project_id = p.project_id\n            WHERE p.project_status = 'Active'\n            GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n            ORDER BY v.performance_rating ASC\n            LIMIT 1\n        )\n        SELECT\n            lv.vendor_name,\n            lv.performance_rating,\n            p.project_name,\n            po.po_number,\n            m.material_name,\n            poi.ordered_quantity\n        FROM lowest_vendor lv\n        JOIN purchase_orders po ON lv.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN purchase_order_items poi ON po.po_id = poi.po_id\n        JOIN materials m ON poi.material_id = m.material_id;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?",
+      "sql": "\n        WITH lowest_vendor AS (\n            SELECT v.vendor_id, v.vendor_name, v.performance_rating\n            FROM vendors v\n            JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n            JOIN projects p ON po.project_id = p.project_id\n            WHERE p.project_status = 'Active'\n            GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n            ORDER BY v.performance_rating ASC\n            LIMIT 1\n        )\n        SELECT\n            lv.vendor_name,\n            lv.performance_rating,\n            p.project_name,\n            po.po_number,\n            m.material_name,\n            poi.ordered_quantity\n        FROM lowest_vendor lv\n        JOIN purchase_orders po ON lv.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN purchase_order_items poi ON po.po_id = poi.po_id\n        JOIN materials m ON poi.material_id = m.material_id;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT v.vendor_name, v.performance_rating\n        FROM vendors v\n        JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n        ORDER BY v.performance_rating ASC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?",
+      "sql": "\n        SELECT v.vendor_name, v.performance_rating\n        FROM vendors v\n        JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n        ORDER BY v.performance_rating ASC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT name\n        FROM sqlite_master\n        WHERE type = 'table'\n          AND name NOT LIKE 'sqlite_%';\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show me the entire database table names.",
+      "sql": "\n        SELECT name\n        FROM sqlite_master\n        WHERE type = 'table'\n          AND name NOT LIKE 'sqlite_%';\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT project_name\n        FROM projects;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show me the entire database table names.",
+      "sql": "\n        SELECT project_name\n        FROM projects;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT name\n        FROM sqlite_master\n        WHERE type = 'table';\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show me the entire database table names.",
+      "sql": "\n        SELECT name\n        FROM sqlite_master\n        WHERE type = 'table';\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which vendor has the highest total value of purchase orders?",
+      "sql": "\n        SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT v.vendor_name, po.po_number\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        ORDER BY po.total_amount DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which vendor has the highest total value of purchase orders?",
+      "sql": "\n        SELECT v.vendor_name, po.po_number\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        ORDER BY po.total_amount DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(po.po_id) DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which project has the largest number of purchase orders?",
+      "sql": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(po.po_id) DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_name\n        HAVING COUNT(po.po_id) = (\n            SELECT MAX(po_id)\n            FROM purchase_orders\n        );\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which project has the largest number of purchase orders?",
+      "sql": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_name\n        HAVING COUNT(po.po_id) = (\n            SELECT MAX(po_id)\n            FROM purchase_orders\n        );\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        GROUP BY m.material_id, m.material_name\n        ORDER BY SUM(poi.ordered_quantity) DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which material has the largest total ordered quantity across all purchase orders?",
+      "sql": "\n        SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        GROUP BY m.material_id, m.material_name\n        ORDER BY SUM(poi.ordered_quantity) DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        ORDER BY poi.ordered_quantity DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which material has the largest total ordered quantity across all purchase orders?",
+      "sql": "\n        SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        ORDER BY poi.ordered_quantity DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which vendor supplies the greatest total purchase order value for active projects?",
+      "sql": "\n        SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE p.project_status = 'Active'\n          AND ca.activity_status = 'Delayed'\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(*) DESC\n        LIMIT 1;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which active project has the most delayed construction activities?",
+      "sql": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE p.project_status = 'Active'\n          AND ca.activity_status = 'Delayed'\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(*) DESC\n        LIMIT 1;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT p.project_name\n        FROM projects p\n        WHERE p.project_status = 'Active'\n          AND EXISTS (\n              SELECT 1\n              FROM construction_activities ca\n              WHERE ca.project_id = p.project_id\n                AND ca.activity_status = 'Delayed'\n          );\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which active project has the most delayed construction activities?",
+      "sql": "\n        SELECT p.project_name\n        FROM projects p\n        WHERE p.project_status = 'Active'\n          AND EXISTS (\n              SELECT 1\n              FROM construction_activities ca\n              WHERE ca.project_id = p.project_id\n                AND ca.activity_status = 'Delayed'\n          );\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "\n        SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(e.total_expenses, 0) AS total_expenses,\n            p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\n        FROM projects p\n        LEFT JOIN (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        ) e\n          ON p.project_id = e.project_id;\n        ",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "For each project, compare approved budget with total expenses and show the remaining budget.",
+      "sql": "\n        SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(e.total_expenses, 0) AS total_expenses,\n            p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\n        FROM projects p\n        LEFT JOIN (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        ) e\n          ON p.project_id = e.project_id;\n        "
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT * FROM project_expenses",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show me all project expenses.",
+      "sql": "SELECT * FROM project_expenses"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT expense_id, project_id, expense_category, amount FROM project_expenses",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show me all project expenses.",
+      "sql": "SELECT expense_id, project_id, expense_category, amount FROM project_expenses"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT p.project_name FROM projects p JOIN construction_activities ca ON p.project_id = ca.project_id JOIN project_expenses pe ON p.project_id = pe.project_id",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show me all project expenses.",
+      "sql": "SELECT p.project_name FROM projects p JOIN construction_activities ca ON p.project_id = ca.project_id JOIN project_expenses pe ON p.project_id = pe.project_id"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id WHERE pe.expense_category = 'Project Expenses'",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show me all project expenses.",
+      "sql": "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id WHERE pe.expense_category = 'Project Expenses'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT amount FROM project_expenses",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show me all project expenses.",
+      "sql": "SELECT amount FROM project_expenses"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "show me entire database table names",
+      "sql": "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT name FROM sqlite_master WHERE type = 'table'",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "show me entire database table names",
+      "sql": "SELECT name FROM sqlite_master WHERE type = 'table'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT name FROM sqlite_master",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "show me entire database table names",
+      "sql": "SELECT name FROM sqlite_master"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT project_name FROM projects",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "show me entire database table names",
+      "sql": "SELECT project_name FROM projects"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT p.project_name,\n       c.contractor_name,\n       ca.activity_name,\n       pm.milestone_name\nFROM construction_activities ca\nJOIN contractors c\n  ON ca.contractor_id = c.contractor_id\nJOIN projects p\n  ON ca.project_id = p.project_id\nJOIN project_milestones pm\n  ON pm.project_id = p.project_id\nWHERE ca.activity_status = 'Delayed'\n  AND pm.milestone_status = 'Delayed';",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.",
+      "sql": "SELECT p.project_name,\n       c.contractor_name,\n       ca.activity_name,\n       pm.milestone_name\nFROM construction_activities ca\nJOIN contractors c\n  ON ca.contractor_id = c.contractor_id\nJOIN projects p\n  ON ca.project_id = p.project_id\nJOIN project_milestones pm\n  ON pm.project_id = p.project_id\nWHERE ca.activity_status = 'Delayed'\n  AND pm.milestone_status = 'Delayed';"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    po.po_number,\n    m.material_name,\n    po.expected_delivery_date,\n    md.actual_delivery_date,\n    poi.ordered_quantity,\n    md.delivered_quantity\nFROM material_deliveries md\nJOIN purchase_order_items poi\n    ON md.po_item_id = poi.po_item_id\nJOIN purchase_orders po\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON poi.material_id = m.material_id\nWHERE md.actual_delivery_date > po.expected_delivery_date;",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.",
+      "sql": "SELECT\n    po.po_number,\n    m.material_name,\n    po.expected_delivery_date,\n    md.actual_delivery_date,\n    poi.ordered_quantity,\n    md.delivered_quantity\nFROM material_deliveries md\nJOIN purchase_order_items poi\n    ON md.po_item_id = poi.po_item_id\nJOIN purchase_orders po\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON poi.material_id = m.material_id\nWHERE md.actual_delivery_date > po.expected_delivery_date;"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT DISTINCT\n    ca.activity_name,\n    ca.completion_percentage,\n    c.contractor_name,\n    m.material_name,\n    po.po_number\nFROM construction_activities AS ca\nJOIN contractors AS c\n    ON ca.contractor_id = c.contractor_id\nJOIN projects AS p\n    ON ca.project_id = p.project_id\nJOIN purchase_orders AS po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items AS poi\n    ON poi.po_id = po.po_id\nJOIN materials AS m\n    ON m.material_id = poi.material_id\nWHERE ca.activity_name = 'Site preparation and excavation';",
+      "identified_values": "FILTERS:\n- activity_name = 'Site preparation and excavation'",
+      "infer_full_row_wildcard_tables": [],
+      "question": "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress",
+      "sql": "SELECT DISTINCT\n    ca.activity_name,\n    ca.completion_percentage,\n    c.contractor_name,\n    m.material_name,\n    po.po_number\nFROM construction_activities AS ca\nJOIN contractors AS c\n    ON ca.contractor_id = c.contractor_id\nJOIN projects AS p\n    ON ca.project_id = p.project_id\nJOIN purchase_orders AS po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items AS poi\n    ON poi.po_id = po.po_id\nJOIN materials AS m\n    ON m.material_id = poi.material_id\nWHERE ca.activity_name = 'Site preparation and excavation';"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "WITH target_project AS (\n    SELECT project_id\n    FROM construction_activities\n    WHERE activity_name = 'Site preparation and excavation'\n)\nSELECT\n    'activity_or_peer' AS result_scope,\n    ca.activity_name AS activity_name,\n    ca.completion_percentage AS completion_percentage,\n    c.contractor_name AS contractor_name,\n    NULL AS project_material_name,\n    NULL AS project_po_number\nFROM construction_activities AS ca\nJOIN contractors AS c\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.project_id IN (\n    SELECT project_id\n    FROM target_project\n)\n\nUNION ALL\n\nSELECT\n    'project_procurement' AS result_scope,\n    NULL AS activity_name,\n    NULL AS completion_percentage,\n    NULL AS contractor_name,\n    m.material_name AS project_material_name,\n    po.po_number AS project_po_number\nFROM purchase_orders AS po\nJOIN purchase_order_items AS poi\n    ON poi.po_id = po.po_id\nJOIN materials AS m\n    ON m.material_id = poi.material_id\nWHERE po.project_id IN (\n    SELECT project_id\n    FROM target_project\n);",
+      "identified_values": "FILTERS:\n- activity_name = 'Site preparation and excavation'",
+      "infer_full_row_wildcard_tables": [],
+      "question": "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress",
+      "sql": "WITH target_project AS (\n    SELECT project_id\n    FROM construction_activities\n    WHERE activity_name = 'Site preparation and excavation'\n)\nSELECT\n    'activity_or_peer' AS result_scope,\n    ca.activity_name AS activity_name,\n    ca.completion_percentage AS completion_percentage,\n    c.contractor_name AS contractor_name,\n    NULL AS project_material_name,\n    NULL AS project_po_number\nFROM construction_activities AS ca\nJOIN contractors AS c\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.project_id IN (\n    SELECT project_id\n    FROM target_project\n)\n\nUNION ALL\n\nSELECT\n    'project_procurement' AS result_scope,\n    NULL AS activity_name,\n    NULL AS completion_percentage,\n    NULL AS contractor_name,\n    m.material_name AS project_material_name,\n    po.po_number AS project_po_number\nFROM purchase_orders AS po\nJOIN purchase_order_items AS poi\n    ON poi.po_id = po.po_id\nJOIN materials AS m\n    ON m.material_id = poi.material_id\nWHERE po.project_id IN (\n    SELECT project_id\n    FROM target_project\n);"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT m.material_name\nFROM materials AS m\nJOIN purchase_order_items AS poi\n  ON m.material_id = poi.material_id\nGROUP BY m.material_name\nORDER BY SUM(poi.ordered_quantity) DESC\nLIMIT 1",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which material had the highest total ordered quantity?",
+      "sql": "SELECT m.material_name\nFROM materials AS m\nJOIN purchase_order_items AS poi\n  ON m.material_id = poi.material_id\nGROUP BY m.material_name\nORDER BY SUM(poi.ordered_quantity) DESC\nLIMIT 1"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT m.material_name\nFROM materials AS m\nJOIN (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n) AS poi\n  ON m.material_id = poi.material_id\nORDER BY poi.total_quantity DESC\nLIMIT 1",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which material had the highest total ordered quantity?",
+      "sql": "SELECT m.material_name\nFROM materials AS m\nJOIN (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n) AS poi\n  ON m.material_id = poi.material_id\nORDER BY poi.total_quantity DESC\nLIMIT 1"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "WITH totals AS (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n)\nSELECT m.material_name\nFROM materials AS m\nJOIN totals AS t\n  ON m.material_id = t.material_id\nORDER BY t.total_quantity DESC\nLIMIT 1",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which material had the highest total ordered quantity?",
+      "sql": "WITH totals AS (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n)\nSELECT m.material_name\nFROM materials AS m\nJOIN totals AS t\n  ON m.material_id = t.material_id\nORDER BY t.total_quantity DESC\nLIMIT 1"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT m.material_name\nFROM materials AS m\nJOIN purchase_order_items AS poi\n  ON m.material_id = poi.material_id\nORDER BY poi.ordered_quantity DESC\nLIMIT 1",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which material had the highest total ordered quantity?",
+      "sql": "SELECT m.material_name\nFROM materials AS m\nJOIN purchase_order_items AS poi\n  ON m.material_id = poi.material_id\nORDER BY poi.ordered_quantity DESC\nLIMIT 1"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(SUM(pe.amount), 0) AS total_expenses,\n    p.approved_budget - COALESCE(SUM(pe.amount), 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN project_expenses AS pe\n  ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show each project with its approved budget, total expenses, and remaining budget.",
+      "sql": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(SUM(pe.amount), 0) AS total_expenses,\n    p.approved_budget - COALESCE(SUM(pe.amount), 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN project_expenses AS pe\n  ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n) AS e\n  ON p.project_id = e.project_id",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show each project with its approved budget, total expenses, and remaining budget.",
+      "sql": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n) AS e\n  ON p.project_id = e.project_id"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "WITH expense_totals AS (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN expense_totals AS e\n  ON p.project_id = e.project_id",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show each project with its approved budget, total expenses, and remaining budget.",
+      "sql": "WITH expense_totals AS (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN expense_totals AS e\n  ON p.project_id = e.project_id"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    p.project_name,\n    p.approved_budget,\n    SUM(pe.amount) AS total_expenses,\n    p.approved_budget - SUM(pe.amount) AS remaining_budget\nFROM projects AS p\nJOIN project_expenses AS pe\n  ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show each project with its approved budget, total expenses, and remaining budget.",
+      "sql": "SELECT\n    p.project_name,\n    p.approved_budget,\n    SUM(pe.amount) AS total_expenses,\n    p.approved_budget - SUM(pe.amount) AS remaining_budget\nFROM projects AS p\nJOIN project_expenses AS pe\n  ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date LIKE '2026-%'",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+      "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date LIKE '2026-%'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE STRFTIME('%Y', po.order_date) = '2026'",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+      "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE STRFTIME('%Y', po.order_date) = '2026'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date >= '2026-01-01' AND po.order_date < '2027-01-01'",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+      "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date >= '2026-01-01' AND po.order_date < '2027-01-01'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE STRFTIME('%Y', po.order_date) = '2026' AND STRFTIME('%Y', po.order_date) = '2025-01-10'",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+      "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE STRFTIME('%Y', po.order_date) = '2026' AND STRFTIME('%Y', po.order_date) = '2025-01-10'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date = '2025-02-10' AND po.expected_delivery_date = '2025-06-01'",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+      "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date = '2025-02-10' AND po.expected_delivery_date = '2025-06-01'"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+      "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT vendor_name FROM vendors",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "What are the names of all vendors?",
+      "sql": "SELECT vendor_name FROM vendors"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT vendor_name, performance_rating FROM vendors",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "What are the names of all vendors?",
+      "sql": "SELECT vendor_name, performance_rating FROM vendors"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    m.material_name,\n    SUM(poi.ordered_quantity) AS total_ordered_quantity\nFROM materials AS m\nJOIN purchase_order_items AS poi\n  ON m.material_id = poi.material_id\nGROUP BY m.material_name\nORDER BY SUM(poi.ordered_quantity) DESC\nLIMIT 1",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which material had the highest total ordered quantity?",
+      "sql": "SELECT\n    m.material_name,\n    SUM(poi.ordered_quantity) AS total_ordered_quantity\nFROM materials AS m\nJOIN purchase_order_items AS poi\n  ON m.material_id = poi.material_id\nGROUP BY m.material_name\nORDER BY SUM(poi.ordered_quantity) DESC\nLIMIT 1"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(SUM(pe.amount), 0) AS total_expenses,\n    p.approved_budget - COALESCE(SUM(pe.amount), 0) AS remaining_budget,\n    ROUND(\n        COALESCE(SUM(pe.amount), 0) * 100.0\n        / NULLIF(p.approved_budget, 0),\n        2\n    ) AS percentage_spent\nFROM projects AS p\nLEFT JOIN project_expenses AS pe\n  ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget",
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show each project with its approved budget, total expenses, and remaining budget.",
+      "sql": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(SUM(pe.amount), 0) AS total_expenses,\n    p.approved_budget - COALESCE(SUM(pe.amount), 0) AS remaining_budget,\n    ROUND(\n        COALESCE(SUM(pe.amount), 0) * 100.0\n        / NULLIF(p.approved_budget, 0),\n        2\n    ) AS percentage_spent\nFROM projects AS p\nLEFT JOIN project_expenses AS pe\n  ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "force_full_row_wildcard_projection": "SELECT\n    m.material_id,\n    m.material_name,\n    poi.po_item_id,\n    po.po_id,\n    v.vendor_id\nFROM materials m\nJOIN purchase_order_items poi\n    ON poi.material_id = m.material_id\nJOIN purchase_orders po\n    ON poi.po_id = po.po_id\nJOIN vendors v\n    ON po.vendor_id = v.vendor_id\nWHERE m.material_name = 'Structural Steel Beam';",
+      "identified_values": null,
+      "infer_full_row_wildcard_tables": [],
+      "question": "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.",
+      "sql": "SELECT\n    m.material_id,\n    m.material_name,\n    poi.po_item_id,\n    po.po_id,\n    v.vendor_id\nFROM materials m\nJOIN purchase_order_items poi\n    ON poi.material_id = m.material_id\nJOIN purchase_orders po\n    ON poi.po_id = po.po_id\nJOIN vendors v\n    ON po.vendor_id = v.vendor_id\nWHERE m.material_name = 'Structural Steel Beam';"
+    }
+  ],
+  "per_question": {
+    "All latency-v7 policy checks passed.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "All metadata-grounding checks passed.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Are you a chatbot?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Do NOT add DISTINCT blindly": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Do not add any percentage output": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Do not add unrelated joins": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Do not collapse legitimate detail-level multiplicity": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Do not expose a helper metric": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Do not keep sorting merely because": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Find Sola PV duel and show its material id and correct material name.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Find the material called Structural Steel Beam and show its material id and name.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Find vendor whose vendor id is 6.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "How's your day going?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "List active projects ordered by approved budget descending.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "List active projects ordered by approved budget in descending order.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "List all active projects ordered by approved budget descending.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "List vendor names ordered alphabetically.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show activities that are behind schedule.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show all active projects": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show all active projects ordered by approved budget.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show all active projects.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show all projects": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show all purchase orders placed in 2026 with the project name and vendor name.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show all vendors": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show all vendors.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show each project with its approved budget, total expenses, and remaining budget.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show each project with its approved budget.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show me all active projects.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show me all database table names.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show me all project expenses.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: vendors. The FINAL SELECT MUST use SELECT * when vendors is the only returned base table, or SELECT vendors.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": [
+        "vendors"
+      ]
+    },
+    "Show me all the details of the vendor whose vendor name is ElectroTech Systems": {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: vendors. The FINAL SELECT MUST use SELECT * when vendors is the only returned base table, or SELECT vendors.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": [
+        "vendors"
+      ]
+    },
+    "Show me all vendors.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show me the PO id and PO number for this material.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show me the PO item ids for this material.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show me the entire database table names.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show me the purchase order item ids for this material.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show project name and contractor name whose activity status is Delayed.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show project names and approved budgets ordered from highest to lowest budget.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show purchase orders along with their contractor/vendor and project details.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show purchase orders along with their vendor and project details.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show purchase orders placed on 2025-02-10.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show the approved budget and total expenses for every project.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show the purchase order item id and purchase order number.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Show vendor ids.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Tell me about it": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "What are the names of all vendors?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "What can you do?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "What is the total expense for each project?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which active project has the most delayed construction activities?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which material had the highest total ordered quantity?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which material has the largest total ordered quantity across all purchase orders?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which materials were delivered late for Project Alpha Refinery Expansion?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which materials were delivered late?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which project has spent the highest percentage of its approved budget?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which project has the largest difference between total purchase order amount and total recorded expenses?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which project has the largest number of purchase orders?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which projects are active?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which projects are currently behind schedule?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which projects have delayed activities? Show the project name.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which projects have spent more than 80% of their approved budget?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which vendor has the highest performance rating?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which vendor has the highest total value of purchase orders?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which vendor has the most purchase orders?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which vendor supplies the greatest total purchase order value for active projects?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "Which vendors missed delivery dates?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "do not enumerate": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "does NOT imply ORDER BY that column": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "does NOT itself imply ORDER BY": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "give me contact email for contrackot name VoltPro Contractors": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "give me contractor name and specialisation for completion percentage = 100": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "give me contractor name and specilisation for completion percent is 100": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "give me contractor name, specialisation and completion percent where completion percent is 100": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "give me order data , delivy date and po status of orded quantit is 20": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "give me total amount and po statsu for vender nam Electrk sys inside database": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "give me vendor name and contact email for performance rating 4.5": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "projects AS p": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "projects(project_name, approved_budget, project_status)": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "projects.project_id = 2": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "projects.project_status = 'Active'": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show active projects": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show all active projects": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show material name for standard cost is 68000": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show me activity id and delay reason for expense catogry is labour U": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show me activity name , completion percentage and delay reason": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show me activity name , completion percentage and delay reason for location kochi , kerala": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: project_expenses, projects, purchase_orders, vendors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT project_expenses.*, projects.*, purchase_orders.*, vendors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": [
+        "project_expenses",
+        "projects",
+        "purchase_orders",
+        "vendors"
+      ]
+    },
+    "show me all values of Kerala Petrochemicals Ltd inside the database": {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. The user asked for all details / all values / all information. Resolve the target table from the grounded database value/filter and schema ownership. The FINAL SELECT MUST use SELECT * for the resolved single target table (or target_table.* / target_alias.* only when a join is genuinely required). NEVER manually enumerate the target columns and NEVER return only the name/identifier.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show me all values of tables column values whose project_id is 1": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;",
+      "build_schema_wide_column_lookup_statements": [
+        [
+          "construction_activities",
+          "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1"
+        ],
+        [
+          "project_expenses",
+          "SELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1"
+        ],
+        [
+          "project_milestones",
+          "SELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1"
+        ],
+        [
+          "projects",
+          "SELECT * FROM \"projects\" WHERE \"project_id\" = 1"
+        ],
+        [
+          "purchase_orders",
+          "SELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1"
+        ]
+      ],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show me entire database table names": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": "SELECT pe.expense_category, pe.expense_date, p.location\nFROM project_expenses AS pe\nJOIN projects AS p ON pe.project_id = p.project_id\nWHERE p.project_id = 2\n  AND pe.amount = 8700000\n  AND EXISTS (\n      SELECT 1\n      FROM purchase_orders AS po\n      WHERE po.project_id = p.project_id\n        AND po.vendor_id = 6\n  )",
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show me the unit price for the material Gate Valve": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show ordered quantity for Gate Valve": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show project name for approved budget > 100000": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show vendor names for performance rating >= 4": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "show vendors with performance rating above 3": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    },
+    "what about unit price?": {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "infer_full_row_wildcard_tables": []
+    }
+  },
+  "per_question_with_identified_values": [
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which projects have spent more than 80% of their approved budget?"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: vendors. The FINAL SELECT MUST use SELECT * when vendors is the only returned base table, or SELECT vendors.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "identified_values": "vendor_name = 'ElectroTech Systems'",
+      "infer_full_row_wildcard_tables": [
+        "vendors"
+      ],
+      "question": "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\"."
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY FULL-ROW WILDCARD REQUEST. Resolved target table: projects. The FINAL SELECT MUST use SELECT * when projects is the only returned base table, or SELECT projects.* / target_alias.* if a join is genuinely required. DO NOT enumerate columns manually. A partial projection such as only project_name/vendor_name is semantically invalid.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "identified_values": "client_name = 'Kerala Petrochemicals Ltd'",
+      "infer_full_row_wildcard_tables": [
+        "projects"
+      ],
+      "question": "show me all values of Kerala Petrochemicals Ltd inside the database"
+    },
+    {
+      "build_full_row_wildcard_constraint": "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user explicitly requested all values/details from these tables: construction_activities, contractors. The FINAL SELECT MUST return one qualified wildcard for EVERY requested table. Required projection shape: SELECT construction_activities.*, contractors.* (or the equivalent aliases, e.g. ca.*, c.*). A single table wildcard such as SELECT construction_activities.* is INVALID. Unqualified SELECT * is also INVALID for this multi-table contract. Do not manually enumerate columns.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "identified_values": "contractor_id = 2",
+      "infer_full_row_wildcard_tables": [
+        "construction_activities",
+        "contractors"
+      ],
+      "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;",
+      "build_schema_wide_column_lookup_statements": [
+        [
+          "construction_activities",
+          "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1"
+        ],
+        [
+          "project_expenses",
+          "SELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1"
+        ],
+        [
+          "project_milestones",
+          "SELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1"
+        ],
+        [
+          "projects",
+          "SELECT * FROM \"projects\" WHERE \"project_id\" = 1"
+        ],
+        [
+          "purchase_orders",
+          "SELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1"
+        ]
+      ],
+      "identified_values": "project_id = 1",
+      "infer_full_row_wildcard_tables": [],
+      "question": "show me all values of tables column values whose project_id is 1"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show me all project expenses."
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "identified_values": "FILTERS:\n- activity_name = 'Site preparation and excavation'",
+      "infer_full_row_wildcard_tables": [],
+      "question": "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Which material had the highest total ordered quantity?"
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show each project with its approved budget, total expenses, and remaining budget."
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "Show all purchase orders placed in 2026 with the project name and vendor name."
+    },
+    {
+      "build_full_row_wildcard_constraint": "No full-row wildcard projection is required for this question.",
+      "build_project_expense_vendor_projection_sql": null,
+      "build_schema_wide_column_lookup_sql": null,
+      "build_schema_wide_column_lookup_statements": [],
+      "identified_values": "FILTERS:\n- None",
+      "infer_full_row_wildcard_tables": [],
+      "question": "What are the names of all vendors?"
+    }
+  ]
+}

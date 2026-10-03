@@ -1,0 +1,14 @@
+{
+  "Show all active projects ordered by approved budget. || FILTERS:\n- projects.project_status = 'active' ORDER BY approved_budget DESC\n- projects.approved_budget > 1000\n- None": "FILTERS:\n- projects.project_status = 'Active'\n- project_status = 'Active'",
+  "Show all purchase orders placed in 2026 with the project name and vendor name. || FILTERS:\n- purchase_orders.order_date = '2026-01-01'\n- order_date >= 2026": "FILTERS:\n- order_date >= 2026",
+  "Show me all the details of the vendor whose vendor name is ElectroTech Systems || FILTERS:\n- vendors.vendor_name = \"electrotech systems\"\n- vendor_name != 'ElectroTech Systems'\n- vendor_name > 'ElectroTech Systems'\n- vendor_name = 'all vendors'": "FILTERS:\n- vendors.vendor_name = 'ElectroTech Systems'\n- vendor_name != 'ElectroTech Systems'\n- vendor_name = 'electrotech systems'",
+  "Show purchase orders placed on 2025-02-10. || FILTERS:\n- purchase_orders.order_date = '2025-02-10'\n- purchase_orders.order_date = '2025-01-10'": "FILTERS:\n- purchase_orders.order_date = '2025-02-10'",
+  "Which materials were delivered late? || FILTERS:\n- material_deliveries.delivery_status = 'Delayed'\n- delivery_status = 'Late'\n- LOWER(delivery_status) = 'delayed'": "FILTERS:\n- None",
+  "Which projects are active? || No filters needed.": "FILTERS:\n- project_status = 'Active'",
+  "[fixed context] Show all purchase orders placed in 2026 with the project name and vendor name. || FILTERS:\n- purchase_orders.order_date = '2025-02-10'\n- purchase_orders.expected_delivery_date = '2025-06-01'": "FILTERS:\n- None",
+  "[fixed context] Show orders from O'Brien Supplies || FILTERS:\n- vendor_name = \"o'brien supplies\"": "FILTERS:\n- None",
+  "[fixed context] Show purchase orders placed on 2025-02-10. || FILTERS:\n- purchase_orders.order_date = '2025-02-10'": "FILTERS:\n- purchase_orders.order_date = '2025-02-10'",
+  "give me contractor name and specialisation for completion percentage = 100 || FILTERS:\n- construction_activities.completion_percentage = 100\n- completion_percentage = 100.0\n- completion_percentage >= 99": "FILTERS:\n- construction_activities.completion_percentage = 100\n- completion_percentage = 100",
+  "give me total amount and po statsu for vender nam Electrk sys inside database || FILTERS:\n- vendors.vendor_name = 'Electrk sys'\n- vendors.vendor_name = 'ElectroTech Systems'": "FILTERS:\n- vendors.vendor_name = 'ElectroTech Systems'",
+  "show vendors with performance rating above 3 || FILTERS:\n- vendors.performance_rating > 3\n- vendors.performance_rating > 3.0\n- -3 = -3": "FILTERS:\n- vendors.performance_rating > 3"
+}

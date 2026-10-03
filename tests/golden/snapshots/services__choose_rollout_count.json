@@ -1,0 +1,19 @@
+{
+  "bad_complex": {
+    "raised": "ValueError: complex_rollouts must be greater than zero."
+  },
+  "bad_simple": {
+    "raised": "ValueError: simple_rollouts must be greater than zero."
+  },
+  "bad_threshold": {
+    "raised": "ValueError: simple_confidence_threshold must be between 0 and 1."
+  },
+  "complex_1.0": 12,
+  "complex_less_than_simple": {
+    "raised": "ValueError: complex_rollouts must be greater than or equal to simple_rollouts."
+  },
+  "custom_budget": 2,
+  "simple_0.79": 12,
+  "simple_0.80": 6,
+  "simple_0.95": 6
+}

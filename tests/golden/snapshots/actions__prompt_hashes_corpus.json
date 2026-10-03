@@ -1,0 +1,4652 @@
+{
+  "All latency-v7 policy checks passed.": {
+    "prompts": {
+      "A1": {
+        "length": 1703,
+        "sha256": "c9411207faae74e84236fb80eb355229ea00a7b3288c20d4fb5e250017840ce1"
+      },
+      "A2": {
+        "length": 7363,
+        "sha256": "554d89e712c856a5220c346a006e564cb6ae3629609ccdab41d1532223421d5e"
+      },
+      "A3": {
+        "length": 7011,
+        "sha256": "ae45d7d6b689889d760626a7b2e4bcb8db56d440120eb4c01998b964c3db4fd0"
+      },
+      "A4": {
+        "length": 3485,
+        "sha256": "d2c812c7ad1a5013e97f681951d2b2cb7852c13434a69879b681510c87d720e2"
+      },
+      "A5": {
+        "length": 15216,
+        "sha256": "8be1884f88778f3080f7e3243aedd39c3a14d9059b3b374aceb2aec5bdd538db"
+      },
+      "A6": {
+        "length": 10861,
+        "sha256": "5656238b176d7088bb40dd11ac2a1c6ac838b599f1261cc2fb32f664ac9c9666"
+      },
+      "PLAN_request": {
+        "length": 6248,
+        "sha256": "84a0c1dc58f8e4f6d43ecfbf091ade1d9880b70ff1e13553f1ea50a27eab44eb"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 282,
+        "sha256": "e6d96d8a08ce2918f4defb25880bdd40c58b8530370e1311786bd4996b81109a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "All metadata-grounding checks passed.": {
+    "prompts": {
+      "A1": {
+        "length": 1705,
+        "sha256": "e8cf3dc3ea7c9b5f3fbdd2733945aa115eacd25d48209544555f3b3aef896945"
+      },
+      "A2": {
+        "length": 7367,
+        "sha256": "32205a4f37a4825210a4fa20cb94637fafde4e9b39691484fb5b80afc464c976"
+      },
+      "A3": {
+        "length": 7012,
+        "sha256": "b56ce1ca82ff5c4a1759ff844516738c04f3aff9d05a4d3efce5d8f99a334ce3"
+      },
+      "A4": {
+        "length": 3487,
+        "sha256": "d217e5591a65c1db6bf913fae457e7648f26ab49926e765e278b2cae0553f138"
+      },
+      "A5": {
+        "length": 15219,
+        "sha256": "2b1393400f5bf9ba52ad4f9e829920d346e7e09a15d593ea2d9bb126a5d99d67"
+      },
+      "A6": {
+        "length": 10863,
+        "sha256": "486636398f1662ebc89bf1fd5f1b523c4c1408d6a0d67ac1433a43a073c401c4"
+      },
+      "PLAN_request": {
+        "length": 6251,
+        "sha256": "e0446c0674d01b465104f65d1a3967b7c01d59f8012a981b484b5bb2c6434ded"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 283,
+        "sha256": "ca06b3bbd5d5e15919d7982a09f8552a077198cc2e50dbd26f5b1ee7d750bb8c"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Are you a chatbot?": {
+    "prompts": {
+      "A1": {
+        "length": 1667,
+        "sha256": "8067a0c67da111ee93d93fe3f7f880a648dcd9df33c5ed6ff267fa283849fb0d"
+      },
+      "A2": {
+        "length": 7291,
+        "sha256": "4c53e334fe8364d8497799f49a67bd4d7c7fbad950bea69a75a518d3379c33b2"
+      },
+      "A3": {
+        "length": 6993,
+        "sha256": "72ae266f03b6b8624649938130a3b6bd54f6195d3dc00c8f967934f5fc010f89"
+      },
+      "A4": {
+        "length": 3449,
+        "sha256": "fff3a3b6dd8260077ab6e85414c8b3af6c2542b1e4e56b7ef3b887163bb45208"
+      },
+      "A5": {
+        "length": 15162,
+        "sha256": "4473b0a78725b3180c20ef4dffa4b6fb2884045b019675f16b350f7c9fa7ffc2"
+      },
+      "A6": {
+        "length": 10825,
+        "sha256": "32a997d5d90c66d84a44e4367009e128fc01bff1117abb2da3d71fc127d32d86"
+      },
+      "PLAN_request": {
+        "length": 6194,
+        "sha256": "3efcfad21a65b30543a00c0fb4d3fbf9e8bf96a1889d33850243001bde76cf22"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 264,
+        "sha256": "d20555f59a0e225a5197d6fa2b0f652d71f891a34c48bcfb3cc351b4b7f01f6e"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Do NOT add DISTINCT blindly": {
+    "prompts": {
+      "A1": {
+        "length": 1686,
+        "sha256": "1d4ea14c4b9aed5d2bfd9541b81993c52c02979d0b52928806848284c79ad8f9"
+      },
+      "A2": {
+        "length": 7330,
+        "sha256": "2b07cf2f98d074b2127dc58f566817905ba58ce4aa22f7489c25f09914d53ec8"
+      },
+      "A3": {
+        "length": 7002,
+        "sha256": "0a6bed3ba0e4d5b5e9b3edf7c3301f608bad2e49cecca16157409ada7fd98ece"
+      },
+      "A4": {
+        "length": 3468,
+        "sha256": "885c441d7b2b4a7e09fb7eaa7b69cfdff03670b27dfacd7f15ddc17ba847d89c"
+      },
+      "A5": {
+        "length": 15191,
+        "sha256": "ea6305ce92d810e7a129c771737f4c0421086a16793d7b0d277e461e2f5d4532"
+      },
+      "A6": {
+        "length": 10844,
+        "sha256": "ab6686c466d5768a3d7f8b61aaeab9c07605ddb60eb6c2ae5c6168b6c976af73"
+      },
+      "PLAN_request": {
+        "length": 6223,
+        "sha256": "31ca322eb5f3f8700d4f19ef9b296641b749ff31beee7c30e94739402c39faa4"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 274,
+        "sha256": "fa322c6354fec5b4391c34e1d164b2397392d4dc7acfe34f690b370407ca043f"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Do not add any percentage output": {
+    "prompts": {
+      "A1": {
+        "length": 1718,
+        "sha256": "836a7d8f949db2539d23c58b95b13dc8556473dc5be020b2adbf6389f7327fcb"
+      },
+      "A2": {
+        "length": 7416,
+        "sha256": "a577358c6c8c76ea76ab17858d8fff28c741b5ebc8b21e6760284083790e373b"
+      },
+      "A3": {
+        "length": 7007,
+        "sha256": "1b10170aecfe54429ca55cf57fd4a48afd7391afd3ddc2ce62e18767cfb24fbf"
+      },
+      "A4": {
+        "length": 3500,
+        "sha256": "ee844e649e13fe54b661abf7fbdb0c58a48be4c4d8e1ac6a283e8aab84ad02d9"
+      },
+      "A5": {
+        "length": 15250,
+        "sha256": "d1f08f328c46784d72e0876a2ed0d40f85f78225bfe6bfcc8448c1063498bcb2"
+      },
+      "A6": {
+        "length": 10876,
+        "sha256": "e2507b0c79627541f524d897186e1a3e613ab36d1bc1125a58d3b5d5c507a3b4"
+      },
+      "PLAN_request": {
+        "length": 6282,
+        "sha256": "df430e290814018bc7fa67ca9e253dfbf3823a1f0928fbc4c66f625f04142cee"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 301,
+        "sha256": "b0cea7b141430e027b1d259d1bab123fea5df01dc196f81a66e4205506e97532"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Do not add unrelated joins": {
+    "prompts": {
+      "A1": {
+        "length": 1684,
+        "sha256": "14e8dd081f383c278b8fd71bc540d82f342d644473ee2e9d935d5dd4a4b1c9be"
+      },
+      "A2": {
+        "length": 7326,
+        "sha256": "2f0e81a0da13908573f3c63247acf49c796e5ad0f36b4abeeb92289b18f66812"
+      },
+      "A3": {
+        "length": 7001,
+        "sha256": "fefc53cd6099a7ab9a4f3fa819f5a90ea5bf811d353366048ec9028b9c159d52"
+      },
+      "A4": {
+        "length": 3466,
+        "sha256": "0a051d66bb049d9096c01266db467b476d06a362b9f2a7086deef44656285a08"
+      },
+      "A5": {
+        "length": 15188,
+        "sha256": "13229fc90d2e8334b9417e3c12066854ba939dda05c3798e55072a6a874aa064"
+      },
+      "A6": {
+        "length": 10842,
+        "sha256": "e091c4e71e3e7904b70f88e7524651332ca2b0cc26b7bc1cfa62f3a15537a72e"
+      },
+      "PLAN_request": {
+        "length": 6220,
+        "sha256": "713a4d07a196527ff23c5236b7eafd3fa732bd6877700d2696e84da0f66ac5e9"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 273,
+        "sha256": "a362dc888364eaa60632f24d205b9eda924a94ec6e96e38cc31183d3b8390b79"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Do not collapse legitimate detail-level multiplicity": {
+    "prompts": {
+      "A1": {
+        "length": 1736,
+        "sha256": "03be5cf08895df88ba04cc548f2d157cf77357eb4de8e6cc855cc99bfb899b55"
+      },
+      "A2": {
+        "length": 7430,
+        "sha256": "f04bd87f606b0a96b18a43e2b221637662e40a14c6e2e6fd09dd907d38ccba06"
+      },
+      "A3": {
+        "length": 7027,
+        "sha256": "0351c5a3d27c681109ee0c7c7eccbc88cd50165e7c1be8984afd31dd4eba221a"
+      },
+      "A4": {
+        "length": 3518,
+        "sha256": "1468c5ff96e3d06f6c301c442b2be1174fdf0aa177da15f0db656e078c12de0d"
+      },
+      "A5": {
+        "length": 15266,
+        "sha256": "4a874263b61d97938d406e9fe0f1dd284840a5bbbd460d8532095b0c39d0dd78"
+      },
+      "A6": {
+        "length": 10894,
+        "sha256": "ef1b4fe94d35bf1f28bd34ab69792e7ba688e8ca8ba7dd54b12c0be2806b0d79"
+      },
+      "PLAN_request": {
+        "length": 6298,
+        "sha256": "02116d65817aa08c63260cad33c1e2e9bd86277ba647e45535e893eafb0a10bb"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 299,
+        "sha256": "a13658de861ddff2a3b01242def783118ef9d56b7ccaec63a38b9475d5869dcd"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Do not expose a helper metric": {
+    "prompts": {
+      "A1": {
+        "length": 1690,
+        "sha256": "b5461894eda1ff02c469cb6fb434a9b3979e53dc5c0eb8acc2b3ef034fd3ee23"
+      },
+      "A2": {
+        "length": 7338,
+        "sha256": "5c2de07a79f6d659a2d3eb5226d70e21d15bfde1360123c6a6ceba856f70d416"
+      },
+      "A3": {
+        "length": 7004,
+        "sha256": "f8a56bf1937fa2f8589d1dcebfc20819bb8277d7d788cc88731ef49dd68e404d"
+      },
+      "A4": {
+        "length": 3472,
+        "sha256": "ebf40029419954ce1a96be1f5c6d8dacc073f869716544dd895d2586addb91b4"
+      },
+      "A5": {
+        "length": 15197,
+        "sha256": "8767c11079f31b360f15e232b445928c148532d9ca0d99a5c7a8c4e56d799ce6"
+      },
+      "A6": {
+        "length": 10848,
+        "sha256": "2ab7d4e7c88ed587c8ee676dc60664e58ff809110be0ca73354a02f48eb100fb"
+      },
+      "PLAN_request": {
+        "length": 6229,
+        "sha256": "fdff4269e8f2755ccd7291487e6c98010f9daff3d532129ef33f60029851bb5a"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 276,
+        "sha256": "103cb9033c5e423a3a9845d91f187855d9c01b10b5b1bdc36551460d1d3809ec"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Do not keep sorting merely because": {
+    "prompts": {
+      "A1": {
+        "length": 1700,
+        "sha256": "869e2cd2674a1f9b377832a5b9f387332240448134e5e0ba9db591dc32102cb9"
+      },
+      "A2": {
+        "length": 7358,
+        "sha256": "bc5f2fc24288901d4d73affca042d44dfbdd382ab67476a4c89c0280690f7488"
+      },
+      "A3": {
+        "length": 7009,
+        "sha256": "17ef3d012da63fd63ef3f047b826d429d8cef080aa476883fb7629c303bdf8ad"
+      },
+      "A4": {
+        "length": 3482,
+        "sha256": "c0ebed2b67d88f3a3459221611649087b89ab33b964331f8e11724dee4d12541"
+      },
+      "A5": {
+        "length": 15212,
+        "sha256": "27dea768246081d77556729eb756489bbc45a07126f3b6b1eb34b39688ecc948"
+      },
+      "A6": {
+        "length": 10858,
+        "sha256": "7981b85e09109c21f85eeab938de1a85fa1c0cec54b3aaa820d72b783b492cd3"
+      },
+      "PLAN_request": {
+        "length": 6244,
+        "sha256": "6088647600c07fcbdc10aca10952e11b45cdbf69bbb02211c4f9665a3d4af32b"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 281,
+        "sha256": "7e5c61c2eaceeeacecf649c61fdd6fca8fcc5218743865f497c687d1ec8a94d9"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": {
+    "prompts": {
+      "A1": {
+        "length": 3488,
+        "sha256": "a319069447a07b09713553cb26e903c7277d698eed630d6f0c5fdc330b9249c1"
+      },
+      "A2": {
+        "length": 10139,
+        "sha256": "3d2b8dd2298cc57fa72b4bb48a1ad8d06f0e4fa35ff57de607c0e94032e6a62d"
+      },
+      "A3": {
+        "length": 9082,
+        "sha256": "be2b12627d4841ba2ea0a03b116f6942ea049f7f1a57bee4a588e2fbfdc2bae5"
+      },
+      "A4": {
+        "length": 5571,
+        "sha256": "c84ecba37aeb2e9219d38bc82ddbd493aa386145b4c839e4da4f8bf620f7d2a1"
+      },
+      "A5": {
+        "length": 18254,
+        "sha256": "44dfcf3ecdf0c2fb28b3ce4966f8cee398b35477fe47905b7216241c67c5e183"
+      },
+      "A6": {
+        "length": 13554,
+        "sha256": "6ad022735d5e7a69fefebd802aa21953bc16ff4df44318c3c3f3ca1eb0b5582c"
+      },
+      "PLAN_request": {
+        "length": 9332,
+        "sha256": "ec790058db6c592c2fdd0d1e68c6ceff39b0aed42dce27a0fb0ab9ebdfe69895"
+      },
+      "intent_constraints": {
+        "length": 1462,
+        "sha256": "f3c47cd38a190c04074d5e63bed1067105142cb014a759b89d430b6384a3db60"
+      },
+      "structured_query_plan": {
+        "length": 928,
+        "sha256": "7a5023e06a67f4ebf8a4f03376d1e9ff4c12cf5f79ebb5203ab3b69c5e3c2fed"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Find Sola PV duel and show its material id and correct material name.": {
+    "prompts": {
+      "A1": {
+        "length": 3230,
+        "sha256": "7268cef838324cfd6d4c85a0169cb949c5d4b2aa825a5296e2a50151cb9042c3"
+      },
+      "A2": {
+        "length": 9380,
+        "sha256": "61a051da8af816db0738c835c742a02efc696b7e2ed9a247d4c2250cbe21fe59"
+      },
+      "A3": {
+        "length": 9121,
+        "sha256": "e7389a2090ef2dd399808311bfa7b155938d238087930a48050566965348eadc"
+      },
+      "A4": {
+        "length": 5234,
+        "sha256": "d0e9e4869d212f08205354817b477ade533827493b2a660db9429600e4758110"
+      },
+      "A5": {
+        "length": 17765,
+        "sha256": "a4346f0d26429fff295ec91942d3b6c735f93ea9e68b2cdd5b46cad6116bdf79"
+      },
+      "A6": {
+        "length": 13276,
+        "sha256": "92bd6dced652efb043fa6d55100f858d4984c0e723501b2f422fbbc7380231da"
+      },
+      "PLAN_request": {
+        "length": 8872,
+        "sha256": "a999794d3bda4231ca9b9e1b085db64a5db822ecf23ec1d34114d93b43ade195"
+      },
+      "intent_constraints": {
+        "length": 1487,
+        "sha256": "29d45441638ac8f1e7965324714cf6d32cd34c2db41be59604c68d0dc3b209e9"
+      },
+      "structured_query_plan": {
+        "length": 638,
+        "sha256": "d32fa4e97f6b9732b32c848af68d7f240c09d569d7e00a1c4bf88357df3c8a1a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": {
+    "prompts": {
+      "A1": {
+        "length": 4426,
+        "sha256": "b6b9497e4ed9c757903e5b410352a337ded766c64c0649d4d57f351360531105"
+      },
+      "A2": {
+        "length": 11598,
+        "sha256": "4b4ba1cf5e014ac23323cde3157e5fda4d9947b1a804f27bde8f0238f355df18"
+      },
+      "A3": {
+        "length": 9909,
+        "sha256": "01aace1d5722af29b44ada8ba6f0f3709e018c5ece991a2e1d296cb222e34ed8"
+      },
+      "A4": {
+        "length": 6626,
+        "sha256": "850d8ce297e9c029023066211b5894548f15a8720d15d6d459178338660312ce"
+      },
+      "A5": {
+        "length": 19655,
+        "sha256": "813d44969ac56eed293bbab31d42d5f2948a10d924f295aa7c5ef515ec231a69"
+      },
+      "A6": {
+        "length": 14753,
+        "sha256": "722b7361ab3fdfce9b646c401e24d2bb0903217ad264cf6824aac19e93e01887"
+      },
+      "PLAN_request": {
+        "length": 10684,
+        "sha256": "6b1c1153cdfc7e1f9c6d95f4b71ce89a87f7f5bcf0b295cbc3df0b138ba90f93"
+      },
+      "intent_constraints": {
+        "length": 2132,
+        "sha256": "d93a43063871dd79edbec742926135eb0ffa29d5c2970da80a95eefef68f8adc"
+      },
+      "structured_query_plan": {
+        "length": 1247,
+        "sha256": "0c4af3db86e2779430bffcdeb9d0930080b6cabea39839fa304bbb6039a70906"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": {
+    "prompts": {
+      "A1": {
+        "length": 3898,
+        "sha256": "e702b1018d4f2b809e75337592be3c2d402cef788dee0adaaf7f45d587a10835"
+      },
+      "A2": {
+        "length": 10931,
+        "sha256": "8bbb8da50cc76e1a9177e94d1ae511ee6ddf22df7f4ec5dc3d1bb7e0681f6de0"
+      },
+      "A3": {
+        "length": 9563,
+        "sha256": "09421bc41c08a1d2d06e4a7d35882fb53909d453561712cf575e352f47fee39c"
+      },
+      "A4": {
+        "length": 6039,
+        "sha256": "925bceddff251fad6fced424e57abe0c3c42916bbefde0eaa5bb6bced3c4ac9b"
+      },
+      "A5": {
+        "length": 19131,
+        "sha256": "55f9273cc8ef6ba1ebe7e5cf10350bcfdff7e21ef6fb17aecb37438cc604e09f"
+      },
+      "A6": {
+        "length": 14269,
+        "sha256": "16bff3088b665d39f521f3ef8a21f36f59acd7b7aa45ea0f76091336c2ba6fde"
+      },
+      "PLAN_request": {
+        "length": 10198,
+        "sha256": "209d1dc1551fdba9c1bada3926de9b6a9a0943a2d606690f4394ebc5ca5ee69f"
+      },
+      "intent_constraints": {
+        "length": 1664,
+        "sha256": "90a614b47c891d7492835f4e5cd9646109ba7aefbd2f4a9104a6146c1f0b2f6c"
+      },
+      "structured_query_plan": {
+        "length": 1148,
+        "sha256": "fcbcab91a3ee88f1ee052db8ceb09bc36d1aafe7bbd82fad92aee0d8f2afe46a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Find the material called Structural Steel Beam and show its material id and name.": {
+    "prompts": {
+      "A1": {
+        "length": 3349,
+        "sha256": "ac783b966083bf9d4a569a081417a0c9dbbf75228473097db3cbf186bca3b8ce"
+      },
+      "A2": {
+        "length": 9713,
+        "sha256": "00a60f9caea89e9024de715754248a4a309e8f780a9dc74671bc43ea8eb86a7b"
+      },
+      "A3": {
+        "length": 9281,
+        "sha256": "062f6bb686771103643461dce9aea36e4198038f709d7fa2f9b2eb50698781ab"
+      },
+      "A4": {
+        "length": 5353,
+        "sha256": "0260afe937f7c19d6ffa7e3e2331e2487a7b52c503d19028d128d84e5c38ea1f"
+      },
+      "A5": {
+        "length": 18139,
+        "sha256": "829e64a9281b6a08bcb738f247f3b60a3cfe97b7aec17de4b6ca9591ac8246d2"
+      },
+      "A6": {
+        "length": 13543,
+        "sha256": "34e61fbbc2bca9d66a92456c8f63fb8e8e84dcdd09fde07ebd121a9d67616917"
+      },
+      "PLAN_request": {
+        "length": 9247,
+        "sha256": "e67df1069f78d21bd6449ae9e872a0d092f13f0487ea28bb369c12f7a735d5f2"
+      },
+      "intent_constraints": {
+        "length": 1487,
+        "sha256": "29d45441638ac8f1e7965324714cf6d32cd34c2db41be59604c68d0dc3b209e9"
+      },
+      "structured_query_plan": {
+        "length": 745,
+        "sha256": "401301a8f061d07fbd59a6eda947e1513c9b252c8db887ec34e3bcb455feb69c"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Find vendor whose vendor id is 6.": {
+    "prompts": {
+      "A1": {
+        "length": 2072,
+        "sha256": "0dd1074f8b4f277bb6dc3e4b28ab1c91570f40334225cef2bde6a1d0d2c7ef6e"
+      },
+      "A2": {
+        "length": 8171,
+        "sha256": "47cf19ca3205c68402d784947f049af0ba7687658d38ef1ce018476034e7d369"
+      },
+      "A3": {
+        "length": 7294,
+        "sha256": "1fde5b33bb2a26e2d59bb6ed866fe8528537c06feff3fbf4a60891d18b5251dc"
+      },
+      "A4": {
+        "length": 4085,
+        "sha256": "aff06b32e298025af77b7e11976e56810349f8ee2d5b2d1c6d014c40c426948d"
+      },
+      "A5": {
+        "length": 15857,
+        "sha256": "2eb92f70f2e55e9ebb0c6f4abf8e55ba5ea24140bed41d3f8239833286285e5a"
+      },
+      "A6": {
+        "length": 11398,
+        "sha256": "8d0be50581423667f029b1d206498a1d1b6f5337922568cd832bfb3b191e947e"
+      },
+      "PLAN_request": {
+        "length": 6979,
+        "sha256": "b863b9548fe2f0911745d278f884235280c7cdc4f0dd58c71af556c6868de913"
+      },
+      "intent_constraints": {
+        "length": 395,
+        "sha256": "31f8e9ab8e28882fa77854032259a3a1660705d8df1eeca25dde911ca428c324"
+      },
+      "structured_query_plan": {
+        "length": 617,
+        "sha256": "ce79332bf1d34255f0424be4efa314c3686e6763b88c9b847bf64b1c01e1c004"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+    "prompts": {
+      "A1": {
+        "length": 3465,
+        "sha256": "fbff5bd92fbb0ca5a4c058f347d56b4fdae0a9e43b04e068b3752e611f87d745"
+      },
+      "A2": {
+        "length": 12396,
+        "sha256": "b955f7fbeec5c638ac817b3c077fe7229026bbab541cf80a820fcc40947ae091"
+      },
+      "A3": {
+        "length": 8384,
+        "sha256": "2341f6de600ff4c229d645b55b1fe278bf93a58a9a44fb1db6983256db646474"
+      },
+      "A4": {
+        "length": 7632,
+        "sha256": "ad1de8a8b0530e29a6b6258911ee842881bb8dc6dc18fd3ee644b00907ffc52d"
+      },
+      "A5": {
+        "length": 19855,
+        "sha256": "9faf6c58a2eafe7cd6e5cc94ee298ac37cb74c3e27552504c624070170471d65"
+      },
+      "A6": {
+        "length": 15057,
+        "sha256": "be59dfe9756352d9f1c841d358085fa5edea9255c91489c08d028b115f073b87"
+      },
+      "intent_constraints": {
+        "length": 1341,
+        "sha256": "427c2a905b0844bda10a7870cf8bc928747d70780644748de2e10c089a24ce36"
+      },
+      "structured_query_plan": {
+        "length": 3110,
+        "sha256": "5747ec82651216915be8d1b6c4f433c471696586fb5e1e9907647015b973a524"
+      }
+    },
+    "shared_plan_ready": true
+  },
+  "Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": {
+    "prompts": {
+      "A1": {
+        "length": 3097,
+        "sha256": "f488f8d34d7ec36e9a0a1bb4baf22d53d8828c3ba7bf3220acf28105206457a7"
+      },
+      "A2": {
+        "length": 9738,
+        "sha256": "53827d827e6b78f77d35df87ec41a21ffd097eae5d529924e86eb88a168e49a1"
+      },
+      "A3": {
+        "length": 8692,
+        "sha256": "428c63ea55886230c00212844726cae769cb48a0587650624676853a693aa57c"
+      },
+      "A4": {
+        "length": 5206,
+        "sha256": "e85c98cfe485b6a5dfd655705784b69e50a146bc39d0b21a0206fb5b9cbbe130"
+      },
+      "A5": {
+        "length": 17839,
+        "sha256": "f0d5b30c9f1b2ad12e11aab6873fb8e59986c6c8fadbde145cab178dac6c6d19"
+      },
+      "A6": {
+        "length": 13157,
+        "sha256": "3de8c0a1cc46e22ff4636ec367da1a39162e6b01dcc210f641e58f53749023ff"
+      },
+      "PLAN_request": {
+        "length": 8932,
+        "sha256": "a7c2b63252d3c01210afa57fd2c602b769f42180cd01604baf9cce0385e23642"
+      },
+      "intent_constraints": {
+        "length": 1081,
+        "sha256": "076f610e59f63eacf152d5e39a0064c2d4935c57a785ca0ccb863a03fbf700f2"
+      },
+      "structured_query_plan": {
+        "length": 936,
+        "sha256": "cd5ed47724c8caba614fad34762ac43436bc07e0d7f82fc22d7d824013bf2532"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "How's your day going?": {
+    "prompts": {
+      "A1": {
+        "length": 1673,
+        "sha256": "3f6b7e32f50eeb4fdc1e3ff91e0748880223e4c66d5ed2f27ef6437dd545affb"
+      },
+      "A2": {
+        "length": 7303,
+        "sha256": "be6a46367186619378a67c6fb62991e63a652df28841cbbd7dae77dedf03530d"
+      },
+      "A3": {
+        "length": 6996,
+        "sha256": "4dd754cb6bc664c3dd003f45d0b8af43a8ceea390c7b5bdb24db0e84b0cbebec"
+      },
+      "A4": {
+        "length": 3455,
+        "sha256": "8ac04c9b0cbc696329307434d8fd90338f814bddd98749db5d7244e16312b0b9"
+      },
+      "A5": {
+        "length": 15171,
+        "sha256": "1b305e8f12697f2f653a3c234fdde6639f976f6b2b21065d078ec115b8cf1128"
+      },
+      "A6": {
+        "length": 10831,
+        "sha256": "64f3b5685f1fd32ea886166399c873c87edbcd6eb8a44388c9dcbbb1e74a6271"
+      },
+      "PLAN_request": {
+        "length": 6203,
+        "sha256": "dc6bbbb60b851b66dfd35b640107f57a76657da7ef4e2ae47ab2edca9fbd7abd"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 267,
+        "sha256": "c2365fb560da5aa139187e6bcb5a4263a1569e8bfb152001e3f3e932b8e3b44f"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": {
+    "prompts": {
+      "A1": {
+        "length": 4541,
+        "sha256": "5d5c2afa6b7cd90ec009b35c0798bf05b72bdb55b733477a462869291da4737e"
+      },
+      "A2": {
+        "length": 12248,
+        "sha256": "941e5ae27735a5fa039c4b616ec8758deb1a0a8e7792b1cbcbc8dfd1ef9ec86b"
+      },
+      "A3": {
+        "length": 9820,
+        "sha256": "07050b88882d5b9ba26f042b2a1084175fe7cc9b2a273cd13400654454c62d9b"
+      },
+      "A4": {
+        "length": 6838,
+        "sha256": "559c53fbe9f2876cfd4d25d752a5c87f819ca68d89385ff3183b895c4156e11a"
+      },
+      "A5": {
+        "length": 20119,
+        "sha256": "214f931df7b9bfa12eb4ac57978ab128cdc93c2851f179f18fa0d1193bf4cff4"
+      },
+      "A6": {
+        "length": 14998,
+        "sha256": "86c880a210f7abffe7f4a6fe8976b7d47aefcd7e7aba3576dd88573e6fe28bc7"
+      },
+      "PLAN_request": {
+        "length": 11128,
+        "sha256": "1f04e369e6124de019ad6d1cdb37c66daf5db169c88f6064e2bc30f3a68070dc"
+      },
+      "intent_constraints": {
+        "length": 1972,
+        "sha256": "633ad49f9eae77e072b8e387f6cc4a4b10a3153a45b558020c5b3b04adba78c9"
+      },
+      "structured_query_plan": {
+        "length": 1563,
+        "sha256": "ebf8ff250f1156c7ce7219a260d1f6d41a11823495283935be1ccea10d392408"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "List active projects ordered by approved budget descending.": {
+    "prompts": {
+      "A1": {
+        "length": 2874,
+        "sha256": "99ccae2a87a15142a350ac871c6cf19d4b2d0898cdc0d6f51f32958457b92abf"
+      },
+      "A2": {
+        "length": 9276,
+        "sha256": "d7643421da809418f8353cdd2f0b84643db21539999a35f6a341d1d73097f6c3"
+      },
+      "A3": {
+        "length": 8458,
+        "sha256": "c4fb867326c46e999af50537554b149ed3e0035acb8900fc1358448a07bff38c"
+      },
+      "A4": {
+        "length": 4966,
+        "sha256": "b79cf7531100a555bc02b9eef614fe9bf9c5413a90f44e6db79eb6d85f81b35b"
+      },
+      "A5": {
+        "length": 17342,
+        "sha256": "af9484fffaf20df38a7260e1a85bb57f89b17002921a398cd79e8bc015c0f39a"
+      },
+      "A6": {
+        "length": 12771,
+        "sha256": "0d6f12899cd3746888df5a4397c44af8ab4a4c51a230137d11ddda7b5db26723"
+      },
+      "PLAN_request": {
+        "length": 8457,
+        "sha256": "44783986d9dbf5042cc054579de3fe570ac93746d41a3504e6addd181d67aaab"
+      },
+      "intent_constraints": {
+        "length": 1059,
+        "sha256": "c7664367fd38cd85de8341b7cbbd8c27f287f29c83bf235bb47c9d7649500050"
+      },
+      "structured_query_plan": {
+        "length": 808,
+        "sha256": "037dee0694b4c8e98820d2a0a7c4e267a9e52fb5a39d4a5c9e97a62b3c84bf59"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "List active projects ordered by approved budget in descending order.": {
+    "prompts": {
+      "A1": {
+        "length": 2892,
+        "sha256": "3b9853494e796a08773667aafbf7fabfd1c9f2d5393d932e3db0ca8560bb5ba5"
+      },
+      "A2": {
+        "length": 9312,
+        "sha256": "e5c1d3446c47ba201210be4265cdac0a36909933a8e7c126f151311df2c3def3"
+      },
+      "A3": {
+        "length": 8467,
+        "sha256": "3c968e7356b2dbd3f6003afdc54298eacf34c56a10e1af95f2f527c6443a53eb"
+      },
+      "A4": {
+        "length": 4984,
+        "sha256": "e2e19f8726c6dd07f4c665036a9d0c5accebf4b43517c750c8e715f9d79ac57d"
+      },
+      "A5": {
+        "length": 17369,
+        "sha256": "02ccb47d0ce56079d12b02f777f52a8aac3a27d50f45ca3672fb3a93b6b5a80b"
+      },
+      "A6": {
+        "length": 12789,
+        "sha256": "b6594dcf82c6b26771e42f6b8c8b15f5e4d7b7f3880a3d5be4ce9e5c8c37c3cc"
+      },
+      "PLAN_request": {
+        "length": 8484,
+        "sha256": "0ed7fa1ee5b9180d1fd719120f25464d4077c47bc4885778a9f14088f1ef4bd1"
+      },
+      "intent_constraints": {
+        "length": 1059,
+        "sha256": "c7664367fd38cd85de8341b7cbbd8c27f287f29c83bf235bb47c9d7649500050"
+      },
+      "structured_query_plan": {
+        "length": 817,
+        "sha256": "79d5157975cc6de90f22645d2720a99be86a68b1a649dc3e3f5935f5f1c6a432"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "List all active projects ordered by approved budget descending.": {
+    "prompts": {
+      "A1": {
+        "length": 2882,
+        "sha256": "e6b42a2ae285e2c713c737c91498ec2f7e2a575a97a6e68d6b51023b3ce84d7b"
+      },
+      "A2": {
+        "length": 9292,
+        "sha256": "02c5785b8499ee9b6f00cb5c5dc4142f02f213625f43eb2bcb558dde27ef1104"
+      },
+      "A3": {
+        "length": 8462,
+        "sha256": "649ac425a05a5b12b66da16774c2ff190d84632cce659b218e76194045f93ce0"
+      },
+      "A4": {
+        "length": 4974,
+        "sha256": "67917063106329bafa79ce7aa0d47ec3a19e0715b8f20d296a4ada17a0e2a809"
+      },
+      "A5": {
+        "length": 17354,
+        "sha256": "1b6afff3cfcf300da89a6f9fb72532e89e288384865bbd44ea1129d922773dd9"
+      },
+      "A6": {
+        "length": 12779,
+        "sha256": "6a43d021990d278497ebb406dd597d4794cfb1d6bc04c54742231970f2a5412f"
+      },
+      "PLAN_request": {
+        "length": 8469,
+        "sha256": "c68b35bc4b442ba2674f48c6022896fb2e3e44b503c7dbc0b7777741377b141f"
+      },
+      "intent_constraints": {
+        "length": 1059,
+        "sha256": "c7664367fd38cd85de8341b7cbbd8c27f287f29c83bf235bb47c9d7649500050"
+      },
+      "structured_query_plan": {
+        "length": 812,
+        "sha256": "34e2b939ad78a549d9f26421043fba559496488f8c74f2f78a72610bf21ade03"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "List vendor names ordered alphabetically.": {
+    "prompts": {
+      "A1": {
+        "length": 2493,
+        "sha256": "cfc9ecdc1f0e9a74c65995aa6d3b33176fe9790c2bb1ca214dce4005489eb4ab"
+      },
+      "A2": {
+        "length": 8586,
+        "sha256": "ef66a49256c46b3e777afca925f12af41eda91d8d8151f8b3292ea02055de846"
+      },
+      "A3": {
+        "length": 7725,
+        "sha256": "a58426a4e2e677e58ae496b95be85294e709e0ef162b86a87ca289a520cbfc2b"
+      },
+      "A4": {
+        "length": 4520,
+        "sha256": "d0c88bf131b6dfbffa41681dc2d3ba13d5eced1e726062c202c3715ec5e30f12"
+      },
+      "A5": {
+        "length": 16282,
+        "sha256": "8de2107b5b0a8f8a16db365b4c47604946cef66f3f9330d8a49bc7c9a52074b3"
+      },
+      "A6": {
+        "length": 11833,
+        "sha256": "ec7d58583b7e30c4f890799e017fa81890eb74bc066ba963c9c55bd92c796968"
+      },
+      "PLAN_request": {
+        "length": 7405,
+        "sha256": "d80f1fc01873f19287c0984731adce6b3ccdd7ecc4305ef5cca3c752c75c050d"
+      },
+      "intent_constraints": {
+        "length": 818,
+        "sha256": "9dd1afb16c58325cf94ad5be98e2fad901a4ac3f830e86fcc526700f5a958831"
+      },
+      "structured_query_plan": {
+        "length": 621,
+        "sha256": "d4f506cd256030751b9f92011fb7dc4134d234b9930fe191c99f161f12c72487"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show activities that are behind schedule.": {
+    "prompts": {
+      "A1": {
+        "length": 2367,
+        "sha256": "81db8b6c1d71a430e2b2ffcee08cadbb01ea7b4435ffe051c9c9fdbc794641d1"
+      },
+      "A2": {
+        "length": 8274,
+        "sha256": "a8c634045c4fdec5e760578a726305238430e5dcecc280f51f73795d4a938b80"
+      },
+      "A3": {
+        "length": 7704,
+        "sha256": "29c72266d405f7751471537e7f055f4fd593b8d5c14ba0cb1fc23f033eba043b"
+      },
+      "A4": {
+        "length": 4386,
+        "sha256": "30e2adaa2e732b8dfd5bc42623de8a6d3bd8bca6ca0493377be8ba815567b1c0"
+      },
+      "A5": {
+        "length": 16077,
+        "sha256": "cac9e8de97be543edb0d479068c4597d3c4788e0f0743ba1ac180aa6d0703309"
+      },
+      "A6": {
+        "length": 11717,
+        "sha256": "5137e113bec7f8f63a24246d5b22b285bc46d21d12cb7b2dedac379d16796c11"
+      },
+      "PLAN_request": {
+        "length": 7196,
+        "sha256": "6970b6de718438c67dd3cb97bc0a8eb3d9f0936d4bec0c2f34c0f997a5925a0e"
+      },
+      "intent_constraints": {
+        "length": 781,
+        "sha256": "305b5b4004731f9a33bfc789fd087f3fb3e8475211eed9d49c043adade131c5a"
+      },
+      "structured_query_plan": {
+        "length": 524,
+        "sha256": "bd80bf7c4ae8ee97b2c76fa17cf5c5902e6665fdbb6f7abec4abf88148e7e1b0"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show all active projects": {
+    "prompts": {
+      "A1": {
+        "length": 2598,
+        "sha256": "6b62adaccad4826d3b24aa555360e5095ffc9fb538dc4ccbf5abc67b1af3becd"
+      },
+      "A2": {
+        "length": 8702,
+        "sha256": "187abdca8793e409f5b881b5d70cb64ea31e8d1cb48a4d7618e19953ec7a00fa"
+      },
+      "A3": {
+        "length": 8188,
+        "sha256": "aea9f1781035cc26424d64ce89eb7e0bd301158281d0889e717e945fd21858eb"
+      },
+      "A4": {
+        "length": 4626,
+        "sha256": "dca9f2605791e8086ffe9d233477e79fdc39ecaecafaf5e54fe02c2f3d9f5eae"
+      },
+      "A5": {
+        "length": 16757,
+        "sha256": "563a9157da02ebb72db788fd2de6c3c88688b6182a4d5342ddb77dede86a681c"
+      },
+      "A6": {
+        "length": 12303,
+        "sha256": "1bb8a2b75d24ff2e2c40ed7d85d30f0260f0e2960f9164e3e5be482c17e71643"
+      },
+      "PLAN_request": {
+        "length": 7886,
+        "sha256": "b2a0a6a334b877c15cb8c7211d5f90d2481b21062238a5bf1fa178abd14308aa"
+      },
+      "intent_constraints": {
+        "length": 935,
+        "sha256": "9c468f0b2709538093cb954717d577ccd462d0c9790a848abbd47e8df4ba542b"
+      },
+      "structured_query_plan": {
+        "length": 627,
+        "sha256": "d71da51e04bbb0944fa979c842ac974a774ae5422235fd60e66030e01302fa8a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show all active projects ordered by approved budget.": {
+    "prompts": {
+      "A1": {
+        "length": 2868,
+        "sha256": "68f47dec6760fa7268cafbfde4f40c9fd37d6c35f7514a7df5f15a6e2225e9ce"
+      },
+      "A2": {
+        "length": 9272,
+        "sha256": "63865fee9ea1c131c874eee18f34e01c17f9bbe92fd33f8d28f7d551ceeff6fb"
+      },
+      "A3": {
+        "length": 8451,
+        "sha256": "9aefa5fe5a81a9c12b7275e123af559493f83dbbb56567ec03fd2b95be9148b4"
+      },
+      "A4": {
+        "length": 4960,
+        "sha256": "fa750e2ed3e587b96e31aaa2ac2e52d1f510b836f76f9acab11f31e24e745660"
+      },
+      "A5": {
+        "length": 17337,
+        "sha256": "86d8682b4e546a83ab554a5c365ee20d34c18a32b907061c1b4ec39dcbf8d0ba"
+      },
+      "A6": {
+        "length": 12765,
+        "sha256": "dcdf70f80e4894807364d9f154419a930f45ca672ec4c9c82218bdec6f1d44d3"
+      },
+      "PLAN_request": {
+        "length": 8452,
+        "sha256": "8015dd9877c04b10c7eec5144b223e697d667f093c953a3e219143a678389fbb"
+      },
+      "intent_constraints": {
+        "length": 1059,
+        "sha256": "c7664367fd38cd85de8341b7cbbd8c27f287f29c83bf235bb47c9d7649500050"
+      },
+      "structured_query_plan": {
+        "length": 809,
+        "sha256": "b0143eb8d2e77b7668a623f902868e0380229ff55bdcc92287198e73f2c57458"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show all active projects.": {
+    "prompts": {
+      "A1": {
+        "length": 2599,
+        "sha256": "cdffa3d4333c30d2955cd2ce58bb3c1afcc4138727542621e94390382bf65efb"
+      },
+      "A2": {
+        "length": 8703,
+        "sha256": "55cbdd5ba45be1c353e6a50b18898a91fc9f85d114e38c5b2639297dac951cb9"
+      },
+      "A3": {
+        "length": 8189,
+        "sha256": "fd487287e65f91281165614da5d30f0156993e5eb6e26d82fafa8307d009ab6f"
+      },
+      "A4": {
+        "length": 4627,
+        "sha256": "8c6ed74d9a7e466d8d74f6859b096209567a85df7fa5a00b094b82007ed16cf2"
+      },
+      "A5": {
+        "length": 16758,
+        "sha256": "f69f254ff6081a08d2d162ec23027ed602601d16f514507ecb3eb50e7839c7ac"
+      },
+      "A6": {
+        "length": 12304,
+        "sha256": "409bb4f822dee2e4371660233412c8bb4197420a55dbe481ca6246026ae05f6d"
+      },
+      "PLAN_request": {
+        "length": 7887,
+        "sha256": "8cf5b29115f3c3942032c03bf39ec473debfb5ac55293e04f145a99b7f1852e5"
+      },
+      "intent_constraints": {
+        "length": 935,
+        "sha256": "9c468f0b2709538093cb954717d577ccd462d0c9790a848abbd47e8df4ba542b"
+      },
+      "structured_query_plan": {
+        "length": 627,
+        "sha256": "d71da51e04bbb0944fa979c842ac974a774ae5422235fd60e66030e01302fa8a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show all projects": {
+    "prompts": {
+      "A1": {
+        "length": 2394,
+        "sha256": "b83d22ead73ff2d5dfd392559809d5fc11abd3a30252d16be2e2abdf1d9706b9"
+      },
+      "A2": {
+        "length": 8408,
+        "sha256": "1135c2c8a5d62c648e14e5f901c6fff83e45b8fea4d38ae238f8f6a8bc85126d"
+      },
+      "A3": {
+        "length": 7647,
+        "sha256": "de87ed6c282db8659630a58672d4e2c4713ddf52284bbd943c2cb8219adac4dd"
+      },
+      "A4": {
+        "length": 4382,
+        "sha256": "06e6cfe85512b16ae2c323fccc0a17c49425f3d7211360ef75729ae1449eca4b"
+      },
+      "A5": {
+        "length": 16126,
+        "sha256": "ec179df8ed00bde218ba7cd3b7b4bebb5f4a42dad9b84077235080091559bb55"
+      },
+      "A6": {
+        "length": 11697,
+        "sha256": "3600008d97473abcc3cc8f0f9aed8fcb854877a8b5b8a1fe38a155da955583f4"
+      },
+      "PLAN_request": {
+        "length": 7246,
+        "sha256": "65a75436997de6bbf29c3146528df2150686cdc4a3e00c8c59c096b65e37eb1a"
+      },
+      "intent_constraints": {
+        "length": 763,
+        "sha256": "b00aed73c4c64248a4de822f88a773a317d736dc5cd5359bd6a8b208f9d9e815"
+      },
+      "structured_query_plan": {
+        "length": 562,
+        "sha256": "0f5e68e392bbf8fea7ac75603cb887c90d4ef7b9fc8d245eb3cedbf44dbbccc7"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show all purchase orders placed in 2026 with the project name and vendor name.": {
+    "prompts": {
+      "A1": {
+        "length": 3650,
+        "sha256": "0626e157fa3eace1817eccc3a1b4dab778a4ebafe93da16587932e81e9955909"
+      },
+      "A2": {
+        "length": 10402,
+        "sha256": "d62c0014f32c2bfcf0c380fcec191f5922d59eb58aa336019b7c53bd340b28cd"
+      },
+      "A3": {
+        "length": 9206,
+        "sha256": "fd07f50ec7770e28ef99e8ed7bdff21001ee9730444b75e854c6f477fd73717c"
+      },
+      "A4": {
+        "length": 6020,
+        "sha256": "ac4cdcf86944919dd27d67bf50b63ea0c9a812dd5bc701ff1db138e4eea03ffe"
+      },
+      "A5": {
+        "length": 18436,
+        "sha256": "086879802d660506fdf0658fe95b2d131678f97524cd3078264e86a022c02fa0"
+      },
+      "A6": {
+        "length": 13829,
+        "sha256": "08daf1b681fa2247d51a94914a0e89c4782e7f1f93fad6008338846db2fd9ffb"
+      },
+      "PLAN_request": {
+        "length": 9561,
+        "sha256": "71265ad8f36c25bcbbf064a9efb6e76a54f93aabf6d1e0625b3ab1c0fe4a9915"
+      },
+      "intent_constraints": {
+        "length": 1780,
+        "sha256": "42ec529cfeca602c05c6f9f106cc9671d374a5907ff469a85e2d5cff657130e0"
+      },
+      "structured_query_plan": {
+        "length": 1122,
+        "sha256": "3875655196d09bbe50e07373e293e6ab38a756e325c89571aab91cb1ddc54e34"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": {
+    "prompts": {
+      "A1": {
+        "length": 3678,
+        "sha256": "50ffd256470364029d549218af9b71891f7638bd6adf22dd778f36e70b59b085"
+      },
+      "A2": {
+        "length": 11036,
+        "sha256": "0dcc0801f49f64972874f352d91c20cdcc187476b64214aa55a1a24216d67b2a"
+      },
+      "A3": {
+        "length": 8857,
+        "sha256": "d9b4ee23533284e6f1d02d5149f856a2544cd695858e193293c083b5c6d5b8c9"
+      },
+      "A4": {
+        "length": 5884,
+        "sha256": "bee30907910284f9c8c6ec125dacf9440d2a47079e712ddbbeccf8d61589f23f"
+      },
+      "A5": {
+        "length": 18776,
+        "sha256": "ccd604e3192310a92513949ec20f02a51c68af1f65026ccc5e81d23500b95ff3"
+      },
+      "A6": {
+        "length": 13784,
+        "sha256": "f10db3519baba0d9462109398216cf2440b9d9d2db4776890acbb2bcd92717f9"
+      },
+      "PLAN_request": {
+        "length": 9808,
+        "sha256": "774c6bc3ce2d91cd0b6320c7ebbf9a8d99221573fbd45b449fc7c063b5256872"
+      },
+      "intent_constraints": {
+        "length": 1285,
+        "sha256": "f0825525fe74c0ff0eb738049df60e1a7963f3497a3843b11b8abde08ec6e4a3"
+      },
+      "structured_query_plan": {
+        "length": 1343,
+        "sha256": "d88421fca8598d59a9adc549bef3467f929c7980179d371ab431ebc7dddaa2ee"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show all vendors": {
+    "prompts": {
+      "A1": {
+        "length": 1957,
+        "sha256": "6b56764871e166e6893d9ac71f6751785e3aa78b29776e3cd56004d33b1376ac"
+      },
+      "A2": {
+        "length": 7960,
+        "sha256": "ab2228a6e9dad314de25bd37f69999fa087ca83e004ec8bbf5122737d0b790e2"
+      },
+      "A3": {
+        "length": 7213,
+        "sha256": "6f74d960d2d195d9173be1ebade5fe68f9af4c71bdbb0ec5be943b049517cbe0"
+      },
+      "A4": {
+        "length": 3942,
+        "sha256": "8951a071bd69115ab039b44a50f9cc7037b86d75722497f872dfa24c0933dc15"
+      },
+      "A5": {
+        "length": 15680,
+        "sha256": "bfaee5a984a8c15695493e07acca83446d634ffd81bbc0eeb4fc5baee15a3421"
+      },
+      "A6": {
+        "length": 11255,
+        "sha256": "ac5518e1131320de126153c2a0b955dfb0ed9a9a1f55c9f4b7cd89f47007f774"
+      },
+      "PLAN_request": {
+        "length": 6800,
+        "sha256": "9b3f2f71e8d9a3eff8aab64ce38a4e353c9893d0bc869750432c8b7acf388df9"
+      },
+      "intent_constraints": {
+        "length": 331,
+        "sha256": "6268cd845d079dbae07e3c97cec2ed3bb1ccb55201d47f3416225c7c46b2b31e"
+      },
+      "structured_query_plan": {
+        "length": 555,
+        "sha256": "7eb0dc237cb3bc4f3eebf75e9f89624b042ee9b4145a435975922358df149faa"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show all vendors.": {
+    "prompts": {
+      "A1": {
+        "length": 1958,
+        "sha256": "5bab0ec4d46d3bef6bc3929ead1ef2d9f2e6ebf1e3a549f746d592211f04cf86"
+      },
+      "A2": {
+        "length": 7961,
+        "sha256": "7bd93c7b1bb3cb300921775315bc9eb21c2ceec514f1dea0c24b3b9abaf964ff"
+      },
+      "A3": {
+        "length": 7214,
+        "sha256": "a065b709a93a407a88e2391618855ea8eb91753eb8141da41c991e346ec29595"
+      },
+      "A4": {
+        "length": 3943,
+        "sha256": "3086f1bec6b05386719db3485421e25c47f2274a793575eb0c02ffb71ef74cb6"
+      },
+      "A5": {
+        "length": 15681,
+        "sha256": "f9f7ecdefa768ac1689ce28bebb2e6b08680449b6f2a1754742fd84c70285bb3"
+      },
+      "A6": {
+        "length": 11256,
+        "sha256": "b4e3a3b16ced6f2f1413c0cbd1595be7a9c62d301f5f545c45e277613ba44d6d"
+      },
+      "PLAN_request": {
+        "length": 6801,
+        "sha256": "770826a11f9f7154f79ebea6705ed67a9ff263262ec88b62856fe60fd7bcf9e3"
+      },
+      "intent_constraints": {
+        "length": 331,
+        "sha256": "6268cd845d079dbae07e3c97cec2ed3bb1ccb55201d47f3416225c7c46b2b31e"
+      },
+      "structured_query_plan": {
+        "length": 555,
+        "sha256": "7eb0dc237cb3bc4f3eebf75e9f89624b042ee9b4145a435975922358df149faa"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show each project with its approved budget, total expenses, and remaining budget.": {
+    "prompts": {
+      "A1": {
+        "length": 4024,
+        "sha256": "7ba04d55e1f484de714a3305e4c692921f555ec022f6dd6c55e98ca1ec947bb3"
+      },
+      "A2": {
+        "length": 11172,
+        "sha256": "e0815c89349fb29ca3806adfc353af97f9aaa8e3a30ab0a150285a3a1c14607f"
+      },
+      "A3": {
+        "length": 9493,
+        "sha256": "21594155b0b5b364a5f70eb42a9ab7905903c3f8539aa76f89a0ddcc1c723e73"
+      },
+      "A4": {
+        "length": 6846,
+        "sha256": "d1b46fb0cb6e5067d08a0bbd01d2602d3fa3a275d0d5d9e30f409a4e60256b99"
+      },
+      "A5": {
+        "length": 19172,
+        "sha256": "46605d8097fc0f2936d0b3c3854c16b637dead69267f2cfd74f9d3f982e4586f"
+      },
+      "A6": {
+        "length": 14593,
+        "sha256": "a200fec9185ba8b91528b0f667f6f7fa46127f18bc4550b32c3ca0fc29a6cb93"
+      },
+      "PLAN_request": {
+        "length": 10322,
+        "sha256": "895b8007353cab715488a11c81ce06c38c384e04d844615d4d59ba4047669711"
+      },
+      "intent_constraints": {
+        "length": 2179,
+        "sha256": "dd63441a57313c4b004e5455d960242f41c949b1417f9f0ae45b220a57981abb"
+      },
+      "structured_query_plan": {
+        "length": 1546,
+        "sha256": "c5d737433d96c4b46724969e5a224a5092d0565a323048e3ac236d6f9a32fd68"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show each project with its approved budget.": {
+    "prompts": {
+      "A1": {
+        "length": 3094,
+        "sha256": "bdaa6cb453811a6e443190eade2cfe5f56cdc57771d697e489fae8a9898c2315"
+      },
+      "A2": {
+        "length": 9279,
+        "sha256": "e99acaa2c287313cc890587d0ed4ee0ee37d4d6de18c2eca3fe796433c8f7916"
+      },
+      "A3": {
+        "length": 8636,
+        "sha256": "81ced2acbd06c26ecd85367eddc8e41efdc8f3d1c79bf5cb6363e360966a5f9c"
+      },
+      "A4": {
+        "length": 5099,
+        "sha256": "59a4b649d0b4d531ccab1135e387b231275947079339163dc44acee7337ca19d"
+      },
+      "A5": {
+        "length": 17318,
+        "sha256": "e38eb1ff7723e6e9daf7dcc078ca6980e3c02c63504ddadc43be35d093dfa489"
+      },
+      "A6": {
+        "length": 12812,
+        "sha256": "9999fad00ae13637e4062d47937cccf75455c77030c4d4b0532bdba63c56138c"
+      },
+      "PLAN_request": {
+        "length": 8413,
+        "sha256": "842a93c5ea01fb4a99b9fac6d2fef6dc72d4fd0faea71cdf3251c087cd0b1f72"
+      },
+      "intent_constraints": {
+        "length": 1360,
+        "sha256": "36d035729345373cd9456faa37bafc373c85d53cbcf154c2b985cfd72d533696"
+      },
+      "structured_query_plan": {
+        "length": 656,
+        "sha256": "23cd1f1198b3cdaa858e3e42c09b90e5052c21e4959df3df15db872d4a07d0e0"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me all active projects.": {
+    "prompts": {
+      "A1": {
+        "length": 2605,
+        "sha256": "ca9b91990f16c0d87bc9b36535b430b5469b84ca6649e8bf5a4cfdedc5c5d7ef"
+      },
+      "A2": {
+        "length": 8715,
+        "sha256": "f4962453c30e01285a8d8fa8fba1c00060edab2cec42b8fad639e2c8cc52c767"
+      },
+      "A3": {
+        "length": 8192,
+        "sha256": "673a491ff1fc542df947bdbf830278effcf5349a207ae1a92d1622aa522758c6"
+      },
+      "A4": {
+        "length": 4633,
+        "sha256": "b5c30b60b6a1c3ec7d706c61b0e90682392a07be7633b1a444baf56973818f37"
+      },
+      "A5": {
+        "length": 16767,
+        "sha256": "95369d257c86d8682428f1b4a855f9eab195181611d2ae06ea18fa746bae1233"
+      },
+      "A6": {
+        "length": 12310,
+        "sha256": "3c11813fd49e4c9e0f854560c8d39b27e4affba2fcff0bf8357d26883e952ba6"
+      },
+      "PLAN_request": {
+        "length": 7896,
+        "sha256": "24d7400ddb4bb5d03abdca9c53adbdc9db3037298b6b0d86cb10a3b003437c24"
+      },
+      "intent_constraints": {
+        "length": 935,
+        "sha256": "9c468f0b2709538093cb954717d577ccd462d0c9790a848abbd47e8df4ba542b"
+      },
+      "structured_query_plan": {
+        "length": 630,
+        "sha256": "cdde44bb2eeac21fdb006b5ddd4ad58835e5f852a4a4c424be4501b7396efdc2"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me all database table names.": {
+    "prompts": {
+      "A1": {
+        "length": 2346,
+        "sha256": "dab39eb3b185db4c61377fa2b49c9be7040efa7057347e79c0e12714063edc27"
+      },
+      "A2": {
+        "length": 8170,
+        "sha256": "8c64c0e31e0369eecb07dee1eb1199e5ddf00587d662af5f84a9ed8cb0febdc2"
+      },
+      "A3": {
+        "length": 7657,
+        "sha256": "9dfb238c735c311b1b6b730d32017a34539b47f40499d2843fe17373f5761f8b"
+      },
+      "A4": {
+        "length": 4298,
+        "sha256": "590d41804c75b06ec48bb8d841f8e4169bfb22d590a17c6cb1ac622f884f6954"
+      },
+      "A5": {
+        "length": 15938,
+        "sha256": "b9cb418a1eb7a3e757d53031d4d47b09d4d575f2a3d93ffe0a7a0884787319c3"
+      },
+      "A6": {
+        "length": 11586,
+        "sha256": "bf16992c9f04f822aff06727e5a30115d8640b14f11fef33176ff483a7c6ed5e"
+      },
+      "PLAN_request": {
+        "length": 7066,
+        "sha256": "2a15804059c57ad132755e1c52cd8fa3be6750147e41dbc97b81292ff2c9e102"
+      },
+      "intent_constraints": {
+        "length": 776,
+        "sha256": "87a3f29af9c7b8abed0d47fc5da509182d919848e372208f64867cd74738caca"
+      },
+      "structured_query_plan": {
+        "length": 449,
+        "sha256": "499b38563941de40afcccdff5589f81bd8f8717839b937134411b28ea47fac88"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me all project expenses.": {
+    "prompts": {
+      "A1": {
+        "length": 2783,
+        "sha256": "21d1ad075e36b8aef79804ef3c9bfff0f1696d4d58a9c7c609e5757de911a8d1"
+      },
+      "A2": {
+        "length": 8871,
+        "sha256": "be101c11eedf91a9f01e2035f19d19c01ed0bb31cbf6debba81a737e2e030f0c"
+      },
+      "A3": {
+        "length": 8033,
+        "sha256": "ab805ab2681a0cea88e3516783c99db3c7bc87de3ab6de2eb08f9363b1f76ce5"
+      },
+      "A4": {
+        "length": 4823,
+        "sha256": "dcbd54f0f0cf3b0432121e1f8a71109024d6bb353281b1f98fde3689a811acbe"
+      },
+      "A5": {
+        "length": 16622,
+        "sha256": "729c14561c3fbc27542a4222edb070857354291a27cce1b689bbc172f7186988"
+      },
+      "A6": {
+        "length": 12182,
+        "sha256": "4de890d0e0313d8c271faa47bf1fa177c96a2fc27b7a546fd1645d5569e5c2e1"
+      },
+      "PLAN_request": {
+        "length": 7709,
+        "sha256": "958bd96a26a43ddb8de79fd39bd84dcc93502a84c680e9d511a45b7e85dfae8a"
+      },
+      "intent_constraints": {
+        "length": 1129,
+        "sha256": "34acf1db708fb772a208362a4dad2f189ed906414259284afc66d452603699ca"
+      },
+      "structured_query_plan": {
+        "length": 625,
+        "sha256": "6342e4f2424e5b2af5534abeb221078785cf4c8f2d3cda7bf904a612fae7b14b"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": {
+    "prompts": {
+      "A1": {
+        "length": 2693,
+        "sha256": "1c6bd4437b6140cafdcdee1fe73355db37fa8f0b410cdee1203163f3cb4f5d75"
+      },
+      "A2": {
+        "length": 8912,
+        "sha256": "cccafe09f9ab568052927ba3f39d40ae3ffffc27be4e8820b9859eaf4ea332c1"
+      },
+      "A3": {
+        "length": 8705,
+        "sha256": "4bd5951189f9e593d026bf05cc1d74e8df68b947d77a63a538e25f264fd6b1a8"
+      },
+      "A4": {
+        "length": 4730,
+        "sha256": "0905737d2d679e05770f3c556857ff2bc2a390b72c67127dd6296b3b59147759"
+      },
+      "A5": {
+        "length": 17664,
+        "sha256": "f4505373c83d3a3c9d5e9cc63bb9d584a045f03c8e08f2fd64e3afce739e510a"
+      },
+      "A6": {
+        "length": 13157,
+        "sha256": "51e1db1e2d671e1a68846f0a25528886cd9e932fe41a1ace3cc2feeb6fa9ad22"
+      },
+      "PLAN_request": {
+        "length": 8533,
+        "sha256": "8341d2a5946647b04562ec9106279b41369037349cbfadbd23ad5d59a4bf5f71"
+      },
+      "intent_constraints": {
+        "length": 920,
+        "sha256": "f05bbb3a9253d34c98c0581013b59e9a0511d267d93a73b7fa04b446f3000dcc"
+      },
+      "structured_query_plan": {
+        "length": 689,
+        "sha256": "1a9a1f8c0537847e2940ed68e549c0595feb56b43d9ea40b229014b55ffb61cd"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me all the details of the vendor whose vendor name is ElectroTech Systems": {
+    "prompts": {
+      "A1": {
+        "length": 2686,
+        "sha256": "8e80e64128c1c388f966773ad19932a75a0bd7d47fb719628ef91632258ab8fc"
+      },
+      "A2": {
+        "length": 8899,
+        "sha256": "e5175438ce452aa0867818c82698ca943de9adad91b70a0376a24624f59a7af4"
+      },
+      "A3": {
+        "length": 8700,
+        "sha256": "9319fd2e46f983fc1734ed59242a469e7f0aea1799ffa555450975f22bcd93e0"
+      },
+      "A4": {
+        "length": 4721,
+        "sha256": "39c713ca1c47a83dd8793476d6d76916929ee07cb5187e41c00a60eb57d8daa1"
+      },
+      "A5": {
+        "length": 17653,
+        "sha256": "915e4ccc0b8117260084f618b19f3452d7c3b2f24b7cbcc21904e18059222087"
+      },
+      "A6": {
+        "length": 13148,
+        "sha256": "58be8258fa8e2cb20c33f573674a27e818917afa08494abd889b5ba4c56e7e58"
+      },
+      "PLAN_request": {
+        "length": 8514,
+        "sha256": "ab3db9caf371298c573b31982a9f6d5e652a63008bae5e00fcc1d393eae4fbad"
+      },
+      "intent_constraints": {
+        "length": 918,
+        "sha256": "eb62cc2d0dec9dae5643383197342f3e0e244d0dd3b12caab9e44c4c6a56f8c9"
+      },
+      "structured_query_plan": {
+        "length": 685,
+        "sha256": "b0fd9361d266e1263c0b67783fd7316fc553189b0d5da859648479f518e27388"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me all vendors.": {
+    "prompts": {
+      "A1": {
+        "length": 1964,
+        "sha256": "9b56660d6e53b34110c234c0a4c42c7d1c27212781e6363d18a70a0cde8c07d5"
+      },
+      "A2": {
+        "length": 7973,
+        "sha256": "270b0e220bf334bbc30b367a5a48c48d0f7a4a451a22461ad5ff3bfd19e6fe56"
+      },
+      "A3": {
+        "length": 7217,
+        "sha256": "5750bc5b2f44cbb6e1b6047286fcee78fc86256cebb471107ba78ed399411c60"
+      },
+      "A4": {
+        "length": 3949,
+        "sha256": "22f999134c6515f42dc93e076dc89b2335aab522e87cf8c2b55e65e482cbbbb5"
+      },
+      "A5": {
+        "length": 15690,
+        "sha256": "e99290584d51401f8edd9a19192b6351b6a1f668ee10da407dbde3c503de6a84"
+      },
+      "A6": {
+        "length": 11262,
+        "sha256": "13185ed766fab6b3d5bf4fff40af3886f9d6a62024c0747de8c151470ce07101"
+      },
+      "PLAN_request": {
+        "length": 6810,
+        "sha256": "96d9bb3527be8c11b1f83f1baa2f95b3a60e3ebf791f4ffce5451259c0adc28d"
+      },
+      "intent_constraints": {
+        "length": 331,
+        "sha256": "6268cd845d079dbae07e3c97cec2ed3bb1ccb55201d47f3416225c7c46b2b31e"
+      },
+      "structured_query_plan": {
+        "length": 558,
+        "sha256": "6c309db84548867ec77cd6d091599627f43f26c1112c13bfea858266396f9ab3"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me the PO id and PO number for this material.": {
+    "prompts": {
+      "A1": {
+        "length": 3322,
+        "sha256": "c957925f9a7ef96f3f8df28a398e9baf043472d89c8a70f5a6d9f4c55e19bc37"
+      },
+      "A2": {
+        "length": 9669,
+        "sha256": "a84708d70127a704900a60bd47ebafeaaff700ed7449b3dd8333ccca4e15f4c5"
+      },
+      "A3": {
+        "length": 8454,
+        "sha256": "d07292367869aa1c2e4d7c823af4bbb44dd6b6025f0724498b1c5871229d4aaf"
+      },
+      "A4": {
+        "length": 5365,
+        "sha256": "5289cb88412e2f999c58e07e1e94d05e6c34631578dde4bc4fed2c69ed16845b"
+      },
+      "A5": {
+        "length": 17300,
+        "sha256": "08e88e1c4abfe30702cbec38369361224f391d22f98ab35f3cb9ef65004ce571"
+      },
+      "A6": {
+        "length": 12732,
+        "sha256": "df9ad2e31cf8add54c34ff9986dfd14671cd701d7b3181ed9eb424ea5d5daf2b"
+      },
+      "PLAN_request": {
+        "length": 8388,
+        "sha256": "a7a7385c8f479639f7b533c68c0fc92d9c0251582f7d24363f0f53b7310917c9"
+      },
+      "intent_constraints": {
+        "length": 1519,
+        "sha256": "499b2a31063648138b82253c81eab80b9c40833d04a625b49e1169d9d924c81c"
+      },
+      "structured_query_plan": {
+        "length": 756,
+        "sha256": "3f72372b1d66023652e6a6be50bf82faa61fe844893ec84dc95163459d9812c5"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me the PO item ids for this material.": {
+    "prompts": {
+      "A1": {
+        "length": 3338,
+        "sha256": "80f26d87a59d10aca540bbb70e32f867a5e1917da9b7daa13ebaa8cfdf3128b5"
+      },
+      "A2": {
+        "length": 9718,
+        "sha256": "21a42fe8a6e9c16d25961744d6751fdbec0819dc14a04ebee83678cfc0bc313b"
+      },
+      "A3": {
+        "length": 8483,
+        "sha256": "ed949dd39dfd651c3c90c6aada97798cbdb508f97daa45d36bc591761b3fd0da"
+      },
+      "A4": {
+        "length": 5430,
+        "sha256": "82d0320b813892d90934edeab9b483ecb3bafcff289f89adad1971aba8565d17"
+      },
+      "A5": {
+        "length": 17367,
+        "sha256": "4df3e38c6374cf06c85624da75d0dd1c7835040899cc916a2f2162eef38948d5"
+      },
+      "A6": {
+        "length": 12807,
+        "sha256": "65e01095202b8e62187e22fe088ddf741c19f65742c267a9137768a6671c8b5e"
+      },
+      "PLAN_request": {
+        "length": 8450,
+        "sha256": "ba5eb80bb9b7043bff698f77e072b21e19cc0ec8d74572015b1203b9c5628c3a"
+      },
+      "intent_constraints": {
+        "length": 1551,
+        "sha256": "fb1d6e77a1eed3b87abdf6ddfa669585fe3bddb52dac70e229287920b1e9c7fb"
+      },
+      "structured_query_plan": {
+        "length": 797,
+        "sha256": "43a0e7a7929fd0788a452cac2d0368cbec0902b94db98e84ba16f1d5072b2f9c"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": {
+    "prompts": {
+      "A1": {
+        "length": 3128,
+        "sha256": "24918d48f2f78ec418cfd0a2b1c83d5e7454f332966476f8a4eb24bb1aa12e22"
+      },
+      "A2": {
+        "length": 9209,
+        "sha256": "7758fcbf4b04fcc482ab75a113c23d458526799fdadaa6fd51a44c389fd91f50"
+      },
+      "A3": {
+        "length": 9011,
+        "sha256": "761c77ec5090d39c34f758266a804f56833ef671f7c21369cebc75dd0fec6310"
+      },
+      "A4": {
+        "length": 5203,
+        "sha256": "eeec4b155a3b92262eef694a58cfa9cf28b4e79de839ddd083994568ce90243e"
+      },
+      "A5": {
+        "length": 17603,
+        "sha256": "382b0d36dab6e5eaad23ce8756d676a0bb2da146a97cb433019a4370de48a52c"
+      },
+      "A6": {
+        "length": 13184,
+        "sha256": "105c3c02c7738f711756690635845c4a6981ac91032f0e19c10c051443664f87"
+      },
+      "PLAN_request": {
+        "length": 8689,
+        "sha256": "eafd386bf461685c0db8a5cd6ee10df88ed386e29d0616fc0b2eb12d5311374d"
+      },
+      "intent_constraints": {
+        "length": 1425,
+        "sha256": "46958ad2c42f89b36db3914dbf17f7dc85135c2c77e26f9445becd3d14919577"
+      },
+      "structured_query_plan": {
+        "length": 639,
+        "sha256": "a755df8e98065d06b4d9c4cb4e38db892a749fa6f35f010edd4bf322a8bea6c2"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me the entire database table names.": {
+    "prompts": {
+      "A1": {
+        "length": 2360,
+        "sha256": "5108708a53ca32b005d2bbe3857d7fdcad7dae45ac7b06c989a41f97a09dc68d"
+      },
+      "A2": {
+        "length": 8198,
+        "sha256": "c1c1c0c557cd5a2ca24b399b10041cc2d155b3080fb063619467bb0a57571a10"
+      },
+      "A3": {
+        "length": 7664,
+        "sha256": "6c77d20dff11091532984df44ef4afe4c91a10aac42b716a221b094a4cd0704d"
+      },
+      "A4": {
+        "length": 4312,
+        "sha256": "1f9f399edd263f66d376fbeb090cad44c210390e541539ab168cd1e63ac9508d"
+      },
+      "A5": {
+        "length": 15959,
+        "sha256": "695e7979acb71d17a71fcb31e972125937b325be473d9866453d84d4ef373efc"
+      },
+      "A6": {
+        "length": 11600,
+        "sha256": "393fff1550297aceeaf9b97f6b253a17aff827579695e722de1dddc480c3e0e0"
+      },
+      "PLAN_request": {
+        "length": 7087,
+        "sha256": "aed809f4a69a7c7b3449e36aea144fed0550f9ec54ee847fd155145b3e70131a"
+      },
+      "intent_constraints": {
+        "length": 776,
+        "sha256": "87a3f29af9c7b8abed0d47fc5da509182d919848e372208f64867cd74738caca"
+      },
+      "structured_query_plan": {
+        "length": 456,
+        "sha256": "7d4fc8a8ad3d57e9705d25fe6a9ab69aece51975221d862e54c8125de5dd8174"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show me the purchase order item ids for this material.": {
+    "prompts": {
+      "A1": {
+        "length": 3258,
+        "sha256": "3016d12e9674d43c6ce87e15eca0c82d275297df5537141334379c6e6423508e"
+      },
+      "A2": {
+        "length": 9454,
+        "sha256": "f271a724b24747413c3966980631601577c97c30e338e8cf40bb74956e664bb6"
+      },
+      "A3": {
+        "length": 8495,
+        "sha256": "498a398d7882ffa1f491f604277c3471b97854f5c3914a0a918dbcf1713efe5e"
+      },
+      "A4": {
+        "length": 5350,
+        "sha256": "02fe2476d39c261a82fe56e1d250ec707b8c451129cee00ec5b3009cc06b85e4"
+      },
+      "A5": {
+        "length": 17195,
+        "sha256": "821f10bc8e9265ab4acc3d3170eb292583af84b046d5540c678e9885d4c34136"
+      },
+      "A6": {
+        "length": 12727,
+        "sha256": "97b0d45bafd1b2fc124a10ce80e1c60a0d8703d17620a6c3668cb137e647519e"
+      },
+      "PLAN_request": {
+        "length": 8278,
+        "sha256": "d5cc9b9e1e7903840c88b510325ab6785aa7860b12df0f33a40452cecd78fc49"
+      },
+      "intent_constraints": {
+        "length": 1551,
+        "sha256": "fb1d6e77a1eed3b87abdf6ddfa669585fe3bddb52dac70e229287920b1e9c7fb"
+      },
+      "structured_query_plan": {
+        "length": 705,
+        "sha256": "b81d2e35d3727cc3434dda30c0bcac8d6b5e3f082d55a9f17cf98df9011e3a1b"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show project name and contractor name whose activity status is Delayed.": {
+    "prompts": {
+      "A1": {
+        "length": 2702,
+        "sha256": "fd4756a4605890514038ae47d3faf017d0af4039e8c896c821aaf51ce394dc98"
+      },
+      "A2": {
+        "length": 8994,
+        "sha256": "8f96373a64d6e11d08924137bfa46eaf57f9e5ff5e2780d3ffe08e274ca73538"
+      },
+      "A3": {
+        "length": 8503,
+        "sha256": "7e1dbf35d6c163b549cc356bac127ba80b91a0601f4134ec0a9b000971586e29"
+      },
+      "A4": {
+        "length": 4826,
+        "sha256": "e0701eeade3d75791bb861856a53dcf4fd6b52b56021892c1e4f362518c9c18e"
+      },
+      "A5": {
+        "length": 17277,
+        "sha256": "99adac770b28b5c9b6b0201aab43d15cf6e674e9a740704238b249072a3b795e"
+      },
+      "A6": {
+        "length": 12777,
+        "sha256": "53febc5ad76f7442c5cf77df0993f62c5e8441cb89fa3bf935517a6795388d17"
+      },
+      "PLAN_request": {
+        "length": 8390,
+        "sha256": "10066adc80b5d0c9ba864513467f1162f134434758230d9a45a4618c55ff86ea"
+      },
+      "intent_constraints": {
+        "length": 946,
+        "sha256": "5600e2ba7508c7934e0137d3ab5fc4ec591fc5ff910897d7e46b0c681e8a9dd0"
+      },
+      "structured_query_plan": {
+        "length": 769,
+        "sha256": "31c3a34e7381bd28b7c8e916c33c011df16fa35aa332f9de1bb960dbe68538a9"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show project names and approved budgets ordered from highest to lowest budget.": {
+    "prompts": {
+      "A1": {
+        "length": 2888,
+        "sha256": "36d0214cb326bd9109439289bbb53fbe2eb67c58e29891f572c1edaf7a93cae9"
+      },
+      "A2": {
+        "length": 9402,
+        "sha256": "01946997a0eae536b498c4a5a76161e02aff562fbea4664030bf0769c6e06d27"
+      },
+      "A3": {
+        "length": 8289,
+        "sha256": "4a46c4f5589643fd3419c90fbaf11d1a2619aa0a02fe58ce30eff89fef4f0b06"
+      },
+      "A4": {
+        "length": 4940,
+        "sha256": "f8086b28f3e92708d5381b95394e075191f6e2d7723f03dd230c42edf1b777a2"
+      },
+      "A5": {
+        "length": 17285,
+        "sha256": "85ee9279e761bb24570eae342c9d1b43935439a9436920f429be546e87f9dc79"
+      },
+      "A6": {
+        "length": 12638,
+        "sha256": "169460bc25066e8c70ffdf0a3af7a509c2eb6acda7fe6f2521b7858910d05262"
+      },
+      "PLAN_request": {
+        "length": 8397,
+        "sha256": "31d2db524b9d253b3d7d265466ecf3c286e37e6f9fa9951e8b7ef1f91cf4840c"
+      },
+      "intent_constraints": {
+        "length": 978,
+        "sha256": "27b79c4e7b1006667e59798665bb23ed7c8134c3b01825494eb6f55806d2c747"
+      },
+      "structured_query_plan": {
+        "length": 844,
+        "sha256": "33d536dd4c688601a89511c5205b6f7f6b068da93557bf4dac63afd8e30c50f6"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show purchase orders along with their contractor/vendor and project details.": {
+    "prompts": {
+      "A1": {
+        "length": 3861,
+        "sha256": "1e11045d4ff6d0efb503471f1a03d680f116298602151c4d8ce62bcd7889b2a6"
+      },
+      "A2": {
+        "length": 10609,
+        "sha256": "c31d59d617726a9ad303b5ecf423a157734e71662b5bf9269f06f91628a0ec4c"
+      },
+      "A3": {
+        "length": 8977,
+        "sha256": "86aa3fe7ddee2dccfc7c3124d4cb73d5e08712cc5a6c501ba36115f5f3302617"
+      },
+      "A4": {
+        "length": 6231,
+        "sha256": "8bfad2d1ff54fb079889419b2de587c3ecaa63aaa255c378ba9ef125b7d4e066"
+      },
+      "A5": {
+        "length": 18246,
+        "sha256": "c3642b5b3faf660ecde31fb61f1ac153f9d29d99e4bc8b31f5e0d811da9a64c8"
+      },
+      "A6": {
+        "length": 13641,
+        "sha256": "cdb71c49d1464db2bab1f4a0e482a14111fc86dc9c6f2f9cf98e3c39d1183c93"
+      },
+      "PLAN_request": {
+        "length": 9320,
+        "sha256": "b474379cf84ccec66206e4ddfb64bfb21385119e489311d85dca737acedfb381"
+      },
+      "intent_constraints": {
+        "length": 1995,
+        "sha256": "ec14b1b3bba03d27e0b3bc083c0da0feaf25319d7f4620d7ebd93683a716b5f1"
+      },
+      "structured_query_plan": {
+        "length": 1120,
+        "sha256": "574b4fde58864700b5c4c8d410d7c76e4379561f86d860a9e0a1d14c0c4887c0"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show purchase orders along with their vendor and project details.": {
+    "prompts": {
+      "A1": {
+        "length": 3636,
+        "sha256": "bd9fa48500a0a6bd1bcbf8c34c503d54dee4de98d0e3e79a1c0296226c83593b"
+      },
+      "A2": {
+        "length": 10362,
+        "sha256": "b02b61984c40f8b0ec6e0513ae4ddef7619d4e0d0437724d88eb19ba22924313"
+      },
+      "A3": {
+        "length": 8750,
+        "sha256": "7fdd19ec34be36753bd6e3724df9a8e9afe1d1729f057f523a77e37a9f00abb3"
+      },
+      "A4": {
+        "length": 6006,
+        "sha256": "adb82871f49fce919a1d42ced80dfbe477f31cd72dcb15f5b4a1392355b43aea"
+      },
+      "A5": {
+        "length": 17980,
+        "sha256": "96b9a1b23e4cde1c2d14b63cd0fb42cd50da3b9ccca24e0e8a44b6026a185915"
+      },
+      "A6": {
+        "length": 13386,
+        "sha256": "384ab153ae6fc3047b70fd047ebd746cfce1cab5811dbea57e3eb28142f3cf7f"
+      },
+      "PLAN_request": {
+        "length": 9070,
+        "sha256": "270a5e0d730ce4a4766ca198bf5ad5a0029f26414197d9fc326cda936a1ae91d"
+      },
+      "intent_constraints": {
+        "length": 1792,
+        "sha256": "08828ed5be23a43ce05ee6d40f86f20f805fd9f74fab1aa12a85bfd241ee2bbd"
+      },
+      "structured_query_plan": {
+        "length": 1109,
+        "sha256": "25086b54472c9ef38745d0747cccc9dcb178379285c7eb0f55fe0fb7ed7d33a0"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show purchase orders placed on 2025-02-10.": {
+    "prompts": {
+      "A1": {
+        "length": 1923,
+        "sha256": "60c1de1bfae53e415e3276e445b28ae234189a2393319917ab98f49f18622efa"
+      },
+      "A2": {
+        "length": 7812,
+        "sha256": "2a81fdd979920ec574ca72b3c42449a5c486ad55e94585d44cd101ea8c046c35"
+      },
+      "A3": {
+        "length": 9208,
+        "sha256": "827082668e9aafc36ccd7eaffb3bfde64af3ed9794a12d6d95872d7eb462a077"
+      },
+      "A4": {
+        "length": 3922,
+        "sha256": "9028d7733a4c4b54bd3f926c350f9af786d5d139871942739fbc2af6c62ea9a2"
+      },
+      "A5": {
+        "length": 17559,
+        "sha256": "06d93006a5d44410c9eeb9d72b25fbc25459e1a2f8ec716ac60b0b236d5221d6"
+      },
+      "A6": {
+        "length": 13198,
+        "sha256": "0f202eb7aef07d12f56f3886452ec81c5be90d6a4470f08fb779c89de140d637"
+      },
+      "PLAN_request": {
+        "length": 8700,
+        "sha256": "6085279400581bda5cf79fb4733b575c05ec5ec230fd51d661e38e29ddb56056"
+      },
+      "intent_constraints": {
+        "length": 335,
+        "sha256": "b32aa7b643c976304d17fe7eeb9e17310028a722b5f8c7be68cce3c7bf50bf4a"
+      },
+      "structured_query_plan": {
+        "length": 505,
+        "sha256": "80b725bc3e495c41b345bfaeb75e9e61fab8c2ddc084abcbc4deaffed146d72f"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show the approved budget and total expenses for every project.": {
+    "prompts": {
+      "A1": {
+        "length": 2683,
+        "sha256": "7c0e8df174aa3b5f9b3dd1020d78bf3dc84a467c230915db208ea2a88f9b4c8f"
+      },
+      "A2": {
+        "length": 9122,
+        "sha256": "c590b863eb11f1ad9e5767e0087278d537f3c32590cb1e52dcf7e86877e91051"
+      },
+      "A3": {
+        "length": 8189,
+        "sha256": "14a37d411c62e760cf32f56ada74770bed4a567413be05a4d8e2f17d2d20f560"
+      },
+      "A4": {
+        "length": 4870,
+        "sha256": "9be6a09057364d7d685c3ddbed41445c2e4c8cd0628304ba2eb841cea007b787"
+      },
+      "A5": {
+        "length": 17126,
+        "sha256": "2f74bcfb4afa8ccfc17f20c38ac6b771015a3b07a3106ccad5dece7cea8ef7b2"
+      },
+      "A6": {
+        "length": 12584,
+        "sha256": "a72d74ff0309557eaab29ee99fbc58a343fe5d31bde1f58e3ba5799084a77945"
+      },
+      "PLAN_request": {
+        "length": 8225,
+        "sha256": "224acbb8c7d31c427f909fd81844a256e3e68be349e009c1e31bf3ad744865e7"
+      },
+      "intent_constraints": {
+        "length": 894,
+        "sha256": "5aaf77ee76673ea92fd0c96924f48e7afb068ff8ffaf4d98612801848d99b75a"
+      },
+      "structured_query_plan": {
+        "length": 874,
+        "sha256": "5a459fbbef46756663393cec48b9c0a84cddc8145fe945c13a4f62567e7c3a87"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show the purchase order item id and purchase order number.": {
+    "prompts": {
+      "A1": {
+        "length": 2669,
+        "sha256": "1440acdc27f29a28ba24a1b6092a47833074cf23516a735d896c14ffd5bd7cb3"
+      },
+      "A2": {
+        "length": 8832,
+        "sha256": "d6722a021df38a0535a8af647b157fbe7a50bebe254d3a1d6dfd16482488aecb"
+      },
+      "A3": {
+        "length": 7910,
+        "sha256": "5efaa8e46ecd54d882c98e0c19ff59ea7ec3ae8f83600343a67a3af26edd3783"
+      },
+      "A4": {
+        "length": 4724,
+        "sha256": "e635d58abebfa6a339630b4bb5762c6e705e45ea3126a431ddff923271fa4a80"
+      },
+      "A5": {
+        "length": 16547,
+        "sha256": "1a1531736859fcdb0c24f0eda2305f4b9680f19a739a58fbd4bb46846c99ae7c"
+      },
+      "A6": {
+        "length": 12077,
+        "sha256": "4c6a59613f085901e42fa428a4766601a54fc40e49904df875434a106ea207b2"
+      },
+      "PLAN_request": {
+        "length": 7659,
+        "sha256": "fb9f1c5b9f8f69651ad37e73ab497cba4209dc2c51d49e074b6d3093690e4be5"
+      },
+      "intent_constraints": {
+        "length": 956,
+        "sha256": "63ac9c76495580fcf188b72c1c170d3241028054fa1e3f95fca9516b88ec15fe"
+      },
+      "structured_query_plan": {
+        "length": 670,
+        "sha256": "60a06d4c9c8bad5e44ac09aac5be1a83c5cc358195cdf8d6518f5424a563f94a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Show vendor ids.": {
+    "prompts": {
+      "A1": {
+        "length": 2378,
+        "sha256": "513e96184c8de3f9199f096b86554975548ba15f9f566c77788caaa637408c13"
+      },
+      "A2": {
+        "length": 8377,
+        "sha256": "f26ef0140b8dc147811ff5251bb0f7559403fa8bff7c9513b7321c80aea29d9b"
+      },
+      "A3": {
+        "length": 7635,
+        "sha256": "6b83c39af016fd9d74604e85f3634b13f33011a5d3d6fc0a1dbc38fc033b691b"
+      },
+      "A4": {
+        "length": 4361,
+        "sha256": "5419f7b3873be1037993267524bfffdf8eae14d470f92bcec6cf69b61936312a"
+      },
+      "A5": {
+        "length": 16096,
+        "sha256": "a5a247389de08b57c5a28ed0013dca5d48bfcc3c674bed28439b687f3e252c0f"
+      },
+      "A6": {
+        "length": 11672,
+        "sha256": "26750ed1197c5d7c1ddf92cf7c125e3163b81523d20d0d7f3ada2dd1e2cef0bd"
+      },
+      "PLAN_request": {
+        "length": 7219,
+        "sha256": "1d3ef97c60e8065349d9cadfbff780c3aac4c3788881ffbf71f17a2d1797bfb5"
+      },
+      "intent_constraints": {
+        "length": 753,
+        "sha256": "ddaf06b76a9541f0c00388de3d65e2bb3b748bdb89917ef11b30a138df1a5c2b"
+      },
+      "structured_query_plan": {
+        "length": 552,
+        "sha256": "81867db3d80e9d142abe57bd3bd10046a5634c70985d64c8a1808a931798362a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Tell me about it": {
+    "prompts": {
+      "A1": {
+        "length": 1664,
+        "sha256": "d41c816485e2a9e55e01177847c405dd571d6259387bded587b1a26de84fb7e9"
+      },
+      "A2": {
+        "length": 7286,
+        "sha256": "cd44dfc51c0d3ce6c9fded4eb951b37af32024603661b8dd471543b79ca8689a"
+      },
+      "A3": {
+        "length": 6991,
+        "sha256": "4824fe8f38d6156dc70078a89ac30783d5a871a477fe0de527d7ef4b6d7e2dfa"
+      },
+      "A4": {
+        "length": 3446,
+        "sha256": "ad1c57e6510c4470f96d235b5c03d03e3d8ee752bb5368dbd10873ab6040dbe9"
+      },
+      "A5": {
+        "length": 15158,
+        "sha256": "83fdd461073194542e87c09c5202dbbc91bfd6ccc2358523dd09a7dce701384b"
+      },
+      "A6": {
+        "length": 10822,
+        "sha256": "8e1350a8354d62e3ebd49c641923b7061f590dc71c46fe9efd691ef23c976903"
+      },
+      "PLAN_request": {
+        "length": 6190,
+        "sha256": "c91da1e239dbd44dc06cf21deb43b94cee982ce8a00c694788bfcdba673f7328"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 263,
+        "sha256": "6686bf1d9dcbabbb11cee1b3b827363416e33b65d4cc227acace578054a7aba8"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "What are the names of all vendors?": {
+    "prompts": {
+      "A1": {
+        "length": 1992,
+        "sha256": "4130c89866cc5bbc8ed806e5f3b0a4723956fe54687ab3e05fa76b4613d58bcf"
+      },
+      "A2": {
+        "length": 8029,
+        "sha256": "4b5dff4c34bbf03d599ec3803f1dd331ab597a0a0f6dd39ef813396823af82f4"
+      },
+      "A3": {
+        "length": 7231,
+        "sha256": "5a463fdd831a72a1b11be9e5d4f0ad55ba7dd27cabe4fba66225771e021d38e4"
+      },
+      "A4": {
+        "length": 3977,
+        "sha256": "2b6f7d4581e6025e8e77c74c35448d9a796dc1970add6a489a230b18a5e7ae5c"
+      },
+      "A5": {
+        "length": 15732,
+        "sha256": "6a9a963f4eae807bb4770f062f61d10aec2ecc848c56bcb36a2ca27723f4dd65"
+      },
+      "A6": {
+        "length": 11290,
+        "sha256": "b98310773b55b3923335e1d2faf349a3ac54e3a93e9283cf9dcd435a57e690de"
+      },
+      "PLAN_request": {
+        "length": 6852,
+        "sha256": "65cf9254e100529b4f369627c8f05c6dd352d5d4872b9886cf6a4aede0a2c367"
+      },
+      "intent_constraints": {
+        "length": 331,
+        "sha256": "6268cd845d079dbae07e3c97cec2ed3bb1ccb55201d47f3416225c7c46b2b31e"
+      },
+      "structured_query_plan": {
+        "length": 572,
+        "sha256": "d7c5d9b811cf24eb6c98a1813e68b9c0883f4a6fef46e0223c6e63479f472329"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "What can you do?": {
+    "prompts": {
+      "A1": {
+        "length": 1663,
+        "sha256": "4c7fcecbf6f9931401e5f692c109a7508f2ec04bc140677dc92c3d0d7e34be5a"
+      },
+      "A2": {
+        "length": 7283,
+        "sha256": "f695a44b03de0e2ef35a0f80e9bc790d0f28e21ecd1c5dea25fe7b129fa0ed07"
+      },
+      "A3": {
+        "length": 6991,
+        "sha256": "e56782babed6f52bde3aaea8c73c0e2361bd7b61fab06339718d979b47abb6cf"
+      },
+      "A4": {
+        "length": 3445,
+        "sha256": "9a0a593b3f02d65f76eae63e0cf95cd695c797aef8b1ac1951ecfcaa5e3bcc27"
+      },
+      "A5": {
+        "length": 15156,
+        "sha256": "35d4f1e3c552ba55d8c54c05580051ef425a4b10c6c54619229e09f2b79e1bbb"
+      },
+      "A6": {
+        "length": 10821,
+        "sha256": "204e07a55ef3b751bcc9a291e7de4ebda3fb1146e2dfaf1ab5507a19ab7942e8"
+      },
+      "PLAN_request": {
+        "length": 6188,
+        "sha256": "07cdd8afd39eb5de53c1f4336f08c07d2a36b8315eec51883e1e4a3c92afc707"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 262,
+        "sha256": "836248e1db425aff3b6ff3394654a0800e56fd7f6291699f8604f5415193c22a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "What is the total expense for each project?": {
+    "prompts": {
+      "A1": {
+        "length": 2568,
+        "sha256": "4c4754891ef70e20808592aa5125d5c9fa286115ceb5769358e1742c4c48828f"
+      },
+      "A2": {
+        "length": 8901,
+        "sha256": "e45e4bdaeefd50a078e3917ea20bea5d7803bf3085de54257ab640bb9bb49731"
+      },
+      "A3": {
+        "length": 7761,
+        "sha256": "f731a15a73223df7b9360c2dc2a321d8781c54e9643dc79d3ca0114910474205"
+      },
+      "A4": {
+        "length": 4755,
+        "sha256": "ae22d15efc4b6cfb193859125e139eb4bd53e6a60bdfc6bc2534a83b61829532"
+      },
+      "A5": {
+        "length": 16575,
+        "sha256": "44fb87bdb8e4ec8e5c1fa1d954e264428c5bd10f4383b4f35c229f7f91744221"
+      },
+      "A6": {
+        "length": 12086,
+        "sha256": "8e7a6abce00b88b95cd9c874f4f12c19429a05c3ec18d6ff3058c751a16d6121"
+      },
+      "PLAN_request": {
+        "length": 7685,
+        "sha256": "04bef0ad7eaa0fffd4d6822ff2584e038657ed8eebf2af6a261aefa2a44095ee"
+      },
+      "intent_constraints": {
+        "length": 851,
+        "sha256": "1b513db05419a28758ce709e28e2117d63f552ba6cf2f71a598f7e5ec363099e"
+      },
+      "structured_query_plan": {
+        "length": 821,
+        "sha256": "8136883bef93176fcece2cd51c5e2ec830f00d78ccc7ef92a926bd13e0e282ae"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which active project has the most delayed construction activities?": {
+    "prompts": {
+      "A1": {
+        "length": 2930,
+        "sha256": "bd39533862b2482eabd8762bc7e507fea9cb803f716d10573118004fd4af22c8"
+      },
+      "A2": {
+        "length": 9535,
+        "sha256": "8457f66cf795242ac489af21b4e370c99c66c06c0b53aade7b2ca422c2a2e3d8"
+      },
+      "A3": {
+        "length": 8816,
+        "sha256": "f0d5f54354e567f5dd33272038d0c8db35006151a3f4accf8dcf906d65d84654"
+      },
+      "A4": {
+        "length": 5077,
+        "sha256": "b9e1abac2b6df8d7b125f3e05786c6b0ffb3cb9f4cda09d64fcb4646e168b3f9"
+      },
+      "A5": {
+        "length": 17901,
+        "sha256": "f0a3f2713b701e3ebc99d27d2cad842de6aeefd564f3594e0f738a241b941be3"
+      },
+      "A6": {
+        "length": 13256,
+        "sha256": "c10a0558baebfccaad9012a2afb712114c558c4c9365744feeb2100801b1c807"
+      },
+      "PLAN_request": {
+        "length": 9021,
+        "sha256": "37e7d7bfc5e3fbb1144020a20fb322c6a21c14240f61a8601e1f90160803fb48"
+      },
+      "intent_constraints": {
+        "length": 1034,
+        "sha256": "e4c3f87e0fdcc472629f4c424c487169c233397729a0a85ec392333c3f2b22dd"
+      },
+      "structured_query_plan": {
+        "length": 937,
+        "sha256": "4cb785e75cbf36d97be626bc2042ba1aa4da32b9ab03741374ec6f308fbaaeae"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": {
+    "prompts": {
+      "A1": {
+        "length": 3013,
+        "sha256": "a08d3d4ab4d11a954cad48295e3d5eb5bf44e4cc71f6e9d32eea21e18707ca06"
+      },
+      "A2": {
+        "length": 9699,
+        "sha256": "1d06aef3bd48771f8b7c24cd9de75385a0a4e58b05b0e3cce3f91e023fe8b4ba"
+      },
+      "A3": {
+        "length": 8755,
+        "sha256": "7f2da7fb62ebcc831a837a096528b5416ab43249d24c70dc16fbaf2961752321"
+      },
+      "A4": {
+        "length": 5165,
+        "sha256": "cd5f2eeaf425a8dee5b6ee0b3bda6edc91fc111859bbfd408a3df25bbf7c1e61"
+      },
+      "A5": {
+        "length": 17954,
+        "sha256": "45b5d8f6b012fa8ccb42d7d4cda12f2e8f230888bbbea43248a1d3d33f6e25ce"
+      },
+      "A6": {
+        "length": 13271,
+        "sha256": "31d908f07c2c7298793b5e7771f5d2197b203c39f2000766580f1bdb1fa90696"
+      },
+      "PLAN_request": {
+        "length": 9037,
+        "sha256": "1a2fc5e0e5fe4c9af5208226bb9e71b3d2c051e576dd21016292aeb732c6aa14"
+      },
+      "intent_constraints": {
+        "length": 992,
+        "sha256": "350715cf9a0d657918391a02ee9cd9b91a7198bc4bc781c4b3147c798a0c45bc"
+      },
+      "structured_query_plan": {
+        "length": 980,
+        "sha256": "0d423da8e211ecb1bba5f9be71e1f693511f3b52e11af5eee4c2bc5d187fb207"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which material had the highest total ordered quantity?": {
+    "prompts": {
+      "A1": {
+        "length": 2951,
+        "sha256": "2b873dd7922ab7b5a8d643e6e69ef2d49ff1663284f668b8935f5cb4157267b5"
+      },
+      "A2": {
+        "length": 9639,
+        "sha256": "a45fd1db66dc36375e3778e6f982569c52c97b3e3820c37498b0df4c65005ebb"
+      },
+      "A3": {
+        "length": 7913,
+        "sha256": "e06e5d86f4bb1f9dbf88e43c17346cdf8dae66d59678ab136d1be4ec6b705e6e"
+      },
+      "A4": {
+        "length": 5029,
+        "sha256": "227b61b4b076f33a2580e3aa1ae63569541bb985538f3c447768cef7167c5271"
+      },
+      "A5": {
+        "length": 17085,
+        "sha256": "f5c0fc691012114e7f956e04c2b8e78b7d577993965132adc50dbd8290597de4"
+      },
+      "A6": {
+        "length": 12364,
+        "sha256": "5f5965e121400a62d00e9ff40225fadc7d5fdbc397c172650af276fe4faa4e77"
+      },
+      "PLAN_request": {
+        "length": 8189,
+        "sha256": "3ffe76050bc56ba9d48d149435be9c4471467bd27d6958ddc167d9c96d8859dc"
+      },
+      "intent_constraints": {
+        "length": 991,
+        "sha256": "50492c292ef8dd4226d5a6e536fd059bedc4724f233272ff9f805dbfe8c49b32"
+      },
+      "structured_query_plan": {
+        "length": 944,
+        "sha256": "e9f2c8b840f0c2636a25c1e245bd100dc396afb379ea7faba6c3c59262f72191"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which material has the largest total ordered quantity across all purchase orders?": {
+    "prompts": {
+      "A1": {
+        "length": 3022,
+        "sha256": "543bd119d086a30ef00c72560ccb03292c415a11d3138ee572b6e716eec923a0"
+      },
+      "A2": {
+        "length": 9781,
+        "sha256": "ab824b6a4600fce645504e5046613baa261757c43fb3d9367d666c92074104d7"
+      },
+      "A3": {
+        "length": 7974,
+        "sha256": "0977914548b13bf2929efeeefcd4d555d55719e5973264c9fa41ccb2780dfd72"
+      },
+      "A4": {
+        "length": 5117,
+        "sha256": "29aa8d734f5bb8b37e729789519c8847283a0f46a97fd3b33c504a8ef41d1825"
+      },
+      "A5": {
+        "length": 17217,
+        "sha256": "8e99596373f9687c3423b80579ec8043160948ae84a6593f74a1e7efaa7cf913"
+      },
+      "A6": {
+        "length": 12469,
+        "sha256": "bf34c8792e155b6d41e1561f80acb1fa60034b4cd384782c5bded535c4725ff7"
+      },
+      "PLAN_request": {
+        "length": 8321,
+        "sha256": "bfa51f94565bdffd4bf665ad57f8d909870e5fba6087af47c1297ba316f3c03a"
+      },
+      "intent_constraints": {
+        "length": 1008,
+        "sha256": "d7530da8b8dde7e56118fd920f700883c2e986db9215ac58c399c4ea3b2fca13"
+      },
+      "structured_query_plan": {
+        "length": 988,
+        "sha256": "9cd80d71d7b72cc606b333b7d0f751fb6afafedb05952e4d290cad14a8d3dd4f"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": {
+    "prompts": {
+      "A1": {
+        "length": 4457,
+        "sha256": "a2f14903b3feec7b26a0958f6a8adb9bea57b6c4d4a4959e06fc667b7b25c1f6"
+      },
+      "A2": {
+        "length": 15183,
+        "sha256": "690629fd37a4110d5b01421fc87bcbd933f2ae50058d1e5322ef731b9f991baf"
+      },
+      "A3": {
+        "length": 9115,
+        "sha256": "b5c6baf2bc862b50cd3206573caf31ee745a907ab27a99dc8fdf3745479f9571"
+      },
+      "A4": {
+        "length": 8989,
+        "sha256": "94b3510d1e65cca2ef56beebeb416de6389bb9803b4be8b28c9124834a869cab"
+      },
+      "A5": {
+        "length": 22414,
+        "sha256": "0fd725165e90772c3966d983bf1e3f80b33a47ad99a50b0df9fbbfa5978ebcb0"
+      },
+      "A6": {
+        "length": 16901,
+        "sha256": "271b506b75eefaf53a5642884210576d98241e653edc2023146900a9fbc622f8"
+      },
+      "intent_constraints": {
+        "length": 1626,
+        "sha256": "31bfb9200b66b33a61c4f7dfd144a9ee9e6f66b80fb90ba9a79767534f0db78f"
+      },
+      "structured_query_plan": {
+        "length": 4190,
+        "sha256": "f3243e55d2899318a4ea0c25dfe0b3c7914c2810dc36e631f6255022d7fda2f3"
+      }
+    },
+    "shared_plan_ready": true
+  },
+  "Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": {
+    "prompts": {
+      "A1": {
+        "length": 4801,
+        "sha256": "808f3f6fea10a4b7880d282c83598bbbd3d59f88f049eedabbecd672dd76fbd6"
+      },
+      "A2": {
+        "length": 16029,
+        "sha256": "c838d0dc4c4c9f3656e98b171fb1819d42c862e7d0dd134c3e8945e7daaff4ad"
+      },
+      "A3": {
+        "length": 9352,
+        "sha256": "e1433b037ae1b21a64eca308666d5c30491f1bbcbbe6011ba02e7f25476351f4"
+      },
+      "A4": {
+        "length": 9621,
+        "sha256": "4ea070b32e5985236a6fff5c5ca95719d7fc9bbd113c1811ac7628551cd59cd8"
+      },
+      "A5": {
+        "length": 23170,
+        "sha256": "63a849afa592f1ac91949c66147ca03dbcf078a22231eaecd7f80762d3f18e19"
+      },
+      "A6": {
+        "length": 17550,
+        "sha256": "cbeaf17c9d62bacd7c0801c6207fc84db7eeae5016dbc576d023975944246a09"
+      },
+      "intent_constraints": {
+        "length": 1797,
+        "sha256": "0d8a212ca0bde2c2eaecdd25c85fe4c8a2b93f831c8bf7e26428042c2ed52642"
+      },
+      "structured_query_plan": {
+        "length": 4585,
+        "sha256": "1f4529f1e5012b59a4399813c87e786cc56daacbb9ca558f763f34e5818accae"
+      }
+    },
+    "shared_plan_ready": true
+  },
+  "Which materials were delivered late for Project Alpha Refinery Expansion?": {
+    "prompts": {
+      "A1": {
+        "length": 2279,
+        "sha256": "f77dc7ebe3f5f4cf35cf23f655b8b69e9785984f9d7a2d7bea10dbe5e9fac75f"
+      },
+      "A2": {
+        "length": 8730,
+        "sha256": "7874fa3985afe7aafd704f3830041b6dca8ecd87ebac9fad849575a6e2e72f3f"
+      },
+      "A3": {
+        "length": 8108,
+        "sha256": "a82ca4ce509e841363ad38c29558fc6efb7335d9bb519cf230ca226ea2e7a58d"
+      },
+      "A4": {
+        "length": 4346,
+        "sha256": "56ba923c147252dc6e34ee224726499e562fe64b3f3f7d40bfbbf4222d38293a"
+      },
+      "A5": {
+        "length": 17039,
+        "sha256": "f496e3be093e04ce3584f2ab743bc5b046319d02232b76f9e7a62865820663d4"
+      },
+      "A6": {
+        "length": 12431,
+        "sha256": "daa7a77817bbbe0efcfeb84c0b9496c78f093ad3f512db52e76e9a33a6ae2f8a"
+      },
+      "PLAN_request": {
+        "length": 8155,
+        "sha256": "b79be6355aea7bb2b5e72000c639e0eae5dbf987beda899dc8cf383bae482e2f"
+      },
+      "intent_constraints": {
+        "length": 413,
+        "sha256": "1e4bceab7db059106b78a6a0d9b5e2031be90a3d3b8b714cd586f981265d8a0d"
+      },
+      "structured_query_plan": {
+        "length": 820,
+        "sha256": "d3989d672bb85a7093ac2bba5b263cf59fdef08dfa1d9b44c9cb407a8bd4fe13"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which materials were delivered late?": {
+    "prompts": {
+      "A1": {
+        "length": 2047,
+        "sha256": "3b7a45c100af8bde0ba69d610c6406e309555a1f64c8404db48a43425c2bc723"
+      },
+      "A2": {
+        "length": 8184,
+        "sha256": "1809a7e2ba42d7c9b35a21292494c0798af11e8d6ce4072312aaa49143516f55"
+      },
+      "A3": {
+        "length": 7628,
+        "sha256": "9727f7ab27e68f785af99b739765aa8b7db4ffd848e4d77eac49c9f00867f045"
+      },
+      "A4": {
+        "length": 4080,
+        "sha256": "4bbe10b5cfacf37260e194b9a222b1fd88b122f505f16e7efe3b4861ff4b09f1"
+      },
+      "A5": {
+        "length": 16231,
+        "sha256": "b7e8435c90e748d5eb772732195719c7c96b0f81c9c7d77276c7953ec072c883"
+      },
+      "A6": {
+        "length": 11763,
+        "sha256": "c4381d47cf324237dcf38d1dff3fa25f5862c7084765640e488f2786fb6c4ce1"
+      },
+      "PLAN_request": {
+        "length": 7355,
+        "sha256": "20201c57e68e42f6ec42a16577d9b11842368b8bb8bca96f5ef896a31a52c9e5"
+      },
+      "intent_constraints": {
+        "length": 358,
+        "sha256": "471336d8caff49e229e045b1b546521204ed0517df250b58b98eb42903d7ac49"
+      },
+      "structured_query_plan": {
+        "length": 646,
+        "sha256": "b8a107bb5007f82943fa3d7919c9e67fa8bc0a0c5917d148012adf58b6d4ee33"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+    "prompts": {
+      "A1": {
+        "length": 4442,
+        "sha256": "b5be0104c6be6863132366037b2fe0682f88ac43471db1c16b61dc0bfcd91620"
+      },
+      "A2": {
+        "length": 12736,
+        "sha256": "82042a14664c0f5cc74abdf4cdf17aff4cb375fb6ab1a1c6605e94268b1da290"
+      },
+      "A3": {
+        "length": 9695,
+        "sha256": "fffdf79d0ede38bbcf233aa3e6fa2d881a4d543c651c610150b595fdd3f1e6f0"
+      },
+      "A4": {
+        "length": 7978,
+        "sha256": "e857d2a0de978808098c6d5c0396c7003fafb4630f2b90b1bb3e504b88572e31"
+      },
+      "A5": {
+        "length": 20540,
+        "sha256": "f9fe3a746aec07f4e37973b98892a0ebdc77f97bc6b62a348ac697cc073bb5a8"
+      },
+      "A6": {
+        "length": 15745,
+        "sha256": "3b94cfe6c0e233ff8208f94d93437ddbc20d4fbe06750c77a6ea09978586529c"
+      },
+      "intent_constraints": {
+        "length": 2341,
+        "sha256": "a3578d6018e743648f70545b4a07dfc9dd12ab789e4d5d6aa402d08d68c907bc"
+      },
+      "structured_query_plan": {
+        "length": 2476,
+        "sha256": "260902b0b0d6dfb94a39ba9dc70a3d982c615646abff443e51effb4ec1997d5b"
+      }
+    },
+    "shared_plan_ready": true
+  },
+  "Which project has spent the highest percentage of its approved budget?": {
+    "prompts": {
+      "A1": {
+        "length": 3910,
+        "sha256": "57da2a967d810a202f02b4ace0221d08d87593ffe12bf28f96cd3ea6dbd37643"
+      },
+      "A2": {
+        "length": 10492,
+        "sha256": "ef491eb30d5aaaf4c9347db548a855f91bfa705ece989ccd0bafec7c34bedc4d"
+      },
+      "A3": {
+        "length": 9333,
+        "sha256": "d8d3829ab366a68a9fb534f1fa3f095a80564fb500b9a621ed5da8786e49d959"
+      },
+      "A4": {
+        "length": 6074,
+        "sha256": "292f7de9a8bb293c13fbefbf04c518bfb68bf6b6e794d317c8c6e599172f3273"
+      },
+      "A5": {
+        "length": 18430,
+        "sha256": "72472b5040de88d599f3771529ae573b05af2a0f5805ed7142785fff096f8ba4"
+      },
+      "A6": {
+        "length": 13805,
+        "sha256": "b57b68cd6f48eb16e193abaa771202ab9ede9df20b5c2b9be29fe43b9e8ede68"
+      },
+      "PLAN_request": {
+        "length": 9515,
+        "sha256": "73524bbaa16d6a6d71642c870797de8611c1760f2e30e459144dc89469532795"
+      },
+      "intent_constraints": {
+        "length": 2030,
+        "sha256": "51f202728c8604f66a1b83eebc3008491f8b3b4c4295a904ecef436a1a9a5432"
+      },
+      "structured_query_plan": {
+        "length": 934,
+        "sha256": "0fbc11f4913a9bb7a6e4efa27abfe96fdeca15eac4a30d26f0e4788be5d39fb3"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": {
+    "prompts": {
+      "A1": {
+        "length": 3992,
+        "sha256": "7cf2a69541624b26cc96082d71ab1347b1bfb2469c74f9e8252713fe0136e372"
+      },
+      "A2": {
+        "length": 11165,
+        "sha256": "7965231a0dd8563316f73ddbea4070e402e462b8767ce31ed87d1082672a8a91"
+      },
+      "A3": {
+        "length": 9329,
+        "sha256": "6133aa1e7ba052ec3176549ad91fa09d9f95529910c63dbe7daf4d3dace03086"
+      },
+      "A4": {
+        "length": 6575,
+        "sha256": "b68e24946d59c0291e7d77ec8e35f834231dc2058f883f9702a03d78690e07f1"
+      },
+      "A5": {
+        "length": 19033,
+        "sha256": "3dab72c2aa59920e7597ed374324d70dc6a9e796088d281e8e06ff93dac47b32"
+      },
+      "A6": {
+        "length": 14322,
+        "sha256": "39b21d0214f2dfd6da9595e7b38fcbc32d632585130309f54e945505063f18f4"
+      },
+      "PLAN_request": {
+        "length": 10107,
+        "sha256": "f3b8850be5331007dcfe49c853da3cc55357b44260367e61732e92408c324f08"
+      },
+      "intent_constraints": {
+        "length": 1975,
+        "sha256": "0ebce43331d731f0c009610bab947fe656049338f8c3750fd455611016d157c1"
+      },
+      "structured_query_plan": {
+        "length": 1439,
+        "sha256": "c649fa125270e6e5b65711d24dd866b1087100b752fe279d00ddee6e987b3b5c"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which project has the largest difference between total purchase order amount and total recorded expenses?": {
+    "prompts": {
+      "A1": {
+        "length": 3292,
+        "sha256": "b9e7bf643758df912fb1a697a3af75890ba3087bfbf29165ee402d8875028e8c"
+      },
+      "A2": {
+        "length": 9899,
+        "sha256": "93a68ccffb0f081d0e00cf528024d7e8c389399ea014b95ca059dc163375764d"
+      },
+      "A3": {
+        "length": 8330,
+        "sha256": "8e90c21c29923c24ee4b848f5c9e3b07dac413a90d9b1feba31aaea0a96e2d47"
+      },
+      "A4": {
+        "length": 5409,
+        "sha256": "49d40ffcf5f07c68be1c9957403823e5fa3cc144bcb6124cc9952d3692543f86"
+      },
+      "A5": {
+        "length": 17410,
+        "sha256": "c753a6e128a0fcd3650e9908531c57a5db69e29fe5766919227cdb7db68e6afa"
+      },
+      "A6": {
+        "length": 12749,
+        "sha256": "8a46aca75a812c901f70d34cc0b5229998d591fc6bf785381410ad2a45e294e3"
+      },
+      "PLAN_request": {
+        "length": 8528,
+        "sha256": "9509b0ee80b1fe8f637f6271b7e49febd73a21fbff5f162ea6c45bed8e37d41f"
+      },
+      "intent_constraints": {
+        "length": 1341,
+        "sha256": "427c2a905b0844bda10a7870cf8bc928747d70780644748de2e10c089a24ce36"
+      },
+      "structured_query_plan": {
+        "length": 923,
+        "sha256": "fe68b36cfd361ca2570d590bd1b5abc266e7a652c914c557e14c6d92cfdf7293"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which project has the largest number of purchase orders?": {
+    "prompts": {
+      "A1": {
+        "length": 2630,
+        "sha256": "ed2c479cc575818a19b1ed377a762cc9adfe0454d7b6af77f74b918bc9e7f0fb"
+      },
+      "A2": {
+        "length": 8969,
+        "sha256": "86d9baaa571a9b98adcc24815f0b6d2f8ee91aa07ad20b7ff4b11795772b2a3d"
+      },
+      "A3": {
+        "length": 7767,
+        "sha256": "84f2e5ef0c714ce28206392392c0cad40c765f784759c3685bec09ec0490bd11"
+      },
+      "A4": {
+        "length": 4677,
+        "sha256": "aba4ca43ae5ba5037ca459012960eaf2c15c7aac880b0517446dc64aa68fe6f2"
+      },
+      "A5": {
+        "length": 16571,
+        "sha256": "0be8a3897c8793546c1e2420519dd934258ae6decd6ea7fcd9f8a4fd85bfc07b"
+      },
+      "A6": {
+        "length": 12009,
+        "sha256": "a509f2c66b824af8a5495ab4af398c1db473c0abc778c12e5d904d0410a8d4d7"
+      },
+      "PLAN_request": {
+        "length": 7694,
+        "sha256": "8a158cd5523cf2bfaf61eb9d831276bfbdebdfca5f87b14d265fb345d3a87f92"
+      },
+      "intent_constraints": {
+        "length": 827,
+        "sha256": "0d07d764622e791afc5a1caba92f15a94b3e13ed2cb11383f0aa6d7e25264ba0"
+      },
+      "structured_query_plan": {
+        "length": 754,
+        "sha256": "d9a659fe7a1a148c357bc6d8df9851086d2e9078259bcdab2f1a3ecaea8267ab"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which projects are active?": {
+    "prompts": {
+      "A1": {
+        "length": 2601,
+        "sha256": "a32fadba1f44f3883ed92b823afd0ef8fdb692e83881e64f48f9df26382c8178"
+      },
+      "A2": {
+        "length": 8707,
+        "sha256": "23a6f27cb94133ff8fd377c49f9d0bfbe1ef301aac1d1c43819b8a0481559a51"
+      },
+      "A3": {
+        "length": 8190,
+        "sha256": "7f2afd91339d6e64d5b76e4e84a2f654f01aa446f560552932defcba570ebfa7"
+      },
+      "A4": {
+        "length": 4629,
+        "sha256": "c7ce710c22f9e5d72e803419b675b31c7e7b3f2ba8ce58b620ad10f9794c0cc4"
+      },
+      "A5": {
+        "length": 16761,
+        "sha256": "92adcd80c0ea6685cbebb3ec7b8b2e8d03c7c3eade42609b0a0b87d78ea7b3ab"
+      },
+      "A6": {
+        "length": 12306,
+        "sha256": "1a1fef6dd9d58d215cf05d493490acd38e9ef88ca1ccf4a2517f8dd527e8dadf"
+      },
+      "PLAN_request": {
+        "length": 7890,
+        "sha256": "6472a39500ebe7986c4e462202d126e88c05f6f8a30f8b2c4032c79a4f986571"
+      },
+      "intent_constraints": {
+        "length": 935,
+        "sha256": "9c468f0b2709538093cb954717d577ccd462d0c9790a848abbd47e8df4ba542b"
+      },
+      "structured_query_plan": {
+        "length": 628,
+        "sha256": "ef6eaa246cfa4599e1a92058ec59bbd734db50cefd05a8a4298372f7a2141004"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which projects are currently behind schedule?": {
+    "prompts": {
+      "A1": {
+        "length": 2711,
+        "sha256": "107dc7be07c96d2c92c5f38025b6396e1fa3c8538801fdaeb60eed05c6091a63"
+      },
+      "A2": {
+        "length": 8871,
+        "sha256": "c15ace4ca5e4a486c68f9a794aa1ca8f490179064200143b409c1ec6091089cc"
+      },
+      "A3": {
+        "length": 7937,
+        "sha256": "6393513a670cc630665f6195f3efddab4f5143b8771a3eb065d42cb79c4acdf9"
+      },
+      "A4": {
+        "length": 4791,
+        "sha256": "ca2521829816f23655a14bf47a1c3e1ac39c26c13daa3365ba913a6d36353051"
+      },
+      "A5": {
+        "length": 16562,
+        "sha256": "e71f5ea2ba1ecf2dd8626e59b7cec90e77300ab0bc5cc4c84e89e75421c96921"
+      },
+      "A6": {
+        "length": 12106,
+        "sha256": "5c81147278f26fca62bcbc4dec68ae21ad541981c529bf44038166fd834232eb"
+      },
+      "PLAN_request": {
+        "length": 7686,
+        "sha256": "fe71d2c276f0a764ee82166b5ddb1de751977d05614cbeef50e542f0dc4759d7"
+      },
+      "intent_constraints": {
+        "length": 1025,
+        "sha256": "aaa51b23cf5397bcb999f3f02c012b4e064b6822d7472041bd91c7b853be9945"
+      },
+      "structured_query_plan": {
+        "length": 681,
+        "sha256": "f6215b4d39128bb5fafd82c7fd807c54af4532e4a08fa5d60359f18a926af095"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which projects have delayed activities? Show the project name.": {
+    "prompts": {
+      "A1": {
+        "length": 2627,
+        "sha256": "2819e444deb05ffda2599bb1f48e7b140c5d74f288d60c3ebb88c678a0b92f1a"
+      },
+      "A2": {
+        "length": 9017,
+        "sha256": "6fac74880ec2037b38d26ee1c54cef171c8e19ded45af09a060255e0d227eadc"
+      },
+      "A3": {
+        "length": 8336,
+        "sha256": "4c1dd87acd255706efca563180854ad28a02c0b9e415d79dfc81dd592d37ddba"
+      },
+      "A4": {
+        "length": 4665,
+        "sha256": "0c75513c141d2de4ed76be87246272a55964b832579f882c5c85b98dc163114c"
+      },
+      "A5": {
+        "length": 17191,
+        "sha256": "a0f3d19ec7493c9ef5117ec85719a1da08a745b56164d4cfb03f7db7001528c4"
+      },
+      "A6": {
+        "length": 12599,
+        "sha256": "986ef67096c54a198fd45bf65b3d9979b289f78224aa7a322094d4b5d62b483e"
+      },
+      "PLAN_request": {
+        "length": 8321,
+        "sha256": "6ec3838eb403c542c6b03f0ea48970e5d74f15e15b80b0560df4376cf7194ff8"
+      },
+      "intent_constraints": {
+        "length": 788,
+        "sha256": "b23921d3563db97273d60103549de9a7ac82d638cd88ab624a6cddd6101e5a92"
+      },
+      "structured_query_plan": {
+        "length": 775,
+        "sha256": "fd01df90ce2630d3253013728b5958a412fab395cd059dde0dd2f7304fc10094"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which projects have spent more than 80% of their approved budget?": {
+    "prompts": {
+      "A1": {
+        "length": 3751,
+        "sha256": "f84e89100d467c6463a66eeed4d4be8f6058bd06ed540d68e2512d22bb909b6e"
+      },
+      "A2": {
+        "length": 10352,
+        "sha256": "48cd95ee87ff5c4340f41f7f73b3541b635f941fb2a4e38eaa95237dc9d66a43"
+      },
+      "A3": {
+        "length": 9271,
+        "sha256": "3ae94abfd9a87fd172a1e9497299298afc95d652ddb6de6ca75466f2c663af70"
+      },
+      "A4": {
+        "length": 6128,
+        "sha256": "42739385900ab6ac289de2d6cecfca1c89072d6af4e50d121583c1974d7a94ba"
+      },
+      "A5": {
+        "length": 18369,
+        "sha256": "ce2ab6258d953cadfaac6be18b1e6f84dca80ad18b6f3d99f6b2e3d3c4abfa6f"
+      },
+      "A6": {
+        "length": 13841,
+        "sha256": "6c6a4dc314404fb5947131d07eb44727416264ddc9f2347b8dba339ed96567f3"
+      },
+      "PLAN_request": {
+        "length": 9474,
+        "sha256": "b35483570e25292adf1358451b84d7064e09490aacdac35e5639f625d4f0fe64"
+      },
+      "intent_constraints": {
+        "length": 1973,
+        "sha256": "d693fd62bb32d8b157a704164a7ee423e8901895b368e76a39baf4daa54e5862"
+      },
+      "structured_query_plan": {
+        "length": 1050,
+        "sha256": "10752507878c820234e6a6f603a29f39161d23d991b9e7f20ea09142eb21d96d"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which vendor has the highest performance rating?": {
+    "prompts": {
+      "A1": {
+        "length": 2604,
+        "sha256": "56d1a2ccd17c93ef88acde8b4156ac6ec81dbed67570a4735f248aecd3d5630d"
+      },
+      "A2": {
+        "length": 8946,
+        "sha256": "0c2c086d64b9b91b3af36ec8a4cadb1fbcdde9c63a9203ac0a35f4ad0b258845"
+      },
+      "A3": {
+        "length": 7694,
+        "sha256": "bc0a24d1ead16d17de8821efdb2535019072d405fc4c69871bf7cdf72c35b661"
+      },
+      "A4": {
+        "length": 4596,
+        "sha256": "f759fc7cb0ba4aa85092297129f6bc3b32138b84de8da27d06a918b2d486696d"
+      },
+      "A5": {
+        "length": 16507,
+        "sha256": "a472ecd6c8a7524a50fe9d8eae39428e9943b8465b60b9c04282cea7decd424a"
+      },
+      "A6": {
+        "length": 11916,
+        "sha256": "d4dc9be7bac062471061103f94dc3aa0f46f119f5eb2743378ac89031ec48d9f"
+      },
+      "PLAN_request": {
+        "length": 7621,
+        "sha256": "0db85aba083d95ec1f69735052d013ef139164f9b493b53168559e717074ec92"
+      },
+      "intent_constraints": {
+        "length": 780,
+        "sha256": "1acc615d2a484b70a18d06c6f3abdf26608ae97b7511562ea8d9a6663318884e"
+      },
+      "structured_query_plan": {
+        "length": 728,
+        "sha256": "845eec0c9e32505298f28f6ecfc8e9ab2bd3f6df782eb79bd20c80e4d0e0c768"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which vendor has the highest total value of purchase orders?": {
+    "prompts": {
+      "A1": {
+        "length": 2751,
+        "sha256": "430d5d030a1bc8dcc99fe3f0f3baae50f51da638dcaf29a906eb7feeab4208a1"
+      },
+      "A2": {
+        "length": 9159,
+        "sha256": "802c0e84e775fe3f3be64308f22cffc5d96bf47768fb68d024aa14dd52cc7606"
+      },
+      "A3": {
+        "length": 7851,
+        "sha256": "4f76adaa6e03161dfae4fa299689dd32baba675b7f90c3f35bbf74321051b6c5"
+      },
+      "A4": {
+        "length": 4795,
+        "sha256": "91bc1ce3beb4d525b3a0c46f745d5d881eb3d1be0dc238a2dc133521b383d7ab"
+      },
+      "A5": {
+        "length": 16723,
+        "sha256": "dfd5ca5147c03358525e04ee3430bc52c7354f650b09004f374e0fd0caed2acc"
+      },
+      "A6": {
+        "length": 12125,
+        "sha256": "53e99a05c46318b9b01564fa09df688f86a9953fe0513a528c4f39cdad3705eb"
+      },
+      "PLAN_request": {
+        "length": 7847,
+        "sha256": "66791e19284b7cf31721e1bcd1561f848ee48741fd20e7452e7f2a43455aead6"
+      },
+      "intent_constraints": {
+        "length": 908,
+        "sha256": "07cdd2a27b9b63fd1e3aae60de35024881f910351a5d513565d2bb3fb377244c"
+      },
+      "structured_query_plan": {
+        "length": 787,
+        "sha256": "357575cd965819226ef30a35ebea966e3f49d0fe3c39532479b304d0f736e6fd"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": {
+    "prompts": {
+      "A1": {
+        "length": 4582,
+        "sha256": "93607396d16ecbb4c7ae6e90273a0b18003194e748e2690ed67ea899f240481e"
+      },
+      "A2": {
+        "length": 12847,
+        "sha256": "b3e23f5a1281d64507b97248b8b56a6f4920893b0e9013dfdd2813d37caacce6"
+      },
+      "A3": {
+        "length": 9763,
+        "sha256": "e83cf85c9cd42146d6d4b3da31ee94ead85f65b82abd9f35c2448a2d0a40faa9"
+      },
+      "A4": {
+        "length": 7953,
+        "sha256": "1eae35f39fc7e740a716fb7c1887bd8ba5507527be5fe2e5d1832bde744bf488"
+      },
+      "A5": {
+        "length": 20567,
+        "sha256": "18fa36f6a8d91489a6534ce4603191cbe61b14be80e47ea67b24cf12017807a4"
+      },
+      "A6": {
+        "length": 15704,
+        "sha256": "4d34b9dcaa1afd973969d364fb4373357aedd55ea7a3a4795f252b0f45b72738"
+      },
+      "intent_constraints": {
+        "length": 2375,
+        "sha256": "362a756210092d87e53318ddcb24114425cce664c1801bc392ee9102c04a0420"
+      },
+      "structured_query_plan": {
+        "length": 2379,
+        "sha256": "a33b1f7ad52925fbf4455e67133023ed7ccccd6322fab2370be479a529e89bb7"
+      }
+    },
+    "shared_plan_ready": true
+  },
+  "Which vendor has the most purchase orders?": {
+    "prompts": {
+      "A1": {
+        "length": 2649,
+        "sha256": "17e7c3c49166486380c11a4d51a4330bef52aaab6168d0138a770c374a78dde9"
+      },
+      "A2": {
+        "length": 9061,
+        "sha256": "728687eb687f468e66702459a71c46f6f4eebc76785be04a0c2eecd00fe8f6d3"
+      },
+      "A3": {
+        "length": 7747,
+        "sha256": "d022355de83dc1bbcf43723f3865ab84ca5d975b2a7ed59904cd09bdebc5ee6f"
+      },
+      "A4": {
+        "length": 4693,
+        "sha256": "d31e6a0cfa9871b5430695a9be90576c1762bcc94e301562dfa01ce90e92f39c"
+      },
+      "A5": {
+        "length": 16623,
+        "sha256": "9cf45d1e5c6cfc538dc48cfba445035fb9345336685638461160dbd9c7a7875f"
+      },
+      "A6": {
+        "length": 12023,
+        "sha256": "2ee06e39a3eb61974e3a6f0c5c6ec64c759c91d11373c7d3fbb8b4ad5cce20e8"
+      },
+      "PLAN_request": {
+        "length": 7747,
+        "sha256": "5c0275cc43c641201eafe5277bd7837e21283f5ac8c520240905dfbdd72b5cb9"
+      },
+      "intent_constraints": {
+        "length": 822,
+        "sha256": "197e6e6013aa1457cac62031d40a698e0491b003a17427502e26c47bf2745057"
+      },
+      "structured_query_plan": {
+        "length": 789,
+        "sha256": "77baa7fb8817025b6d8e404a16074c9364467cd59228524b66b5c4d73a0d6a2a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which vendor supplies the greatest total purchase order value for active projects?": {
+    "prompts": {
+      "A1": {
+        "length": 3054,
+        "sha256": "4c2980f0cd5224ebf725ee07ea47ea1b76da8ef2e5d0170445cbc4f7b8a445d9"
+      },
+      "A2": {
+        "length": 9822,
+        "sha256": "68e1638517058d8ab515601138a0d56914027a5e9ff209f67c581703c59e8fda"
+      },
+      "A3": {
+        "length": 8357,
+        "sha256": "c883927f3b789bfcf88290a36558d6ba49a70b95b2267d2d5178d0a7dbca07e8"
+      },
+      "A4": {
+        "length": 5172,
+        "sha256": "310d6d4afc207b78cfad788103458bf9e3b57e7ced337c928821f5ce0a99f6de"
+      },
+      "A5": {
+        "length": 17603,
+        "sha256": "c643ed8915fdf06aa0e0fd994440c16c0005a772ebf8a6df9918160009f9d27a"
+      },
+      "A6": {
+        "length": 12862,
+        "sha256": "197eef79b473bebbdf94d7fc3c0f83b8e68bb332b6f90f3c81925cf5e0e660c4"
+      },
+      "PLAN_request": {
+        "length": 8721,
+        "sha256": "38acc8de700cbb1f2c64b25b25036f6cc17f16f211c6034ecc8e877e94f76830"
+      },
+      "intent_constraints": {
+        "length": 1046,
+        "sha256": "bd824e45826b1f3f29f2cdfa22c19cdebac784b5917da6c150ea42bd9aa443d9"
+      },
+      "structured_query_plan": {
+        "length": 1004,
+        "sha256": "8839bf8483cf63706b1cfbc2626392e8fda7ce654e913f8181e02f2e47d8cade"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "Which vendors missed delivery dates?": {
+    "prompts": {
+      "A1": {
+        "length": 2017,
+        "sha256": "b07da19c1814db102439114f3ef729b369ce69708988b8952e80c97619e43313"
+      },
+      "A2": {
+        "length": 8100,
+        "sha256": "6fea37c0bb8201e3fa2db43d374d8d0afea0b162f78984788fbc68f67e96e63e"
+      },
+      "A3": {
+        "length": 7254,
+        "sha256": "850e3488cccb9013fff01920fe1bd02ea9ae06f7e54eb5da36126d34773c38f0"
+      },
+      "A4": {
+        "length": 4044,
+        "sha256": "518c7f6a1ad1db85b1e9bde8c09e92a4ca4840732540eae35b401ca47495a35d"
+      },
+      "A5": {
+        "length": 15801,
+        "sha256": "943d6b58eb274ff19aea5311efffa18cf2386d98e15509eab31c889bc26dd9f1"
+      },
+      "A6": {
+        "length": 11357,
+        "sha256": "8ecdb6610094b8dee4b21c963d5c9f5fc9e1b90b82fa61afa52fc3e674ed9644"
+      },
+      "PLAN_request": {
+        "length": 6921,
+        "sha256": "b181a56803bc41dfe74ac9199d764cd6982e20a63cbf012c85928527077e677f"
+      },
+      "intent_constraints": {
+        "length": 352,
+        "sha256": "56cf6aa5bbafd641fb9a5726030f287268c0d66390ff9c9b6f9cc68848159f7a"
+      },
+      "structured_query_plan": {
+        "length": 616,
+        "sha256": "27413fbf9858cdb8cf32bbb53705824e5ca55cd7cea3e9a15bef00db8c936aef"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+    "prompts": {
+      "A1": {
+        "length": 5249,
+        "sha256": "7c8537e0dd2cdaf210391db35cbb8b1294cd8a279754e89ea929eb234bf3221e"
+      },
+      "A2": {
+        "length": 11814,
+        "sha256": "60795168516dc37024ec6242285beaf87d7e06238281e0bcc1ccac509f6f155c"
+      },
+      "A3": {
+        "length": 10988,
+        "sha256": "ac1b778221379e6b9cf3f5719526a95708073131f52b8661f552ed332e7ed620"
+      },
+      "A4": {
+        "length": 7416,
+        "sha256": "8fd5b2fe97ebaf6dd88b8642de3af2d3c8ce70af82adad2c9caa3f696f6a5e4c"
+      },
+      "A5": {
+        "length": 20935,
+        "sha256": "b68ded4a4266ea93545fe45b698e014146056521656541d02c6106480efd44d8"
+      },
+      "A6": {
+        "length": 16320,
+        "sha256": "22680022fe27c8cb25794ea0eb450fd5b976082378a415477779f61d059a5141"
+      },
+      "PLAN_request": {
+        "length": 11155,
+        "sha256": "1619bf17b0e65d848f771eda911f836fbda8d43e9c75707333dac3ddd0ed17e4"
+      },
+      "intent_constraints": {
+        "length": 3267,
+        "sha256": "11ed26d5d21af3e72478f4ac9c7bf42bb47ac42f892c5b1f777559e7b4d95e79"
+      },
+      "structured_query_plan": {
+        "length": 927,
+        "sha256": "94fd7b3d6521e0a3a561f799ec6686206022818118dbd72eba5ac32304c7d92a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "do not enumerate": {
+    "prompts": {
+      "A1": {
+        "length": 1664,
+        "sha256": "c860ac383125aff66457b615165260445fd679818a3308011dd855cb4f07dc04"
+      },
+      "A2": {
+        "length": 7286,
+        "sha256": "238a8cb202b2144a4b94d7973f6492a1a72ac98ed79a8804027de5ede7ae1b11"
+      },
+      "A3": {
+        "length": 6991,
+        "sha256": "fa23e0abe56027ad460fe29e8daee5b916927d0bf4cf4e55913aae356d48f38c"
+      },
+      "A4": {
+        "length": 3446,
+        "sha256": "1b6d912711a2c7a8ce5f3e612e21a8ff6f817b02212246b801619a0d85a1bb1f"
+      },
+      "A5": {
+        "length": 15158,
+        "sha256": "5765e0ae3a75f9c0e42fa97edfb47995b6807b264b5c3c04e0cdafc6cb8a64f3"
+      },
+      "A6": {
+        "length": 10822,
+        "sha256": "09273f1323ab0dfc4c03ab2d93688e3fbeac4831fca8fedbb0d2be155a0747ab"
+      },
+      "PLAN_request": {
+        "length": 6190,
+        "sha256": "7735603b9400d580ccb9949e51dbb1828d2b84a6f65ade0a6dc630727a9926da"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 263,
+        "sha256": "4804b462a10e7bbe6518680c61855963cb49ceda6691cb5354a0bb132500d14c"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "does NOT imply ORDER BY that column": {
+    "prompts": {
+      "A1": {
+        "length": 1771,
+        "sha256": "4c11ca6b29a33acfd77ad316dd216b7fa48198513743971deb4e18d1cea1742c"
+      },
+      "A2": {
+        "length": 7569,
+        "sha256": "3f81b335932f846f439a832708990053baeb9659763b929ebe84da8fc9760a7f"
+      },
+      "A3": {
+        "length": 7010,
+        "sha256": "8f0b7347003f33e47c0b9ea92e38cd3ba55759c907988917a5edb0aaca94c107"
+      },
+      "A4": {
+        "length": 3553,
+        "sha256": "1dc7d05abd023033979f51739ce018c9667c14619cbe96d658e7e7826e1056d9"
+      },
+      "A5": {
+        "length": 15353,
+        "sha256": "66dcef198d1f5e8caba16d5c04d4f720fe85376678e425d6ca45d18ddee99d6e"
+      },
+      "A6": {
+        "length": 10929,
+        "sha256": "c037d600ce0ad9699e8225906541ae1229da98419ee9687a78e3cde1cdfb1a4a"
+      },
+      "PLAN_request": {
+        "length": 6385,
+        "sha256": "a1adfe4f70a3d19c44a0234ef19b0e062ba607ef2b576f49f94ce16014e146dd"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 351,
+        "sha256": "f3b3d3d21f1eb3554fd25db851049ab9275446d4b66d5b688725fe61f38ded58"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "does NOT itself imply ORDER BY": {
+    "prompts": {
+      "A1": {
+        "length": 1761,
+        "sha256": "baa29e03c7e8d93a30ffc8cd1b010b8d3c1bddf6ed1e38cb977a9b4a61ef9516"
+      },
+      "A2": {
+        "length": 7549,
+        "sha256": "fc42179bc81b114ac5fe12a5743519664e1a24cbcd1e15b62049337e3a967b7c"
+      },
+      "A3": {
+        "length": 7005,
+        "sha256": "254c710ea66c10647b017ad5ded69b17491334ec9420977876bf15ce623f0161"
+      },
+      "A4": {
+        "length": 3543,
+        "sha256": "10587eeac857378250c4dd2d2b00750b32a220527b4537bc7d867ff3beeb5e8d"
+      },
+      "A5": {
+        "length": 15338,
+        "sha256": "d8243530a60b5f815ae8e874aa99bfc06b3d833543a28d7aba7b817e5139a669"
+      },
+      "A6": {
+        "length": 10919,
+        "sha256": "128fd2ee6610b08c0cf56bc8b6453ed4d49115b7e07821ab63a70521e3d67736"
+      },
+      "PLAN_request": {
+        "length": 6370,
+        "sha256": "1f020c5cc250a28913fecce8bb3b48b46585f0ce377b8f79b680b78224bacf40"
+      },
+      "intent_constraints": {
+        "length": 127,
+        "sha256": "3dfe936018e9474ea33c7cbaf5f740978e1308d169bb9dcd3c9cfaf008f29ae6"
+      },
+      "structured_query_plan": {
+        "length": 346,
+        "sha256": "ab66c5424e766dcca5a2fc824e43fd8ca46fe6aea52312b6e2a2027d16cee1e5"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "give me contact email for contrackot name VoltPro Contractors": {
+    "prompts": {
+      "A1": {
+        "length": 2422,
+        "sha256": "0e298eeea309cee162e92a9e20f203dced69789af62a5a14ac7c4339e9e1ad48"
+      },
+      "A2": {
+        "length": 8347,
+        "sha256": "c87cd8c054d05aff3736d3f28453753b58ffcd5a9675e4953f764a5ae6c66203"
+      },
+      "A3": {
+        "length": 8463,
+        "sha256": "3dfda37c272a63d0682f3c647586375d7de82b7868ce93e144ac562b76d89cb9"
+      },
+      "A4": {
+        "length": 4417,
+        "sha256": "587571d363dcf5eb65631771188c00a20bc37be9a08ca1729c5145504f428094"
+      },
+      "A5": {
+        "length": 16854,
+        "sha256": "e3d4ff239b61f05a8542b5047fdcfb4301065ff04c0b121e283f4adcb3b88bc1"
+      },
+      "A6": {
+        "length": 12473,
+        "sha256": "01fdad8b7d7d64fae24bece8271748dd1ff1ebf9bd2bf08f342d4fe0b183b0db"
+      },
+      "PLAN_request": {
+        "length": 7985,
+        "sha256": "cb4a310f116295666fbcd93b5db1c3f622e58397ac29f7f440995c8b43c0cf08"
+      },
+      "intent_constraints": {
+        "length": 795,
+        "sha256": "04323d854ac3b9b127330b81e323cb8a9c1b4a3401c7812ed965beaa7e577f1b"
+      },
+      "structured_query_plan": {
+        "length": 521,
+        "sha256": "497faedd243f76716ac3dfcafdd9ff95510106def960da5e23cd5467f9034052"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+    "prompts": {
+      "A1": {
+        "length": 2618,
+        "sha256": "34182555ee32f7511d3c8bb17b77fbeb6340157760ab46dda9d50b9e8887ed4f"
+      },
+      "A2": {
+        "length": 8699,
+        "sha256": "bf7352ec53268a2abddaa0ba89b2f84ee13dd803673b66b24d9aba9c1fda2119"
+      },
+      "A3": {
+        "length": 7898,
+        "sha256": "7893857d535e5c56b6fd1d2484aadb9696d3857a653757e519e6cc7eb5730f8e"
+      },
+      "A4": {
+        "length": 4721,
+        "sha256": "9af22a63298ff7b9c064616b9a21ce0b945e8cbe094c74cfc747cbd2e5c03c99"
+      },
+      "A5": {
+        "length": 16462,
+        "sha256": "d150e66c427e909329f7948b63dba5e547a17537334dc1d40f8d6dac6d1c1760"
+      },
+      "A6": {
+        "length": 12057,
+        "sha256": "0f348c2bd45d3c12285e20be242be653cc8920004302abf37cb6d76efa90507c"
+      },
+      "PLAN_request": {
+        "length": 7566,
+        "sha256": "f168eff2a93af377c5f3d5fca4896bd00d5136f952c673142d4464af8b894f34"
+      },
+      "intent_constraints": {
+        "length": 943,
+        "sha256": "ad9300c743427f42a4790d268ae48bd84d5389bc941d14576549185365084da6"
+      },
+      "structured_query_plan": {
+        "length": 653,
+        "sha256": "d705a5222001f44441f5063df6bff06d2891cdc01439ea121f7283895aef559a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "give me contractor name and specialisation for completion percentage = 100": {
+    "prompts": {
+      "A1": {
+        "length": 2762,
+        "sha256": "72778899e1bf8b9b05be453f0ce292fd5622d5f7898134b1937e391f93f99469"
+      },
+      "A2": {
+        "length": 8867,
+        "sha256": "b88669d4ebb526b21294bb88d3bbc4f5fdb2abed2eebecbd54f880e3257d7839"
+      },
+      "A3": {
+        "length": 8031,
+        "sha256": "6ad2d786aeb9497c03a8956934bb521c493a1422123731029fd7ed8133316483"
+      },
+      "A4": {
+        "length": 4867,
+        "sha256": "1f92936f98f7b47f8ffc9e7b92aba9de0f49e7f9969e2e0a3108bc85acec4f3e"
+      },
+      "A5": {
+        "length": 16620,
+        "sha256": "45cf6eff0a9fab26f430b02460bc8018b4f56ee9b9c3986ec37c736a50a24ee7"
+      },
+      "A6": {
+        "length": 12204,
+        "sha256": "8eb2b1159717996faa873979ffadeba9f8d7be8410d1478d64ab734c87d8accf"
+      },
+      "PLAN_request": {
+        "length": 7724,
+        "sha256": "ddce6f6701f39791ee60d3420cf469c3ba63b90bd53b484755f463f2e4b1bd7c"
+      },
+      "intent_constraints": {
+        "length": 1087,
+        "sha256": "1001753da52806f866c0cdca95cad629d9dcc1cfc54b0ea8189cc7d51123c95b"
+      },
+      "structured_query_plan": {
+        "length": 666,
+        "sha256": "1bb21806455701ac1ac6bff23d5ff306d88b7eb1bf0a87522b2038ba6d751e65"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "give me contractor name and specilisation for completion percent is 100": {
+    "prompts": {
+      "A1": {
+        "length": 2756,
+        "sha256": "661a7d480d5f0280ea89b22e5637cb116034d39026be78c1eab84af9da23babc"
+      },
+      "A2": {
+        "length": 8855,
+        "sha256": "14f2c1568527d79168da84b3509c078fe6b6df07bc39108adb6cf47ccd1ffefd"
+      },
+      "A3": {
+        "length": 8028,
+        "sha256": "cb254c5c5325987d589aa1e15a847708e13336e39cca9f494cbc0727994445fb"
+      },
+      "A4": {
+        "length": 4861,
+        "sha256": "623a1d15d9e8d21560fae1f310ad8f2f7e2ca7d2c91cf2cc824c68c5a3eff213"
+      },
+      "A5": {
+        "length": 16611,
+        "sha256": "3d2c56c452d6eb9a708165540de0762fd17d340b3e1ece6f9ef6d964f0a60b74"
+      },
+      "A6": {
+        "length": 12198,
+        "sha256": "4b72e1a691b84f386f7f9f1169edfb7382922a5f7b0dba303a6db9dba50384d7"
+      },
+      "PLAN_request": {
+        "length": 7715,
+        "sha256": "4e373d0883b9b6660cce3d82bec8a669c2586250c5b4c2cae4c190ba20ad60c2"
+      },
+      "intent_constraints": {
+        "length": 1087,
+        "sha256": "1001753da52806f866c0cdca95cad629d9dcc1cfc54b0ea8189cc7d51123c95b"
+      },
+      "structured_query_plan": {
+        "length": 663,
+        "sha256": "4a268aa9bda9d95cbf72a214c6c4b9f7968c0177f6336749dda210baf413e9dd"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "give me contractor name, specialisation and completion percent where completion percent is 100": {
+    "prompts": {
+      "A1": {
+        "length": 2874,
+        "sha256": "25d065724b2ba0850d85aa828b9196bc825276ca6b5a7cefe605d512d969a2c6"
+      },
+      "A2": {
+        "length": 9078,
+        "sha256": "34a68b2f8cb0919ff4389e348978e28b3cff9731400d2123f181d7b384d5e3b7"
+      },
+      "A3": {
+        "length": 8105,
+        "sha256": "59897b285d0d845f0e29172fdd79185861e889276bb91be9b65de7ec98490579"
+      },
+      "A4": {
+        "length": 5002,
+        "sha256": "ea6549968701c1cd574c99cf5148179299ce76c9555473058cbc765a5c2deff4"
+      },
+      "A5": {
+        "length": 16816,
+        "sha256": "9169eaf4a2c0a48df6f8f9af16748e3b19bd84b872ea7e474343e38221cf56e8"
+      },
+      "A6": {
+        "length": 12362,
+        "sha256": "e82cbfe2526c410bb7d5b7ed6fa6d4a9328ee1909a3d945fea644e58aabbc2ed"
+      },
+      "PLAN_request": {
+        "length": 7897,
+        "sha256": "a5fd6b57830f213345ff829be531be6d329646d27f5f0c8bd3beb92c8a54dfda"
+      },
+      "intent_constraints": {
+        "length": 1141,
+        "sha256": "7028061f160a219f453a1694425eb7ab455b567972fee3c79145c6e33c157484"
+      },
+      "structured_query_plan": {
+        "length": 727,
+        "sha256": "c96f5b5da9a7896da7d02ee1ed609761c15b3cd7dcb62dad779774cc8c0241e1"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "give me order data , delivy date and po status of orded quantit is 20": {
+    "prompts": {
+      "A1": {
+        "length": 2724,
+        "sha256": "09c08820ee66d6409c2114027a904e8f8f2be91a064f9424c3bd3335e0f9b613"
+      },
+      "A2": {
+        "length": 8971,
+        "sha256": "bc7ab1ed65d62f59cd133cb29191bb79d9c5aeedabbd200fba6bcd66fe331a92"
+      },
+      "A3": {
+        "length": 7931,
+        "sha256": "4be06e608c4e658a8e5e396b270fc48ad6c2e8be05e7743dcf001fc6c6d71324"
+      },
+      "A4": {
+        "length": 4839,
+        "sha256": "73e9d54b5e58189cf14e7c75f0c8904921608056791b1867cf14ed8da94f2beb"
+      },
+      "A5": {
+        "length": 16676,
+        "sha256": "41cb81b81b7a09b4be6b24aaf805b2bbeda360d0e190f60c8d8bbb1316609d02"
+      },
+      "A6": {
+        "length": 12194,
+        "sha256": "aa0d8092922f3e1b966819400469aee06a2ceceb2752a9de05bceef655511b63"
+      },
+      "PLAN_request": {
+        "length": 7765,
+        "sha256": "32f9f2510e67c5a5d152b6a56b574b929e43eea5324fba37ef69f4262a170cbf"
+      },
+      "intent_constraints": {
+        "length": 988,
+        "sha256": "36b5283adf49dc3e3046cf486c44391c8549dc94109d789440ad9917ae452d1d"
+      },
+      "structured_query_plan": {
+        "length": 742,
+        "sha256": "805c1265d49023fa494bb2eeb7ccff9300ffa2da9528940cb62be84c60946295"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "give me total amount and po statsu for vender nam Electrk sys inside database": {
+    "prompts": {
+      "A1": {
+        "length": 2599,
+        "sha256": "98057990b8a67f16b903a2055dcc1473afe8c36333b57f9f71cb14931becfed6"
+      },
+      "A2": {
+        "length": 8830,
+        "sha256": "cfdabe3fdcd939723116db29befd363e8d8cbc2e6db5071333c999c663b98068"
+      },
+      "A3": {
+        "length": 8348,
+        "sha256": "78c2213d1c7f0ceb22cfd17f3d181372a0c23118803d7ea3cdc7c5718e2e720b"
+      },
+      "A4": {
+        "length": 4612,
+        "sha256": "fe8b01df999df8a0f6b0554367dacea34ba5d3377710316405e238d38815a66e"
+      },
+      "A5": {
+        "length": 17055,
+        "sha256": "f062f5ab9f1368e4490dea7ae8cbe0b11fbc15d07ed51b345c86bda0bd1cf90b"
+      },
+      "A6": {
+        "length": 12530,
+        "sha256": "81b18d8409d2faa18a48c3ff6edad0a313ccdaff9276f492af9e7d0637f01477"
+      },
+      "PLAN_request": {
+        "length": 8175,
+        "sha256": "fddabf761702256e27ae75b6bcbead27af9d409da3b7bfa5e632ae6a774f4fad"
+      },
+      "intent_constraints": {
+        "length": 812,
+        "sha256": "9ba58296dd6908c63fdaeb4fe7a330b77e726c7b4be6d040c56f60580b1db67b"
+      },
+      "structured_query_plan": {
+        "length": 683,
+        "sha256": "79e5ee8f72e46d14c98b17cc92e992723f3eb3f7534df9cac7d22132891b8637"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "give me vendor name and contact email for performance rating 4.5": {
+    "prompts": {
+      "A1": {
+        "length": 2659,
+        "sha256": "403b064b36b1be7e26a3c3dd7ccce4923761566dd2ac30982ef8aa52a23d87d3"
+      },
+      "A2": {
+        "length": 8892,
+        "sha256": "38349ba98518fefab5529774b588f1fd28c31f369d7f210af1d4977b901bfde8"
+      },
+      "A3": {
+        "length": 7827,
+        "sha256": "f1b494d45139686d9ecebf12814e6efcf9e682b102c4ec06e78f997fac1ccbbd"
+      },
+      "A4": {
+        "length": 4698,
+        "sha256": "b7af07290366b7c0e7dc1f39963473feb802c732c1192a1ff6a8e574cc385d9d"
+      },
+      "A5": {
+        "length": 16539,
+        "sha256": "82615e441c2993a0d7d24003a2bfd2ad64105ae42c9055e703f1d92ac08f8869"
+      },
+      "A6": {
+        "length": 12026,
+        "sha256": "6a644183e6d4c30a631ca48f7d36d089794492063b7c11069d3c6877e0b9a52f"
+      },
+      "PLAN_request": {
+        "length": 7647,
+        "sha256": "a77c5b125d7f959e42173510fff9dd38a86eb779dfe2660fdaf48394f30be3c2"
+      },
+      "intent_constraints": {
+        "length": 897,
+        "sha256": "46ce0292bc2d4b8b2ee8840fd93cd86132dc27ca9fdc2038b2bb0a46500df883"
+      },
+      "structured_query_plan": {
+        "length": 697,
+        "sha256": "8fb2eeaaf74a1a25cef2ce5caaf3fe5933ee7ba4333520a6fa06dbed1808ca2a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "projects AS p": {
+    "prompts": {
+      "A1": {
+        "length": 2361,
+        "sha256": "e4ed56ac13c3abd6a363a7423627882aaea078b55b188ec915dcc815ac3351ca"
+      },
+      "A2": {
+        "length": 8317,
+        "sha256": "08ee01b785b09efcbcd221be4f1f003b654abfab2da8c4c5b570078205a1ce47"
+      },
+      "A3": {
+        "length": 7643,
+        "sha256": "dcf880c0b38c998a0cee1c416d7956423a97f9df2b54e9fd9e4e28a2d6674b56"
+      },
+      "A4": {
+        "length": 4349,
+        "sha256": "ec2ebbee70724d4ed245ee491dfdf5a48033808708caeb3ecc830aed2e1882f5"
+      },
+      "A5": {
+        "length": 16064,
+        "sha256": "48df645eb25f6591e98e7cae265a4f4f754d414684385bf52078c01f5b7a6c50"
+      },
+      "A6": {
+        "length": 11664,
+        "sha256": "85d098de70fc8f9bd6e2d81074b7ccb293105dc23c6826d1d31cc3355964bf18"
+      },
+      "PLAN_request": {
+        "length": 7184,
+        "sha256": "288ea3f6617ea95cc94895292ced3d1727997c7716e71b165d72217eabfcc2dd"
+      },
+      "intent_constraints": {
+        "length": 763,
+        "sha256": "b00aed73c4c64248a4de822f88a773a317d736dc5cd5359bd6a8b208f9d9e815"
+      },
+      "structured_query_plan": {
+        "length": 533,
+        "sha256": "75eb383eca2505f873f4992a32c1d374bb0497bacdc8b802e8d1d23845c7acc7"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "projects(project_name, approved_budget, project_status)": {
+    "prompts": {
+      "A1": {
+        "length": 2562,
+        "sha256": "07e0576a6bab4e8947e8810383e0f64d0e7b8c6b9174e9867908121e71eddb41"
+      },
+      "A2": {
+        "length": 8635,
+        "sha256": "978d3f2edd68b0f7324af3e2c9314c2db0567be6a97354592e617432e9b0c82e"
+      },
+      "A3": {
+        "length": 8168,
+        "sha256": "97ceb5018ffba105b9d1e4ad211baeba8a347eda39bba36eb912db2b4647f30b"
+      },
+      "A4": {
+        "length": 4583,
+        "sha256": "e75bd736136558078d38c73128fbf36f05366c59b4c463084003625d1e83856d"
+      },
+      "A5": {
+        "length": 16739,
+        "sha256": "5995315e0900f82ebd23af6b349535d7caeb0e9549e343029bc40c299625c8e0"
+      },
+      "A6": {
+        "length": 12297,
+        "sha256": "bc5f959c2d1d2c34b7a8d28ca6248477d62135119f08245be2d3961181cd7669"
+      },
+      "PLAN_request": {
+        "length": 7832,
+        "sha256": "61901f6b4658430f4b575d74faa57ade30b30c564f79bdc0fff7a02af832099f"
+      },
+      "intent_constraints": {
+        "length": 880,
+        "sha256": "df8fea21e0596cd134771de8cc02037034e7ea34828ce31aee5ef380c1943907"
+      },
+      "structured_query_plan": {
+        "length": 608,
+        "sha256": "27d5c97ba6af38aaf639daebd63568dc85c5a1592834e7494c831d4378f4b8e2"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "projects.project_id = 2": {
+    "prompts": {
+      "A1": {
+        "length": 2479,
+        "sha256": "370df9c21b0e47ecbff4357157357b246d3eb23fd42a4bcc0ce897d05d8171ab"
+      },
+      "A2": {
+        "length": 8496,
+        "sha256": "cd7cba73fe1301f56ba195d269dcaa5d82cd0606deb481d61afa49aec42f2e1e"
+      },
+      "A3": {
+        "length": 7751,
+        "sha256": "4e037a2e9f8f86f1f7ff1e0f7f642a8a32195387ed525fcb8d816ae276801851"
+      },
+      "A4": {
+        "length": 4508,
+        "sha256": "7826843d23ffa69ade2700751b8828b87ed4142e4e7a19f2f1d5b0e69b65cba8"
+      },
+      "A5": {
+        "length": 16245,
+        "sha256": "33ae03d3059996b2a518637051e100826109610e69ddb5735f9cec3641d173ad"
+      },
+      "A6": {
+        "length": 11835,
+        "sha256": "9fc491dfc71d9e867d2f9d84bd76a57a62edf6f215669595bb67c0ee2556bcf5"
+      },
+      "PLAN_request": {
+        "length": 7355,
+        "sha256": "3dccc4c51b706b4b07f191ce72654dbab47e885a7cff35b6d6ea1094629b1991"
+      },
+      "intent_constraints": {
+        "length": 861,
+        "sha256": "096dad2541367b5c14b1695226f83318f1db38d766a69cce0baafd2b8afd5fb6"
+      },
+      "structured_query_plan": {
+        "length": 584,
+        "sha256": "0492d36504bbb9f6d7299ba3ff5427be8fbeb178d125b9e9c45529b5dac190fd"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "projects.project_status = 'Active'": {
+    "prompts": {
+      "A1": {
+        "length": 2640,
+        "sha256": "c2bec42f9ac5912de382e513400cf41ccb6b33ee9333043386223951179f8f05"
+      },
+      "A2": {
+        "length": 8744,
+        "sha256": "a979445582ebe57985d8d59a974e143a5cd32ab5933d1f37b4581a03db3edc1c"
+      },
+      "A3": {
+        "length": 8238,
+        "sha256": "11db710f104f422ffc6bf8b88cc26b4387805fd4d6c26a86519607a174cb1824"
+      },
+      "A4": {
+        "length": 4684,
+        "sha256": "9201b20b9d67e8cacee4fc5abaf2424f059c81ac1b5c80ed598a3ebe5a7dbdc4"
+      },
+      "A5": {
+        "length": 16823,
+        "sha256": "5b7c6344bce82e319add4061514e68b431cb72d922e902787889f356e0045505"
+      },
+      "A6": {
+        "length": 12377,
+        "sha256": "5d070bf81626b5fcd1467eebd8630bfe69b6bbb04274dcb344668f682581c6d1"
+      },
+      "PLAN_request": {
+        "length": 7936,
+        "sha256": "516facb14e3be1711255a98e7bbcdce65eb64face119cd8a0b8d8ea3d27541b1"
+      },
+      "intent_constraints": {
+        "length": 975,
+        "sha256": "89aad0c87783c121675470dfe6d166ca292feab7110d2d706b996498aa3624e5"
+      },
+      "structured_query_plan": {
+        "length": 635,
+        "sha256": "88224ad182caee85697feb978584abf2f96648dd0f2f7ce7809adc8faa28d77a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show active projects": {
+    "prompts": {
+      "A1": {
+        "length": 2590,
+        "sha256": "be5e404ec1e0402401ada9ad5c2070f3726fbdf71f8c08f8673219562d8e05c7"
+      },
+      "A2": {
+        "length": 8686,
+        "sha256": "546a56d530df6e77c6976f0740a3ce1f5b9076daca18c9761bcbd73a1c69a899"
+      },
+      "A3": {
+        "length": 8184,
+        "sha256": "04b4a65699a384aa0f65bba1f0e8bb285f08472d0a9e6f87a47473b1f4dbd269"
+      },
+      "A4": {
+        "length": 4618,
+        "sha256": "4149fb445ee4c30055996950046e4a74a1558099597e73dadbc7c88152c32b72"
+      },
+      "A5": {
+        "length": 16745,
+        "sha256": "ab9ed866c7352b55f1116994a21432c01dc201e2cba4f292591a4c6b4d71cfad"
+      },
+      "A6": {
+        "length": 12295,
+        "sha256": "1c168cf9742ab343a5cbcfbe3ce9fb7c4cd592124bb854f1e7f6af7ad0b3eb90"
+      },
+      "PLAN_request": {
+        "length": 7874,
+        "sha256": "b639cd7a5ecaf2c45635e2772169c3f05a818a392ab45c3329ec09b04a9f616d"
+      },
+      "intent_constraints": {
+        "length": 935,
+        "sha256": "9c468f0b2709538093cb954717d577ccd462d0c9790a848abbd47e8df4ba542b"
+      },
+      "structured_query_plan": {
+        "length": 623,
+        "sha256": "a28926276934f53dc0ac48c6f29b1da2519b370bd68d5d69c6c3ae4a1da2f068"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show all active projects": {
+    "prompts": {
+      "A1": {
+        "length": 2598,
+        "sha256": "33b714216393fb62fc52905a77260601ad7a94ca6b3163de2d0b80fbaab103b9"
+      },
+      "A2": {
+        "length": 8702,
+        "sha256": "8d5f708d12b8ab5a6e95aab187fa40a923b880bb3e11dd9b7b64af4f69e9006b"
+      },
+      "A3": {
+        "length": 8188,
+        "sha256": "8441632ec43e8a846c93a45d3f0786d7d7cffc637fa269b661e43a1203971d47"
+      },
+      "A4": {
+        "length": 4626,
+        "sha256": "f03d93a316ba0487af3942bec744341bb2c18e4409a03a342eb4c4f6c8ed4fa4"
+      },
+      "A5": {
+        "length": 16757,
+        "sha256": "ec9dece74d554d6fb6f1c5629b8fe27c8601c57c890f619dad1c0843511f2d62"
+      },
+      "A6": {
+        "length": 12303,
+        "sha256": "53734efd55f11d929576e9f26bec32a84880eab3a5f5039c23ccbe2498b99ecc"
+      },
+      "PLAN_request": {
+        "length": 7886,
+        "sha256": "6da2dde70f2a95c8d3666c2fe3b19dbfc76a1f65d290b665554f67a5eca7e0ab"
+      },
+      "intent_constraints": {
+        "length": 935,
+        "sha256": "9c468f0b2709538093cb954717d577ccd462d0c9790a848abbd47e8df4ba542b"
+      },
+      "structured_query_plan": {
+        "length": 627,
+        "sha256": "b5f231d275e471f35e1189f07d8e79d822f90a26cc7700669ad1752b11e90ba8"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show material name for standard cost is 68000": {
+    "prompts": {
+      "A1": {
+        "length": 2533,
+        "sha256": "507f25c69026d90f0b16cb568367494ae0bfd73c417c5cbd9db1f495e4cfc20f"
+      },
+      "A2": {
+        "length": 8648,
+        "sha256": "6a9ad495494e3b5ba7e88ee3a6e4aad58ca3c9345bd26293da472f3b391b2b05"
+      },
+      "A3": {
+        "length": 7756,
+        "sha256": "9e41a0eda2ede877fe799d0679721a9a3cce23f58777f4cb654bde0338dbce18"
+      },
+      "A4": {
+        "length": 4560,
+        "sha256": "55f840d588cb0ae7fa0015015e41a5e403c1507048eeca0eb8d1e843c5fb7e1c"
+      },
+      "A5": {
+        "length": 16337,
+        "sha256": "66b3696a6b3b815c9e4a12b5e408d81593c234e773fc1c36a441e4eec76b86c7"
+      },
+      "A6": {
+        "length": 11877,
+        "sha256": "f2488dfb7c7cd6407b6073f795b960b4543518d1b180dcb60685b37dfca074b7"
+      },
+      "PLAN_request": {
+        "length": 7458,
+        "sha256": "17ffac774572414c3a05b79af3c7a57dbf26d087eb3950033b1b06cde34fee2d"
+      },
+      "intent_constraints": {
+        "length": 843,
+        "sha256": "d55b838021b3441b5930f6c46a870c1f0660cb2cbd396c087239aef86ca9a7cd"
+      },
+      "structured_query_plan": {
+        "length": 632,
+        "sha256": "12903d1d542db23884c59c8aeabfa7d4490a5f8de0f86f7e211c72f59d525506"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show me activity id and delay reason for expense catogry is labour U": {
+    "prompts": {
+      "A1": {
+        "length": 2918,
+        "sha256": "9881c0a02b44677f10221105445639985fee38d60a2023c0cf152e7cb35a0aff"
+      },
+      "A2": {
+        "length": 8991,
+        "sha256": "5af253534c3b7fa5e4a7dc425b7b07fe388670d65e29360c14be894e50b25140"
+      },
+      "A3": {
+        "length": 8708,
+        "sha256": "6b9d72cf34c558f9db68509da946ace75e77feeba35f88ee7e87275c47de7b48"
+      },
+      "A4": {
+        "length": 5047,
+        "sha256": "c53802ac1d1d22ae28df4d1956c98fc149c4c426598777d21285f5775dbc2322"
+      },
+      "A5": {
+        "length": 17259,
+        "sha256": "ed011bb87ba4c9bf3aea654fbd66d171e3b84543df871b934516bbcb2345ddf5"
+      },
+      "A6": {
+        "length": 12871,
+        "sha256": "060063744fc34cd8fe117b460fc2d310cef21ec8e9a72127c8a6cb215f8a35a9"
+      },
+      "PLAN_request": {
+        "length": 8376,
+        "sha256": "d1d55f9ab31c5df8af586c46032831ce35b9150fd56d5ce7922ecec57c29a130"
+      },
+      "intent_constraints": {
+        "length": 1277,
+        "sha256": "ff60964b37e98a204daf12328d410102a62803bade4b122f0ee41b2b503a61cf"
+      },
+      "structured_query_plan": {
+        "length": 662,
+        "sha256": "6826f593039e5d1ff80a74c8c7aab026d3814db5cc8fb7ed688fa19be7b2ea40"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show me activity name , completion percentage and delay reason": {
+    "prompts": {
+      "A1": {
+        "length": 2701,
+        "sha256": "b7639c596d82d7498646b7722b42611be10f86622a83e79e349156021cb36d03"
+      },
+      "A2": {
+        "length": 8733,
+        "sha256": "9b83f4f8495f89ccf0102e8b760a7c120e3a5ae8ce33e95f7a0c14039c22626a"
+      },
+      "A3": {
+        "length": 8358,
+        "sha256": "45b6b922cd367848aab0c1df6a8ea48f2aec70693939463e40c6ad6b83fd3b7c"
+      },
+      "A4": {
+        "length": 4757,
+        "sha256": "a41af38986fb76cbe40471f57d274a132db48e6412e076f96579a87f41d1db47"
+      },
+      "A5": {
+        "length": 16893,
+        "sha256": "81799cfc54a08190300d087f8b3b9c248633e7f1adb56dc3fea932d137e45a44"
+      },
+      "A6": {
+        "length": 12489,
+        "sha256": "03132b5383ab87ff6d3ccc75ed3a7069c9089d49f6af4c5f38badbc8f670c8bd"
+      },
+      "PLAN_request": {
+        "length": 7982,
+        "sha256": "1e7e069d9fc0df3dec1400940c0dc0f707e72efbbc1fde792f32ddca4f7c179e"
+      },
+      "intent_constraints": {
+        "length": 1050,
+        "sha256": "c6c18be083ea2c0f4205aebcfdef630c2c012a7bdd6dc4ed869a4148233c2c84"
+      },
+      "structured_query_plan": {
+        "length": 605,
+        "sha256": "e6c6f6b7018e4a9598433f8c01024ad914a016b2e825cee2cce2eb738124a31a"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show me activity name , completion percentage and delay reason for location kochi , kerala": {
+    "prompts": {
+      "A1": {
+        "length": 2786,
+        "sha256": "9728f7598d268c5b2130d009021b5b34c56d73db5e32e058d76ff1bb42db62e3"
+      },
+      "A2": {
+        "length": 8894,
+        "sha256": "43237b0cb9c4d13524242d07661a9a8ca8b0a51957441ca47040d6cd80eec57d"
+      },
+      "A3": {
+        "length": 8523,
+        "sha256": "ebd48271c3db2564276e961963e5f0f0a9b4c7adf5a2bf48b3edd707edaf2b3c"
+      },
+      "A4": {
+        "length": 4862,
+        "sha256": "c314d536ae9d16f49d13786175e010aa0f371f1505974e716f5123698be0728a"
+      },
+      "A5": {
+        "length": 17134,
+        "sha256": "8f1ed0ce6593f56d5e3917b663b5d82b7985c50857c8018f4f052401bf6525f7"
+      },
+      "A6": {
+        "length": 12702,
+        "sha256": "f27bfee2776a44cec13afa4149e92743105a1b014ebcac6c3f0305f06b4ea231"
+      },
+      "PLAN_request": {
+        "length": 8224,
+        "sha256": "b1c2ce8d93590fcb23368dc5573c50fe1f9ff04097765c4dfb1d5569677ec9ea"
+      },
+      "intent_constraints": {
+        "length": 1079,
+        "sha256": "4d637f8b4b9dfa50903b32ad3f6cfe84372f26792058af9e23ae1543ac51cd69"
+      },
+      "structured_query_plan": {
+        "length": 653,
+        "sha256": "10e7ca7fef4b89922400b30131bda1262f3574603506e667ecff125064b25f2c"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "prompts": {
+      "A1": {
+        "length": 3863,
+        "sha256": "bf91803bea35d6953a40575c3187d4ce4d0f2109e2268d026f6e0fdc8f0fff9b"
+      },
+      "A2": {
+        "length": 10242,
+        "sha256": "54502b2656c12305bd5e0c267c7aae5ddb59909f7461e5e18aa9f548157730b7"
+      },
+      "A3": {
+        "length": 9021,
+        "sha256": "58d1fa750580641ce3414f7a4f681a8633a41aa4a8438df6d63eca361f9e02e3"
+      },
+      "A4": {
+        "length": 6008,
+        "sha256": "1fd783d27206d797badcd84e54d0d08f4d238a75ab8fdef70d99b7bb0ea324b3"
+      },
+      "A5": {
+        "length": 18452,
+        "sha256": "5a48301f0c58ced11aa7bf81df484f6596ce4203a7627f28e1687da95e2db2c0"
+      },
+      "A6": {
+        "length": 13919,
+        "sha256": "2948cef258f2a83fbaa4256eceb4dbd59ec9bdb1606b59429aaf27ea64ca18c3"
+      },
+      "PLAN_request": {
+        "length": 8988,
+        "sha256": "25cc2850b49b88d06d427c04a0550c9f71df9996e9078d05476cb9904be4ca36"
+      },
+      "intent_constraints": {
+        "length": 2039,
+        "sha256": "75bfe9c5011f90c164ce09fa44a48f0c9d72ebc50aae78b094b1dceeb942f609"
+      },
+      "structured_query_plan": {
+        "length": 823,
+        "sha256": "0d1068c0768fda1507bb706c7136674d950f522fce24646c5eaa516e7d0cc758"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show me all values of Kerala Petrochemicals Ltd inside the database": {
+    "prompts": {
+      "A1": {
+        "length": 2263,
+        "sha256": "51fa9047e64e5055c7a2277fb62b7529895185a6c82153ace30a2410acb3270d"
+      },
+      "A2": {
+        "length": 7987,
+        "sha256": "a3c80b2ff3e90edbc8efa9f66b31688a8bce2a7d7f2f71a46da2fea31aa0168f"
+      },
+      "A3": {
+        "length": 8044,
+        "sha256": "002412c5ecb03380df3c98f87a95daab0d4782ab22ff257b106579840783dc88"
+      },
+      "A4": {
+        "length": 4045,
+        "sha256": "0625fb7587a3f28497baf99bd174aea8338ad4741dc69bbe8b927e6d43fbe3a6"
+      },
+      "A5": {
+        "length": 16673,
+        "sha256": "090f7dacd052a127b06d75aa26746273dde5bfa3f56ba9c8167bde283060b778"
+      },
+      "A6": {
+        "length": 12226,
+        "sha256": "866d3dcded1c61c5e55c66b9ca6e13d5a4216b22a85b882ea66e174fa19f4505"
+      },
+      "PLAN_request": {
+        "length": 7353,
+        "sha256": "6cafb74e9803fceb5d975e2d02913c349c4b73c5488f7abef2df9dc0c1fb96e3"
+      },
+      "intent_constraints": {
+        "length": 624,
+        "sha256": "5ceaba99e7b5db83d27e4000a0789d4e579fafb947e9af8df8749e5627fef6d2"
+      },
+      "structured_query_plan": {
+        "length": 314,
+        "sha256": "9e769819f7a2bf8a49f6b9f0bcd15b615c390ea7f2fa087e6b193fd2bcd0fddf"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show me all values of tables column values whose project_id is 1": {
+    "prompts": {
+      "A1": {
+        "length": 2714,
+        "sha256": "b184cd2f2a8bd4b46b5ff48d346604fe3759c30019ae985aa9041ce7a67f9072"
+      },
+      "A2": {
+        "length": 8633,
+        "sha256": "15060e9c4a94524bc469e7d8f490d09558b97ad4f032a2b397240066368917df"
+      },
+      "A3": {
+        "length": 7987,
+        "sha256": "a4cbeb3e02bf8f5b6d53edbd87a427a6ac6c366fd52cbd8e7c02dc77d69306aa"
+      },
+      "A4": {
+        "length": 4647,
+        "sha256": "0e0f7fe16dcccd7f667e8778e89c90ecfcb7a7d2296f262f4bbbd5a799d82cfb"
+      },
+      "A5": {
+        "length": 16451,
+        "sha256": "3bba7cf7258791698b39c11231823b156c228da7d9db7445b55c47eb406d38a1"
+      },
+      "A6": {
+        "length": 12042,
+        "sha256": "90121f9d6f01d8a1d1aade610cf845cff632ab09a79463ff1b8ac4d7569d6e31"
+      },
+      "PLAN_request": {
+        "length": 7489,
+        "sha256": "3cba3d9e6f3b705e56a5b81df6e2402a119412246fd8a4602725d3529e4b0bc5"
+      },
+      "intent_constraints": {
+        "length": 1056,
+        "sha256": "9d19ad6ef5e7e0808653255963aee5c1d10296c3f5b59a52dc799c0c29b9edeb"
+      },
+      "structured_query_plan": {
+        "length": 487,
+        "sha256": "e92793fdddd088baa65a9cce349d3354a8e7188c34706120e0f3ccc16e4dabbd"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show me entire database table names": {
+    "prompts": {
+      "A1": {
+        "length": 2351,
+        "sha256": "0bc567e76418d640cb0f03e76fc97de6dcd1b261fcd5235fc09ed084e1f19348"
+      },
+      "A2": {
+        "length": 8181,
+        "sha256": "cb72c3abee306bdf148b94fc4b5f363a94e9cb1ce30db93e15cd134d1b517867"
+      },
+      "A3": {
+        "length": 7659,
+        "sha256": "ff822aea60e42f420861dc1c4d7a178a05c5a521ee5e83709774e3f020727f0b"
+      },
+      "A4": {
+        "length": 4303,
+        "sha256": "eae7b9083c3329826fa6bf84e9751baef3159e7f50279d71c5ad30c8e6fba8ea"
+      },
+      "A5": {
+        "length": 15946,
+        "sha256": "04e07fabf5a2e00ffdd4ad8055eb9b551e068874a8c84d8740208b5cda5abe5f"
+      },
+      "A6": {
+        "length": 11591,
+        "sha256": "a7daacaa743bcc78182b16542e0dc1295241973f266320eef9e54a43b612c4b4"
+      },
+      "PLAN_request": {
+        "length": 7074,
+        "sha256": "82a573194605b17e48b2082d56a345cedd7dabc414fcdeacc2d931ffd67225ae"
+      },
+      "intent_constraints": {
+        "length": 776,
+        "sha256": "87a3f29af9c7b8abed0d47fc5da509182d919848e372208f64867cd74738caca"
+      },
+      "structured_query_plan": {
+        "length": 452,
+        "sha256": "9c182ac13c83decffbb313495672375a3de2d417ff780fdd415ceccc84de2667"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "prompts": {
+      "A1": {
+        "length": 3564,
+        "sha256": "a71550614b8b58735dbc2c7c62d024d0756b6df99d33f56a0631f35e6c3caff9"
+      },
+      "A2": {
+        "length": 10056,
+        "sha256": "cb6bf9b43121d869193a8f869fc1087335f69a61a7fc7bd7326299bf547f8333"
+      },
+      "A3": {
+        "length": 8688,
+        "sha256": "a12e470286ddc795ae10aa4200259fbb9f60f06e9b62b2eb03298adb61999846"
+      },
+      "A4": {
+        "length": 5754,
+        "sha256": "02c70125f31915baf8abba5f36343383df4181e121f7945923bd2fb92df31bb0"
+      },
+      "A5": {
+        "length": 17673,
+        "sha256": "6320485f863f4cfbc4bfd06243382a3b73b8a69ca5713786fa0111de7c985697"
+      },
+      "A6": {
+        "length": 13106,
+        "sha256": "5448243f2fc2e354d88dc9a094e927903513db095f3dedb8c197f1f65fd3d589"
+      },
+      "intent_constraints": {
+        "length": 1672,
+        "sha256": "b5cba61e447a6de817f5389d8f77220043fd5141f8cd9e4db967ea41b9ef2152"
+      },
+      "structured_query_plan": {
+        "length": 902,
+        "sha256": "48a555ce40ec8fed6e8f6d1adfe8026585edde07779047320ec4bf3d4f4f177f"
+      }
+    },
+    "shared_plan_ready": true
+  },
+  "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": {
+    "prompts": {
+      "A1": {
+        "length": 3451,
+        "sha256": "3216b2e434c03f710ce50c634cc936f1ad1c741992ac4ec87a04fdd0db5134f8"
+      },
+      "A2": {
+        "length": 9903,
+        "sha256": "634cffc3eedb8f88270c5c36dd3e1b820fd0169dea6271412a4dedea92af3e59"
+      },
+      "A3": {
+        "length": 9168,
+        "sha256": "b898a43bb6071a0abd753908fb9db5743b9546b67b292e17652a3898a3c98517"
+      },
+      "A4": {
+        "length": 5573,
+        "sha256": "eae01502c0ebe7a0d09a7a802c67aacd23978c793d68e379e2ad82cb3306ef71"
+      },
+      "A5": {
+        "length": 18158,
+        "sha256": "53bc5d2f3d021d3fa689a00e0dca59f1fb81c4889de16d852cd39291736bc415"
+      },
+      "A6": {
+        "length": 13577,
+        "sha256": "46e481e7a126337c5336c6fe89d8cac72a8f598647fc480212c9e323c8092403"
+      },
+      "PLAN_request": {
+        "length": 9217,
+        "sha256": "2f721b31f67cbcdfc695ad465ea146412e6fc927f4eac16eb789043ebe399b45"
+      },
+      "intent_constraints": {
+        "length": 1515,
+        "sha256": "cfb5e1c3b3113ece40665c9dd8a009333832c8cdbc78be1be5b127ec07e10846"
+      },
+      "structured_query_plan": {
+        "length": 848,
+        "sha256": "d26aba23b993867fe19d58f18922c266a5060e1313f619c979ccd1bd66226b30"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show me the unit price for the material Gate Valve": {
+    "prompts": {
+      "A1": {
+        "length": 2480,
+        "sha256": "3bb0e9cc6653f68754e99da84296776b5530e6d196b0555c2486f930082453a2"
+      },
+      "A2": {
+        "length": 8610,
+        "sha256": "fe7669cabd6464c1a9e267ad4c062a0b064f43cad4c8ad99afea441e5efbf6bb"
+      },
+      "A3": {
+        "length": 8374,
+        "sha256": "b05fa7aaffd75f1667d7bdf38a6e400239442def714fbadfaa1db1d82216cb33"
+      },
+      "A4": {
+        "length": 4512,
+        "sha256": "0ec67e33b49e890ae6a50f6f7b945615c42c67c16b28d219a319626cf120174e"
+      },
+      "A5": {
+        "length": 16967,
+        "sha256": "23cca727d26ea9443b5852b0c2e875484d651d024b52d76483a1d6cc4fcee311"
+      },
+      "A6": {
+        "length": 12502,
+        "sha256": "f1bc63ed7fff87dccbdab3d614c5ec7677ae52ee9954bbde4ec617355db82cff"
+      },
+      "PLAN_request": {
+        "length": 8101,
+        "sha256": "92515ed5e522c3724eeb2bc9477184e27e2c112a86b4fe0c1fbeb3b0d7e1b10b"
+      },
+      "intent_constraints": {
+        "length": 780,
+        "sha256": "106fd90c9f288bc37e0cc0144abeecec73bca3a0ac472f1c17f18811174d1225"
+      },
+      "structured_query_plan": {
+        "length": 642,
+        "sha256": "9edd671fb1828411f046989b0287f0dd5345786bb2ef096988b00876f078ac90"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show ordered quantity for Gate Valve": {
+    "prompts": {
+      "A1": {
+        "length": 2476,
+        "sha256": "b97affd696edaaf49d9af2536c6cb4db6e22577e093b894e9f9138e73d61301b"
+      },
+      "A2": {
+        "length": 8596,
+        "sha256": "903582b3036cd497ad5f49d05e86dc14cc53dccedb16949a18337dbfcb7b77eb"
+      },
+      "A3": {
+        "length": 8271,
+        "sha256": "3d356a88c6440fbdb4f4aad841484632bd79126126a26667d9065dec053d96cb"
+      },
+      "A4": {
+        "length": 4492,
+        "sha256": "87c2d4c3a55ea586246788bd2eb6a5e20ec20c8cbaa074c29682d6b8fcb738f4"
+      },
+      "A5": {
+        "length": 16860,
+        "sha256": "da0fd028306fb93786b2cba14814f17d109ec8738b9d39e10f28a676e6fc6f2b"
+      },
+      "A6": {
+        "length": 12392,
+        "sha256": "6abb4bff3e5936b0b45d8bb17eb1c13a29b8c8da1aedc2b136e18c78fbb83806"
+      },
+      "PLAN_request": {
+        "length": 7987,
+        "sha256": "348d63530cb6c248ba3fab3cff0e8ee85fcc78ad9419f4725b2e4dedc5d501d0"
+      },
+      "intent_constraints": {
+        "length": 787,
+        "sha256": "1d3763020a770f7a40330ef78e27335c1a96c075832cd0d692622ab2b89f77c6"
+      },
+      "structured_query_plan": {
+        "length": 629,
+        "sha256": "49940c0381f8529a7705a95ad3a0e46b22e6aebb762b25bdcb538579ad2d7652"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show project name for approved budget > 100000": {
+    "prompts": {
+      "A1": {
+        "length": 2567,
+        "sha256": "f505b32880c4f44f1420caaa2377af8771ae50535451771f6dfda4daf61e36ab"
+      },
+      "A2": {
+        "length": 8746,
+        "sha256": "baedc637be8d2e9fc69aa0c139600b0a51bff449720c30162acb4c4c5cd9b4cf"
+      },
+      "A3": {
+        "length": 8123,
+        "sha256": "e115650dd710e7c53152bf8e9a93ea5af8f3cee27f9bd57a9fcff58b1db4d975"
+      },
+      "A4": {
+        "length": 4594,
+        "sha256": "85d898b80284b841a57c5304ed51949da8ebe6f1dbf26851c8d8f81422a5d22f"
+      },
+      "A5": {
+        "length": 16767,
+        "sha256": "081288040e166f4741b6c57bfcd39cf991627b4c2527ef4db4b81586192a5b97"
+      },
+      "A6": {
+        "length": 12275,
+        "sha256": "d4ef7ca38fd0f04d871e1521b263232200a52498e25177f2ac4bf1db17ed2a15"
+      },
+      "PLAN_request": {
+        "length": 7895,
+        "sha256": "7073f3b0d4cd17d1289f4c6e0af27b36a06cd548d98229833404d21962bc3143"
+      },
+      "intent_constraints": {
+        "length": 844,
+        "sha256": "23bf466d7ea3e32d7c4992a59a02694b212afaf5afe53fd10999e96dd21187ac"
+      },
+      "structured_query_plan": {
+        "length": 664,
+        "sha256": "28d5738787bb06854a4fb2c29672d466f8840b2cf74d912cdecbc1e1cac09e87"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show vendor names for performance rating >= 4": {
+    "prompts": {
+      "A1": {
+        "length": 2566,
+        "sha256": "3d72ff62e1a4048716aaf95f6a3d31e74d30b974685bcbd74d08e50bcb5ab14f"
+      },
+      "A2": {
+        "length": 8745,
+        "sha256": "774634c49dd05d50451bf1135a1123fbe4cac19f025b11b96ab35db9bac8b442"
+      },
+      "A3": {
+        "length": 7753,
+        "sha256": "7f30d6ff9fb2cfe055eea6235bc91483a5ea825a2654d8b19afac00f8677d34f"
+      },
+      "A4": {
+        "length": 4589,
+        "sha256": "8b7bce7c0903dbc7377fc537005917c73654f1e9f8db0163652d5ae9aa44c4ad"
+      },
+      "A5": {
+        "length": 16396,
+        "sha256": "26ae02e733a77efe7a27018d397c0b2685235d976a03547e4ad56e3a72e3e074"
+      },
+      "A6": {
+        "length": 11902,
+        "sha256": "cfa112eee6a5b92ffef12b16ac201aef7c6ba717d3260a9a1df4f8fa039de556"
+      },
+      "PLAN_request": {
+        "length": 7519,
+        "sha256": "802010cef4b864df910ca33d0686212532509d4552b5c357e5aa7cfb3b1990e5"
+      },
+      "intent_constraints": {
+        "length": 842,
+        "sha256": "7af376d65b2bab01e8c690afedb2785c5dedc0d8685006490482e17c75b385b6"
+      },
+      "structured_query_plan": {
+        "length": 662,
+        "sha256": "e129858e18616cb8d9befe74c20e8c380a388fbb9358e0d64ba657f95d787160"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "show vendors with performance rating above 3": {
+    "prompts": {
+      "A1": {
+        "length": 2128,
+        "sha256": "54c3f200528d076b7635571d50a1864af137a7c27f2584b25911ad3138d4cb3d"
+      },
+      "A2": {
+        "length": 8323,
+        "sha256": "521047eec27fa120832433fd9df50d92930e8d6639d35b50b4b05cc300124b56"
+      },
+      "A3": {
+        "length": 7298,
+        "sha256": "999dc63d4d2bbad867fa15113d2b5ca5aea62436fd4caa35baf7986b4f42d344"
+      },
+      "A4": {
+        "length": 4133,
+        "sha256": "3d8bb582f4b67f6f9a041faefb99838047a8552edc757cd50c067865ac972dd8"
+      },
+      "A5": {
+        "length": 15977,
+        "sha256": "a1fd506f8a274787da6375cab30673f23318e39691a10973c7deff41d2afe7fb"
+      },
+      "A6": {
+        "length": 11466,
+        "sha256": "45a1298e910ab170d49fecfc05488bb46a14200bd3d2caab7f7bde149fb7e3dc"
+      },
+      "PLAN_request": {
+        "length": 7077,
+        "sha256": "5f59b096fb37d414a9a3cf0727758721826ea7cfc19275fd6d7812051bf2e3b8"
+      },
+      "intent_constraints": {
+        "length": 388,
+        "sha256": "39a35ab27c7de44b2b7e20f527918084ba91bfdf3aaf17560de0cd046c2a9ad2"
+      },
+      "structured_query_plan": {
+        "length": 661,
+        "sha256": "8af39c7b5762b090980ce424044a87cb4c1d79c4bfd7c7657c6917b2fe9b061f"
+      }
+    },
+    "shared_plan_ready": false
+  },
+  "what about unit price?": {
+    "prompts": {
+      "A1": {
+        "length": 2317,
+        "sha256": "4719aef252cbe8af55ebb4025c7e8b26d4cf93ae5f1446883a90e8a46ca8cd21"
+      },
+      "A2": {
+        "length": 8177,
+        "sha256": "9a9823b3335abbe6c13fe4acc8394a6d452c80bddd4265470e91095cd8d0d1b2"
+      },
+      "A3": {
+        "length": 8009,
+        "sha256": "65af3c91fb12d78e1f1aafbd644500174dbab88e496807d21b740ec47720bffb"
+      },
+      "A4": {
+        "length": 4327,
+        "sha256": "276052324fd637ef22cb08484a1650d293e2ad83414cfc4df5f54cffb6844a37"
+      },
+      "A5": {
+        "length": 16332,
+        "sha256": "51e1bb0fffc84759d26e568bc3c5aca96cc035a72bc7d6a18f2bd97448d697d1"
+      },
+      "A6": {
+        "length": 11991,
+        "sha256": "c43597681ec63c3f498a7f79c23cd2deb971c970ffc59725014f4e21fd8abcff"
+      },
+      "PLAN_request": {
+        "length": 7460,
+        "sha256": "d59069e318f1fa5f521584fbb52183f9f600a304c64600ee817d1d8ba9f40e81"
+      },
+      "intent_constraints": {
+        "length": 769,
+        "sha256": "e9211fb28c81651993c32d1cc6bb9061eeed7c3bd24b57c5bfc6365738195dba"
+      },
+      "structured_query_plan": {
+        "length": 496,
+        "sha256": "f2371d2f0e236d2a84d2d5cc9ad8d3396af5b41177e3fd2c38b6b38978fd0b40"
+      }
+    },
+    "shared_plan_ready": false
+  }
+}

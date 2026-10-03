@@ -1,0 +1,217 @@
+{
+  "complexity_decision": {
+    "complexity": "simple",
+    "confidence": 0.95,
+    "initial_checkpoint_rollouts": 6,
+    "reason": "Single status filter on projects."
+  },
+  "llm_calls": {
+    "count_per_label": {
+      "<unlabelled>": 1,
+      "A5": 6,
+      "PLAN": 1
+    },
+    "sequence": [
+      [
+        "<unlabelled>",
+        "2ff11267f766e86c9e3736ec6d8a804f9d1a2ea82d2339d9d3f6f037c43eb387"
+      ],
+      [
+        "PLAN",
+        "6472a39500ebe7986c4e462202d126e88c05f6f8a30f8b2c4032c79a4f986571"
+      ],
+      [
+        "A5",
+        "474eadd51f8d95f28f8840fa0baaf6efd8f36b2181b3d8fb3fba5d19d408490f"
+      ],
+      [
+        "A5",
+        "474eadd51f8d95f28f8840fa0baaf6efd8f36b2181b3d8fb3fba5d19d408490f"
+      ],
+      [
+        "A5",
+        "474eadd51f8d95f28f8840fa0baaf6efd8f36b2181b3d8fb3fba5d19d408490f"
+      ],
+      [
+        "A5",
+        "474eadd51f8d95f28f8840fa0baaf6efd8f36b2181b3d8fb3fba5d19d408490f"
+      ],
+      [
+        "A5",
+        "0f033009b0ad427b019fbd9762d6b449f38d853a3eb1f7cbd7555e495154f376"
+      ],
+      [
+        "A5",
+        "0f033009b0ad427b019fbd9762d6b449f38d853a3eb1f7cbd7555e495154f376"
+      ]
+    ]
+  },
+  "question": "Which projects are active?",
+  "ranked_candidates": [
+    {
+      "execution_error": null,
+      "execution_result": {
+        "columns": [
+          "project_name"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 3,
+        "rows": [
+          {
+            "project_name": "Project Alpha Refinery Expansion"
+          },
+          {
+            "project_name": "Project Beta Solar Power Plant"
+          },
+          {
+            "project_name": "Project Gamma Water Treatment Facility"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "occurrence_count": 6,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 1.0,
+      "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'",
+      "valid": true
+    }
+  ],
+  "recovery_attempts": 0,
+  "rollouts": [
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 1,
+      "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 2,
+      "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 3,
+      "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 4,
+      "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 5,
+      "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 1.0,
+      "rollout_number": 6,
+      "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';",
+      "valid": true
+    }
+  ],
+  "rollouts_completed": 6,
+  "terminal_node_count": 6,
+  "terminal_nodes": [
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';"
+    }
+  ]
+}

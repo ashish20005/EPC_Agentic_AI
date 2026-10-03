@@ -1,0 +1,44 @@
+{
+  "follow_up_with_history_offline": {
+    "request": {
+      "body": {
+        "history": [
+          {
+            "content": "Show project Alpha.",
+            "role": "user"
+          }
+        ],
+        "message": "and its budget?"
+      },
+      "method": "POST",
+      "path": "/chat"
+    },
+    "response": {
+      "context_used": false,
+      "intent": "general_chat",
+      "reply": "The general-chat model is currently unavailable. Please try again.",
+      "resolved_message": "and its budget?",
+      "should_run_classification": false,
+      "should_run_mcts": false
+    },
+    "status_code": 200
+  },
+  "general_chat_llm_offline": {
+    "request": {
+      "body": {
+        "message": "Can you explain what EPC stands for?"
+      },
+      "method": "POST",
+      "path": "/chat"
+    },
+    "response": {
+      "context_used": false,
+      "intent": "general_chat",
+      "reply": "The general-chat model is currently unavailable. Please try again.",
+      "resolved_message": "Can you explain what EPC stands for?",
+      "should_run_classification": false,
+      "should_run_mcts": false
+    },
+    "status_code": 200
+  }
+}

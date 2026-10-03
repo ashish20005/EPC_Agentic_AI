@@ -1,0 +1,1019 @@
+{
+  "All latency-v7 policy checks passed.": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "All metadata-grounding checks passed.": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Are you a chatbot?": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Do NOT add DISTINCT blindly": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Do not add any percentage output": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Do not add unrelated joins": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Do not collapse legitimate detail-level multiplicity": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Do not expose a helper metric": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Do not keep sorting merely because": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": {
+    "detect_direct_projection_columns": [
+      "vendor_id",
+      "vendor_name",
+      "po_id",
+      "po_number",
+      "material_id"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Find Sola PV duel and show its material id and correct material name.": {
+    "detect_direct_projection_columns": [
+      "material_id",
+      "material_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "material_name"
+    ]
+  },
+  "Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": {
+    "detect_direct_projection_columns": [
+      "material_id",
+      "material_name",
+      "po_item_id",
+      "po_id",
+      "po_number",
+      "project_id",
+      "project_name",
+      "vendor_id",
+      "vendor_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "material_name",
+      "po_number"
+    ]
+  },
+  "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": {
+    "detect_direct_projection_columns": [
+      "material_id",
+      "material_name",
+      "po_item_id",
+      "po_id",
+      "vendor_id"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "material_name",
+      "po_number"
+    ]
+  },
+  "Find the material called Structural Steel Beam and show its material id and name.": {
+    "detect_direct_projection_columns": [
+      "material_id"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "material_name"
+    ]
+  },
+  "Find vendor whose vendor id is 6.": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [
+      "vendor_id"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "amount"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": {
+    "detect_direct_projection_columns": [
+      "material_id",
+      "material_name",
+      "standard_cost",
+      "po_item_id"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "po_number"
+    ]
+  },
+  "How's your day going?": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "po_number",
+      "ordered_quantity",
+      "delivered_quantity",
+      "expected_delivery_date",
+      "actual_delivery_date",
+      "delivery_status"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "List active projects ordered by approved budget descending.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "List active projects ordered by approved budget in descending order.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "List all active projects ordered by approved budget descending.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "List vendor names ordered alphabetically.": {
+    "detect_direct_projection_columns": [
+      "vendor_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show activities that are behind schedule.": {
+    "detect_direct_projection_columns": [
+      "activity_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show all active projects": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show all active projects ordered by approved budget.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show all active projects.": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show all projects": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show all purchase orders placed in 2026 with the project name and vendor name.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "vendor_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": {
+    "detect_direct_projection_columns": [
+      "po_number",
+      "material_name",
+      "expected_delivery_date",
+      "actual_delivery_date",
+      "ordered_quantity",
+      "delivered_quantity"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "po_number"
+    ]
+  },
+  "Show all vendors": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show all vendors.": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show each project with its approved budget, total expenses, and remaining budget.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show each project with its approved budget.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show me all active projects.": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show me all database table names.": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show me all project expenses.": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [
+      "vendor_name"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show me all the details of the vendor whose vendor name is ElectroTech Systems": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [
+      "vendor_name"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show me all vendors.": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show me the PO id and PO number for this material.": {
+    "detect_direct_projection_columns": [
+      "po_id",
+      "po_number"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "po_number"
+    ]
+  },
+  "Show me the PO item ids for this material.": {
+    "detect_direct_projection_columns": [
+      "po_item_id"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "po_number"
+    ]
+  },
+  "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": {
+    "detect_direct_projection_columns": [
+      "contractor_id",
+      "contractor_name",
+      "activity_id"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show me the entire database table names.": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show me the purchase order item ids for this material.": {
+    "detect_direct_projection_columns": [
+      "po_item_id"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "po_number"
+    ]
+  },
+  "Show project name and contractor name whose activity status is Delayed.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "contractor_name"
+    ],
+    "detect_filter_role_columns": [
+      "activity_status"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show project names and approved budgets ordered from highest to lowest budget.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show purchase orders along with their contractor/vendor and project details.": {
+    "detect_direct_projection_columns": [
+      "contractor_name",
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "contractor_name"
+    ]
+  },
+  "Show purchase orders along with their vendor and project details.": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show purchase orders placed on 2025-02-10.": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show the approved budget and total expenses for every project.": {
+    "detect_direct_projection_columns": [
+      "approved_budget",
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Show the purchase order item id and purchase order number.": {
+    "detect_direct_projection_columns": [
+      "po_item_id",
+      "po_number"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "po_number"
+    ]
+  },
+  "Show vendor ids.": {
+    "detect_direct_projection_columns": [
+      "vendor_id"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Tell me about it": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "What are the names of all vendors?": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "What can you do?": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "What is the total expense for each project?": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which active project has the most delayed construction activities?": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "activity_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "contractor_name",
+      "activity_name",
+      "milestone_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which material had the highest total ordered quantity?": {
+    "detect_direct_projection_columns": [
+      "ordered_quantity"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which material has the largest total ordered quantity across all purchase orders?": {
+    "detect_direct_projection_columns": [
+      "ordered_quantity"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "ordered_quantity",
+      "delivered_quantity"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "po_number",
+      "vendor_name",
+      "material_name",
+      "ordered_quantity",
+      "delivered_quantity",
+      "delivery_status"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "po_number"
+    ]
+  },
+  "Which materials were delivered late for Project Alpha Refinery Expansion?": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [
+      "project_name"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which materials were delivered late?": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which project has spent the highest percentage of its approved budget?": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which project has the largest difference between total purchase order amount and total recorded expenses?": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "amount"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which project has the largest number of purchase orders?": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which projects are active?": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which projects are currently behind schedule?": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which projects have delayed activities? Show the project name.": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which projects have spent more than 80% of their approved budget?": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which vendor has the highest performance rating?": {
+    "detect_direct_projection_columns": [
+      "performance_rating"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which vendor has the highest total value of purchase orders?": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": {
+    "detect_direct_projection_columns": [
+      "performance_rating",
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which vendor has the most purchase orders?": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which vendor supplies the greatest total purchase order value for active projects?": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "Which vendors missed delivery dates?": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+    "detect_direct_projection_columns": [
+      "contractor_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "activity_name",
+      "completion_percentage",
+      "contractor_name",
+      "material_name",
+      "po_number"
+    ]
+  },
+  "do not enumerate": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "does NOT imply ORDER BY that column": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "does NOT itself imply ORDER BY": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "give me contact email for contrackot name VoltPro Contractors": {
+    "detect_direct_projection_columns": [
+      "contact_email"
+    ],
+    "detect_filter_role_columns": [
+      "contractor_name"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+    "detect_direct_projection_columns": [
+      "contractor_name",
+      "contact_email"
+    ],
+    "detect_filter_role_columns": [
+      "completion_percentage"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "give me contractor name and specialisation for completion percentage = 100": {
+    "detect_direct_projection_columns": [
+      "contractor_name",
+      "specialisation"
+    ],
+    "detect_filter_role_columns": [
+      "completion_percentage"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "completion_percentage"
+    ]
+  },
+  "give me contractor name and specilisation for completion percent is 100": {
+    "detect_direct_projection_columns": [
+      "contractor_name",
+      "specialisation"
+    ],
+    "detect_filter_role_columns": [
+      "completion_percentage"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "completion_percentage"
+    ]
+  },
+  "give me contractor name, specialisation and completion percent where completion percent is 100": {
+    "detect_direct_projection_columns": [
+      "contractor_name",
+      "specialisation",
+      "completion_percentage"
+    ],
+    "detect_filter_role_columns": [
+      "completion_percentage"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "completion_percentage"
+    ]
+  },
+  "give me order data , delivy date and po status of orded quantit is 20": {
+    "detect_direct_projection_columns": [
+      "order_date",
+      "expected_delivery_date",
+      "po_status"
+    ],
+    "detect_filter_role_columns": [
+      "ordered_quantity"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "give me total amount and po statsu for vender nam Electrk sys inside database": {
+    "detect_direct_projection_columns": [
+      "total_amount",
+      "po_status"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "give me vendor name and contact email for performance rating 4.5": {
+    "detect_direct_projection_columns": [
+      "vendor_name",
+      "contact_email"
+    ],
+    "detect_filter_role_columns": [
+      "performance_rating"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "projects AS p": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "projects(project_name, approved_budget, project_status)": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "approved_budget",
+      "project_status"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "projects.project_id = 2": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "project_id"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "projects.project_status = 'Active'": {
+    "detect_direct_projection_columns": [
+      "project_name",
+      "project_status"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show active projects": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show all active projects": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show material name for standard cost is 68000": {
+    "detect_direct_projection_columns": [
+      "material_name"
+    ],
+    "detect_filter_role_columns": [
+      "standard_cost"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show me activity id and delay reason for expense catogry is labour U": {
+    "detect_direct_projection_columns": [
+      "activity_id",
+      "delay_reason"
+    ],
+    "detect_filter_role_columns": [
+      "expense_category"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show me activity name , completion percentage and delay reason": {
+    "detect_direct_projection_columns": [
+      "activity_name",
+      "completion_percentage",
+      "delay_reason"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "completion_percentage"
+    ]
+  },
+  "show me activity name , completion percentage and delay reason for location kochi , kerala": {
+    "detect_direct_projection_columns": [
+      "activity_name",
+      "completion_percentage",
+      "delay_reason"
+    ],
+    "detect_filter_role_columns": [
+      "location"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": [
+      "completion_percentage"
+    ]
+  },
+  "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [
+      "project_id"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show me all values of Kerala Petrochemicals Ltd inside the database": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show me all values of tables column values whose project_id is 1": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [
+      "project_id"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show me entire database table names": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "detect_direct_projection_columns": [
+      "expense_category",
+      "expense_date",
+      "location"
+    ],
+    "detect_filter_role_columns": [
+      "project_id"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": {
+    "detect_direct_projection_columns": [
+      "contractor_id",
+      "contractor_name",
+      "activity_id",
+      "activity_name",
+      "project_id"
+    ],
+    "detect_filter_role_columns": [
+      "activity_name"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show me the unit price for the material Gate Valve": {
+    "detect_direct_projection_columns": [
+      "unit_price"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show ordered quantity for Gate Valve": {
+    "detect_direct_projection_columns": [
+      "ordered_quantity"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show project name for approved budget > 100000": {
+    "detect_direct_projection_columns": [
+      "project_name"
+    ],
+    "detect_filter_role_columns": [
+      "approved_budget"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show vendor names for performance rating >= 4": {
+    "detect_direct_projection_columns": [
+      "vendor_name"
+    ],
+    "detect_filter_role_columns": [
+      "performance_rating"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "show vendors with performance rating above 3": {
+    "detect_direct_projection_columns": [],
+    "detect_filter_role_columns": [
+      "performance_rating"
+    ],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  },
+  "what about unit price?": {
+    "detect_direct_projection_columns": [
+      "unit_price"
+    ],
+    "detect_filter_role_columns": [],
+    "detect_negated_projection_columns": [],
+    "detect_relational_detail_outputs": []
+  }
+}

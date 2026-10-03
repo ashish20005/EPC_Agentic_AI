@@ -1,0 +1,96 @@
+{
+  "reject_all": {
+    "request": {
+      "body": {
+        "candidate_rank": 0,
+        "search_id": "<uuid>"
+      },
+      "method": "POST",
+      "path": "/alpha-sql/select"
+    },
+    "response": {
+      "approved": false,
+      "execution_error": null,
+      "execution_result": null,
+      "final_sql": null,
+      "message": "The human reviewer rejected all SQL candidates.",
+      "search_id": "<uuid>",
+      "selected_rank": null
+    },
+    "status_code": 200
+  },
+  "search": {
+    "request": {
+      "body": {
+        "question": "Which projects are active?"
+      },
+      "method": "POST",
+      "path": "/alpha-sql/search"
+    },
+    "response": {
+      "candidates": [
+        {
+          "answer_preview": "This candidate returned 3 matching projects: Project Alpha Refinery Expansion, Project Beta Solar Power Plant, and Project Gamma Water Treatment Facility.",
+          "execution_error": null,
+          "execution_result": {
+            "columns": [
+              "project_name"
+            ],
+            "message": "Query executed successfully.",
+            "row_count": 3,
+            "rows": [
+              {
+                "project_name": "Project Alpha Refinery Expansion"
+              },
+              {
+                "project_name": "Project Beta Solar Power Plant"
+              },
+              {
+                "project_name": "Project Gamma Water Treatment Facility"
+              }
+            ],
+            "semantic_errors": [],
+            "semantic_quality_score": 1.0,
+            "semantic_success": true,
+            "semantic_warnings": [],
+            "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'",
+            "success": true,
+            "value_grounding_errors": [],
+            "value_grounding_success": true
+          },
+          "occurrence_count": 6,
+          "rank": 1,
+          "reasoning_path": [
+            "A5",
+            "A7"
+          ],
+          "reward": 1.0,
+          "sql": "SELECT project_name\nFROM projects\nWHERE project_status = 'Active'"
+        }
+      ],
+      "question": "Which projects are active?",
+      "rollouts_completed": 6,
+      "search_id": "<uuid>"
+    },
+    "status_code": 200
+  },
+  "search_llm_calls_per_label": {
+    "<unlabelled>": 1,
+    "A5": 6,
+    "PLAN": 1
+  },
+  "select_unavailable_rank_3": {
+    "request": {
+      "body": {
+        "candidate_rank": 3,
+        "search_id": "<uuid>"
+      },
+      "method": "POST",
+      "path": "/alpha-sql/select"
+    },
+    "response": {
+      "detail": "The selected candidate rank is not available for this search."
+    },
+    "status_code": 400
+  }
+}

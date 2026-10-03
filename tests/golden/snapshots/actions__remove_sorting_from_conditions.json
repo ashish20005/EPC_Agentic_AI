@@ -1,0 +1,9 @@
+{
+  "": "REPHRASED_QUESTION:\n\n\nCONDITIONS:\n- None",
+  "CONDITIONS:\n- project_status = 'Active'": "REPHRASED_QUESTION:\nCONDITIONS:\n- project_status = 'Active'\n\nCONDITIONS:\n- project_status = 'Active'",
+  "Just list all the projects please.": "Just list all the projects please.\n\nCONDITIONS:\n- None",
+  "REPHRASED_QUESTION:\nShow vendors.\nCONDITIONS:\n- sorted by vendor_name\n- vendor_category = 'Electrical'\n- vendor_category = 'Electrical'\n- rating desc": "REPHRASED_QUESTION:\nShow vendors.\n\nCONDITIONS:\n- vendor_category = 'Electrical'",
+  "REPHRASED_QUESTION:\nWhich project spent most?\n\nCONDITIONS:\n- None": "REPHRASED_QUESTION:\nWhich project spent most?\n\nCONDITIONS:\n- None",
+  "REPHRASED_QUESTION: List active projects by budget.\n\nCONDITIONS:\n- project_status = 'Active'\n- ORDER BY approved_budget DESC": "REPHRASED_QUESTION:\nList active projects by budget.\n\nCONDITIONS:\n- project_status = 'Active'",
+  "Some preamble line\nREPHRASED_QUESTION:\nTotal per project\nCONDITIONS:\nnot a bullet\n- amount > 100\n- ordered by amount": "Some preamble line\nREPHRASED_QUESTION:\nTotal per project\n\nCONDITIONS:\n- amount > 100"
+}

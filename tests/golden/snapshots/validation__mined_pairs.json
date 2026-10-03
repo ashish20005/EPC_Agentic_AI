@@ -1,0 +1,2119 @@
+[
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Which projects have spent more than 80% of their approved budget?",
+    "source": "test_aggregate_filter_runtime",
+    "sql": "SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\nGROUP BY projects.project_id, projects.project_name\nHAVING SUM(pe.amount) > p.approved_budget * 0.8",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: approved_budget."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Which projects have spent more than 80% of their approved budget?",
+    "source": "test_aggregate_filter_runtime",
+    "sql": "SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    WHERE s.total_expenses > p.approved_budget * 0.8",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: approved_budget."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Which projects have spent more than 80% of their approved budget?",
+    "source": "test_aggregate_filter_runtime",
+    "sql": "\n    SELECT p.project_name\n    FROM projects p\n    JOIN (\n        SELECT project_id, SUM(amount) AS total_expenses\n        FROM project_expenses\n        GROUP BY project_id\n    ) s ON p.project_id = s.project_id\n    WHERE s.total_expenses > p.approved_budget * 0.8\n    ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: approved_budget."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Which projects have spent more than 80% of their approved budget?",
+    "source": "test_aggregate_filter_runtime",
+    "sql": "\n    SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    WHERE pe.amount > p.approved_budget * 0.8\n    ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question requires TOTAL project expenses, so SQL must use SUM(project_expenses.amount).",
+        "The question requires project-level aggregation, but SQL has no GROUP BY.",
+        "Budget utilisation must compare aggregated project expenses, not one expense row, against approved_budget.",
+        "The percentage-of-budget condition must be post-aggregation: either GROUP BY + HAVING SUM(project_expenses.amount) ... approved_budget, or preaggregate total_expenses by project and filter that aggregate alias in an outer WHERE.",
+        "The SELECT list is missing a required output: approved_budget."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Which projects have spent more than 80% of their approved budget?",
+    "source": "test_aggregate_filter_runtime",
+    "sql": "\n    SELECT p.project_name\n    FROM projects p\n    JOIN project_expenses pe\n      ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name\n    HAVING SUM(pe.amount) >\n           (SELECT approved_budget FROM projects) * 0.8\n    ",
+    "validate_sql_semantics": {
+      "errors": [
+        "Budget utilisation must compare each project's aggregate expenses with that same project's approved_budget, not an uncorrelated scalar SELECT approved_budget FROM projects.",
+        "The SELECT list is missing a required output: approved_budget."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "vendor_name = 'ElectroTech Systems'",
+    "question": "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".",
+    "source": "test_all_details_projection",
+    "sql": "SELECT vendor_name FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL is missing the required grounded filter: vendor_name = 'electrotech systems\".'.",
+        "The user requested all details / all values / all information for vendors. The final SELECT MUST use wildcard projection (*, target_table.*, or target_alias.*). Manually enumerating columns or returning only a subset is invalid."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "vendor_name = 'ElectroTech Systems'",
+    "question": "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".",
+    "source": "test_all_details_projection",
+    "sql": "SELECT vendor_id, vendor_name, vendor_category, contact_email, performance_rating FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL is missing the required grounded filter: vendor_name = 'electrotech systems\".'.",
+        "The user requested all details / all values / all information for vendors. The final SELECT MUST use wildcard projection (*, target_table.*, or target_alias.*). Manually enumerating columns or returning only a subset is invalid."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "vendor_name = 'ElectroTech Systems'",
+    "question": "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".",
+    "source": "test_all_details_projection",
+    "sql": "SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL is missing the required grounded filter: vendor_name = 'electrotech systems\".'."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "vendor_name = 'ElectroTech Systems'",
+    "question": "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".",
+    "source": "test_all_details_projection",
+    "sql": "SELECT v.* FROM vendors AS v WHERE v.vendor_name = 'ElectroTech Systems'",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL is missing the required grounded filter: vendor_name = 'electrotech systems\".'."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "client_name = 'Kerala Petrochemicals Ltd'",
+    "question": "show me all values of Kerala Petrochemicals Ltd inside the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT project_name FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+    "validate_sql_semantics": {
+      "errors": [
+        "The user requested all details / all values / all information for projects. The final SELECT MUST use wildcard projection (*, target_table.*, or target_alias.*). Manually enumerating columns or returning only a subset is invalid."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "client_name = 'Kerala Petrochemicals Ltd'",
+    "question": "show me all values of Kerala Petrochemicals Ltd inside the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT project_name, approved_budget FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+    "validate_sql_semantics": {
+      "errors": [
+        "The user requested all details / all values / all information for projects. The final SELECT MUST use wildcard projection (*, target_table.*, or target_alias.*). Manually enumerating columns or returning only a subset is invalid."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "client_name = 'Kerala Petrochemicals Ltd'",
+    "question": "show me all values of Kerala Petrochemicals Ltd inside the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT * FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "contractor_id = 2",
+    "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL is missing the required grounded filter: contractor_name = '2 are the same from the database'.",
+        "The user requested all values/details from multiple tables: construction_activities, contractors. The final SELECT MUST include a qualified wildcard for EVERY requested table, for example SELECT construction_activities.*, contractors.* (or equivalent aliases). Returning only one table's wildcard, using unqualified SELECT *, manually enumerating columns, or returning a subset is invalid."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "contractor_id = 2",
+    "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL is missing the required grounded filter: contractor_name = '2 are the same from the database'.",
+        "The user requested all values/details from multiple tables: construction_activities, contractors. The final SELECT MUST include a qualified wildcard for EVERY requested table, for example SELECT construction_activities.*, contractors.* (or equivalent aliases). Returning only one table's wildcard, using unqualified SELECT *, manually enumerating columns, or returning a subset is invalid."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.8,
+      [
+        "SELECT * returns more columns than the user explicitly requested."
+      ]
+    ],
+    "identified_values": "contractor_id = 2",
+    "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT * FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE contractors.contractor_id = 2",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL is missing the required grounded filter: contractor_name = '2 are the same from the database'.",
+        "The user requested all values/details from multiple tables: construction_activities, contractors. The final SELECT MUST include a qualified wildcard for EVERY requested table, for example SELECT construction_activities.*, contractors.* (or equivalent aliases). Returning only one table's wildcard, using unqualified SELECT *, manually enumerating columns, or returning a subset is invalid."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "SELECT * returns more columns than the user explicitly requested."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "contractor_id = 2",
+    "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id WHERE construction_activities.contractor_id = 2",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL is missing the required grounded filter: contractor_name = '2 are the same from the database'."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "contractor_id = 2",
+    "question": "from tables construction_activities and contractors get me all values whose contractor_id = 2 are the same from the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT ca.*, c.* FROM construction_activities AS ca JOIN contractors AS c ON ca.contractor_id = c.contractor_id WHERE c.contractor_id = 2",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL is missing the required grounded filter: contractor_name = '2 are the same from the database'."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.8,
+      [
+        "SELECT * returns more columns than the user explicitly requested."
+      ]
+    ],
+    "identified_values": null,
+    "question": "from tables construction_activities and contractors get me all values whose contractor_id are the same from the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT * FROM construction_activities WHERE contractor_id = contractor_id",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question-intent contract requires table contractors, but the SQL does not use it.",
+        "The user requested all values/details from multiple tables: construction_activities, contractors. The final SELECT MUST include a qualified wildcard for EVERY requested table, for example SELECT construction_activities.*, contractors.* (or equivalent aliases). Returning only one table's wildcard, using unqualified SELECT *, manually enumerating columns, or returning a subset is invalid.",
+        "The SQL does not match the current question topic. The question requires data from contractors, but that table is not used by the SQL.",
+        "Tautological self-comparison is not a valid relational predicate: contractor_id = contractor_id. A JOIN must compare columns from different schema-related tables; a WHERE filter must compare a column with a real value or expression."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "SELECT * returns more columns than the user explicitly requested."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "from tables construction_activities and contractors get me all values whose contractor_id are the same from the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT construction_activities.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id",
+    "validate_sql_semantics": {
+      "errors": [
+        "The user requested all values/details from multiple tables: construction_activities, contractors. The final SELECT MUST include a qualified wildcard for EVERY requested table, for example SELECT construction_activities.*, contractors.* (or equivalent aliases). Returning only one table's wildcard, using unqualified SELECT *, manually enumerating columns, or returning a subset is invalid."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "from tables construction_activities and contractors get me all values whose contractor_id are the same from the database",
+    "source": "test_all_details_projection",
+    "sql": "SELECT construction_activities.*, contractors.* FROM construction_activities JOIN contractors ON construction_activities.contractor_id = contractors.contractor_id",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.8,
+      [
+        "SELECT * returns more columns than the user explicitly requested."
+      ]
+    ],
+    "identified_values": "project_id = 1",
+    "question": "show me all values of tables column values whose project_id is 1",
+    "source": "test_all_details_projection",
+    "sql": "SELECT * FROM projects WHERE project_id = 1",
+    "validate_sql_semantics": {
+      "errors": [
+        "The user requested all matching rows from EVERY live table that contains project_id. Expected owner tables: construction_activities, project_expenses, project_milestones, projects, purchase_orders. Do not answer from only one table and do not join the owner tables together. Use the deterministic schema-wide SELECT * batch."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.8,
+      [
+        "SELECT * returns more columns than the user explicitly requested."
+      ]
+    ],
+    "identified_values": "project_id = 1",
+    "question": "show me all values of tables column values whose project_id is 1",
+    "source": "test_all_details_projection",
+    "sql": "SELECT * FROM \"construction_activities\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_expenses\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"project_milestones\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"projects\" WHERE \"project_id\" = 1;\n\nSELECT * FROM \"purchase_orders\" WHERE \"project_id\" = 1;",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+    "source": "test_all_details_projection",
+    "sql": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE vendors.vendor_id = 6 AND projects.project_id = 2 AND project_expenses.amount = 8700000",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question-intent contract requires table purchase_orders, but the SQL does not use it.",
+        "The user requested all values/details from multiple tables: project_expenses, projects, purchase_orders, vendors. The final SELECT MUST include a qualified wildcard for EVERY requested table, for example SELECT project_expenses.*, projects.*, purchase_orders.*, vendors.* (or equivalent aliases). Returning only one table's wildcard, using unqualified SELECT *, manually enumerating columns, or returning a subset is invalid.",
+        "Tautological self-comparison is not a valid relational predicate: vendors.vendor_id = vendors.vendor_id. A JOIN must compare columns from different schema-related tables; a WHERE filter must compare a column with a real value or expression.",
+        "JOIN coverage error: table project_expenses is introduced by JOIN, but its ON clause does not connect that table to another live relation through a schema-declared foreign key or valid CTE/derived-table lineage. The ON clause was: vendors.vendor_id = vendors.vendor_id.",
+        "Tautological self-comparison is not a valid JOIN relationship: vendors.vendor_id = vendors.vendor_id."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.8,
+      [
+        "SELECT * returns more columns than the user explicitly requested."
+      ]
+    ],
+    "identified_values": null,
+    "question": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+    "source": "test_all_details_projection",
+    "sql": "SELECT * FROM vendors WHERE vendor_id = 6",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question-intent contract requires table project_expenses, but the SQL does not use it.",
+        "The question-intent contract requires table projects, but the SQL does not use it.",
+        "The question-intent contract requires table purchase_orders, but the SQL does not use it.",
+        "The SQL is missing the required grounded filter: projects.project_id = 2.",
+        "The SQL is missing the required grounded filter: project_expenses.amount = 8700000.",
+        "The user requested all values/details from multiple tables: project_expenses, projects, purchase_orders, vendors. The final SELECT MUST include a qualified wildcard for EVERY requested table, for example SELECT project_expenses.*, projects.*, purchase_orders.*, vendors.* (or equivalent aliases). Returning only one table's wildcard, using unqualified SELECT *, manually enumerating columns, or returning a subset is invalid."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "SELECT * returns more columns than the user explicitly requested."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+    "source": "test_all_details_projection",
+    "sql": "SELECT vendors.* FROM vendors JOIN project_expenses ON vendors.vendor_id = vendors.vendor_id JOIN projects ON project_expenses.project_id = projects.project_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question-intent contract requires table purchase_orders, but the SQL does not use it.",
+        "The user requested all values/details from multiple tables: project_expenses, projects, purchase_orders, vendors. The final SELECT MUST include a qualified wildcard for EVERY requested table, for example SELECT project_expenses.*, projects.*, purchase_orders.*, vendors.* (or equivalent aliases). Returning only one table's wildcard, using unqualified SELECT *, manually enumerating columns, or returning a subset is invalid.",
+        "Tautological self-comparison is not a valid relational predicate: vendors.vendor_id = vendors.vendor_id. A JOIN must compare columns from different schema-related tables; a WHERE filter must compare a column with a real value or expression.",
+        "JOIN coverage error: table project_expenses is introduced by JOIN, but its ON clause does not connect that table to another live relation through a schema-declared foreign key or valid CTE/derived-table lineage. The ON clause was: vendors.vendor_id = vendors.vendor_id.",
+        "Tautological self-comparison is not a valid JOIN relationship: vendors.vendor_id = vendors.vendor_id."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+    "source": "test_all_details_projection",
+    "sql": "SELECT projects.*, project_expenses.*, purchase_orders.*, vendors.* FROM projects JOIN project_expenses ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON purchase_orders.project_id = projects.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+    "source": "test_all_details_projection",
+    "sql": "SELECT p.*, pe.*, po.*, v.* FROM projects AS p JOIN project_expenses AS pe ON pe.project_id = p.project_id JOIN purchase_orders AS po ON po.project_id = p.project_id JOIN vendors AS v ON po.vendor_id = v.vendor_id WHERE p.project_id = 2 AND pe.amount = 8700000 AND v.vendor_id = 6",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+    "source": "test_all_details_projection",
+    "sql": "SELECT pe.expense_category, pe.expense_date, p.location\nFROM project_expenses AS pe\nJOIN projects AS p ON pe.project_id = p.project_id\nWHERE p.project_id = 2\n  AND pe.amount = 8700000\n  AND EXISTS (\n      SELECT 1\n      FROM purchase_orders AS po\n      WHERE po.project_id = p.project_id\n        AND po.vendor_id = 6\n  )",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): vendor_name."
+      ]
+    ],
+    "identified_values": null,
+    "question": "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6",
+    "source": "test_all_details_projection",
+    "sql": "SELECT project_expenses.expense_category, project_expenses.expense_date, projects.location, vendors.vendor_name FROM project_expenses JOIN projects ON project_expenses.project_id = projects.project_id JOIN purchase_orders ON projects.project_id = purchase_orders.project_id JOIN vendors ON purchase_orders.vendor_id = vendors.vendor_id WHERE projects.project_id = 2 AND project_expenses.amount = 8700000 AND vendors.vendor_id = 6",
+    "validate_sql_semantics": {
+      "errors": [
+        "This question has a selective output contract. project_id, expense amount and vendor_id are filters only; they must not automatically become output columns or force project_name/vendor_name. Required outputs: expense_category, expense_date, location. Use project_expenses -> projects for the requested fields and an EXISTS check over purchase_orders.vendor_id for the vendor filter."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "give me contractor name and specilisation for completion percent is 100",
+    "source": "test_completion_filter_projection",
+    "sql": "SELECT DISTINCT\n    c.contractor_name,\n    c.specialisation\nFROM contractors AS c\nJOIN construction_activities AS ca\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.completion_percentage = 100;",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "give me contractor name and specilisation for completion percent is 100",
+    "source": "test_completion_filter_projection",
+    "sql": "SELECT\n    c.contractor_name,\n    c.specialisation\nFROM contractors AS c\nJOIN construction_activities AS ca\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.completion_percentage = 100;",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question asks for contractor-level results while filtering through construction_activities. A contractor can have multiple matching activities, so return each contractor once using SELECT DISTINCT, contractor-level GROUP BY, or an equivalent EXISTS formulation."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): completion_percentage."
+      ]
+    ],
+    "identified_values": null,
+    "question": "give me contractor name and specilisation for completion percent is 100",
+    "source": "test_completion_filter_projection",
+    "sql": "SELECT DISTINCT\n    c.contractor_name,\n    c.specialisation,\n    ca.completion_percentage\nFROM contractors AS c\nJOIN construction_activities AS ca\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.completion_percentage = 100;",
+    "validate_sql_semantics": {
+      "errors": [
+        "Exact selective projection error: the final SELECT exposes unrequested output field(s): completion_percentage. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+        "completion_percentage is a filter condition in this question, not a requested output. Keep it in the filter and return only the requested contractor fields."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): completion_percentage."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+    "source": "test_complex_canonical_queries",
+    "sql": "SELECT\n    p.project_name,\n    SUM(pe.amount) AS total_expenses,\n    p.approved_budget,\n    ROUND(SUM(pe.amount) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent\nFROM projects p\nJOIN project_expenses pe ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget\nORDER BY total_expenses DESC\nLIMIT 1;",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+    "source": "test_complex_canonical_queries",
+    "sql": "WITH project_totals AS (\n    SELECT\n        p.project_id,\n        p.project_name,\n        p.approved_budget,\n        SUM(pe.amount) AS total_expenses\n    FROM projects p\n    JOIN project_expenses pe ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name, p.approved_budget\n)\nSELECT\n    project_name,\n    total_expenses,\n    approved_budget,\n    ROUND(total_expenses * 100.0 / NULLIF(approved_budget, 0), 2) AS percentage_spent\nFROM project_totals\nORDER BY total_expenses DESC\nLIMIT 1;",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+    "source": "test_complex_canonical_queries",
+    "sql": "WITH ranked_projects AS (\n    SELECT\n        p.project_name,\n        p.approved_budget,\n        SUM(pe.amount) AS total_expenses,\n        ROW_NUMBER() OVER (ORDER BY SUM(pe.amount) DESC) AS expense_rank\n    FROM projects p\n    JOIN project_expenses pe ON p.project_id = pe.project_id\n    GROUP BY p.project_id, p.project_name, p.approved_budget\n)\nSELECT\n    project_name,\n    total_expenses,\n    approved_budget,\n    ROUND(total_expenses * 100.0 / NULLIF(approved_budget, 0), 2) AS percentage_spent\nFROM ranked_projects\nWHERE expense_rank = 1;",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "For each project, show the approved budget, total recorded expenses, remaining budget, and percentage of the approved budget already spent. Order the projects from highest percentage spent to lowest.",
+    "source": "test_complex_canonical_queries",
+    "sql": "WITH expense_totals AS (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(et.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(et.total_expenses, 0) AS remaining_budget,\n    ROUND(COALESCE(et.total_expenses, 0) * 100.0 / NULLIF(p.approved_budget, 0), 2) AS percentage_spent\nFROM projects p\nLEFT JOIN expense_totals et ON p.project_id = et.project_id\nORDER BY percentage_spent DESC;",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL must calculate percentage_spent as total_expenses / approved_budget * 100."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.",
+    "source": "test_delivery_confidence_fix",
+    "sql": "SELECT\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    COALESCE(SUM(material_deliveries.delivered_quantity), 0) AS delivered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status\nFROM projects\nJOIN purchase_orders\n    ON purchase_orders.project_id = projects.project_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON materials.material_id = purchase_order_items.material_id\nLEFT JOIN material_deliveries\n    ON material_deliveries.po_item_id = purchase_order_items.po_item_id\nWHERE projects.project_status = 'Active'\nAND purchase_orders.po_status = 'Partially Delivered'\nGROUP BY\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status,\n    purchase_order_items.po_item_id;",
+    "validate_sql_semantics": {
+      "errors": [
+        "A current delivery problem must be filtered by aggregated delivered_quantity < ordered_quantity."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.",
+    "source": "test_delivery_problem_semantics",
+    "sql": "WITH delivery_totals AS (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        MAX(actual_delivery_date) AS actual_delivery_date,\n        MAX(delivery_status) AS delivery_status\n    FROM material_deliveries\n    GROUP BY po_item_id\n)\nSELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(dt.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    dt.actual_delivery_date,\n    dt.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN delivery_totals dt\n    ON dt.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND COALESCE(dt.delivered_quantity, 0) < poi.ordered_quantity\n  AND (\n        po.expected_delivery_date <= DATE('now')\n        OR dt.delivery_status IN ('Delayed', 'Partially Delivered')\n      );",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.",
+    "source": "test_delivery_problem_semantics",
+    "sql": "SELECT\n    p.project_name,\n    po.po_number,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(md_total.delivered_quantity, 0) AS delivered_quantity,\n    po.expected_delivery_date,\n    md.actual_delivery_date,\n    md.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON m.material_id = poi.material_id\nLEFT JOIN (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity\n    FROM material_deliveries\n    GROUP BY po_item_id\n) md_total\n    ON md_total.po_item_id = poi.po_item_id\nLEFT JOIN material_deliveries md\n    ON md.po_item_id = poi.po_item_id\nWHERE p.project_status = 'Active'\n  AND (\n        md.delivery_status IS NOT NULL\n        OR COALESCE(md_total.delivered_quantity, 0) < poi.ordered_quantity\n      );",
+    "validate_sql_semantics": {
+      "errors": [
+        "Current delivery-problem queries must establish that an outstanding item is due/overdue (expected_delivery_date <= CURRENT_DATE/date('now')) or explicitly Delayed/Partially Delivered.",
+        "delivery_status IS NOT NULL is too broad for current delivery problems; it includes healthy completed deliveries."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.",
+    "source": "test_delivery_problem_semantics",
+    "sql": "SELECT\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    material_deliveries.delivered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status\nFROM projects\nJOIN purchase_orders\n    ON purchase_orders.project_id = projects.project_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON materials.material_id = purchase_order_items.material_id\nJOIN material_deliveries\n    ON material_deliveries.po_item_id = purchase_order_items.po_item_id\nWHERE projects.project_status = 'Active'\n  AND material_deliveries.delivery_status <> 'Delivered';",
+    "validate_sql_semantics": {
+      "errors": [
+        "Current delivery-problem queries must aggregate delivered_quantity with SUM(...) per purchase-order item.",
+        "Current delivery-problem queries must preserve PO items with zero delivery rows by LEFT JOINing delivery data or an aggregated delivery-total relation.",
+        "A current delivery problem must be filtered by aggregated delivered_quantity < ordered_quantity.",
+        "Current delivery-problem queries must establish that an outstanding item is due/overdue (expected_delivery_date <= CURRENT_DATE/date('now')) or explicitly Delayed/Partially Delivered.",
+        "delivery_status <> 'Delivered' is not a valid current-problem test because statuses such as 'On Time' are also not equal to 'Delivered'."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Show project names and approved budgets ordered from highest to lowest budget.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget DESC;\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Show project names and approved budgets ordered from highest to lowest budget.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT project_name, approved_budget\n        FROM projects\n        ORDER BY approved_budget ASC;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL uses the wrong ordering direction. It must use DESC."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Show all active projects.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT project_name\n        FROM projects\n        WHERE project_status = 'Active';\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which projects are currently behind schedule?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT DISTINCT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE ca.activity_status = 'Delayed';\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): activity_name."
+      ]
+    ],
+    "identified_values": null,
+    "question": "Which projects are currently behind schedule?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT ca.activity_name, p.project_name\n        FROM construction_activities ca\n        JOIN projects p\n          ON ca.project_id = p.project_id\n        WHERE ca.activity_status = 'Behind Schedule';\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL is missing the required grounded filter: activity_status = 'Delayed'.",
+        "Exact selective projection error: the final SELECT exposes unrequested output field(s): activity_name. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+        "The user asked which projects are behind schedule; selecting activity_name can create multiple rows per project. Return project identifiers/names only.",
+        "The question asks which projects match, so return each project once using SELECT DISTINCT or project-level GROUP BY."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): activity_name."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.95,
+      [
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: project_name. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ]
+    ],
+    "identified_values": null,
+    "question": "What is the total expense for each project?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT\n            p.project_name,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name;\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 0.95,
+      "warnings": [
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: project_name. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.95,
+      [
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: project_name. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ]
+    ],
+    "identified_values": null,
+    "question": "What is the total expense for each project?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_name;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question asks for each/every project, so preserve projects with no expense rows using a LEFT JOIN to project_expenses or an equivalent preaggregated expense-total relation.",
+        "Projects with no expense rows must show total expense 0; use COALESCE on the aggregated project expense total."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: project_name. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.95,
+      [
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: approved_budget. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ]
+    ],
+    "identified_values": null,
+    "question": "Show the approved budget and total expenses for every project.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(SUM(pe.amount), 0) AS total_expenses\n        FROM projects p\n        LEFT JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget;\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 0.95,
+      "warnings": [
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: approved_budget. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.95,
+      [
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: project_name. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ]
+    ],
+    "identified_values": null,
+    "question": "Show the approved budget and total expenses for every project.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        JOIN project_milestones pm\n          ON p.project_id = pm.project_id\n        GROUP BY p.project_name;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL adds unrelated table(s) that are not needed for this question: project_milestones. Remove them to avoid row multiplication/fan-out errors.",
+        "The question asks for each/every project, so preserve projects with no expense rows using a LEFT JOIN to project_expenses or an equivalent preaggregated expense-total relation.",
+        "Projects with no expense rows must show total expense 0; use COALESCE on the aggregated project expense total.",
+        "The SELECT list is missing a required output: approved_budget."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: project_name. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which projects have spent more than 80% of their approved budget?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        HAVING SUM(pe.amount) > p.approved_budget * 0.8;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: approved_budget."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which projects have spent more than 80% of their approved budget?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        WHERE pe.amount > p.approved_budget * 0.8;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question requires TOTAL project expenses, so SQL must use SUM(project_expenses.amount).",
+        "The question requires project-level aggregation, but SQL has no GROUP BY.",
+        "Budget utilisation must compare aggregated project expenses, not one expense row, against approved_budget.",
+        "The percentage-of-budget condition must be post-aggregation: either GROUP BY + HAVING SUM(project_expenses.amount) ... approved_budget, or preaggregate total_expenses by project and filter that aggregate alias in an outer WHERE.",
+        "The SELECT list is missing a required output: approved_budget."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.76,
+      [
+        "The query selects unnecessary column(s): order_date, total_amount."
+      ]
+    ],
+    "identified_values": null,
+    "question": "Show purchase orders along with their vendor and project details.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT\n            po.po_number,\n            po.order_date,\n            po.total_amount,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id;\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 0.76,
+      "warnings": [
+        "The query selects unnecessary column(s): order_date, total_amount."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Show purchase orders along with their vendor and project details.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT po.po_number, v.vendor_name, p.project_name\n        FROM purchase_orders po\n        JOIN vendors v\n          ON po.vendor_id = v.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE v.vendor_name = 'Vendor_name';\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL invents an entity-name filter even though the user did not request a specific entity."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT\n            p.project_name,\n            SUM(pe.amount) AS total_expenses,\n            p.approved_budget,\n            ROUND(SUM(pe.amount) * 100.0 / p.approved_budget, 2)\n                AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY total_expenses DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT\n            p.project_name,\n            p.approved_budget * 100.0 / SUM(pe.amount) AS percentage_spent\n        FROM projects p\n        JOIN project_expenses pe\n          ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name, p.approved_budget\n        ORDER BY SUM(pe.amount) DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The budget percentage formula is reversed. Use total_expenses / approved_budget * 100, not approved_budget / total_expenses * 100.",
+        "The SELECT list is missing a required output: total_expenses."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Show purchase orders along with their contractor/vendor and project details.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT\n            po.po_number,\n            v.vendor_name,\n            p.project_name\n        FROM purchase_orders po\n        JOIN vendors v ON po.vendor_id = v.vendor_id\n        JOIN projects p ON po.project_id = p.project_id;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question-intent contract requires table contractors, but the SQL does not use it.",
+        "The SELECT list is missing a required output: contractor_name."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Show purchase orders along with their contractor/vendor and project details.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT po.po_number, c.contractor_name, p.project_name\n        FROM purchase_orders po\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN construction_activities ca ON p.project_id = ca.project_id\n        JOIN contractors c ON ca.contractor_id = c.contractor_id;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question-intent contract requires table vendors, but the SQL does not use it.",
+        "The SQL adds unrelated table(s) that are not needed for this question: construction_activities. Remove them to avoid row multiplication/fan-out errors.",
+        "purchase_orders are linked to vendors, not contractors. Remove the contractors join for this PO vendor/project request.",
+        "The purchase-order contractor/vendor wording must resolve to the vendors table.",
+        "The SELECT list is missing a required output: vendor_name.",
+        "The SQL does not match the current question topic. The question requires data from vendors, but that table is not used by the SQL."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.64,
+      [
+        "The query exposes unrequested derived output(s): total_po_amount, total_expenses, difference. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+      ]
+    ],
+    "identified_values": null,
+    "question": "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        WITH po_totals AS (\n            SELECT project_id, SUM(total_amount) AS total_po_amount\n            FROM purchase_orders\n            GROUP BY project_id\n        ),\n        expense_totals AS (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        )\n        SELECT\n            p.project_name,\n            COALESCE(po.total_po_amount, 0) AS total_po_amount,\n            COALESCE(ex.total_expenses, 0) AS total_expenses,\n            ABS(COALESCE(po.total_po_amount, 0) - COALESCE(ex.total_expenses, 0)) AS difference\n        FROM projects p\n        LEFT JOIN po_totals po ON p.project_id = po.project_id\n        LEFT JOIN expense_totals ex ON p.project_id = ex.project_id\n        ORDER BY difference DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "Exact selective projection error: the final SELECT is missing requested output field(s): amount.",
+        "Exact selective projection error: the final SELECT exposes unrequested output field(s): difference, total_expenses, total_po_amount. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+        "The SELECT list is missing a required output: amount."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query exposes unrequested derived output(s): total_po_amount, total_expenses, difference. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.64,
+      [
+        "The query exposes unrequested derived output(s): total_po_amount, total_expenses, difference. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+      ]
+    ],
+    "identified_values": null,
+    "question": "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT\n            p.project_name,\n            SUM(po.total_amount) AS total_po_amount,\n            SUM(pe.amount) AS total_expenses,\n            ABS(SUM(po.total_amount) - SUM(pe.amount)) AS difference\n        FROM projects p\n        JOIN purchase_orders po ON p.project_id = po.project_id\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY difference DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "Exact selective projection error: the final SELECT is missing requested output field(s): amount.",
+        "Exact selective projection error: the final SELECT exposes unrequested output field(s): difference, total_expenses, total_po_amount. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+        "Do not raw-join purchase_orders and project_expenses before SUM; pre-aggregate each sibling table separately to avoid fan-out.",
+        "The PO-vs-expense comparison requires separate CTE/subquery aggregation for the two independent child tables.",
+        "The PO-vs-expense comparison must preserve every project. Drive the outer query from projects and LEFT JOIN the separately aggregated PO/expense totals, or use equivalent correlated subqueries. INNER JOINing the two totals excludes projects that have data on only one side.",
+        "The PO-vs-expense difference must treat a missing PO total or expense total as 0. Apply COALESCE(..., 0) to both sides of the ABS difference calculation."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query exposes unrequested derived output(s): total_po_amount, total_expenses, difference. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.73,
+      [
+        "The query selects unnecessary column(s): total_expenses.",
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: expense_category, percentage_spent, total_expenses. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ]
+    ],
+    "identified_values": null,
+    "question": "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        WITH top_project AS (\n            SELECT\n                p.project_id,\n                p.project_name,\n                p.approved_budget,\n                SUM(pe.amount) AS total_expenses,\n                SUM(pe.amount) * 100.0 / p.approved_budget AS percentage_spent\n            FROM projects p\n            JOIN project_expenses pe ON p.project_id = pe.project_id\n            GROUP BY p.project_id, p.project_name, p.approved_budget\n            ORDER BY percentage_spent DESC\n            LIMIT 1\n        )\n        SELECT\n            tp.project_name,\n            tp.approved_budget,\n            tp.total_expenses,\n            tp.percentage_spent,\n            pe.expense_category,\n            SUM(pe.amount) AS category_expense\n        FROM top_project tp\n        JOIN project_expenses pe ON pe.project_id = tp.project_id\n        GROUP BY tp.project_id, tp.project_name, tp.approved_budget, tp.total_expenses, tp.percentage_spent, pe.expense_category\n        ORDER BY category_expense DESC\n        LIMIT 3;\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 0.73,
+      "warnings": [
+        "The query selects unnecessary column(s): total_expenses.",
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: expense_category, percentage_spent, total_expenses. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query exposes unrequested derived output(s): total_expenses. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+      ]
+    ],
+    "identified_values": null,
+    "question": "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT p.project_name, SUM(pe.amount) AS total_expenses\n        FROM projects p\n        JOIN project_expenses pe ON p.project_id = pe.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY total_expenses DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The answer must return percentage_spent based on total project expenses / approved_budget * 100.",
+        "The SQL must calculate percentage_spent as total_expenses / approved_budget * 100.",
+        "The top project must be selected by percentage_spent DESC, not by absolute SUM(amount) DESC.",
+        "The percentage-ranking stage must select exactly one top project using LIMIT 1 or an equivalent rank = 1 condition.",
+        "The compound query must return expense_category for the selected project.",
+        "Expense categories must be ranked by SUM(project_expenses.amount) per expense_category.",
+        "The query must return up to the top 3 expense categories using LIMIT 3 or an equivalent category rank condition.",
+        "The selected project's expense categories must be ranked from largest category total to smallest.",
+        "The SELECT list is missing a required output: approved_budget.",
+        "The SELECT list is missing a required output: category_expense.",
+        "The SELECT list is missing a required output: expense_category.",
+        "The SELECT list is missing a required output: percentage_spent."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query exposes unrequested derived output(s): total_expenses. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): ordered_quantity."
+      ]
+    ],
+    "identified_values": null,
+    "question": "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        WITH lowest_vendor AS (\n            SELECT v.vendor_id, v.vendor_name, v.performance_rating\n            FROM vendors v\n            JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n            JOIN projects p ON po.project_id = p.project_id\n            WHERE p.project_status = 'Active'\n            GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n            ORDER BY v.performance_rating ASC\n            LIMIT 1\n        )\n        SELECT\n            lv.vendor_name,\n            lv.performance_rating,\n            p.project_name,\n            po.po_number,\n            m.material_name,\n            poi.ordered_quantity\n        FROM lowest_vendor lv\n        JOIN purchase_orders po ON lv.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        JOIN purchase_order_items poi ON po.po_id = poi.po_id\n        JOIN materials m ON poi.material_id = m.material_id;\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 0.88,
+      "warnings": [
+        "The query selects unnecessary column(s): ordered_quantity."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT v.vendor_name, v.performance_rating\n        FROM vendors v\n        JOIN purchase_orders po ON v.vendor_id = po.vendor_id\n        JOIN projects p ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name, v.performance_rating\n        ORDER BY v.performance_rating ASC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question-intent contract requires table materials, but the SQL does not use it.",
+        "The question-intent contract requires table purchase_order_items, but the SQL does not use it.",
+        "The compound vendor query requires table purchase_order_items.",
+        "The compound vendor query requires table materials.",
+        "After selecting the vendor, return its purchase orders and associated materials.",
+        "The SELECT list is missing a required output: material_name.",
+        "The SELECT list is missing a required output: po_number.",
+        "The SELECT list is missing a required output: project_name.",
+        "The SQL does not match the current question topic. The question requires data from materials, but that table is not used by the SQL."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Show me the entire database table names.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT name\n        FROM sqlite_master\n        WHERE type = 'table'\n          AND name NOT LIKE 'sqlite_%';\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): project_name."
+      ]
+    ],
+    "identified_values": null,
+    "question": "Show me the entire database table names.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT project_name\n        FROM projects;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question asks for database table names, so the SQL must read SQLite metadata from sqlite_master or sqlite_schema instead of an EPC business table.",
+        "The database-table listing must SELECT the metadata name column.",
+        "The SQLite metadata query must restrict type = 'table' so indexes and other schema objects are not returned.",
+        "The database-table listing must exclude SQLite internal objects whose names start with sqlite_ (for example sqlite_sequence).",
+        "The SQL is missing the required grounded filter: type = 'table'.",
+        "The SELECT list is missing a required output: name."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): project_name."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Show me the entire database table names.",
+    "source": "test_epc_semantic_benchmark",
+    "sql": "\n        SELECT name\n        FROM sqlite_master\n        WHERE type = 'table';\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The database-table listing must exclude SQLite internal objects whose names start with sqlite_ (for example sqlite_sequence)."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which vendor has the highest total value of purchase orders?",
+    "source": "test_generic_aggregate_ranking",
+    "sql": "\n        SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    ],
+    "identified_values": null,
+    "question": "Which vendor has the highest total value of purchase orders?",
+    "source": "test_generic_aggregate_ranking",
+    "sql": "\n        SELECT v.vendor_name, po.po_number\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        ORDER BY po.total_amount DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The ranking must use the requested aggregate metric: SUM(total_amount).",
+        "The aggregate ranking must compute the requested metric at the vendor grain. Use GROUP BY the target entity, a preaggregated relation grouped by that entity, or an equivalent correlated aggregate subquery.",
+        "The query must ORDER BY the entity-level aggregate metric itself (or its SELECT alias), not by an individual row value or identifier."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which project has the largest number of purchase orders?",
+    "source": "test_generic_aggregate_ranking",
+    "sql": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(po.po_id) DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which project has the largest number of purchase orders?",
+    "source": "test_generic_aggregate_ranking",
+    "sql": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN purchase_orders po\n          ON p.project_id = po.project_id\n        GROUP BY p.project_name\n        HAVING COUNT(po.po_id) = (\n            SELECT MAX(po_id)\n            FROM purchase_orders\n        );\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The query must ORDER BY the entity-level aggregate metric itself (or its SELECT alias), not by an individual row value or identifier.",
+        "The aggregate-ranking question asks for one top entity, so the final query must use LIMIT 1.",
+        "Do not use MAX/MIN(identifier) as a substitute for ranking grouped COUNT(...)."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which material has the largest total ordered quantity across all purchase orders?",
+    "source": "test_generic_aggregate_ranking",
+    "sql": "\n        SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        GROUP BY m.material_id, m.material_name\n        ORDER BY SUM(poi.ordered_quantity) DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: ordered_quantity."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which material has the largest total ordered quantity across all purchase orders?",
+    "source": "test_generic_aggregate_ranking",
+    "sql": "\n        SELECT m.material_name\n        FROM materials m\n        JOIN purchase_order_items poi\n          ON m.material_id = poi.material_id\n        ORDER BY poi.ordered_quantity DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The ranking must use the requested aggregate metric: SUM(ordered_quantity).",
+        "The aggregate ranking must compute the requested metric at the material grain. Use GROUP BY the target entity, a preaggregated relation grouped by that entity, or an equivalent correlated aggregate subquery.",
+        "The query must ORDER BY the entity-level aggregate metric itself (or its SELECT alias), not by an individual row value or identifier.",
+        "The SELECT list is missing a required output: ordered_quantity."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which vendor supplies the greatest total purchase order value for active projects?",
+    "source": "test_generic_aggregate_ranking",
+    "sql": "\n        SELECT v.vendor_name\n        FROM vendors v\n        JOIN purchase_orders po\n          ON v.vendor_id = po.vendor_id\n        JOIN projects p\n          ON po.project_id = p.project_id\n        WHERE p.project_status = 'Active'\n        GROUP BY v.vendor_id, v.vendor_name\n        ORDER BY SUM(po.total_amount) DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: project_name."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which active project has the most delayed construction activities?",
+    "source": "test_generic_aggregate_ranking",
+    "sql": "\n        SELECT p.project_name\n        FROM projects p\n        JOIN construction_activities ca\n          ON p.project_id = ca.project_id\n        WHERE p.project_status = 'Active'\n          AND ca.activity_status = 'Delayed'\n        GROUP BY p.project_id, p.project_name\n        ORDER BY COUNT(*) DESC\n        LIMIT 1;\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: activity_name."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which active project has the most delayed construction activities?",
+    "source": "test_generic_aggregate_ranking",
+    "sql": "\n        SELECT p.project_name\n        FROM projects p\n        WHERE p.project_status = 'Active'\n          AND EXISTS (\n              SELECT 1\n              FROM construction_activities ca\n              WHERE ca.project_id = p.project_id\n                AND ca.activity_status = 'Delayed'\n          );\n        ",
+    "validate_sql_semantics": {
+      "errors": [
+        "The ranking must use the requested aggregate metric: COUNT(rows from construction_activities).",
+        "The aggregate ranking must compute the requested metric at the project grain. Use GROUP BY the target entity, a preaggregated relation grouped by that entity, or an equivalent correlated aggregate subquery.",
+        "The query must ORDER BY the entity-level aggregate metric itself (or its SELECT alias), not by an individual row value or identifier.",
+        "The aggregate-ranking question asks for one top entity, so the final query must use LIMIT 1.",
+        "The SELECT list is missing a required output: activity_name."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "For each project, compare approved budget with total expenses and show the remaining budget.",
+    "source": "test_generic_aggregate_ranking",
+    "sql": "\n        SELECT\n            p.project_name,\n            p.approved_budget,\n            COALESCE(e.total_expenses, 0) AS total_expenses,\n            p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\n        FROM projects p\n        LEFT JOIN (\n            SELECT project_id, SUM(amount) AS total_expenses\n            FROM project_expenses\n            GROUP BY project_id\n        ) e\n          ON p.project_id = e.project_id;\n        ",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show me all project expenses.",
+    "source": "test_issue2_value_grounding",
+    "sql": "SELECT * FROM project_expenses",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show me all project expenses.",
+    "source": "test_issue2_value_grounding",
+    "sql": "SELECT expense_id, project_id, expense_category, amount FROM project_expenses",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: project_name."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show me all project expenses.",
+    "source": "test_issue2_value_grounding",
+    "sql": "SELECT p.project_name FROM projects p JOIN construction_activities ca ON p.project_id = ca.project_id JOIN project_expenses pe ON p.project_id = pe.project_id",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL adds unrelated table(s) that are not needed for this question: construction_activities, projects. Remove them to avoid row multiplication/fan-out errors.",
+        "The SELECT list is missing a required output: amount.",
+        "The SELECT list is missing a required output: expense_category.",
+        "The SELECT list is missing a required output: expense_id.",
+        "The SELECT list is missing a required output: project_id."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show me all project expenses.",
+    "source": "test_issue2_value_grounding",
+    "sql": "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id WHERE pe.expense_category = 'Project Expenses'",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQL adds unrelated table(s) that are not needed for this question: projects. Remove them to avoid row multiplication/fan-out errors.",
+        "The user requested all rows without a filter, but the SQL adds a WHERE/HAVING condition.",
+        "The SELECT list is missing a required output: amount.",
+        "The SELECT list is missing a required output: expense_category.",
+        "The SELECT list is missing a required output: expense_id.",
+        "The SELECT list is missing a required output: project_id."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show me all project expenses.",
+    "source": "test_issue2_value_grounding",
+    "sql": "SELECT amount FROM project_expenses",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: expense_category.",
+        "The SELECT list is missing a required output: expense_id.",
+        "The SELECT list is missing a required output: project_id.",
+        "The SELECT list is missing a required output: project_name."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "show me entire database table names",
+    "source": "test_metadata_grounding",
+    "sql": "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "show me entire database table names",
+    "source": "test_metadata_grounding",
+    "sql": "SELECT name FROM sqlite_master WHERE type = 'table'",
+    "validate_sql_semantics": {
+      "errors": [
+        "The database-table listing must exclude SQLite internal objects whose names start with sqlite_ (for example sqlite_sequence)."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "show me entire database table names",
+    "source": "test_metadata_grounding",
+    "sql": "SELECT name FROM sqlite_master",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SQLite metadata query must restrict type = 'table' so indexes and other schema objects are not returned.",
+        "The database-table listing must exclude SQLite internal objects whose names start with sqlite_ (for example sqlite_sequence).",
+        "The SQL is missing the required grounded filter: type = 'table'."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): project_name."
+      ]
+    ],
+    "identified_values": null,
+    "question": "show me entire database table names",
+    "source": "test_metadata_grounding",
+    "sql": "SELECT project_name FROM projects",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question asks for database table names, so the SQL must read SQLite metadata from sqlite_master or sqlite_schema instead of an EPC business table.",
+        "The database-table listing must SELECT the metadata name column.",
+        "The SQLite metadata query must restrict type = 'table' so indexes and other schema objects are not returned.",
+        "The database-table listing must exclude SQLite internal objects whose names start with sqlite_ (for example sqlite_sequence).",
+        "The SQL is missing the required grounded filter: type = 'table'.",
+        "The SELECT list is missing a required output: name."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): project_name."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.",
+    "source": "test_projection_confidence",
+    "sql": "SELECT p.project_name,\n       c.contractor_name,\n       ca.activity_name,\n       pm.milestone_name\nFROM construction_activities ca\nJOIN contractors c\n  ON ca.contractor_id = c.contractor_id\nJOIN projects p\n  ON ca.project_id = p.project_id\nJOIN project_milestones pm\n  ON pm.project_id = p.project_id\nWHERE ca.activity_status = 'Delayed'\n  AND pm.milestone_status = 'Delayed';",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.",
+    "source": "test_projection_confidence",
+    "sql": "SELECT\n    po.po_number,\n    m.material_name,\n    po.expected_delivery_date,\n    md.actual_delivery_date,\n    poi.ordered_quantity,\n    md.delivered_quantity\nFROM material_deliveries md\nJOIN purchase_order_items poi\n    ON md.po_item_id = poi.po_item_id\nJOIN purchase_orders po\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON poi.material_id = m.material_id\nWHERE md.actual_delivery_date > po.expected_delivery_date;",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- activity_name = 'Site preparation and excavation'",
+    "question": "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress",
+    "source": "test_relational_scope_v2",
+    "sql": "SELECT DISTINCT\n    ca.activity_name,\n    ca.completion_percentage,\n    c.contractor_name,\n    m.material_name,\n    po.po_number\nFROM construction_activities AS ca\nJOIN contractors AS c\n    ON ca.contractor_id = c.contractor_id\nJOIN projects AS p\n    ON ca.project_id = p.project_id\nJOIN purchase_orders AS po\n    ON po.project_id = p.project_id\nJOIN purchase_order_items AS poi\n    ON poi.po_id = po.po_id\nJOIN materials AS m\n    ON m.material_id = poi.material_id\nWHERE ca.activity_name = 'Site preparation and excavation';",
+    "validate_sql_semantics": {
+      "errors": [
+        "Scoped full-details error: all details were requested for the anchored construction_activities entity, but the final result schema is missing live column(s): activity_id, activity_status, actual_end_date, actual_start_date, contractor_id, delay_reason, planned_end_date, planned_start_date, project_id. Include every anchor column in the TARGET entity-details result schema. For mixed-scope UNION answers, keep those columns aligned across branches and use NULL placeholders in peer/broader-scope branches instead of duplicating full target details onto every peer row.",
+        "Relationship-scope error: material_name comes from materials, but relative to the filtered entity in construction_activities the live FK path broadens through projects. Return it only as project_material_name (or an equivalent explicitly parent-scoped result column); do not present it as entity-specific ownership.",
+        "Relationship-scope error: po_number comes from purchase_orders, but relative to the filtered entity in construction_activities the live FK path broadens through projects. Return it only as project_po_number (or an equivalent explicitly parent-scoped result column); do not present it as entity-specific ownership.",
+        "Relationship-scope separation error: this answer mixes entity/peer outputs with broader parent-scope outputs. Use separate result branches (normally UNION ALL) instead of joining the broader-scope rows onto every entity/peer row.",
+        "Relationship-scope separation error: mixed-scope results need a result_scope output so entity/peer rows and broader-scope fallback rows cannot be mistaken for one another.",
+        "Peer-comparison coverage error: the question asks to compare the filtered construction_activities entity with the rest/other peers, but the SQL does not contain a separate target/context lookup and peer scan. Use a second reference to the peer relation (CTE, subquery, or self-join) and constrain the peers to the target's relational context.",
+        "Target/peer scope separation error: all details were requested for the anchored target while comparison with peers was also requested. Return the anchored row in a dedicated result_scope such as 'target_entity_details' and return the other comparison rows in a separate 'peer_comparison' scope. Do not combine target + peers in one scope such as 'activity_peer_comparison'."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- activity_name = 'Site preparation and excavation'",
+    "question": "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress",
+    "source": "test_relational_scope_v2",
+    "sql": "WITH target_project AS (\n    SELECT project_id\n    FROM construction_activities\n    WHERE activity_name = 'Site preparation and excavation'\n)\nSELECT\n    'activity_or_peer' AS result_scope,\n    ca.activity_name AS activity_name,\n    ca.completion_percentage AS completion_percentage,\n    c.contractor_name AS contractor_name,\n    NULL AS project_material_name,\n    NULL AS project_po_number\nFROM construction_activities AS ca\nJOIN contractors AS c\n    ON ca.contractor_id = c.contractor_id\nWHERE ca.project_id IN (\n    SELECT project_id\n    FROM target_project\n)\n\nUNION ALL\n\nSELECT\n    'project_procurement' AS result_scope,\n    NULL AS activity_name,\n    NULL AS completion_percentage,\n    NULL AS contractor_name,\n    m.material_name AS project_material_name,\n    po.po_number AS project_po_number\nFROM purchase_orders AS po\nJOIN purchase_order_items AS poi\n    ON poi.po_id = po.po_id\nJOIN materials AS m\n    ON m.material_id = poi.material_id\nWHERE po.project_id IN (\n    SELECT project_id\n    FROM target_project\n);",
+    "validate_sql_semantics": {
+      "errors": [
+        "Scoped full-details error: all details were requested for the anchored construction_activities entity, but the final result schema is missing live column(s): activity_id, activity_status, actual_end_date, actual_start_date, contractor_id, delay_reason, planned_end_date, planned_start_date, project_id. Include every anchor column in the TARGET entity-details result schema. For mixed-scope UNION answers, keep those columns aligned across branches and use NULL placeholders in peer/broader-scope branches instead of duplicating full target details onto every peer row.",
+        "Target/peer scope separation error: all details were requested for the anchored target while comparison with peers was also requested. Return the anchored row in a dedicated result_scope such as 'target_entity_details' and return the other comparison rows in a separate 'peer_comparison' scope. Do not combine target + peers in one scope such as 'activity_peer_comparison'."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Which material had the highest total ordered quantity?",
+    "source": "test_semantic_validator_aggregate_alias_scope",
+    "sql": "SELECT m.material_name\nFROM materials AS m\nJOIN purchase_order_items AS poi\n  ON m.material_id = poi.material_id\nGROUP BY m.material_name\nORDER BY SUM(poi.ordered_quantity) DESC\nLIMIT 1",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: ordered_quantity."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Which material had the highest total ordered quantity?",
+    "source": "test_semantic_validator_aggregate_alias_scope",
+    "sql": "SELECT m.material_name\nFROM materials AS m\nJOIN (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n) AS poi\n  ON m.material_id = poi.material_id\nORDER BY poi.total_quantity DESC\nLIMIT 1",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: ordered_quantity."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Which material had the highest total ordered quantity?",
+    "source": "test_semantic_validator_aggregate_alias_scope",
+    "sql": "WITH totals AS (\n    SELECT material_id, SUM(ordered_quantity) AS total_quantity\n    FROM purchase_order_items\n    GROUP BY material_id\n)\nSELECT m.material_name\nFROM materials AS m\nJOIN totals AS t\n  ON m.material_id = t.material_id\nORDER BY t.total_quantity DESC\nLIMIT 1",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: ordered_quantity."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Which material had the highest total ordered quantity?",
+    "source": "test_semantic_validator_aggregate_alias_scope",
+    "sql": "SELECT m.material_name\nFROM materials AS m\nJOIN purchase_order_items AS poi\n  ON m.material_id = poi.material_id\nORDER BY poi.ordered_quantity DESC\nLIMIT 1",
+    "validate_sql_semantics": {
+      "errors": [
+        "The ranking must use the requested aggregate metric: SUM(ordered_quantity).",
+        "The aggregate ranking must compute the requested metric at the material grain. Use GROUP BY the target entity, a preaggregated relation grouped by that entity, or an equivalent correlated aggregate subquery.",
+        "The query must ORDER BY the entity-level aggregate metric itself (or its SELECT alias), not by an individual row value or identifier.",
+        "The SELECT list is missing a required output: ordered_quantity."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show each project with its approved budget, total expenses, and remaining budget.",
+    "source": "test_semantic_validator_project_preservation",
+    "sql": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(SUM(pe.amount), 0) AS total_expenses,\n    p.approved_budget - COALESCE(SUM(pe.amount), 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN project_expenses AS pe\n  ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show each project with its approved budget, total expenses, and remaining budget.",
+    "source": "test_semantic_validator_project_preservation",
+    "sql": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n) AS e\n  ON p.project_id = e.project_id",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show each project with its approved budget, total expenses, and remaining budget.",
+    "source": "test_semantic_validator_project_preservation",
+    "sql": "WITH expense_totals AS (\n    SELECT\n        project_id,\n        SUM(amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_id\n)\nSELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(e.total_expenses, 0) AS total_expenses,\n    p.approved_budget - COALESCE(e.total_expenses, 0) AS remaining_budget\nFROM projects AS p\nLEFT JOIN expense_totals AS e\n  ON p.project_id = e.project_id",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show each project with its approved budget, total expenses, and remaining budget.",
+    "source": "test_semantic_validator_project_preservation",
+    "sql": "SELECT\n    p.project_name,\n    p.approved_budget,\n    SUM(pe.amount) AS total_expenses,\n    p.approved_budget - SUM(pe.amount) AS remaining_budget\nFROM projects AS p\nJOIN project_expenses AS pe\n  ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget",
+    "validate_sql_semantics": {
+      "errors": [
+        "The question asks for each/every project, so preserve projects with no expense rows using a LEFT JOIN to project_expenses or an equivalent preaggregated expense-total relation.",
+        "Projects with no expense rows must show total expense 0; use COALESCE on the aggregated project expense total."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+    "source": "test_temporal_date_grounding",
+    "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date LIKE '2026-%'",
+    "validate_sql_semantics": {
+      "errors": [
+        "Exact selective projection error: the final SELECT exposes unrequested output field(s): po_number. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+    "source": "test_temporal_date_grounding",
+    "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE STRFTIME('%Y', po.order_date) = '2026'",
+    "validate_sql_semantics": {
+      "errors": [
+        "Exact selective projection error: the final SELECT exposes unrequested output field(s): po_number. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+    "source": "test_temporal_date_grounding",
+    "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date >= '2026-01-01' AND po.order_date < '2027-01-01'",
+    "validate_sql_semantics": {
+      "errors": [
+        "Exact selective projection error: the final SELECT exposes unrequested output field(s): po_number. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+    "source": "test_temporal_date_grounding",
+    "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE STRFTIME('%Y', po.order_date) = '2026' AND STRFTIME('%Y', po.order_date) = '2025-01-10'",
+    "validate_sql_semantics": {
+      "errors": [
+        "Exact selective projection error: the final SELECT exposes unrequested output field(s): po_number. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+        "STRFTIME('%Y', order_date) must be compared with '2026', not '2025-01-10'."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+    "source": "test_temporal_date_grounding",
+    "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date = '2025-02-10' AND po.expected_delivery_date = '2025-06-01'",
+    "validate_sql_semantics": {
+      "errors": [
+        "Exact selective projection error: the final SELECT exposes unrequested output field(s): po_number. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+        "The SQL adds an unrequested temporal filter on: expected_delivery_date. Use only purchase_orders.order_date for this request.",
+        "The SQL does not correctly restrict purchase_orders.order_date to calendar year 2026. Use LIKE 'YYYY-%', STRFTIME('%Y', column) = 'YYYY', or an equivalent year-boundary range.",
+        "The user requested a whole calendar year, so an exact YYYY-MM-DD database value must not be added as an extra date filter."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show all purchase orders placed in 2026 with the project name and vendor name.",
+    "source": "test_temporal_date_grounding",
+    "sql": "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id",
+    "validate_sql_semantics": {
+      "errors": [
+        "Exact selective projection error: the final SELECT exposes unrequested output field(s): po_number. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+        "The SQL is missing the required temporal WHERE filter on purchase_orders.order_date for calendar year 2026."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": [
+        "The query selects unnecessary column(s): po_number."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "What are the names of all vendors?",
+    "source": "test_unrequested_output_quality",
+    "sql": "SELECT vendor_name FROM vendors",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 1.0,
+      "warnings": []
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query selects unnecessary column(s): performance_rating."
+      ]
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "What are the names of all vendors?",
+    "source": "test_unrequested_output_quality",
+    "sql": "SELECT vendor_name, performance_rating FROM vendors",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 0.88,
+      "warnings": [
+        "The query selects unnecessary column(s): performance_rating."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query exposes unrequested derived output(s): total_ordered_quantity. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+      ]
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Which material had the highest total ordered quantity?",
+    "source": "test_unrequested_output_quality",
+    "sql": "SELECT\n    m.material_name,\n    SUM(poi.ordered_quantity) AS total_ordered_quantity\nFROM materials AS m\nJOIN purchase_order_items AS poi\n  ON m.material_id = poi.material_id\nGROUP BY m.material_name\nORDER BY SUM(poi.ordered_quantity) DESC\nLIMIT 1",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 0.88,
+      "warnings": [
+        "The query exposes unrequested derived output(s): total_ordered_quantity. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      0.88,
+      [
+        "The query exposes unrequested derived output(s): percentage_spent. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+      ]
+    ],
+    "identified_values": "FILTERS:\n- None",
+    "question": "Show each project with its approved budget, total expenses, and remaining budget.",
+    "source": "test_unrequested_output_quality",
+    "sql": "SELECT\n    p.project_name,\n    p.approved_budget,\n    COALESCE(SUM(pe.amount), 0) AS total_expenses,\n    p.approved_budget - COALESCE(SUM(pe.amount), 0) AS remaining_budget,\n    ROUND(\n        COALESCE(SUM(pe.amount), 0) * 100.0\n        / NULLIF(p.approved_budget, 0),\n        2\n    ) AS percentage_spent\nFROM projects AS p\nLEFT JOIN project_expenses AS pe\n  ON p.project_id = pe.project_id\nGROUP BY p.project_id, p.project_name, p.approved_budget",
+    "validate_sql_semantics": {
+      "errors": [],
+      "is_valid": true,
+      "quality_score": 0.88,
+      "warnings": [
+        "The query exposes unrequested derived output(s): percentage_spent. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+      ]
+    }
+  },
+  {
+    "calculate_semantic_quality": [
+      1.0,
+      []
+    ],
+    "identified_values": null,
+    "question": "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.",
+    "source": "test_vendor_id_projection",
+    "sql": "SELECT\n    m.material_id,\n    m.material_name,\n    poi.po_item_id,\n    po.po_id,\n    v.vendor_id\nFROM materials m\nJOIN purchase_order_items poi\n    ON poi.material_id = m.material_id\nJOIN purchase_orders po\n    ON poi.po_id = po.po_id\nJOIN vendors v\n    ON po.vendor_id = v.vendor_id\nWHERE m.material_name = 'Structural Steel Beam';",
+    "validate_sql_semantics": {
+      "errors": [
+        "The SELECT list is missing a required output: po_number."
+      ],
+      "is_valid": false,
+      "quality_score": 0.0,
+      "warnings": []
+    }
+  }
+]

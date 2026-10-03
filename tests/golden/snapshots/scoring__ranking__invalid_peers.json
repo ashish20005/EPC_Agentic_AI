@@ -1,0 +1,425 @@
+{
+  "choose_representative_node(all)": [
+    "target",
+    0.9
+  ],
+  "fill_with_independent_valid_rollouts": [
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "A"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "target",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.9,
+      "sql": "SELECT vendor_name FROM vendors"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "B"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "disagreeing_peer",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.833333,
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "A"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "zero_quality",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY 1"
+    }
+  ],
+  "is_validated_confidence_healthy": {
+    "1": false,
+    "12": false,
+    "3": false,
+    "6": false,
+    "None": false
+  },
+  "rank_distinct_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "A"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "target",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.9,
+      "sql": "SELECT vendor_name FROM vendors"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "B"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "disagreeing_peer",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.833333,
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "A"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "zero_quality",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY 1"
+    }
+  ],
+  "rank_full_budget_hitl_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "A"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "target",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.9,
+      "sql": "SELECT vendor_name FROM vendors"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "B"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "disagreeing_peer",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.833333,
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": true,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "Wrong"
+          ]
+        ],
+        "semantic_errors": [
+          "forced semantic failure"
+        ],
+        "semantic_quality_score": 1.0,
+        "semantic_success": false,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "semantic_fail",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT project_name FROM projects"
+    }
+  ],
+  "rank_valid_distinct_candidates": [
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "A"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "target",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.9,
+      "sql": "SELECT vendor_name FROM vendors"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "B"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 1.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "disagreeing_peer",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.833333,
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'"
+    },
+    {
+      "execution_result": {
+        "columns": [
+          "value"
+        ],
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          [
+            "A"
+          ]
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.0,
+        "semantic_success": true,
+        "semantic_warnings": [],
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "node": "zero_quality",
+      "occurrence_count": 1,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT vendor_name FROM vendors ORDER BY 1"
+    }
+  ],
+  "should_stop_complex_search_early": {
+    "completed=12,requested=12": [
+      false,
+      "insufficient-result-agreement"
+    ],
+    "completed=4,requested=12": [
+      false,
+      "minimum-rollouts-not-reached"
+    ],
+    "completed=5,requested=12": [
+      false,
+      "minimum-rollouts-not-reached"
+    ],
+    "completed=6,requested=12": [
+      false,
+      "insufficient-result-agreement"
+    ],
+    "completed=6,requested=6": [
+      false,
+      "not-complex-budget"
+    ]
+  },
+  "should_stop_recovery_search_early(recovery=all)": [
+    false,
+    "insufficient-result-agreement | recovery_valid=3 | recovery_high_quality=2 | latest_quality=0.000 | max_quality=1.000 | threshold=0.95 | matching=1/2 | match_ratio=0.50 | distinct_sql=1 | scope_aware=False"
+  ],
+  "should_stop_recovery_search_early(recovery=last)": [
+    false,
+    "no-high-quality-recovery-evidence | recovery_valid=0 | recovery_high_quality=0 | latest_quality=n/a | max_quality=n/a | threshold=0.95 | matching=1/2 | match_ratio=0.50 | distinct_sql=1 | scope_aware=False"
+  ]
+}

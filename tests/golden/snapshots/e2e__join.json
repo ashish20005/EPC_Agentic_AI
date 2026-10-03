@@ -1,0 +1,540 @@
+{
+  "complexity_decision": {
+    "complexity": "simple",
+    "confidence": 0.88,
+    "initial_checkpoint_rollouts": 6,
+    "reason": "One ranking objective over a join."
+  },
+  "llm_calls": {
+    "count_per_label": {
+      "<unlabelled>": 1,
+      "A5": 15,
+      "A6": 7,
+      "PLAN": 1
+    },
+    "sequence": [
+      [
+        "<unlabelled>",
+        "985d15146b67c5653d9534ab6fe7a298fa36476362c976be2f63c2c9d5f24906"
+      ],
+      [
+        "PLAN",
+        "5c0275cc43c641201eafe5277bd7837e21283f5ac8c520240905dfbdd72b5cb9"
+      ],
+      [
+        "A5",
+        "bb13391446a22b0f616fd0388a078cf13588c7cf58e8c7c3786175ca38e643f9"
+      ],
+      [
+        "A5",
+        "bb13391446a22b0f616fd0388a078cf13588c7cf58e8c7c3786175ca38e643f9"
+      ],
+      [
+        "A5",
+        "bb13391446a22b0f616fd0388a078cf13588c7cf58e8c7c3786175ca38e643f9"
+      ],
+      [
+        "A5",
+        "bb13391446a22b0f616fd0388a078cf13588c7cf58e8c7c3786175ca38e643f9"
+      ],
+      [
+        "A5",
+        "dd6f0f9cdc87d991d232d267b9b7f7a342f9a57bcba092ae2b5334850e3b8f9d"
+      ],
+      [
+        "A6",
+        "54d0e6cfb5fe6a23efb9be7e56a1af3e45ff998a92aafa9d3a1ed6951e286555"
+      ],
+      [
+        "A5",
+        "dd6f0f9cdc87d991d232d267b9b7f7a342f9a57bcba092ae2b5334850e3b8f9d"
+      ],
+      [
+        "A6",
+        "54d0e6cfb5fe6a23efb9be7e56a1af3e45ff998a92aafa9d3a1ed6951e286555"
+      ],
+      [
+        "A5",
+        "e51f5b0aedf4df33d711d007c38560131d3fe1768ee17c1fe33da62e3a171d32"
+      ],
+      [
+        "A6",
+        "823449498ab3784d68191a16c0cc5c91be18ca959c6b3d4bd6d1b7dab36be8ca"
+      ],
+      [
+        "A5",
+        "e51f5b0aedf4df33d711d007c38560131d3fe1768ee17c1fe33da62e3a171d32"
+      ],
+      [
+        "A6",
+        "823449498ab3784d68191a16c0cc5c91be18ca959c6b3d4bd6d1b7dab36be8ca"
+      ],
+      [
+        "A5",
+        "bf57562939affddd65801f53e140ef30a4b76bc114a5ee0697aeca4492ed3539"
+      ],
+      [
+        "A5",
+        "e51f5b0aedf4df33d711d007c38560131d3fe1768ee17c1fe33da62e3a171d32"
+      ],
+      [
+        "A6",
+        "823449498ab3784d68191a16c0cc5c91be18ca959c6b3d4bd6d1b7dab36be8ca"
+      ],
+      [
+        "A5",
+        "e51f5b0aedf4df33d711d007c38560131d3fe1768ee17c1fe33da62e3a171d32"
+      ],
+      [
+        "A6",
+        "823449498ab3784d68191a16c0cc5c91be18ca959c6b3d4bd6d1b7dab36be8ca"
+      ],
+      [
+        "A5",
+        "bf57562939affddd65801f53e140ef30a4b76bc114a5ee0697aeca4492ed3539"
+      ],
+      [
+        "A5",
+        "4a141afe5e897bac4602c8f143887ba7128c9f63ea6b0ead239b69e2efcf756a"
+      ],
+      [
+        "A6",
+        "4c3bbb104feb11eee650c3f9f6f64ddf53524ededa812dc3282eddeddc1b5047"
+      ],
+      [
+        "A5",
+        "575fc7e6d2eb3ba09facd539ea2cb78010e9e736411d1f0ad7635138b701a35b"
+      ],
+      [
+        "A5",
+        "d6941a0d132c85f7df78f310b9ad3238228a94b4768b72f4934e4c4b062b33fd"
+      ]
+    ]
+  },
+  "question": "Which vendor has the most purchase orders?",
+  "ranked_candidates": [
+    {
+      "execution_error": null,
+      "execution_result": {
+        "columns": [
+          "vendor_name",
+          "purchase_order_count"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "purchase_order_count": 2,
+            "vendor_name": "ElectroTech Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.88,
+        "semantic_success": true,
+        "semantic_warnings": [
+          "The query exposes unrequested derived output(s): purchase_order_count. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+        ],
+        "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "occurrence_count": 10,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.806667,
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "execution_result": {
+        "columns": [
+          "vendor_name",
+          "po_count"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "po_count": 2,
+            "vendor_name": "FlowLine Piping Solutions"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.88,
+        "semantic_success": true,
+        "semantic_warnings": [
+          "The query exposes unrequested derived output(s): po_count. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+        ],
+        "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "occurrence_count": 5,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.733333,
+      "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "execution_result": {
+        "columns": [
+          "vendor_name",
+          "purchase_order_count"
+        ],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": false,
+        "message": "Query executed successfully.",
+        "row_count": 1,
+        "rows": [
+          {
+            "purchase_order_count": 2,
+            "vendor_name": "ElectroTech Systems"
+          }
+        ],
+        "semantic_errors": [],
+        "semantic_quality_score": 0.88,
+        "semantic_success": true,
+        "semantic_warnings": [
+          "The query exposes unrequested derived output(s): purchase_order_count. These values may be used internally for calculation or ranking without returning them in the final SELECT."
+        ],
+        "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+        "success": true,
+        "value_grounding_errors": [],
+        "value_grounding_success": true
+      },
+      "occurrence_count": 10,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.806667,
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+      "valid": true
+    }
+  ],
+  "recovery_attempts": 3,
+  "rollouts": [
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 0.88,
+      "rollout_number": 1,
+      "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 0.88,
+      "rollout_number": 2,
+      "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 0.88,
+      "rollout_number": 3,
+      "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 0.88,
+      "rollout_number": 4,
+      "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.748,
+      "rollout_number": 5,
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.748,
+      "rollout_number": 6,
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.779429,
+      "rollout_number": 7,
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.779429,
+      "rollout_number": 8,
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A2",
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 0.779429,
+      "rollout_number": 9,
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count\nFROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id\nGROUP BY v.vendor_id, v.vendor_name\nORDER BY purchase_order_count DESC\nLIMIT 1;",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.8096,
+      "rollout_number": 10,
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.8096,
+      "rollout_number": 11,
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;",
+      "valid": true
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A2",
+        "A5",
+        "A7"
+      ],
+      "provisional_reward": 0.8096,
+      "rollout_number": 12,
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count\nFROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id\nGROUP BY v.vendor_id, v.vendor_name\nORDER BY purchase_order_count DESC\nLIMIT 1;",
+      "valid": true
+    }
+  ],
+  "rollouts_completed": 12,
+  "terminal_node_count": 15,
+  "terminal_nodes": [
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A2",
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count\nFROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id\nGROUP BY v.vendor_id, v.vendor_name\nORDER BY purchase_order_count DESC\nLIMIT 1;"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A2",
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count\nFROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id\nGROUP BY v.vendor_id, v.vendor_name\nORDER BY purchase_order_count DESC\nLIMIT 1;"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count FROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id GROUP BY v.vendor_id, v.vendor_name ORDER BY purchase_order_count DESC LIMIT 1;"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT v.vendor_name, COUNT(po.po_id) AS purchase_order_count\nFROM vendors v JOIN purchase_orders po ON po.vendor_id = v.vendor_id\nGROUP BY v.vendor_id, v.vendor_name\nORDER BY purchase_order_count DESC\nLIMIT 1;"
+    },
+    {
+      "execution_error": null,
+      "path": [
+        "A1",
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendors.vendor_name, COUNT(*) AS po_count FROM purchase_orders JOIN vendors ON vendors.vendor_id = purchase_orders.vendor_id GROUP BY vendors.vendor_name ORDER BY po_count DESC LIMIT 1"
+    }
+  ]
+}

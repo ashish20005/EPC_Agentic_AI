@@ -1,0 +1,722 @@
+{
+  "All latency-v7 policy checks passed.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "All metadata-grounding checks passed.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Are you a chatbot?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Do NOT add DISTINCT blindly": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Do not add any percentage output": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Do not add unrelated joins": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Do not collapse legitimate detail-level multiplicity": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Do not expose a helper metric": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Do not keep sorting merely because": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Find Sola PV duel and show its material id and correct material name.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Find the material called Structural Steel Beam and show its material id and name.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Find vendor whose vendor id is 6.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": true,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": true
+  },
+  "Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "How much has each project spent in total?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": true,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "How's your day going?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "List active projects ordered by approved budget descending.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "List active projects ordered by approved budget in descending order.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "List all active projects ordered by approved budget descending.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "List vendor names ordered alphabetically.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "List vendors with rating at least 4.5": {
+    "question_has_numeric_comparison": true,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Show activities that are behind schedule.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show all active projects": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show all active projects ordered by approved budget.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Show all active projects.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show all projects": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show all purchase orders placed in 2026 with the project name and vendor name.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Show all vendors": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show all vendors.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show each project with its approved budget, total expenses, and remaining budget.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": true,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show each project with its approved budget.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me all active projects.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me all database table names.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me all project expenses.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me all the details of the vendor whose vendor name is ElectroTech Systems": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me all vendors.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me the PO id and PO number for this material.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me the PO item ids for this material.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me the entire database table names.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show me the purchase order item ids for this material.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Show project name and contractor name whose activity status is Delayed.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show project names and approved budgets ordered from highest to lowest budget.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Show projects with budget above 1000000": {
+    "question_has_numeric_comparison": true,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show purchase orders along with their contractor/vendor and project details.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show purchase orders along with their vendor and project details.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show purchase orders placed on 2025-02-10.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show the approved budget and total expenses for every project.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": true,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Show the purchase order item id and purchase order number.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Show vendor ids.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Tell me about it": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Top 5 vendors": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "What are the names of all vendors?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "What can you do?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "What is the total expense for each project?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": true,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Which active project has the most delayed construction activities?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Which material had the highest total ordered quantity?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which material has the largest total ordered quantity across all purchase orders?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which materials cost less than -3?": {
+    "question_has_numeric_comparison": true,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which materials were delivered late for Project Alpha Refinery Expansion?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Which materials were delivered late?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": true
+  },
+  "Which project has spent the highest percentage of its approved budget?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": true
+  },
+  "Which project has spent the most money?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": true
+  },
+  "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": true
+  },
+  "Which project has the largest difference between total purchase order amount and total recorded expenses?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": true
+  },
+  "Which project has the largest number of purchase orders?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which projects are active?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Which projects are currently behind schedule?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Which projects have delayed activities? Show the project name.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Which projects have spent more than 80% of their approved budget?": {
+    "question_has_numeric_comparison": true,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "Which vendor has the highest performance rating?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which vendor has the highest total value of purchase orders?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which vendor has the most purchase orders?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which vendor supplies the greatest total purchase order value for active projects?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "Which vendors missed delivery dates?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "do not enumerate": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "does NOT imply ORDER BY that column": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "does NOT itself imply ORDER BY": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "give me contact email for contrackot name VoltPro Contractors": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "give me contractor name and specialisation for completion percentage = 100": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "give me contractor name and specilisation for completion percent is 100": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "give me contractor name, specialisation and completion percent where completion percent is 100": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "give me order data , delivy date and po status of orded quantit is 20": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "give me total amount and po statsu for vender nam Electrk sys inside database": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "give me vendor name and contact email for performance rating 4.5": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "projects AS p": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "projects(project_name, approved_budget, project_status)": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "projects.project_id = 2": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "projects.project_status = 'Active'": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show active projects": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show all active projects": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show material name for standard cost is 68000": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show me activity id and delay reason for expense catogry is labour U": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show me activity name , completion percentage and delay reason": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show me activity name , completion percentage and delay reason for location kochi , kerala": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show me all values of Kerala Petrochemicals Ltd inside the database": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show me all values of tables column values whose project_id is 1": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show me entire database table names": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show me the unit price for the material Gate Valve": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show ordered quantity for Gate Valve": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": true,
+    "question_requires_ranked_total": false
+  },
+  "show project name for approved budget > 100000": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show vendor names for performance rating >= 4": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "show vendors with performance rating above 3": {
+    "question_has_numeric_comparison": true,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  },
+  "what about unit price?": {
+    "question_has_numeric_comparison": false,
+    "question_requires_grouped_total": false,
+    "question_requires_order_sensitive_result": false,
+    "question_requires_ranked_total": false
+  }
+}

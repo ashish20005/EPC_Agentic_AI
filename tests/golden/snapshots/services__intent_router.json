@@ -1,0 +1,1080 @@
+{
+  "": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": ""
+  },
+  "   ": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": ""
+  },
+  "!!!": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": ""
+  },
+  "All latency-v7 policy checks passed.": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "all latency-v7 policy checks passed"
+  },
+  "All metadata-grounding checks passed.": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "all metadata-grounding checks passed"
+  },
+  "Are you a chatbot?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "are you a chatbot"
+  },
+  "Bye": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "bye"
+  },
+  "Calculate the total project expenses": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "calculate the total project expenses"
+  },
+  "Classify these projects by risk level": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "classification",
+    "is_classification_request": true,
+    "is_database_query": false,
+    "normalize_message": "classify these projects by risk level"
+  },
+  "Do NOT add DISTINCT blindly": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "do not add distinct blindly"
+  },
+  "Do not add any percentage output": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "do not add any percentage output"
+  },
+  "Do not add unrelated joins": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "do not add unrelated joins"
+  },
+  "Do not collapse legitimate detail-level multiplicity": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "do not collapse legitimate detail-level multiplicity"
+  },
+  "Do not expose a helper metric": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "do not expose a helper metric"
+  },
+  "Do not keep sorting merely because": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "do not keep sorting merely because"
+  },
+  "Find FlowLe Pip Solutons and show its vendor id, vendor name, PO ids, PO numbers and the material ids of everything ordered from this vendor.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "find flowle pip solutons and show its vendor id vendor name po ids po numbers and the material ids of everything ordered from this vendor"
+  },
+  "Find Sola PV duel and show its material id and correct material name.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "find sola pv duel and show its material id and correct material name"
+  },
+  "Find Solar PV Mod and show its material id and correct material name. Then show the PO item id, PO id, PO number, project id, project name, vendor id and vendor name for every order containing this material.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "find solar pv mod and show its material id and correct material name then show the po item id po id po number project id project name vendor id and vendor name for every order containing this material"
+  },
+  "Find the material called Structral Steal Beam. Show its material id and correct name, the PO item ids where it appears, the corresponding PO ids and the vendor ids supplying those orders.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "find the material called structral steal beam show its material id and correct name the po item ids where it appears the corresponding po ids and the vendor ids supplying those orders"
+  },
+  "Find the material called Structural Steel Beam and show its material id and name.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "find the material called structural steel beam and show its material id and name"
+  },
+  "Find vendor whose vendor id is 6.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "find vendor whose vendor id is 6"
+  },
+  "For each project, compare the total purchase order amount with the total recorded project expenses. Which project has the largest difference?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "for each project compare the total purchase order amount with the total recorded project expenses which project has the largest difference"
+  },
+  "Give me all vendors": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "give me all vendors"
+  },
+  "Give me the material id, correct material name and standard cost of Reinf Barr, and show the purchase order item ids where this material was ordered.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "give me the material id correct material name and standard cost of reinf barr and show the purchase order item ids where this material was ordered"
+  },
+  "Good morning": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "good morning"
+  },
+  "Hello!": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "hello"
+  },
+  "Hi": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "hi"
+  },
+  "How are you?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "how are you"
+  },
+  "How can you help me?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "how can you help me"
+  },
+  "How old are you?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "how old are you"
+  },
+  "How's your day going?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "how's your day going"
+  },
+  "Identify active projects that currently have procurement-related delivery problems. For each project, show the project name, affected purchase order, material, ordered quantity, delivered quantity, expected delivery date, actual delivery date and delivery status.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "identify active projects that currently have procurement-related delivery problems for each project show the project name affected purchase order material ordered quantity delivered quantity expected delivery date actual delivery date and delivery status"
+  },
+  "List active projects ordered by approved budget descending.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "list active projects ordered by approved budget descending"
+  },
+  "List active projects ordered by approved budget in descending order.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "list active projects ordered by approved budget in descending order"
+  },
+  "List all active projects ordered by approved budget descending.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "list all active projects ordered by approved budget descending"
+  },
+  "List vendor names ordered alphabetically.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "list vendor names ordered alphabetically"
+  },
+  "SELECT * FROM projects": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "select from projects"
+  },
+  "Show activities that are behind schedule.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show activities that are behind schedule"
+  },
+  "Show all active projects": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show all active projects"
+  },
+  "Show all active projects ordered by approved budget.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show all active projects ordered by approved budget"
+  },
+  "Show all active projects.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show all active projects"
+  },
+  "Show all projects": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show all projects"
+  },
+  "Show all purchase orders placed in 2026 with the project name and vendor name.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show all purchase orders placed in 2026 with the project name and vendor name"
+  },
+  "Show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date, including PO number, material name, expected date, actual date, ordered quantity and delivered quantity.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show all purchase-order items whose actual delivery occurred after the purchase order's expected delivery date including po number material name expected date actual date ordered quantity and delivered quantity"
+  },
+  "Show all vendors": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show all vendors"
+  },
+  "Show all vendors.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show all vendors"
+  },
+  "Show each project with its approved budget, total expenses, and remaining budget.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show each project with its approved budget total expenses and remaining budget"
+  },
+  "Show each project with its approved budget.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show each project with its approved budget"
+  },
+  "Show me all active projects.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me all active projects"
+  },
+  "Show me all database table names.": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me all database table names"
+  },
+  "Show me all project expenses.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me all project expenses"
+  },
+  "Show me all the details of the vendor whose vendor name is \"ElectroTech Systems\".": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me all the details of the vendor whose vendor name is electrotech systems"
+  },
+  "Show me all the details of the vendor whose vendor name is ElectroTech Systems": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me all the details of the vendor whose vendor name is electrotech systems"
+  },
+  "Show me all vendors.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me all vendors"
+  },
+  "Show me the PO id and PO number for this material.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me the po id and po number for this material"
+  },
+  "Show me the PO item ids for this material.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me the po item ids for this material"
+  },
+  "Show me the contractor id of FoundtionWorks Inda, its correct contractor name, and all activity ids": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me the contractor id of foundtionworks inda its correct contractor name and all activity ids"
+  },
+  "Show me the entire database table names.": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me the entire database table names"
+  },
+  "Show me the purchase order item ids for this material.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me the purchase order item ids for this material"
+  },
+  "Show me the stored records": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me the stored records"
+  },
+  "Show project name and contractor name whose activity status is Delayed.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show project name and contractor name whose activity status is delayed"
+  },
+  "Show project names and approved budgets ordered from highest to lowest budget.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show project names and approved budgets ordered from highest to lowest budget"
+  },
+  "Show purchase orders along with their contractor/vendor and project details.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show purchase orders along with their contractor vendor and project details"
+  },
+  "Show purchase orders along with their vendor and project details.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show purchase orders along with their vendor and project details"
+  },
+  "Show purchase orders placed on 2025-02-10.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show purchase orders placed on 2025-02-10"
+  },
+  "Show the approved budget and total expenses for every project.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show the approved budget and total expenses for every project"
+  },
+  "Show the purchase order item id and purchase order number.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show the purchase order item id and purchase order number"
+  },
+  "Show vendor ids.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show vendor ids"
+  },
+  "Tell me about it": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "tell me about it"
+  },
+  "Tell me your name": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "tell me your name"
+  },
+  "Thank you!": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "thank you"
+  },
+  "Thanks": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "thanks"
+  },
+  "What are the names of all vendors?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "what are the names of all vendors"
+  },
+  "What can you do?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "what can you do"
+  },
+  "What do you do": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "what do you do"
+  },
+  "What is in the database?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "what is in the database"
+  },
+  "What is the total expense for each project?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "what is the total expense for each project"
+  },
+  "What is your age": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "what is your age"
+  },
+  "What's your name?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "what's your name"
+  },
+  "Which active project has the most delayed construction activities?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which active project has the most delayed construction activities"
+  },
+  "Which contractors are responsible for delayed activities on projects that also have delayed milestones? Show project, contractor, activity and milestone.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which contractors are responsible for delayed activities on projects that also have delayed milestones show project contractor activity and milestone"
+  },
+  "Which material had the highest total ordered quantity?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which material had the highest total ordered quantity"
+  },
+  "Which material has the largest total ordered quantity across all purchase orders?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which material has the largest total ordered quantity across all purchase orders"
+  },
+  "Which materials have not been fully delivered? Show project, PO, vendor, ordered quantity, delivered quantity and remaining quantity.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which materials have not been fully delivered show project po vendor ordered quantity delivered quantity and remaining quantity"
+  },
+  "Which materials have not been fully delivered? Show the project name, purchase order number, vendor name, material name, ordered quantity, delivered quantity, remaining quantity, and delivery status.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which materials have not been fully delivered show the project name purchase order number vendor name material name ordered quantity delivered quantity remaining quantity and delivery status"
+  },
+  "Which materials were delivered late for Project Alpha Refinery Expansion?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which materials were delivered late for project alpha refinery expansion"
+  },
+  "Which materials were delivered late?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which materials were delivered late"
+  },
+  "Which project has spent the highest percentage of its approved budget, and what are its three largest expense categories?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which project has spent the highest percentage of its approved budget and what are its three largest expense categories"
+  },
+  "Which project has spent the highest percentage of its approved budget?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which project has spent the highest percentage of its approved budget"
+  },
+  "Which project has the highest total expenses, and how much of its approved budget has already been spent as a percentage?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which project has the highest total expenses and how much of its approved budget has already been spent as a percentage"
+  },
+  "Which project has the largest difference between total purchase order amount and total recorded expenses?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which project has the largest difference between total purchase order amount and total recorded expenses"
+  },
+  "Which project has the largest number of purchase orders?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which project has the largest number of purchase orders"
+  },
+  "Which projects are active?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which projects are active"
+  },
+  "Which projects are currently behind schedule?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which projects are currently behind schedule"
+  },
+  "Which projects have delayed activities? Show the project name.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which projects have delayed activities show the project name"
+  },
+  "Which projects have spent more than 80% of their approved budget?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which projects have spent more than 80 of their approved budget"
+  },
+  "Which vendor has the highest performance rating?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which vendor has the highest performance rating"
+  },
+  "Which vendor has the highest total value of purchase orders?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which vendor has the highest total value of purchase orders"
+  },
+  "Which vendor has the lowest performance rating among vendors supplying active projects, and what purchase orders and materials are associated with that vendor?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which vendor has the lowest performance rating among vendors supplying active projects and what purchase orders and materials are associated with that vendor"
+  },
+  "Which vendor has the most purchase orders?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which vendor has the most purchase orders"
+  },
+  "Which vendor supplies the greatest total purchase order value for active projects?": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which vendor supplies the greatest total purchase order value for active projects"
+  },
+  "Which vendors missed delivery dates?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which vendors missed delivery dates"
+  },
+  "Who are you?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "who are you"
+  },
+  "Who created you?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "who created you"
+  },
+  "Who developed you?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "who developed you"
+  },
+  "can you tell me what all detials related to Site preparation and excavation like the materials used , its contractor and the purchace order and compare with the rest and its progress": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "can you tell me what all detials related to site preparation and excavation like the materials used its contractor and the purchace order and compare with the rest and its progress"
+  },
+  "categorise the incidents": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "classification",
+    "is_classification_request": true,
+    "is_database_query": false,
+    "normalize_message": "categorise the incidents"
+  },
+  "do not enumerate": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "do not enumerate"
+  },
+  "does NOT imply ORDER BY that column": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "does not imply order by that column"
+  },
+  "does NOT itself imply ORDER BY": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "does not itself imply order by"
+  },
+  "give me contact email for contrackot name VoltPro Contractors": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "give me contact email for contrackot name voltpro contractors"
+  },
+  "give me contrackot name and cpntack email for completion percentag 72 inside database": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "give me contrackot name and cpntack email for completion percentag 72 inside database"
+  },
+  "give me contractor name and specialisation for completion percentage = 100": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "give me contractor name and specialisation for completion percentage 100"
+  },
+  "give me contractor name and specilisation for completion percent is 100": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "give me contractor name and specilisation for completion percent is 100"
+  },
+  "give me contractor name, specialisation and completion percent where completion percent is 100": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "give me contractor name specialisation and completion percent where completion percent is 100"
+  },
+  "give me order data , delivy date and po status of orded quantit is 20": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "give me order data delivy date and po status of orded quantit is 20"
+  },
+  "give me total amount and po statsu for vender nam Electrk sys inside database": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "give me total amount and po statsu for vender nam electrk sys inside database"
+  },
+  "give me vendor name and contact email for performance rating 4.5": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "give me vendor name and contact email for performance rating 4 5"
+  },
+  "good evening.": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "good evening"
+  },
+  "hey": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "hey"
+  },
+  "heyy": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "heyy"
+  },
+  "hi": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "hi"
+  },
+  "hii": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "hii"
+  },
+  "how are you doing": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "how are you doing"
+  },
+  "how many projects are there": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "how many projects are there"
+  },
+  "hows your day": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "hows your day"
+  },
+  "list the tables": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "list the tables"
+  },
+  "projects AS p": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "projects as p"
+  },
+  "projects(project_name, approved_budget, project_status)": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "projects project_name approved_budget project_status"
+  },
+  "projects.project_id = 2": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "projects project_id 2"
+  },
+  "projects.project_status = 'Active'": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "projects project_status 'active'"
+  },
+  "show active projects": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show active projects"
+  },
+  "show all active projects": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show all active projects"
+  },
+  "show material name for standard cost is 68000": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show material name for standard cost is 68000"
+  },
+  "show me activity id and delay reason for expense catogry is labour U": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me activity id and delay reason for expense catogry is labour u"
+  },
+  "show me activity name , completion percentage and delay reason": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me activity name completion percentage and delay reason"
+  },
+  "show me activity name , completion percentage and delay reason for location kochi , kerala": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me activity name completion percentage and delay reason for location kochi kerala"
+  },
+  "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me all values from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6"
+  },
+  "show me all values of Kerala Petrochemicals Ltd inside the database": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me all values of kerala petrochemicals ltd inside the database"
+  },
+  "show me all values of tables column values whose project_id is 1": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me all values of tables column values whose project_id is 1"
+  },
+  "show me entire database table names": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me entire database table names"
+  },
+  "show me expense_catogery , expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me expense_catogery expense date and location from table whose project_id is 2 and has an expence amont of 8700000 and vendor id of 6"
+  },
+  "show me the contractor id of FoundWorks Inda, its correct contractor name, and all activity ids, activity names and project ids for activities handled by this contractor.": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me the contractor id of foundworks inda its correct contractor name and all activity ids activity names and project ids for activities handled by this contractor"
+  },
+  "show me the unit price for the material Gate Valve": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show me the unit price for the material gate valve"
+  },
+  "show ordered quantity for Gate Valve": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "show ordered quantity for gate valve"
+  },
+  "show project name for approved budget > 100000": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show project name for approved budget 100000"
+  },
+  "show vendor names for performance rating >= 4": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show vendor names for performance rating 4"
+  },
+  "show vendors with performance rating above 3": {
+    "chat.looks_like_epc_database_query": true,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "show vendors with performance rating above 3"
+  },
+  "what about unit price?": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "what about unit price"
+  },
+  "what can you do": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "what can you do"
+  },
+  "what is your name": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "what is your name"
+  },
+  "what materials do we have": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "what materials do we have"
+  },
+  "which project is late": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "database_query",
+    "is_classification_request": false,
+    "is_database_query": true,
+    "normalize_message": "which project is late"
+  },
+  "who made you": {
+    "chat.looks_like_epc_database_query": false,
+    "classify_message": "general_chat",
+    "is_classification_request": false,
+    "is_database_query": false,
+    "normalize_message": "who made you"
+  }
+}

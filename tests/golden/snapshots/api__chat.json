@@ -1,0 +1,144 @@
+{
+  "classification_request": {
+    "request": {
+      "body": {
+        "message": "Classify this document for me."
+      },
+      "method": "POST",
+      "path": "/chat"
+    },
+    "response": {
+      "context_used": false,
+      "intent": "classification",
+      "reply": "This request should be processed by the classification workflow.",
+      "resolved_message": "Classify this document for me.",
+      "should_run_classification": true,
+      "should_run_mcts": false
+    },
+    "status_code": 200
+  },
+  "database_question": {
+    "request": {
+      "body": {
+        "message": "Which projects are active?"
+      },
+      "method": "POST",
+      "path": "/chat"
+    },
+    "response": {
+      "context_used": false,
+      "intent": "database_query",
+      "reply": "This request requires information from the EPC database.",
+      "resolved_message": "Which projects are active?",
+      "should_run_classification": false,
+      "should_run_mcts": true
+    },
+    "status_code": 200
+  },
+  "empty_message": {
+    "request": {
+      "body": {
+        "message": ""
+      },
+      "method": "POST",
+      "path": "/chat"
+    },
+    "response": {
+      "detail": [
+        {
+          "ctx": {
+            "min_length": 1
+          },
+          "input": "",
+          "loc": [
+            "body",
+            "message"
+          ],
+          "msg": "String should have at least 1 character",
+          "type": "string_too_short"
+        }
+      ]
+    },
+    "status_code": 422
+  },
+  "follow_up_with_history": {
+    "request": {
+      "body": {
+        "history": [
+          {
+            "content": "Which projects are active?",
+            "role": "user"
+          },
+          {
+            "content": "Three projects are active.",
+            "role": "assistant"
+          }
+        ],
+        "message": "What about the completed ones?"
+      },
+      "method": "POST",
+      "path": "/chat"
+    },
+    "response": {
+      "context_used": true,
+      "intent": "database_query",
+      "reply": "This request requires information from the EPC database.",
+      "resolved_message": "Which projects are completed?",
+      "should_run_classification": false,
+      "should_run_mcts": true
+    },
+    "status_code": 200
+  },
+  "general_chat_llm": {
+    "request": {
+      "body": {
+        "message": "Can you explain what EPC stands for?"
+      },
+      "method": "POST",
+      "path": "/chat"
+    },
+    "response": {
+      "context_used": false,
+      "intent": "general_chat",
+      "reply": "I am the EPC Database Assistant. I can help with EPC project data.",
+      "resolved_message": "Can you explain what EPC stands for?",
+      "should_run_classification": false,
+      "should_run_mcts": false
+    },
+    "status_code": 200
+  },
+  "greeting_instant_reply": {
+    "request": {
+      "body": {
+        "message": "hello"
+      },
+      "method": "POST",
+      "path": "/chat"
+    },
+    "response": {
+      "context_used": false,
+      "intent": "general_chat",
+      "reply": "Hi! How can I help you today?",
+      "resolved_message": "hello",
+      "should_run_classification": false,
+      "should_run_mcts": false
+    },
+    "status_code": 200
+  },
+  "llm_calls_per_label": {
+    "<unlabelled>": 2
+  },
+  "whitespace_message": {
+    "request": {
+      "body": {
+        "message": "   "
+      },
+      "method": "POST",
+      "path": "/chat"
+    },
+    "response": {
+      "detail": "Message cannot be empty."
+    },
+    "status_code": 400
+  }
+}

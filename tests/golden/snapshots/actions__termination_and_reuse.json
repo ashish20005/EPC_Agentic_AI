@@ -1,0 +1,49 @@
+{
+  "action_already_used": {
+    "llm_labels": [],
+    "raised": "ValueError: Action A1 has already been used."
+  },
+  "no_sql": {
+    "execution_error": "The rollout reached termination without producing a valid SQL query.",
+    "execution_result": {
+      "columns": [],
+      "message": "The rollout reached termination without producing a valid SQL query.",
+      "row_count": 0,
+      "rows": [],
+      "semantic_errors": [
+        "The rollout reached termination without producing a valid SQL query."
+      ],
+      "semantic_success": false,
+      "sql": "-- No SQL candidate was generated.",
+      "success": false
+    },
+    "generated_sql": null,
+    "identified_functions": null,
+    "identified_values": null,
+    "llm_labels": [],
+    "reasoning_history": [
+      {
+        "action": "A7",
+        "action_name": "Termination",
+        "output": "-- No SQL candidate was generated."
+      }
+    ],
+    "revised_sql": null
+  },
+  "with_sql": {
+    "execution_error": null,
+    "execution_result": null,
+    "generated_sql": "SELECT project_name FROM projects WHERE project_status = 'Active'",
+    "identified_functions": null,
+    "identified_values": null,
+    "llm_labels": [],
+    "reasoning_history": [
+      {
+        "action": "A7",
+        "action_name": "Termination",
+        "output": "SELECT project_name FROM projects WHERE project_status = 'Active'"
+      }
+    ],
+    "revised_sql": null
+  }
+}

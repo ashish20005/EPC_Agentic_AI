@@ -1,0 +1,661 @@
+{
+  "components": {
+    "schemas": {
+      "AlphaSQLSearchRequest": {
+        "description": "Natural-language EPC database question.",
+        "properties": {
+          "question": {
+            "description": "Natural-language question that should be answered from the EPC database.",
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "AlphaSQLSearchRequest",
+        "type": "object"
+      },
+      "AlphaSQLSearchResponse": {
+        "description": "Top SQL candidates produced after the configured MCTS rollouts.",
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateResponse"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "rollouts_completed": {
+            "title": "Rollouts Completed",
+            "type": "integer"
+          },
+          "search_id": {
+            "title": "Search Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "search_id",
+          "question",
+          "rollouts_completed"
+        ],
+        "title": "AlphaSQLSearchResponse",
+        "type": "object"
+      },
+      "AlphaSQLSelectionRequest": {
+        "description": "Human approval/rejection request for an Alpha-SQL search.",
+        "properties": {
+          "candidate_rank": {
+            "description": "1-3 approves that candidate; 0 rejects all candidates.",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Candidate Rank",
+            "type": "integer"
+          },
+          "search_id": {
+            "minLength": 1,
+            "title": "Search Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "search_id",
+          "candidate_rank"
+        ],
+        "title": "AlphaSQLSelectionRequest",
+        "type": "object"
+      },
+      "AlphaSQLSelectionResponse": {
+        "description": "Result returned after the human approves or rejects candidates.",
+        "properties": {
+          "approved": {
+            "title": "Approved",
+            "type": "boolean"
+          },
+          "execution_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Execution Error"
+          },
+          "execution_result": {
+            "title": "Execution Result"
+          },
+          "final_sql": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Sql"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "search_id": {
+            "title": "Search Id",
+            "type": "string"
+          },
+          "selected_rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Rank"
+          }
+        },
+        "required": [
+          "approved",
+          "search_id",
+          "message"
+        ],
+        "title": "AlphaSQLSelectionResponse",
+        "type": "object"
+      },
+      "CandidateResponse": {
+        "description": "One semantically validated SQL candidate shown during HITL review.",
+        "properties": {
+          "answer_preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer Preview"
+          },
+          "execution_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Execution Error"
+          },
+          "execution_result": {
+            "title": "Execution Result"
+          },
+          "occurrence_count": {
+            "title": "Occurrence Count",
+            "type": "integer"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "reasoning_path": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasoning Path",
+            "type": "array"
+          },
+          "reward": {
+            "title": "Reward",
+            "type": "number"
+          },
+          "sql": {
+            "title": "Sql",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rank",
+          "sql",
+          "reward",
+          "occurrence_count"
+        ],
+        "title": "CandidateResponse",
+        "type": "object"
+      },
+      "ChatHistoryItem": {
+        "description": "One compact conversational turn supplied by the active UI chat.",
+        "properties": {
+          "content": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatHistoryItem",
+        "type": "object"
+      },
+      "ChatRequest": {
+        "properties": {
+          "history": {
+            "description": "Recent turns from the currently active chat only. The backend does not persist this history.",
+            "items": {
+              "$ref": "#/components/schemas/ChatHistoryItem"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "message": {
+            "description": "Message entered by the user",
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "ChatRequest",
+        "type": "object"
+      },
+      "ChatResponse": {
+        "properties": {
+          "context_used": {
+            "title": "Context Used",
+            "type": "boolean"
+          },
+          "intent": {
+            "$ref": "#/components/schemas/MessageIntent"
+          },
+          "reply": {
+            "title": "Reply",
+            "type": "string"
+          },
+          "resolved_message": {
+            "title": "Resolved Message",
+            "type": "string"
+          },
+          "should_run_classification": {
+            "title": "Should Run Classification",
+            "type": "boolean"
+          },
+          "should_run_mcts": {
+            "title": "Should Run Mcts",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "intent",
+          "reply",
+          "should_run_mcts",
+          "should_run_classification",
+          "resolved_message",
+          "context_used"
+        ],
+        "title": "ChatResponse",
+        "type": "object"
+      },
+      "EPCQuestionRequest": {
+        "description": "Request body for baseline Text-to-SQL.",
+        "properties": {
+          "question": {
+            "description": "Natural-language EPC database question",
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "EPCQuestionRequest",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "MessageIntent": {
+        "enum": [
+          "general_chat",
+          "database_query",
+          "classification"
+        ],
+        "title": "MessageIntent",
+        "type": "string"
+      },
+      "SQLQueryRequest": {
+        "description": "Request body for directly executing\na read-only SQL query.",
+        "properties": {
+          "sql": {
+            "description": "Read-only SQL query to execute",
+            "minLength": 1,
+            "title": "Sql",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sql"
+        ],
+        "title": "SQLQueryRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Agentic AI Chat Interface for EPC Project Monitoring and Decision Support",
+    "title": "EPC Agentic AI",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Confirm that the backend is running.",
+        "operationId": "home__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Home  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Home"
+      }
+    },
+    "/alpha-sql/search": {
+      "post": {
+        "description": "Run 12 MCTS rollouts and return the\ntop three SQL candidates.",
+        "operationId": "start_alpha_sql_search_alpha_sql_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlphaSQLSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlphaSQLSearchResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Alpha Sql Search",
+        "tags": [
+          "Alpha-SQL"
+        ]
+      }
+    },
+    "/alpha-sql/select": {
+      "post": {
+        "description": "Approve one candidate or reject all candidates.",
+        "operationId": "approve_alpha_sql_candidate_alpha_sql_select_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlphaSQLSelectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlphaSQLSelectionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve Alpha Sql Candidate",
+        "tags": [
+          "Alpha-SQL"
+        ]
+      }
+    },
+    "/baseline-query": {
+      "post": {
+        "description": "Convert a natural-language question to SQL\nand execute it without Alpha-SQL MCTS.",
+        "operationId": "baseline_query_baseline_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EPCQuestionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Baseline Query Baseline Query Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Baseline Query"
+      }
+    },
+    "/chat": {
+      "post": {
+        "description": "Route the message to general chat, Alpha-SQL, or classification.\n\nRecent history belongs only to the active frontend chat. It is used to turn a\ncontextual follow-up into a standalone message, then the existing routing and\nAlpha-SQL logic continue unchanged.",
+        "operationId": "process_chat_message_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Process Chat Message",
+        "tags": [
+          "Chat"
+        ]
+      }
+    },
+    "/execute-sql": {
+      "post": {
+        "description": "Execute a validated read-only SQL query.",
+        "operationId": "execute_sql_execute_sql_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SQLQueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Execute Sql Execute Sql Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Execute Sql"
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "Return the current backend status.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health Check Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health Check"
+      }
+    },
+    "/health/llm": {
+      "get": {
+        "description": "Quick health check for the configured LLM endpoint.",
+        "operationId": "llm_health_check_health_llm_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Llm Health Check Health Llm Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Llm Health Check"
+      }
+    }
+  }
+}

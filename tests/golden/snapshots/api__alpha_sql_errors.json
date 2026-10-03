@@ -1,0 +1,118 @@
+{
+  "llm_calls_per_label": {},
+  "search_empty_question": {
+    "request": {
+      "body": {
+        "question": ""
+      },
+      "method": "POST",
+      "path": "/alpha-sql/search"
+    },
+    "response": {
+      "detail": [
+        {
+          "ctx": {
+            "min_length": 1
+          },
+          "input": "",
+          "loc": [
+            "body",
+            "question"
+          ],
+          "msg": "String should have at least 1 character",
+          "type": "string_too_short"
+        }
+      ]
+    },
+    "status_code": 422
+  },
+  "search_missing_body_field": {
+    "request": {
+      "body": {},
+      "method": "POST",
+      "path": "/alpha-sql/search"
+    },
+    "response": {
+      "detail": [
+        {
+          "input": {},
+          "loc": [
+            "body",
+            "question"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        }
+      ]
+    },
+    "status_code": 422
+  },
+  "search_whitespace_question": {
+    "request": {
+      "body": {
+        "question": "   "
+      },
+      "method": "POST",
+      "path": "/alpha-sql/search"
+    },
+    "response": {
+      "detail": "The database question cannot be empty."
+    },
+    "status_code": 400
+  },
+  "select_rank_out_of_range": {
+    "request": {
+      "body": {
+        "candidate_rank": 4,
+        "search_id": "does-not-exist"
+      },
+      "method": "POST",
+      "path": "/alpha-sql/select"
+    },
+    "response": {
+      "detail": [
+        {
+          "ctx": {
+            "le": 3
+          },
+          "input": 4,
+          "loc": [
+            "body",
+            "candidate_rank"
+          ],
+          "msg": "Input should be less than or equal to 3",
+          "type": "less_than_equal"
+        }
+      ]
+    },
+    "status_code": 422
+  },
+  "select_unknown_search_id": {
+    "request": {
+      "body": {
+        "candidate_rank": 1,
+        "search_id": "does-not-exist"
+      },
+      "method": "POST",
+      "path": "/alpha-sql/select"
+    },
+    "response": {
+      "detail": "The Alpha-SQL search was not found or has already been completed."
+    },
+    "status_code": 404
+  },
+  "select_whitespace_search_id": {
+    "request": {
+      "body": {
+        "candidate_rank": 1,
+        "search_id": "   "
+      },
+      "method": "POST",
+      "path": "/alpha-sql/select"
+    },
+    "response": {
+      "detail": "The search ID cannot be empty."
+    },
+    "status_code": 400
+  }
+}

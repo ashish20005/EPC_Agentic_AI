@@ -1,0 +1,281 @@
+{
+  "nodes": {
+    "disagreeing_peer": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 3,
+          "consistency": 0.3333333333333333,
+          "consistency_weight": 0.2,
+          "final_reward": 0.833333,
+          "matching_semantic_terminals": 1,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'",
+          "sql_support": 0.3333333333333333,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.2,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.866667,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.833333,
+      "get_result_fingerprint": "[[\"B\"]]",
+      "get_sql_candidate_fingerprint": "select vendor_name from vendors where vendor_name = 'b'",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'"
+    },
+    "empty_sql": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.8,
+      "calculate_provisional_rollout_reward(alone)": 0.0,
+      "calculate_provisional_rollout_reward(peers)": 0.0,
+      "calculate_semantic_quality_score": [
+        0.0,
+        [
+          "No SQL candidate was generated."
+        ]
+      ],
+      "calculate_terminal_reward(alone)": 0.0,
+      "calculate_terminal_reward(peers)": 0.0,
+      "get_result_fingerprint": null,
+      "get_sql_candidate_fingerprint": null,
+      "is_valid_terminal_node": false,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": ""
+    },
+    "exec_error": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.0,
+      "calculate_provisional_rollout_reward(alone)": 0.0,
+      "calculate_provisional_rollout_reward(peers)": 0.0,
+      "calculate_semantic_quality_score": [
+        0.0,
+        [
+          "Execution, grounding, or semantic validation failed."
+        ]
+      ],
+      "calculate_terminal_reward(alone)": 0.0,
+      "calculate_terminal_reward(peers)": 0.0,
+      "get_result_fingerprint": null,
+      "get_sql_candidate_fingerprint": "select missing from vendors",
+      "is_valid_terminal_node": false,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT missing FROM vendors"
+    },
+    "exec_failed": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.0,
+      "calculate_provisional_rollout_reward(alone)": 0.0,
+      "calculate_provisional_rollout_reward(peers)": 0.0,
+      "calculate_semantic_quality_score": [
+        0.0,
+        [
+          "Execution, grounding, or semantic validation failed."
+        ]
+      ],
+      "calculate_terminal_reward(alone)": 0.0,
+      "calculate_terminal_reward(peers)": 0.0,
+      "get_result_fingerprint": null,
+      "get_sql_candidate_fingerprint": "select missing from vendors",
+      "is_valid_terminal_node": false,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT missing FROM vendors"
+    },
+    "grounding_fail": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.0,
+      "calculate_provisional_rollout_reward(alone)": 0.0,
+      "calculate_provisional_rollout_reward(peers)": 0.0,
+      "calculate_semantic_quality_score": [
+        0.0,
+        [
+          "Execution, grounding, or semantic validation failed."
+        ]
+      ],
+      "calculate_terminal_reward(alone)": 0.0,
+      "calculate_terminal_reward(peers)": 0.0,
+      "get_result_fingerprint": null,
+      "get_sql_candidate_fingerprint": "select vendor_name from vendors where vendor_name = 'nope'",
+      "is_valid_terminal_node": false,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendor_name FROM vendors WHERE vendor_name = 'Nope'"
+    },
+    "not_select": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 3,
+          "consistency": 0.6666666666666666,
+          "consistency_weight": 0.2,
+          "final_reward": 0.9,
+          "matching_semantic_terminals": 2,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "DELETE FROM vendors",
+          "sql_support": 0.3333333333333333,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.8,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.933333,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.9,
+      "get_result_fingerprint": "[[\"A\"]]",
+      "get_sql_candidate_fingerprint": "delete from vendors",
+      "is_valid_terminal_node": false,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "DELETE FROM vendors"
+    },
+    "semantic_fail": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.0,
+      "calculate_provisional_rollout_reward(alone)": 0.0,
+      "calculate_provisional_rollout_reward(peers)": 0.0,
+      "calculate_semantic_quality_score": [
+        0.0,
+        [
+          "Execution, grounding, or semantic validation failed."
+        ]
+      ],
+      "calculate_terminal_reward(alone)": 0.0,
+      "calculate_terminal_reward(peers)": 0.0,
+      "get_result_fingerprint": null,
+      "get_sql_candidate_fingerprint": "select project_name from projects",
+      "is_valid_terminal_node": false,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name FROM projects"
+    },
+    "target": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 3,
+          "consistency": 0.6666666666666666,
+          "consistency_weight": 0.2,
+          "final_reward": 0.9,
+          "matching_semantic_terminals": 2,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT vendor_name FROM vendors",
+          "sql_support": 0.3333333333333333,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.8,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 0.933333,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.9,
+      "get_result_fingerprint": "[[\"A\"]]",
+      "get_sql_candidate_fingerprint": "select vendor_name from vendors",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendor_name FROM vendors"
+    },
+    "zero_quality": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.8,
+      "calculate_provisional_rollout_reward(alone)": 0.0,
+      "calculate_provisional_rollout_reward(peers)": 0.0,
+      "calculate_semantic_quality_score": [
+        0.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 0.0,
+      "calculate_terminal_reward(peers)": 0.0,
+      "get_result_fingerprint": "[[\"A\"]]",
+      "get_sql_candidate_fingerprint": "select vendor_name from vendors order by 1",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendor_name FROM vendors ORDER BY 1"
+    }
+  },
+  "question": "What are the names of all vendors?",
+  "score_terminal_nodes": [
+    [
+      "target",
+      0.9
+    ],
+    [
+      "not_select",
+      0.9
+    ],
+    [
+      "disagreeing_peer",
+      0.833333
+    ],
+    [
+      "semantic_fail",
+      0.0
+    ],
+    [
+      "grounding_fail",
+      0.0
+    ],
+    [
+      "zero_quality",
+      0.0
+    ],
+    [
+      "exec_failed",
+      0.0
+    ],
+    [
+      "exec_error",
+      0.0
+    ],
+    [
+      "empty_sql",
+      0.0
+    ]
+  ]
+}

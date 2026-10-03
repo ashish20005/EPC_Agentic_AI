@@ -1,0 +1,145 @@
+{
+  "nodes": {
+    "good": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 2,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.975,
+          "matching_semantic_terminals": 2,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';",
+          "sql_support": 0.5,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.5,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 1.0,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.975,
+      "get_result_fingerprint": "[[\"Project Alpha\"], [\"Project Beta\"]]",
+      "get_sql_candidate_fingerprint": "select project_name from projects where project_status = 'active'",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';"
+    },
+    "good_alias": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 2,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.975,
+          "matching_semantic_terminals": 2,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 1.0,
+          "sql": "SELECT p.project_name FROM projects p WHERE p.project_status = 'Active'",
+          "sql_support": 0.5,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 0.5,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 1.0,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.975,
+      "get_result_fingerprint": "[[\"Project Alpha\"], [\"Project Beta\"]]",
+      "get_sql_candidate_fingerprint": "select p.project_name from projects p where p.project_status = 'active'",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT p.project_name FROM projects p WHERE p.project_status = 'Active'"
+    },
+    "missing_filter": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.25,
+      "calculate_provisional_rollout_reward(alone)": 0.0,
+      "calculate_provisional_rollout_reward(peers)": 0.0,
+      "calculate_semantic_quality_score": [
+        0.0,
+        [
+          "The SQL is missing the required grounded filter: project_status = 'Active'."
+        ]
+      ],
+      "calculate_terminal_reward(alone)": 0.0,
+      "calculate_terminal_reward(peers)": 0.0,
+      "get_result_fingerprint": "[[\"Project Alpha\"], [\"Project Beta\"], [\"Project Gamma\"]]",
+      "get_sql_candidate_fingerprint": "select project_name from projects",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name FROM projects;"
+    },
+    "wrong_table": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.25,
+      "calculate_provisional_rollout_reward(alone)": 0.0,
+      "calculate_provisional_rollout_reward(peers)": 0.0,
+      "calculate_semantic_quality_score": [
+        0.0,
+        [
+          "The question-intent contract requires table projects, but the SQL does not use it.",
+          "The SQL adds unrelated table(s) that are not needed for this question: vendors. Remove them to avoid row multiplication/fan-out errors.",
+          "The SQL is missing the required grounded filter: project_status = 'Active'.",
+          "Exact selective projection error: the final SELECT is missing requested output field(s): project_name.",
+          "Exact selective projection error: the final SELECT exposes unrequested output field(s): vendor_name. Keep filter/join fields internal and do not add identity columns unless the user explicitly requested them.",
+          "The SELECT list is missing a required output: project_name.",
+          "The SQL does not match the current question topic. The question requires data from projects, but that table is not used by the SQL."
+        ]
+      ],
+      "calculate_terminal_reward(alone)": 0.0,
+      "calculate_terminal_reward(peers)": 0.0,
+      "get_result_fingerprint": "[[\"AquaPure Systems\"]]",
+      "get_sql_candidate_fingerprint": "select vendor_name from vendors",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT vendor_name FROM vendors;"
+    }
+  },
+  "question": "Which projects are active?",
+  "score_terminal_nodes": [
+    [
+      "good",
+      0.975
+    ],
+    [
+      "good_alias",
+      0.975
+    ],
+    [
+      "missing_filter",
+      0.0
+    ],
+    [
+      "wrong_table",
+      0.0
+    ]
+  ]
+}

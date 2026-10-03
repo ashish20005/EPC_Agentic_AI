@@ -1,0 +1,127 @@
+{
+  "nodes": {
+    "cast": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 3,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.957,
+          "matching_semantic_terminals": 3,
+          "matching_sql_terminals": 1,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 0.99,
+          "sql": "SELECT CAST(1 AS INTEGER) AS value;",
+          "sql_support": 0.3333333333333333,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 0.99,
+      "calculate_provisional_rollout_reward(peers)": 0.99,
+      "calculate_semantic_quality_score": [
+        0.99,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 0.99,
+      "calculate_terminal_reward(peers)": 0.957,
+      "get_result_fingerprint": "[[1]]",
+      "get_sql_candidate_fingerprint": "select cast(1 as integer) as value",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT CAST(1 AS INTEGER) AS value;"
+    },
+    "one": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 3,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.9735,
+          "matching_semantic_terminals": 3,
+          "matching_sql_terminals": 2,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 0.99,
+          "sql": "SELECT 1 AS value;",
+          "sql_support": 0.6666666666666666,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 0.99,
+      "calculate_provisional_rollout_reward(peers)": 0.99,
+      "calculate_semantic_quality_score": [
+        0.99,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 0.99,
+      "calculate_terminal_reward(peers)": 0.9735,
+      "get_result_fingerprint": "[[1]]",
+      "get_sql_candidate_fingerprint": "select 1 as value",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT 1 AS value;"
+    },
+    "one_again": {
+      "cached_reward_details": [
+        {
+          "action": "deterministic_runtime_reward",
+          "comparable_semantic_terminals": 3,
+          "consistency": 1.0,
+          "consistency_weight": 0.2,
+          "final_reward": 0.9735,
+          "matching_semantic_terminals": 3,
+          "matching_sql_terminals": 2,
+          "messages": [],
+          "semantic_base_weight": 0.75,
+          "semantic_score": 0.99,
+          "sql": "SELECT 1 AS value;",
+          "sql_support": 0.6666666666666666,
+          "sql_support_weight": 0.05
+        }
+      ],
+      "calculate_legacy_test_reward": 1.0,
+      "calculate_provisional_rollout_reward(alone)": 0.99,
+      "calculate_provisional_rollout_reward(peers)": 0.99,
+      "calculate_semantic_quality_score": [
+        0.99,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 0.99,
+      "calculate_terminal_reward(peers)": 0.9735,
+      "get_result_fingerprint": "[[1]]",
+      "get_sql_candidate_fingerprint": "select 1 as value",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT 1 AS value;"
+    }
+  },
+  "question": "test recovery confidence",
+  "score_terminal_nodes": [
+    [
+      "one",
+      0.9735
+    ],
+    [
+      "one_again",
+      0.9735
+    ],
+    [
+      "cast",
+      0.957
+    ]
+  ]
+}

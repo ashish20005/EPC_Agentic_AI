@@ -1,0 +1,601 @@
+{
+  "complexity_decision": {
+    "complexity": "complex",
+    "confidence": 0.7,
+    "initial_checkpoint_rollouts": 12,
+    "reason": "Requested data may not exist."
+  },
+  "llm_calls": {
+    "count_per_label": {
+      "<unlabelled>": 1,
+      "A5": 15,
+      "A6": 15,
+      "A6-retry": 15,
+      "PLAN": 1
+    },
+    "sequence": [
+      [
+        "<unlabelled>",
+        "8ffe523eccecf91771dbc241f26317aa81a5ff6dbee596690eaff91561023826"
+      ],
+      [
+        "PLAN",
+        "c69ecbf129ddceedb68e34c60c3e5a457d225c35e2e91d404ee28b28319f3c1c"
+      ],
+      [
+        "A5",
+        "c95610535d0169da24118e2b8bcf4b36e49301dbe36302e88228bb8a1965d8e2"
+      ],
+      [
+        "A6",
+        "0c3c74a7f091957d95ba4a11afa312ed534391ad4005032e405a4dc494b10750"
+      ],
+      [
+        "A6-retry",
+        "2b7b344af13bd311404c4cd9aea1c0f7f82f0c57462db5e06e86c4ae3541384d"
+      ],
+      [
+        "A5",
+        "c95610535d0169da24118e2b8bcf4b36e49301dbe36302e88228bb8a1965d8e2"
+      ],
+      [
+        "A6",
+        "0c3c74a7f091957d95ba4a11afa312ed534391ad4005032e405a4dc494b10750"
+      ],
+      [
+        "A6-retry",
+        "2b7b344af13bd311404c4cd9aea1c0f7f82f0c57462db5e06e86c4ae3541384d"
+      ],
+      [
+        "A5",
+        "c95610535d0169da24118e2b8bcf4b36e49301dbe36302e88228bb8a1965d8e2"
+      ],
+      [
+        "A6",
+        "0c3c74a7f091957d95ba4a11afa312ed534391ad4005032e405a4dc494b10750"
+      ],
+      [
+        "A6-retry",
+        "2b7b344af13bd311404c4cd9aea1c0f7f82f0c57462db5e06e86c4ae3541384d"
+      ],
+      [
+        "A5",
+        "c95610535d0169da24118e2b8bcf4b36e49301dbe36302e88228bb8a1965d8e2"
+      ],
+      [
+        "A6",
+        "0c3c74a7f091957d95ba4a11afa312ed534391ad4005032e405a4dc494b10750"
+      ],
+      [
+        "A6-retry",
+        "2b7b344af13bd311404c4cd9aea1c0f7f82f0c57462db5e06e86c4ae3541384d"
+      ],
+      [
+        "A5",
+        "ee07b5e347cbf0e1731d42919c0cd600dff2b510aa0d6b3c5645e5d6ec165ea0"
+      ],
+      [
+        "A6",
+        "0516a69c3a5d490a0ff3e645c04497f40db41b06f57dfe8f9682c89862de00a2"
+      ],
+      [
+        "A6-retry",
+        "87ed7a5e30611ea2b29c8f0b8a76f5bfb9c806352319b040e5b966a418d7c508"
+      ],
+      [
+        "A5",
+        "ee07b5e347cbf0e1731d42919c0cd600dff2b510aa0d6b3c5645e5d6ec165ea0"
+      ],
+      [
+        "A6",
+        "0516a69c3a5d490a0ff3e645c04497f40db41b06f57dfe8f9682c89862de00a2"
+      ],
+      [
+        "A6-retry",
+        "87ed7a5e30611ea2b29c8f0b8a76f5bfb9c806352319b040e5b966a418d7c508"
+      ],
+      [
+        "A5",
+        "f6cf83e315794370d766834a543ed8bf5daeafae27f3b44f456a363c71a6e228"
+      ],
+      [
+        "A6",
+        "54354af2da38c5c2d3cf7c2df06b9942d7760384d8cdb189f454f694a8e87f12"
+      ],
+      [
+        "A6-retry",
+        "f0c3ad8054d4a8062e04445d3de8234f40551f5cf4590f17829d2ebb1fc0f6ea"
+      ],
+      [
+        "A5",
+        "f6cf83e315794370d766834a543ed8bf5daeafae27f3b44f456a363c71a6e228"
+      ],
+      [
+        "A6",
+        "54354af2da38c5c2d3cf7c2df06b9942d7760384d8cdb189f454f694a8e87f12"
+      ],
+      [
+        "A6-retry",
+        "f0c3ad8054d4a8062e04445d3de8234f40551f5cf4590f17829d2ebb1fc0f6ea"
+      ],
+      [
+        "A5",
+        "93b8225c3bbe8c733285f681153b70bec6fe66873bcecc5d3c1543aa1edc83e4"
+      ],
+      [
+        "A6",
+        "0c3c74a7f091957d95ba4a11afa312ed534391ad4005032e405a4dc494b10750"
+      ],
+      [
+        "A6-retry",
+        "2b7b344af13bd311404c4cd9aea1c0f7f82f0c57462db5e06e86c4ae3541384d"
+      ],
+      [
+        "A5",
+        "0bd479ac33ffc2c33437adbf58a350a461542ae1353040a8cc0f277281b94683"
+      ],
+      [
+        "A6",
+        "f587873727af6e8f6cfb703a971104cef07e4fc4f31b8f161582db06af4643ad"
+      ],
+      [
+        "A6-retry",
+        "a652b8221c6ee0d8dd9606168f385c15a0f32153dfdcd74ac7bc5df398ba0d93"
+      ],
+      [
+        "A5",
+        "f6cf83e315794370d766834a543ed8bf5daeafae27f3b44f456a363c71a6e228"
+      ],
+      [
+        "A6",
+        "54354af2da38c5c2d3cf7c2df06b9942d7760384d8cdb189f454f694a8e87f12"
+      ],
+      [
+        "A6-retry",
+        "f0c3ad8054d4a8062e04445d3de8234f40551f5cf4590f17829d2ebb1fc0f6ea"
+      ],
+      [
+        "A5",
+        "85fefd9b49b617e749f4f4dbb3cbbed82980855b88eedacf5b89a859e2fda066"
+      ],
+      [
+        "A6",
+        "54354af2da38c5c2d3cf7c2df06b9942d7760384d8cdb189f454f694a8e87f12"
+      ],
+      [
+        "A6-retry",
+        "f0c3ad8054d4a8062e04445d3de8234f40551f5cf4590f17829d2ebb1fc0f6ea"
+      ],
+      [
+        "A5",
+        "d19e5b9603c30b722903169a9d00f414b4a4cac7653d034699b42408bd794432"
+      ],
+      [
+        "A6",
+        "16eaac9d1d200de65a19a31877a101bf47e61a7c06b570127b0b8403782b2cf4"
+      ],
+      [
+        "A6-retry",
+        "89351f5d89eb3fd6afa9a42f8a5c86be13ba935df79d0ecad868a7ac48c7774d"
+      ],
+      [
+        "A5",
+        "9b9f1bd7eab2dec18cddd7fbe3002d4eef7926afb108476c5e8f444c07e774e1"
+      ],
+      [
+        "A6",
+        "0c3c74a7f091957d95ba4a11afa312ed534391ad4005032e405a4dc494b10750"
+      ],
+      [
+        "A6-retry",
+        "2b7b344af13bd311404c4cd9aea1c0f7f82f0c57462db5e06e86c4ae3541384d"
+      ],
+      [
+        "A5",
+        "a1a2e35928129ba7c708dcf22cbc2348b85d712cb26f0bf3e00572abb9346d23"
+      ],
+      [
+        "A6",
+        "0c3c74a7f091957d95ba4a11afa312ed534391ad4005032e405a4dc494b10750"
+      ],
+      [
+        "A6-retry",
+        "2b7b344af13bd311404c4cd9aea1c0f7f82f0c57462db5e06e86c4ae3541384d"
+      ]
+    ]
+  },
+  "question": "List the warranty claim numbers for every purchase order.",
+  "ranked_candidates": [
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.; Retry validation feedback: no such table: warranty_claims",
+      "execution_result": {
+        "columns": [],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": true,
+        "message": "A6 retry still failed after the first repair was rejected. First rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.; Retry validation feedback: no such table: warranty_claims",
+        "row_count": 0,
+        "rows": [],
+        "sql": "SELECT claim_number FROM warranty_claims;",
+        "success": false
+      },
+      "occurrence_count": 2,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 1,
+      "reward": 0.0,
+      "sql": "SELECT claim_number FROM warranty_claims;",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+      "execution_result": {
+        "columns": [],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": true,
+        "message": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+        "row_count": 0,
+        "rows": [],
+        "sql": "SELECT po_number, claim_no FROM purchase_orders;",
+        "success": false
+      },
+      "occurrence_count": 6,
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 2,
+      "reward": 0.0,
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.; Retry validation feedback: no such table: warranty_claims",
+      "execution_result": {
+        "columns": [],
+        "hitl_fallback_eligible": true,
+        "hitl_fallback_full_budget": true,
+        "hitl_fallback_reason": "Full 15-attempt budget exhausted; surfaced for human review even if semantic/value-grounding validation rejected it.",
+        "hitl_fallback_validation_bypassed": true,
+        "message": "A6 retry still failed after the first repair was rejected. First rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.; Retry validation feedback: no such table: warranty_claims",
+        "row_count": 0,
+        "rows": [],
+        "sql": "SELECT claim_number FROM warranty_claims;",
+        "success": false
+      },
+      "occurrence_count": 2,
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "rank": 3,
+      "reward": 0.0,
+      "sql": "SELECT claim_number FROM warranty_claims;",
+      "valid": false
+    }
+  ],
+  "recovery_attempts": 3,
+  "rollouts": [
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 1,
+      "sql": "",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 2,
+      "sql": "",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 3,
+      "sql": "",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 4,
+      "sql": "",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.; Retry validation feedback: no such table: warranty_claims",
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 5,
+      "sql": "SELECT claim_number FROM warranty_claims;",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.; Retry validation feedback: no such table: warranty_claims",
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 6,
+      "sql": "SELECT claim_number FROM warranty_claims;",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 7,
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 8,
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A2",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 9,
+      "sql": "",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A2",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 10,
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 11,
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;",
+      "valid": false
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "provisional_reward": 0.0,
+      "rollout_number": 12,
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;",
+      "valid": false
+    }
+  ],
+  "rollouts_completed": 12,
+  "terminal_node_count": 15,
+  "terminal_nodes": [
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": null
+    },
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": null
+    },
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": null
+    },
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": null
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.; Retry validation feedback: no such table: warranty_claims",
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT claim_number FROM warranty_claims;"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.; Retry validation feedback: no such table: warranty_claims",
+      "path": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT claim_number FROM warranty_claims;"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;"
+    },
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A2",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": null
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A2",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;"
+    },
+    {
+      "execution_error": "A6 retry still failed after the first repair was rejected. First rejection: no such table: warranty_claims; Retry validation feedback: no such column: claim_no",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": "SELECT po_number, claim_no FROM purchase_orders;"
+    },
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": null
+    },
+    {
+      "execution_error": "A6 second repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.. First repair rejection: A6 first repair could not be parsed as SQL: No SELECT or WITH query was found in the LLM response. Parser error: No SELECT or WITH query was found in the LLM response.",
+      "path": [
+        "A1",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "sql": null
+    }
+  ]
+}

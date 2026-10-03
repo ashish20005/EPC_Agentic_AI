@@ -1,0 +1,116 @@
+{
+  "": {
+    "clean_model_reply": "",
+    "is_corrupted_reply(cleaned)": true,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": ""
+  },
+  "     ": {
+    "clean_model_reply": "",
+    "is_corrupted_reply(cleaned)": true,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "     "
+  },
+  "  Sure.\n\n  I can   help.\t ": {
+    "clean_model_reply": "Sure. I can help.",
+    "is_corrupted_reply(cleaned)": false,
+    "is_corrupted_reply(raw)": false,
+    "remove_control_characters": "  Sure.\n\n  I can   help.\t "
+  },
+  "<THINK>\nmulti\nline\n</THINK> Hi there": {
+    "clean_model_reply": "Hi there",
+    "is_corrupted_reply(cleaned)": false,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "<THINK>\nmulti\nline\n</THINK> Hi there"
+  },
+  "<think>secret reasoning</think>The answer is 42.": {
+    "clean_model_reply": "The answer is 42.",
+    "is_corrupted_reply(cleaned)": false,
+    "is_corrupted_reply(raw)": false,
+    "remove_control_characters": "<think>secret reasoning</think>The answer is 42."
+  },
+  "Hello! How can I help you today?": {
+    "clean_model_reply": "Hello! How can I help you today?",
+    "is_corrupted_reply(cleaned)": false,
+    "is_corrupted_reply(raw)": false,
+    "remove_control_characters": "Hello! How can I help you today?"
+  },
+  "Here is code: ```python\nprint('x')\n``` done.": {
+    "clean_model_reply": "Here is code: done.",
+    "is_corrupted_reply(cleaned)": false,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "Here is code: ```python\nprint('x')\n``` done."
+  },
+  "It costs $5 and #1 item": {
+    "clean_model_reply": "It costs $5 and #1 item",
+    "is_corrupted_reply(cleaned)": true,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "It costs $5 and #1 item"
+  },
+  "Mixed ascii and 日本語": {
+    "clean_model_reply": "Mixed ascii and 日本語",
+    "is_corrupted_reply(cleaned)": false,
+    "is_corrupted_reply(raw)": false,
+    "remove_control_characters": "Mixed ascii and 日本語"
+  },
+  "Please call handleRequest now": {
+    "clean_model_reply": "Please call handleRequest now",
+    "is_corrupted_reply(cleaned)": true,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "Please call handleRequest now"
+  },
+  "Rate is 5% (approx), ok: yes; no - maybe / fine?": {
+    "clean_model_reply": "Rate is 5% (approx), ok: yes; no - maybe / fine?",
+    "is_corrupted_reply(cleaned)": false,
+    "is_corrupted_reply(raw)": false,
+    "remove_control_characters": "Rate is 5% (approx), ok: yes; no - maybe / fine?"
+  },
+  "Wow!!! ### $$$ @@@ ~~~": {
+    "clean_model_reply": "Wow!!! ### $$$ @@@ ~~~",
+    "is_corrupted_reply(cleaned)": true,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "Wow!!! ### $$$ @@@ ~~~"
+  },
+  "Zero​width\u0000control\u0007chars": {
+    "clean_model_reply": "Zerowidthcontrolchars",
+    "is_corrupted_reply(cleaned)": false,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "Zerowidthcontrolchars"
+  },
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+    "clean_model_reply": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "is_corrupted_reply(cleaned)": false,
+    "is_corrupted_reply(raw)": false,
+    "remove_control_characters": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+    "clean_model_reply": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "is_corrupted_reply(cleaned)": true,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "host:: something": {
+    "clean_model_reply": "host:: something",
+    "is_corrupted_reply(cleaned)": true,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "host:: something"
+  },
+  "path \\api here": {
+    "clean_model_reply": "path \\api here",
+    "is_corrupted_reply(cleaned)": true,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "path \\api here"
+  },
+  "émigré café naïve": {
+    "clean_model_reply": "émigré café naïve",
+    "is_corrupted_reply(cleaned)": true,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "émigré café naïve"
+  },
+  "日本語のテキストです": {
+    "clean_model_reply": "日本語のテキストです",
+    "is_corrupted_reply(cleaned)": true,
+    "is_corrupted_reply(raw)": true,
+    "remove_control_characters": "日本語のテキストです"
+  }
+}

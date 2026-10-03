@@ -1,0 +1,250 @@
+{
+  "": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": {
+      "raised": "SQLParsingError: LLM response is empty."
+    },
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "",
+    "remove_trailing_explanation": "",
+    "strip_leading_explanation": "",
+    "truncate_after_first_statement": ""
+  },
+  "\n    Here is the query:\n\n    SELECT vendor_name\n    FROM vendors\n    ORDER BY performance_rating DESC;\n    ": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT vendor_name\n    FROM vendors\n    ORDER BY performance_rating DESC;",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "Here is the query:\n\n    SELECT vendor_name\n    FROM vendors\n    ORDER BY performance_rating DESC;",
+    "remove_trailing_explanation": "",
+    "strip_leading_explanation": "SELECT vendor_name\n    FROM vendors\n    ORDER BY performance_rating DESC;",
+    "truncate_after_first_statement": "Here is the query:\n\n    SELECT vendor_name\n    FROM vendors\n    ORDER BY performance_rating DESC;"
+  },
+  "\n    ```sql\n    SELECT project_name\n    FROM projects;\n    ```\n    ": {
+    "extract_fenced_sql_block": "SELECT project_name\n    FROM projects;",
+    "extract_sql_from_response": "SELECT project_name\n    FROM projects;",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "SELECT project_name\n    FROM projects;",
+    "remove_trailing_explanation": "",
+    "strip_leading_explanation": "SELECT project_name\n    FROM projects;\n    ```",
+    "truncate_after_first_statement": "```sql\n    SELECT project_name\n    FROM projects;"
+  },
+  "   \n  ": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": {
+      "raised": "SQLParsingError: LLM response is empty."
+    },
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "",
+    "remove_trailing_explanation": "",
+    "strip_leading_explanation": "",
+    "truncate_after_first_statement": ""
+  },
+  "<non-string: 42>": {
+    "raised": "SQLParsingError: LLM response must be a string."
+  },
+  "<non-string: None>": {
+    "raised": "SQLParsingError: LLM response must be a string."
+  },
+  "<think>reasoning</think>\nSELECT a FROM t;": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT a FROM t;",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "<think>reasoning</think>\nSELECT a FROM t;",
+    "remove_trailing_explanation": "<think>reasoning</think>\nSELECT a FROM t;",
+    "strip_leading_explanation": "SELECT a FROM t;",
+    "truncate_after_first_statement": "<think>reasoning</think>\nSELECT a FROM t;"
+  },
+  "DELETE FROM projects;": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": {
+      "raised": "SQLParsingError: No SELECT or WITH query was found in the LLM response."
+    },
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "DELETE FROM projects;",
+    "remove_trailing_explanation": "DELETE FROM projects;",
+    "strip_leading_explanation": "DELETE FROM projects;",
+    "truncate_after_first_statement": "DELETE FROM projects;"
+  },
+  "Explanation: none\nWITH x AS (SELECT 1) SELECT * FROM x": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "WITH x AS (SELECT 1) SELECT * FROM x",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "Explanation: none\nWITH x AS (SELECT 1) SELECT * FROM x",
+    "remove_trailing_explanation": "Explanation: none\nWITH x AS (SELECT 1) SELECT * FROM x",
+    "strip_leading_explanation": "WITH x AS (SELECT 1) SELECT * FROM x",
+    "truncate_after_first_statement": "Explanation: none\nWITH x AS (SELECT 1) SELECT * FROM x"
+  },
+  "Here is the query with the answer: SELECT a FROM t": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT a FROM t",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "Here is the query with the answer: SELECT a FROM t",
+    "remove_trailing_explanation": "Here is the query with the answer: SELECT a FROM t",
+    "strip_leading_explanation": "SELECT a FROM t",
+    "truncate_after_first_statement": "Here is the query with the answer: SELECT a FROM t"
+  },
+  "I cannot answer that.": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": {
+      "raised": "SQLParsingError: No SELECT or WITH query was found in the LLM response."
+    },
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "I cannot answer that.",
+    "remove_trailing_explanation": "I cannot answer that.",
+    "strip_leading_explanation": "I cannot answer that.",
+    "truncate_after_first_statement": "I cannot answer that."
+  },
+  "SELECT * FROM projects;": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT * FROM projects;",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "SELECT * FROM projects;",
+    "remove_trailing_explanation": "SELECT * FROM projects;",
+    "strip_leading_explanation": "SELECT * FROM projects;",
+    "truncate_after_first_statement": "SELECT * FROM projects;"
+  },
+  "SELECT a\nFROM t\nNote: uses t.\nmore": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT a\nFROM t",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "SELECT a\nFROM t\nNote: uses t.\nmore",
+    "remove_trailing_explanation": "SELECT a\nFROM t",
+    "strip_leading_explanation": "SELECT a\nFROM t\nNote: uses t.\nmore",
+    "truncate_after_first_statement": "SELECT a\nFROM t\nNote: uses t.\nmore"
+  },
+  "SELECT a\nFROM t\nThis query returns a.": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT a\nFROM t",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "SELECT a\nFROM t\nThis query returns a.",
+    "remove_trailing_explanation": "SELECT a\nFROM t",
+    "strip_leading_explanation": "SELECT a\nFROM t\nThis query returns a.",
+    "truncate_after_first_statement": "SELECT a\nFROM t\nThis query returns a."
+  },
+  "SELECT a\nFROM t\n```\ntrailing": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT a\nFROM t",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "SELECT a\nFROM t\n```\ntrailing",
+    "remove_trailing_explanation": "SELECT a\nFROM t",
+    "strip_leading_explanation": "SELECT a\nFROM t\n```\ntrailing",
+    "truncate_after_first_statement": "SELECT a\nFROM t\n```\ntrailing"
+  },
+  "SELECT a\nFROM t\nhere is why": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT a\nFROM t",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "SELECT a\nFROM t\nhere is why",
+    "remove_trailing_explanation": "SELECT a\nFROM t",
+    "strip_leading_explanation": "SELECT a\nFROM t\nhere is why",
+    "truncate_after_first_statement": "SELECT a\nFROM t\nhere is why"
+  },
+  "SELECT a FROM t WHERE name = 'it''s;fine' AND b = \"q\"\"x;\" ;": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT a FROM t WHERE name = 'it''s;fine' AND b = \"q\"\"x;\" ;",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "SELECT a FROM t WHERE name = 'it''s;fine' AND b = \"q\"\"x;\" ;",
+    "remove_trailing_explanation": "SELECT a FROM t WHERE name = 'it''s;fine' AND b = \"q\"\"x;\" ;",
+    "strip_leading_explanation": "SELECT a FROM t WHERE name = 'it''s;fine' AND b = \"q\"\"x;\" ;",
+    "truncate_after_first_statement": "SELECT a FROM t WHERE name = 'it''s;fine' AND b = \"q\"\"x;\" ;"
+  },
+  "SELECT a FROM t WHERE name = 'x;y'; DROP TABLE t;": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT a FROM t WHERE name = 'x;y';",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "SELECT a FROM t WHERE name = 'x;y'; DROP TABLE t;",
+    "remove_trailing_explanation": "SELECT a FROM t WHERE name = 'x;y'; DROP TABLE t;",
+    "strip_leading_explanation": "SELECT a FROM t WHERE name = 'x;y'; DROP TABLE t;",
+    "truncate_after_first_statement": "SELECT a FROM t WHERE name = 'x;y';"
+  },
+  "SELECT a FROM t; SELECT b FROM u;": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT a FROM t;",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "SELECT a FROM t; SELECT b FROM u;",
+    "remove_trailing_explanation": "SELECT a FROM t; SELECT b FROM u;",
+    "strip_leading_explanation": "SELECT a FROM t; SELECT b FROM u;",
+    "truncate_after_first_statement": "SELECT a FROM t;"
+  },
+  "Sure! The query with a join is below.\n```sql\nSELECT p.project_name FROM projects p JOIN vendors v ON v.id = p.id;\n```\nThis query lists projects.": {
+    "extract_fenced_sql_block": "SELECT p.project_name FROM projects p JOIN vendors v ON v.id = p.id;",
+    "extract_sql_from_response": "SELECT p.project_name FROM projects p JOIN vendors v ON v.id = p.id;",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "Sure! The query with a join is below.\n```sql\nSELECT p.project_name FROM projects p JOIN vendors v ON v.id = p.id;\n```\nThis query lists projects.",
+    "remove_trailing_explanation": "Sure! The query with a join is below.",
+    "strip_leading_explanation": "SELECT p.project_name FROM projects p JOIN vendors v ON v.id = p.id;\n```\nThis query lists projects.",
+    "truncate_after_first_statement": "Sure! The query with a join is below.\n```sql\nSELECT p.project_name FROM projects p JOIN vendors v ON v.id = p.id;"
+  },
+  "UPDATE projects SET a = 1 WHERE b IN (SELECT b FROM c)": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT b FROM c)",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "UPDATE projects SET a = 1 WHERE b IN (SELECT b FROM c)",
+    "remove_trailing_explanation": "UPDATE projects SET a = 1 WHERE b IN (SELECT b FROM c)",
+    "strip_leading_explanation": "SELECT b FROM c)",
+    "truncate_after_first_statement": "UPDATE projects SET a = 1 WHERE b IN (SELECT b FROM c)"
+  },
+  "WITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM cnt WHERE x < 3) SELECT x FROM cnt": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "WITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM cnt WHERE x < 3) SELECT x FROM cnt",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "WITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM cnt WHERE x < 3) SELECT x FROM cnt",
+    "remove_trailing_explanation": "WITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM cnt WHERE x < 3) SELECT x FROM cnt",
+    "strip_leading_explanation": "WITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM cnt WHERE x < 3) SELECT x FROM cnt",
+    "truncate_after_first_statement": "WITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM cnt WHERE x < 3) SELECT x FROM cnt"
+  },
+  "WITH totals AS (SELECT project_id, SUM(amount) AS s FROM project_expenses GROUP BY 1)\nSELECT * FROM totals;": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "WITH totals AS (SELECT project_id, SUM(amount) AS s FROM project_expenses GROUP BY 1)\nSELECT * FROM totals;",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "WITH totals AS (SELECT project_id, SUM(amount) AS s FROM project_expenses GROUP BY 1)\nSELECT * FROM totals;",
+    "remove_trailing_explanation": "WITH totals AS (SELECT project_id, SUM(amount) AS s FROM project_expenses GROUP BY 1)\nSELECT * FROM totals;",
+    "strip_leading_explanation": "WITH totals AS (SELECT project_id, SUM(amount) AS s FROM project_expenses GROUP BY 1)\nSELECT * FROM totals;",
+    "truncate_after_first_statement": "WITH totals AS (SELECT project_id, SUM(amount) AS s FROM project_expenses GROUP BY 1)\nSELECT * FROM totals;"
+  },
+  "```\nSELECT 1\n```": {
+    "extract_fenced_sql_block": "SELECT 1",
+    "extract_sql_from_response": "SELECT 1",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "SELECT 1",
+    "remove_trailing_explanation": "```\nSELECT 1",
+    "strip_leading_explanation": "SELECT 1\n```",
+    "truncate_after_first_statement": "```\nSELECT 1\n```"
+  },
+  "```SQL SELECT a FROM t```": {
+    "extract_fenced_sql_block": "SELECT a FROM t",
+    "extract_sql_from_response": "SELECT a FROM t",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "SELECT a FROM t",
+    "remove_trailing_explanation": "```SQL SELECT a FROM t```",
+    "strip_leading_explanation": "SELECT a FROM t```",
+    "truncate_after_first_statement": "```SQL SELECT a FROM t```"
+  },
+  "```sqlite\nselect a from t\n```": {
+    "extract_fenced_sql_block": "ite\nselect a from t",
+    "extract_sql_from_response": "select a from t",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "ite\nselect a from t",
+    "remove_trailing_explanation": "```sqlite\nselect a from t",
+    "strip_leading_explanation": "select a from t\n```",
+    "truncate_after_first_statement": "```sqlite\nselect a from t\n```"
+  },
+  "```text\nnot sql here\n```\nSELECT a FROM fallback;": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "SELECT a FROM fallback;",
+    "is_read_only_sql": false,
+    "remove_markdown_code_fences": "text\nnot sql here\n```\nSELECT a FROM fallback;",
+    "remove_trailing_explanation": "```text\nnot sql here",
+    "strip_leading_explanation": "SELECT a FROM fallback;",
+    "truncate_after_first_statement": "```text\nnot sql here\n```\nSELECT a FROM fallback;"
+  },
+  "select count(*) from vendors": {
+    "extract_fenced_sql_block": null,
+    "extract_sql_from_response": "select count(*) from vendors",
+    "is_read_only_sql": true,
+    "remove_markdown_code_fences": "select count(*) from vendors",
+    "remove_trailing_explanation": "select count(*) from vendors",
+    "strip_leading_explanation": "select count(*) from vendors",
+    "truncate_after_first_statement": "select count(*) from vendors"
+  }
+}

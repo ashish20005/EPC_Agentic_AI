@@ -1,0 +1,109 @@
+{
+  "nodes": {
+    "double_quotes": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.666667,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 1.0,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.666667,
+      "get_result_fingerprint": "[{\"approved_budget\": 5000000, \"project_name\": \"Project Alpha\"}, {\"approved_budget\": 3500000, \"project_name\": \"Project Beta\"}]",
+      "get_sql_candidate_fingerprint": "select project_name, approved_budget from projects where project_status = \"active\" order by approved_budget desc",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name, approved_budget FROM projects WHERE project_status = \"Active\" ORDER BY approved_budget DESC;"
+    },
+    "error": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.0,
+      "calculate_provisional_rollout_reward(alone)": 0.0,
+      "calculate_provisional_rollout_reward(peers)": 0.0,
+      "calculate_semantic_quality_score": [
+        0.0,
+        [
+          "Execution, grounding, or semantic validation failed."
+        ]
+      ],
+      "calculate_terminal_reward(alone)": 0.0,
+      "calculate_terminal_reward(peers)": 0.0,
+      "get_result_fingerprint": null,
+      "get_sql_candidate_fingerprint": "select invalid_column from projects",
+      "is_valid_terminal_node": false,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT invalid_column FROM projects;"
+    },
+    "partial": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.333333,
+      "calculate_provisional_rollout_reward(alone)": 0.0,
+      "calculate_provisional_rollout_reward(peers)": 0.0,
+      "calculate_semantic_quality_score": [
+        0.0,
+        [
+          "Exact selective projection error: the final SELECT is missing requested output field(s): approved_budget.",
+          "The SQL is missing ORDER BY. The question requires ordering by approved_budget DESC.",
+          "The SELECT list is missing a required output: approved_budget."
+        ]
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.333333,
+      "get_result_fingerprint": "[{\"project_name\": \"Project Alpha\"}, {\"project_name\": \"Project Beta\"}]",
+      "get_sql_candidate_fingerprint": "select project_name from projects where project_status = 'active'",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name FROM projects WHERE project_status = 'Active';"
+    },
+    "single_quotes": {
+      "cached_reward_details": [],
+      "calculate_legacy_test_reward": 0.666667,
+      "calculate_provisional_rollout_reward(alone)": 1.0,
+      "calculate_provisional_rollout_reward(peers)": 1.0,
+      "calculate_semantic_quality_score": [
+        1.0,
+        []
+      ],
+      "calculate_terminal_reward(alone)": 1.0,
+      "calculate_terminal_reward(peers)": 0.666667,
+      "get_result_fingerprint": "[{\"approved_budget\": 5000000, \"project_name\": \"Project Alpha\"}, {\"approved_budget\": 3500000, \"project_name\": \"Project Beta\"}]",
+      "get_sql_candidate_fingerprint": "select project_name, approved_budget from projects where project_status = 'active' order by approved_budget desc",
+      "is_valid_terminal_node": true,
+      "path": [
+        "A5",
+        "A7"
+      ],
+      "sql": "SELECT project_name, approved_budget FROM projects WHERE project_status = 'Active' ORDER BY approved_budget DESC;"
+    }
+  },
+  "question": "Show all active projects ordered by approved budget.",
+  "score_terminal_nodes": [
+    [
+      "single_quotes",
+      0.666667
+    ],
+    [
+      "double_quotes",
+      0.666667
+    ],
+    [
+      "partial",
+      0.333333
+    ],
+    [
+      "error",
+      0.0
+    ]
+  ]
+}
