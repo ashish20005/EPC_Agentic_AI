@@ -25,6 +25,9 @@ class ReasoningState:
     question: str
     database_schema: str
 
+    semantic_contract: Any = None
+    entities_grounded: bool = False
+
     rephrased_question: str | None = None
     selected_schema: str | None = None
     identified_values: str | None = None

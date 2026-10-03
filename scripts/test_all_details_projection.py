@@ -4,9 +4,7 @@ from app.alpha_sql.question_intent import (
 )
 from app.alpha_sql.semantic_validator import (
     build_full_row_wildcard_constraint,
-    build_project_expense_vendor_projection_sql,
-    build_schema_wide_column_lookup_sql,
-    build_schema_wide_column_lookup_statements,
+    _schema_table_columns_ordered,
     force_full_row_wildcard_projection,
     get_schema_wide_lookup_owner_tables,
     infer_full_row_wildcard_table,
@@ -400,31 +398,64 @@ def test_schema_wide_project_id_discovers_multiple_live_owner_tables():
     assert len(owners) >= 5
 
 
-def test_schema_wide_project_id_builds_select_star_for_every_owner_table():
+def _schema_wide_union_sql(owners, skip_column_of=None):
+    """A model-style UNION ALL answer: one json_object branch per owner."""
+
+    columns_by_table = _schema_table_columns_ordered()
+    branches = []
+    for table_name in owners:
+        columns = [
+            column
+            for column in columns_by_table[table_name]
+            if not (table_name == skip_column_of and column != "project_id")
+        ]
+        pairs = ", ".join(f"'{column}', {column}" for column in columns)
+        branches.append(
+            f"SELECT '{table_name}' AS source_table, "
+            f"json_object({pairs}) AS row_json "
+            f"FROM {table_name} WHERE project_id = 1"
+        )
+    return "\nUNION ALL\n".join(branches)
+
+
+def test_schema_wide_project_id_accepts_any_complete_union_formulation():
     owners = get_schema_wide_lookup_owner_tables(
         SCHEMA_WIDE_PROJECT_ID_QUESTION
     )
-    statements = build_schema_wide_column_lookup_statements(
-        question=SCHEMA_WIDE_PROJECT_ID_QUESTION
+    for ordering in (owners, list(reversed(owners))):
+        result = validate_sql_semantics(
+            sql=_schema_wide_union_sql(ordering),
+            question=SCHEMA_WIDE_PROJECT_ID_QUESTION,
+            identified_values="project_id = 1",
+        )
+        assert result.is_valid is True, result.errors
+        assert result.errors == []
+
+
+def test_schema_wide_project_id_rejects_missing_owner_table():
+    owners = get_schema_wide_lookup_owner_tables(
+        SCHEMA_WIDE_PROJECT_ID_QUESTION
     )
-    sql = build_schema_wide_column_lookup_sql(
-        question=SCHEMA_WIDE_PROJECT_ID_QUESTION
+    result = validate_sql_semantics(
+        sql=_schema_wide_union_sql(owners[:-1]),
+        question=SCHEMA_WIDE_PROJECT_ID_QUESTION,
+        identified_values="project_id = 1",
     )
+    assert result.is_valid is False
+    assert any("every live table" in error.lower() for error in result.errors)
 
-    assert sql is not None
-    assert len(statements) == len(owners)
 
-    lowered_sql = sql.lower()
-
-    for table_name, statement in statements:
-        assert table_name in owners
-        assert statement.lower().startswith("select * from")
-        assert f'from "{table_name.lower()}"' in statement.lower()
-        assert '"project_id" = 1' in statement.lower()
-        assert statement in sql
-
-    assert "json_object(" not in lowered_sql
-    assert "union all" not in lowered_sql
+def test_schema_wide_project_id_rejects_incomplete_row_json():
+    owners = get_schema_wide_lookup_owner_tables(
+        SCHEMA_WIDE_PROJECT_ID_QUESTION
+    )
+    result = validate_sql_semantics(
+        sql=_schema_wide_union_sql(owners, skip_column_of=owners[0]),
+        question=SCHEMA_WIDE_PROJECT_ID_QUESTION,
+        identified_values="project_id = 1",
+    )
+    assert result.is_valid is False
+    assert any("every live column" in error.lower() for error in result.errors)
 
 
 def test_schema_wide_project_id_rejects_projects_only_candidate():
@@ -441,21 +472,6 @@ def test_schema_wide_project_id_rejects_projects_only_candidate():
         "every live table" in error.lower()
         for error in result.errors
     )
-
-
-def test_schema_wide_project_id_accepts_deterministic_live_schema_sql():
-    sql = build_schema_wide_column_lookup_sql(
-        question=SCHEMA_WIDE_PROJECT_ID_QUESTION
-    )
-    assert sql is not None
-
-    result = validate_sql_semantics(
-        sql=sql,
-        question=SCHEMA_WIDE_PROJECT_ID_QUESTION,
-        identified_values="project_id = 1",
-    )
-    assert result.is_valid is True
-    assert result.errors == []
 
 
 RELATIONAL_BUNDLE_QUESTION = (
@@ -650,41 +666,69 @@ def test_direct_projection_parser_handles_catogery_typo_and_filter_boundary():
     ) == set()
 
 
-def test_selective_filter_bundle_builds_expected_exists_sql():
-    sql = build_project_expense_vendor_projection_sql(
-        SELECTIVE_FILTER_OUTPUT_QUESTION
+def test_selective_filter_bundle_accepts_different_correct_formulations():
+    formulations = (
+        "SELECT pe.expense_category, pe.expense_date, p.location "
+        "FROM project_expenses AS pe "
+        "JOIN projects AS p ON pe.project_id = p.project_id "
+        "WHERE p.project_id = 2 AND pe.amount = 8700000 "
+        "AND EXISTS (SELECT 1 FROM purchase_orders AS po "
+        "WHERE po.project_id = p.project_id AND po.vendor_id = 6)",
+        "SELECT project_expenses.expense_category, "
+        "project_expenses.expense_date, projects.location "
+        "FROM project_expenses "
+        "JOIN projects ON projects.project_id = project_expenses.project_id "
+        "WHERE project_expenses.amount = 8700000 "
+        "AND projects.project_id = 2 "
+        "AND EXISTS (SELECT po.po_id FROM purchase_orders po "
+        "WHERE po.vendor_id = 6 AND po.project_id = projects.project_id)",
+        "SELECT pe.expense_category, pe.expense_date, p.location "
+        "FROM project_expenses pe "
+        "JOIN projects p ON p.project_id = pe.project_id "
+        "WHERE pe.amount = 8700000 AND p.project_id = 2 "
+        "AND p.project_id IN (SELECT project_id FROM purchase_orders "
+        "WHERE vendor_id = 6)",
     )
-    assert sql is not None
-    lowered = " ".join(sql.lower().split())
-
-    assert lowered.startswith(
-        "select pe.expense_category, pe.expense_date, p.location "
-    )
-    assert "from project_expenses as pe" in lowered
-    assert "join projects as p on pe.project_id = p.project_id" in lowered
-    assert "p.project_id = 2" in lowered
-    assert "pe.amount = 8700000" in lowered
-    assert "exists" in lowered
-    assert "from purchase_orders as po" in lowered
-    assert "po.project_id = p.project_id" in lowered
-    assert "po.vendor_id = 6" in lowered
-    assert "vendor_name" not in lowered
-    assert "join vendors" not in lowered
+    for sql in formulations:
+        result = validate_sql_semantics(
+            sql=sql,
+            question=SELECTIVE_FILTER_OUTPUT_QUESTION,
+            identified_values=None,
+        )
+        assert result.is_valid is True, (sql, result.errors)
+        assert result.errors == []
 
 
-def test_selective_filter_bundle_accepts_correct_output_without_amount_or_vendor_name():
-    sql = build_project_expense_vendor_projection_sql(
-        SELECTIVE_FILTER_OUTPUT_QUESTION
-    )
-    assert sql is not None
-
+def test_selective_filter_bundle_rejects_in_subquery_without_vendor_filter():
     result = validate_sql_semantics(
-        sql=sql,
+        sql=(
+            "SELECT pe.expense_category, pe.expense_date, p.location "
+            "FROM project_expenses pe "
+            "JOIN projects p ON p.project_id = pe.project_id "
+            "WHERE pe.amount = 8700000 AND p.project_id = 2 "
+            "AND p.project_id IN (SELECT project_id FROM purchase_orders)"
+        ),
         question=SELECTIVE_FILTER_OUTPUT_QUESTION,
         identified_values=None,
     )
-    assert result.is_valid is True
-    assert result.errors == []
+    assert result.is_valid is False
+
+
+def test_selective_filter_bundle_rejects_row_multiplying_join():
+    result = validate_sql_semantics(
+        sql=(
+            "SELECT pe.expense_category, pe.expense_date, p.location "
+            "FROM project_expenses pe "
+            "JOIN projects p ON pe.project_id = p.project_id "
+            "JOIN purchase_orders po ON po.project_id = p.project_id "
+            "WHERE p.project_id = 2 AND pe.amount = 8700000 "
+            "AND po.vendor_id = 6"
+        ),
+        question=SELECTIVE_FILTER_OUTPUT_QUESTION,
+        identified_values=None,
+    )
+    assert result.is_valid is False
+    assert any("exists" in error.lower() for error in result.errors)
 
 
 def test_selective_filter_bundle_rejects_old_nearly_correct_candidate_that_added_vendor_name():

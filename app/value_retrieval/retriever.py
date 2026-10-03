@@ -10,6 +10,10 @@ import numpy as np
 from rapidfuzz.distance import Levenshtein
 from sentence_transformers import SentenceTransformer
 
+from app.database.schema_reader import (
+    get_table_columns,
+    get_table_names,
+)
 from app.value_retrieval.index import (
     ValueLSHIndex,
     build_value_lsh_index,
@@ -19,6 +23,10 @@ from app.value_retrieval.models import (
     DatabaseValue,
     RetrievedCandidate,
 )
+from app.value_retrieval.vector_store import (
+    get_value_vectors,
+    sync_value_vectors,
+)
 
 
 EDIT_DISTANCE_THRESHOLD = 0.30
@@ -26,19 +34,8 @@ EMBEDDING_SIMILARITY_THRESHOLD = 0.60
 
 MAX_QUERY_PHRASE_LENGTH = 4
 MAX_LSH_CANDIDATES = 100
-MAX_RESULTS = 15
-
-# Entity-name columns deserve special treatment when a longer user phrase
-# strongly matches a real database entity.  This lets a phrase such as
-# "solar comp" outrank the weaker single-token category value "Solar".
-ENTITY_NAME_COLUMNS = {
-    "project_name",
-    "vendor_name",
-    "material_name",
-    "contractor_name",
-    "activity_name",
-    "milestone_name",
-}
+# Only the #1 candidate by Reciprocal Rank Fusion leaves value retrieval.
+MAX_RESULTS = 1
 
 EMBEDDING_MODEL_NAME = (
     "sentence-transformers/all-MiniLM-L6-v2"
@@ -209,6 +206,60 @@ SCHEMA_SYNONYMS = {
 }
 
 
+# Ordinary query words that never need value correction. A word that is not
+# here, not a schema word, not a number and not part of an exact database
+# value is treated as "needs change" and sent through LSH / edit distance /
+# embeddings. Missing words therefore only cost retrieval time, never accuracy.
+QUERY_VOCABULARY = frozenset({
+    "about", "above", "after", "ahead", "along", "also", "amount", "amounts",
+    "another", "any", "asc", "ascending", "average", "avg", "before",
+    "behind", "below", "between", "both", "bottom", "but", "can", "column",
+    "columns", "contain", "containing", "contains", "context", "count",
+    "data", "database", "date", "dates", "day", "days", "desc",
+    "descending", "detail", "details", "did", "different", "display",
+    "during", "each", "earliest", "early", "either", "end", "ending", "ends",
+    "equal", "every", "exceed", "exceeded", "exceeds", "field", "fields", "find", "first", "fewer", "get",
+    "greater", "group", "grouped", "handled", "has", "have", "having",
+    "highest", "how", "id", "ids", "if", "include", "including", "info",
+    "information", "inside", "into", "it", "its", "just", "largest", "last",
+    "late", "latest", "least", "less", "like", "lowest", "many", "marked",
+    "max", "maximum", "mean", "min", "minimum", "month", "months", "more",
+    "most", "much", "my", "name", "names", "no", "not", "now", "number",
+    "numbers", "one", "only", "or", "order", "orders", "other", "our",
+    "out", "output", "over", "per", "percent", "percentage", "rank",
+    "ranked", "recent", "record", "recorded", "records", "related",
+    "request", "requested", "return", "row", "rows", "same", "schedule",
+    "since", "smallest", "sort", "spend", "spent", "sorted", "start", "starting", "starts",
+    "sum", "supplied", "supply", "table", "tables", "than", "that", "their",
+    "them", "then", "there", "these", "they", "this", "those", "three",
+    "today", "together", "top", "total", "totals", "two", "under", "until",
+    "value", "values", "want", "was", "we", "week", "were", "when", "where",
+    "why", "within", "work", "working", "year", "years", "you", "your",
+    "january", "february", "march", "april", "may", "june", "july",
+    "august", "september", "october", "november", "december",
+})
+
+_NUMBER_TOKEN_PATTERN = re.compile(
+    r"\d+(?:\.\d+)?(?:st|nd|rd|th|k|m)?"
+)
+
+
+# Human-readable report of the last computation for each retrieval call,
+# keyed by (question, expected_column, raw_phrase). Results are cached, so the
+# report is kept here and replayed into every query trace that uses it.
+_RETRIEVAL_REPORTS: dict[tuple[str, str | None, str | None], str] = {}
+
+
+def get_retrieval_report(
+    question: str,
+    expected_column: str | None = None,
+    raw_phrase: str | None = None,
+) -> str | None:
+    """Return the step-by-step report for one retrieval call, if computed."""
+
+    return _RETRIEVAL_REPORTS.get((question.strip(), expected_column, raw_phrase))
+
+
 _value_index: ValueLSHIndex | None = None
 _embedding_model: SentenceTransformer | None = None
 
@@ -234,8 +285,10 @@ def rebuild_value_index() -> ValueLSHIndex:
     global _value_index
 
     _value_index = build_value_lsh_index()
+    sync_value_embeddings()
 
     retrieve_relevant_values.cache_clear()
+    _RETRIEVAL_REPORTS.clear()
 
     return _value_index
 
@@ -630,76 +683,20 @@ def retrieve_explicit_value_candidates(
     return candidates
 
 
-def retrieve_contextual_entity_candidates(
-    question: str,
-) -> dict[
-    str,
-    tuple[DatabaseValue, str],
-]:
-    """Cheap lexical rescue for typoed/abbreviated named entities.
-
-    LSH remains the main candidate retriever. This fallback only scans the
-    already-loaded values of entity-name columns in tables explicitly referenced
-    by the question. The scan is bounded by the index's per-column value cap and
-    uses only the existing lexical metric -- no extra embedding or LLM call.
-
-    Example: ``vender nam safear indust`` can establish vendors-table context
-    and rescue ``SafeGear Industrial`` even if MinHash happens to miss it.
-    """
-
-    referenced_tables = detect_referenced_tables(question)
-    if not referenced_tables:
-        return {}
-
-    phrases = [
-        phrase
-        for phrase in extract_query_phrases(question)
-        if len(phrase.split()) >= 2
-    ]
-    if not phrases:
-        return {}
-
-    index = get_value_index()
-    rescued: dict[str, tuple[DatabaseValue, str]] = {}
-
-    for database_value in index.values_by_id.values():
-        if database_value.table_name not in referenced_tables:
-            continue
-        if database_value.column_name.casefold() not in ENTITY_NAME_COLUMNS:
-            continue
-
-        best_phrase = ""
-        best_similarity = 0.0
-        for phrase in phrases:
-            _distance, _normalized_distance, similarity = (
-                calculate_edit_metrics(
-                    query_phrase=phrase,
-                    candidate_value=str(database_value.value),
-                )
-            )
-            if similarity > best_similarity:
-                best_similarity = similarity
-                best_phrase = phrase
-
-        if best_similarity < 0.70 or not best_phrase:
-            continue
-
-        rescued[database_value.value_id] = (
-            database_value,
-            best_phrase,
-        )
-
-    return rescued
-
-
 def retrieve_lsh_candidates(
     question: str,
+    extra_phrases: list[str] | tuple[str, ...] = (),
 ) -> dict[
     str,
     tuple[DatabaseValue, str],
 ]:
     """
     Use MinHash LSH to retrieve the raw candidate pool.
+
+    LSH is the only similarity gate: edit distance and embeddings later score
+    only the values returned here. The one exception is an exact real database
+    value written verbatim in the question, which is seeded directly because
+    values longer than MAX_QUERY_PHRASE_LENGTH never appear as a query phrase.
 
     Important: do not stop at the first MAX_LSH_CANDIDATES hits.
     Query phrases are generated longest-first, so an early hard cap can let
@@ -709,44 +706,24 @@ def retrieve_lsh_candidates(
     LSH queries are cheap.  We therefore scan all query phrases, keep the
     strongest lexical phrase seen for each database value, then apply the
     MAX_LSH_CANDIDATES cap later *after* table-context filtering.
-    Embedding work is still bounded by MAX_LSH_CANDIDATES.
     """
 
     index = get_value_index()
-    phrases = extract_query_phrases(question)
+    phrases = list(
+        dict.fromkeys(
+            [
+                *extra_phrases,
+                *extract_query_phrases(question),
+            ]
+        )
+    )
 
-    # Seed the normal LSH pool with exact real database values explicitly
-    # written by the user.  LSH still runs normally below and can add fuzzy
-    # candidates; this is only a fail-safe against losing an exact entity.
     candidates: dict[
         str,
         tuple[DatabaseValue, str],
     ] = retrieve_explicit_value_candidates(
         question
     )
-
-    # Add a cheap, table-scoped lexical rescue for typoed/abbreviated entity
-    # names. This does not replace LSH; it prevents a near-miss in LSH from
-    # deleting an otherwise strong named-entity candidate before ranking.
-    contextual_entity_candidates = retrieve_contextual_entity_candidates(
-        question
-    )
-    for value_id, candidate_data in contextual_entity_candidates.items():
-        current_candidate = candidates.get(value_id)
-        if current_candidate is None:
-            candidates[value_id] = candidate_data
-            continue
-
-        existing_similarity = calculate_edit_metrics(
-            query_phrase=current_candidate[1],
-            candidate_value=str(current_candidate[0].value),
-        )[2]
-        rescue_similarity = calculate_edit_metrics(
-            query_phrase=candidate_data[1],
-            candidate_value=str(candidate_data[0].value),
-        )[2]
-        if rescue_similarity > existing_similarity:
-            candidates[value_id] = candidate_data
 
     for phrase in phrases:
         matching_values = index.query(phrase)
@@ -1143,34 +1120,56 @@ def is_strong_entity_grounding_candidate(
     """
 
     return bool(
-        candidate.column_name.casefold() in ENTITY_NAME_COLUMNS
+        candidate.column_name.casefold().endswith("_name")
         and is_strong_multi_token_lexical_match(candidate)
+    )
+
+
+def encode_texts(
+    texts: list[str],
+) -> np.ndarray:
+    """Embed texts as L2-normalised vectors with the retrieval model."""
+
+    return get_embedding_model().encode(
+        texts,
+        convert_to_numpy=True,
+        normalize_embeddings=True,
+        show_progress_bar=False,
+    )
+
+
+def sync_value_embeddings() -> tuple[int, int, int]:
+    """Store a ChromaDB vector for every indexed database value.
+
+    Only values without a stored vector are embedded, so after the first run
+    startup is a quick id comparison. Returns (stored, added, removed).
+    """
+
+    return sync_value_vectors(
+        get_value_index().values_by_id.values(),
+        model_name=EMBEDDING_MODEL_NAME,
+        encode=encode_texts,
     )
 
 
 def calculate_embedding_similarities(
     phrases: list[str],
-    candidate_values: list[str],
+    candidate_values: list[DatabaseValue],
 ) -> np.ndarray:
     """
     Calculate maximum cosine similarity between each
     candidate value and the user-query phrases.
+
+    Candidate vectors are read from ChromaDB (stored once per database
+    value); only the query phrases are embedded here.
     """
 
-    model = get_embedding_model()
+    phrase_embeddings = encode_texts(phrases)
 
-    phrase_embeddings = model.encode(
-        phrases,
-        convert_to_numpy=True,
-        normalize_embeddings=True,
-        show_progress_bar=False,
-    )
-
-    candidate_embeddings = model.encode(
+    candidate_embeddings = get_value_vectors(
         candidate_values,
-        convert_to_numpy=True,
-        normalize_embeddings=True,
-        show_progress_bar=False,
+        model_name=EMBEDDING_MODEL_NAME,
+        encode=encode_texts,
     )
 
     cosine_matrix = (
@@ -1258,67 +1257,48 @@ def calculate_schema_context_score(
     )
 
 
+def _competition_ranks(scores: list[float]) -> list[int]:
+    """Rank 1 = highest score; equal scores share a rank (1, 2, 2, 4)."""
+
+    ranks = [0] * len(scores)
+    order = sorted(range(len(scores)), key=lambda index: scores[index], reverse=True)
+    for position, index in enumerate(order, start=1):
+        previous = order[position - 2] if position > 1 else None
+        if previous is not None and scores[previous] == scores[index]:
+            ranks[index] = ranks[previous]
+        else:
+            ranks[index] = position
+    return ranks
+
+
 def assign_ranks(
     candidates: list[RetrievedCandidate],
 ) -> None:
     """
-    Assign independent ranks for edit distance,
-    embeddings and schema context.
+    Assign independent ranks for edit similarity,
+    embedding similarity and schema-context score.
     """
 
-    edit_order = sorted(
-        range(len(candidates)),
-        key=lambda index: (
-            candidates[
-                index
-            ].edit_similarity
-        ),
-        reverse=True,
+    edit_ranks = _competition_ranks(
+        [candidate.edit_similarity for candidate in candidates]
+    )
+    embedding_ranks = _competition_ranks(
+        [candidate.embedding_similarity for candidate in candidates]
+    )
+    schema_ranks = _competition_ranks(
+        [candidate.schema_context_score for candidate in candidates]
     )
 
-    embedding_order = sorted(
-        range(len(candidates)),
-        key=lambda index: (
-            candidates[
-                index
-            ].embedding_similarity
-        ),
-        reverse=True,
-    )
-
-    schema_order = sorted(
-        range(len(candidates)),
-        key=lambda index: (
-            candidates[
-                index
-            ].schema_context_score
-        ),
-        reverse=True,
-    )
-
-    for rank, candidate_index in enumerate(
-        edit_order,
-        start=1,
+    for candidate, edit_rank, embedding_rank, schema_rank in zip(
+        candidates,
+        edit_ranks,
+        embedding_ranks,
+        schema_ranks,
+        strict=True,
     ):
-        candidates[
-            candidate_index
-        ].edit_rank = rank
-
-    for rank, candidate_index in enumerate(
-        embedding_order,
-        start=1,
-    ):
-        candidates[
-            candidate_index
-        ].embedding_rank = rank
-
-    for rank, candidate_index in enumerate(
-        schema_order,
-        start=1,
-    ):
-        candidates[
-            candidate_index
-        ].schema_rank = rank
+        candidate.edit_rank = edit_rank
+        candidate.embedding_rank = embedding_rank
+        candidate.schema_rank = schema_rank
 
 
 def reciprocal_rank(
@@ -1337,7 +1317,13 @@ def calculate_rank_fusion(
     candidates: list[RetrievedCandidate],
 ) -> None:
     """
-    Fuse the edit, embedding and schema rankings.
+    Fuse the edit, embedding and schema rankings:
+
+        RRF = 0.30 / (60 + edit rank)
+            + 0.30 / (60 + embedding rank)
+            + 0.40 / (60 + schema rank)
+
+    Raw scores are normalised by the maximum, so the best candidate gets 1.0.
     """
 
     if not candidates:
@@ -1380,14 +1366,377 @@ def calculate_rank_fusion(
         )
 
 
+def retrieve_lsh_scoring_pool(
+    question: str,
+    phrases: list[str],
+    expected_column: str | None = None,
+    stats: dict | None = None,
+) -> tuple[
+    dict[str, tuple[DatabaseValue, str]],
+    dict[str, float],
+]:
+    """
+    Return the LSH candidate pool and the embedding score of each candidate.
+
+    Only values found by LSH are kept (narrowed to ``expected_column`` or to
+    the question's table context, then capped at MAX_LSH_CANDIDATES). Only
+    those candidates' stored ChromaDB vectors are looked up and compared with
+    the question phrases -- never the whole database.
+    """
+
+    candidates = retrieve_lsh_candidates(
+        question,
+        extra_phrases=phrases,
+    )
+    if stats is not None:
+        stats["lsh_raw"] = len(candidates)
+
+    if expected_column:
+        candidates = {
+            key: item
+            for key, item in candidates.items()
+            if item[0].qualified_column.casefold()
+            == expected_column.casefold()
+        }
+    else:
+        candidates = filter_candidates_by_table_context(
+            question=question,
+            candidates=candidates,
+        )
+
+    if stats is not None:
+        stats["after_context"] = len(candidates)
+        stats["context"] = (
+            f"column {expected_column}"
+            if expected_column
+            else "tables " + (", ".join(sorted(detect_referenced_tables(question))) or "(none named)")
+        )
+
+    candidates = limit_lsh_candidates_for_scoring(
+        candidates
+    )
+    if stats is not None:
+        stats["scored"] = len(candidates)
+
+    if not candidates:
+        return {}, {}
+
+    values = [item[0] for item in candidates.values()]
+    try:
+        vector_scores = calculate_embedding_similarities(
+            phrases,
+            values,
+        )
+    except Exception:
+        # An unavailable embedding model cannot disable exact/typo retrieval.
+        vector_scores = [0.0] * len(values)
+
+    embedding_by_id = {
+        value.value_id: float(score)
+        for value, score in zip(values, vector_scores)
+    }
+    return candidates, embedding_by_id
+
+
+@lru_cache(maxsize=1)
+def get_schema_vocabulary() -> frozenset[str]:
+    """Words taken from live table/column names plus the table aliases."""
+
+    words: set[str] = set()
+
+    for table_name in get_table_names():
+        words.update(normalize_text(table_name).split())
+        for column in get_table_columns(table_name):
+            words.update(normalize_text(column["column_name"]).split())
+
+    for aliases in TABLE_PHRASE_ALIASES.values():
+        for alias in aliases:
+            words.update(normalize_text(alias).split())
+
+    # Status words are deliberately left out: "active" or "delayed" may be a
+    # real database value and must be matched exactly or corrected.
+    for canonical_term, synonyms in SCHEMA_SYNONYMS.items():
+        if canonical_term != "status":
+            words.add(canonical_term)
+            words.update(synonyms)
+
+    return frozenset(words)
+
+
+def _word_forms(token: str) -> set[str]:
+    """The token plus its simple singular/plural forms."""
+
+    forms = {token, token + "s"}
+    if token.endswith("ies"):
+        forms.add(token[:-3] + "y")
+    if token.endswith("es"):
+        forms.add(token[:-2])
+    if token.endswith("s"):
+        forms.add(token[:-1])
+    return forms
+
+
+def find_words_needing_change(
+    question: str,
+) -> list[str]:
+    """
+    Return the question words that value retrieval would have to correct.
+
+    Exact database values written in the question are removed first. Every
+    remaining meaningful word must then be an ordinary query word, a schema
+    word or a number; anything else (a typo, an abbreviation, a partial entity
+    name, an unknown value) needs LSH / edit distance / embeddings.
+    """
+
+    remaining = f" {normalize_text(question)} "
+
+    exact_values = sorted(
+        {
+            normalize_text(str(item[0].value))
+            for item in retrieve_explicit_value_candidates(question).values()
+        },
+        key=len,
+        reverse=True,
+    )
+    for value_text in exact_values:
+        remaining = remaining.replace(f" {value_text} ", " ")
+
+    known_words = QUERY_VOCABULARY | get_schema_vocabulary()
+
+    return [
+        token
+        for token in tokenize_question(remaining)
+        if not _NUMBER_TOKEN_PATTERN.fullmatch(token)
+        and not (_word_forms(token) & known_words)
+    ]
+
+
+def _exact_match_candidate(
+    question: str,
+    database_value: DatabaseValue,
+) -> RetrievedCandidate:
+    """Candidate for a value the user wrote exactly; nothing to correct."""
+
+    return RetrievedCandidate(
+        database_value=database_value,
+        matched_phrase=normalize_text(str(database_value.value)),
+        edit_distance=0,
+        normalized_edit_distance=0.0,
+        edit_similarity=1.0,
+        embedding_similarity=1.0,
+        schema_context_score=calculate_schema_context_score(
+            question=question,
+            database_value=database_value,
+        ),
+    )
+
+
+def retrieve_exact_values(
+    question: str,
+    maximum_results: int = MAX_RESULTS,
+    expected_column: str | None = None,
+    raw_phrase: str | None = None,
+) -> list[RetrievedCandidate] | None:
+    """
+    Pre-check that runs before LSH.
+
+    Returns the exact database values when the wording needs no change, so the
+    question can go straight to MCTS. Returns None when some word needs
+    correcting and the full LSH / edit distance / embedding pipeline must run.
+    """
+
+    if expected_column:
+        if not raw_phrase:
+            return None
+        target = normalize_text(raw_phrase)
+        matches = [
+            value
+            for value in get_value_index().values_by_id.values()
+            if value.qualified_column.casefold() == expected_column.casefold()
+            and normalize_text(str(value.value)) == target
+        ]
+        if not matches:
+            return None
+        return rank_by_rrf(
+            [
+                _exact_match_candidate(question, value)
+                for value in matches
+            ]
+        )
+
+    if find_words_needing_change(question):
+        return None
+
+    candidates = [
+        _exact_match_candidate(question, item[0])
+        for item in retrieve_explicit_value_candidates(question).values()
+    ]
+    return rank_by_rrf(candidates)
+
+
+def rank_by_rrf(
+    candidates: list[RetrievedCandidate],
+) -> list[RetrievedCandidate]:
+    """Order candidates by their Reciprocal Rank Fusion score (#1 first).
+
+    Equal RRF scores fall back to edit similarity, embedding similarity,
+    schema score, then the longer (more specific) value.
+    """
+
+    assign_ranks(candidates)
+    calculate_rank_fusion(candidates)
+    return sorted(
+        candidates,
+        key=lambda candidate: (
+            candidate.combined_rank_score,
+            candidate.edit_similarity,
+            candidate.embedding_similarity,
+            candidate.schema_context_score,
+            len(str(candidate.value)),
+        ),
+        reverse=True,
+    )
+
+
+def _candidate_label(candidate: RetrievedCandidate) -> str:
+    return f"{candidate.qualified_column} = {candidate.value!r}"
+
+
+def _format_retrieval_report(
+    *,
+    question: str,
+    expected_column: str | None,
+    raw_phrase: str | None,
+    path: str,
+    words_needing_change: list[str] | None,
+    ranked: list[RetrievedCandidate],
+    selected_count: int,
+    stats: dict | None = None,
+    lsh_pool: list[tuple[DatabaseValue, str]] | None = None,
+    rejected: list[tuple[DatabaseValue, str, float, float]] | None = None,
+    note: str | None = None,
+) -> str:
+    """Step-by-step value-retrieval report for the query trace logs."""
+
+    title = (
+        f"ENTITY LOOKUP for {expected_column} = {raw_phrase!r}"
+        if expected_column
+        else "QUESTION CONTEXT (shown to A3 / A5 / A6)"
+    )
+    lines = [f"VALUE RETRIEVAL | {title}", ""]
+
+    if path == "exact":
+        lines += [
+            "PRE-CHECK: no word needs correction -> exact database values go "
+            "straight to MCTS (LSH skipped; exact values score edit = 1.0 and "
+            "cosine = 1.0).",
+        ]
+    else:
+        lines += [
+            f"PRE-CHECK: words needing correction = {words_needing_change}",
+            "PATH: LSH -> edit distance -> embedding (ChromaDB vectors) -> "
+            "schema context -> Reciprocal Rank Fusion",
+            "",
+            "STEP 1 | LSH SIMILAR CANDIDATES",
+        ]
+        if stats:
+            lines.append(
+                f"  raw LSH hits={stats.get('lsh_raw', 0)} | after "
+                f"{stats.get('context', 'context')} filter="
+                f"{stats.get('after_context', 0)} | scored="
+                f"{stats.get('scored', 0)}"
+            )
+        for number, (value, phrase) in enumerate(lsh_pool or [], start=1):
+            lines.append(
+                f"  {number:>2}. {value.qualified_column} = {value.value!r}"
+                f"  (LSH phrase {phrase!r})"
+            )
+        if rejected:
+            lines += ["", "  Rejected by thresholds (edit distance <= "
+                      f"{EDIT_DISTANCE_THRESHOLD} or cosine >= "
+                      f"{EMBEDDING_SIMILARITY_THRESHOLD} required):"]
+            for value, phrase, distance, cosine in rejected:
+                lines.append(
+                    f"      {value.qualified_column} = {value.value!r}  "
+                    f"(phrase {phrase!r}, edit distance={distance:.3f}, "
+                    f"cosine={cosine:.3f})"
+                )
+
+    if note:
+        lines += ["", note]
+
+    if ranked:
+        def ranking(step, heading, score_of, rank_of, detail):
+            block = ["", f"{step} | {heading} (highest first)"]
+            for candidate in sorted(ranked, key=rank_of):
+                block.append(
+                    f"  rank {rank_of(candidate):>2} | {score_of(candidate):.3f} | "
+                    f"{_candidate_label(candidate)}{detail(candidate)}"
+                )
+            return block
+
+        lines += ranking(
+            "STEP 2", "EDIT-DISTANCE SIMILARITY RANKING",
+            lambda c: c.edit_similarity, lambda c: c.edit_rank,
+            lambda c: f"  (phrase {c.matched_phrase!r}, edit distance="
+                      f"{c.normalized_edit_distance:.3f})",
+        )
+        lines += ranking(
+            "STEP 3", "EMBEDDING COSINE SIMILARITY RANKING",
+            lambda c: c.embedding_similarity, lambda c: c.embedding_rank,
+            lambda c: "",
+        )
+        lines += ranking(
+            "STEP 4", "SCHEMA-CONTEXT SCORE RANKING",
+            lambda c: c.schema_context_score, lambda c: c.schema_rank,
+            lambda c: "",
+        )
+
+        lines += [
+            "",
+            "STEP 5 | RECIPROCAL RANK FUSION",
+            f"  RRF = {EDIT_RANK_WEIGHT:.2f}/({RRF_CONSTANT:.0f} + edit rank)"
+            f" + {EMBEDDING_RANK_WEIGHT:.2f}/({RRF_CONSTANT:.0f} + embedding rank)"
+            f" + {SCHEMA_RANK_WEIGHT:.2f}/({RRF_CONSTANT:.0f} + schema rank),"
+            " normalised by the highest raw RRF",
+        ]
+        for position, candidate in enumerate(ranked, start=1):
+            raw = (
+                EDIT_RANK_WEIGHT * reciprocal_rank(candidate.edit_rank)
+                + EMBEDDING_RANK_WEIGHT * reciprocal_rank(candidate.embedding_rank)
+                + SCHEMA_RANK_WEIGHT * reciprocal_rank(candidate.schema_rank)
+            )
+            lines.append(
+                f"  #{position:<2} RRF={candidate.combined_rank_score:.4f} "
+                f"(raw {raw:.6f} = {EDIT_RANK_WEIGHT:.2f}/(60+{candidate.edit_rank})"
+                f" + {EMBEDDING_RANK_WEIGHT:.2f}/(60+{candidate.embedding_rank})"
+                f" + {SCHEMA_RANK_WEIGHT:.2f}/(60+{candidate.schema_rank})) | "
+                f"{_candidate_label(candidate)}"
+            )
+
+    lines += ["", "SELECTED:"]
+    chosen = ranked[:selected_count]
+    if chosen:
+        for candidate in chosen:
+            lines.append(f"  #1 -> {_candidate_label(candidate)}")
+    else:
+        lines.append("  none (no database value passed retrieval)")
+
+    return "\n".join(lines)
+
+
 @lru_cache(maxsize=256)
 def retrieve_relevant_values(
     question: str,
     maximum_results: int = MAX_RESULTS,
+    expected_column: str | None = None,
+    raw_phrase: str | None = None,
 ) -> list[RetrievedCandidate]:
     """
     Complete value-retrieval pipeline:
 
+    0. Pre-check: if no word needs changing, return the exact database
+       values and skip steps 1-7 (see ``retrieve_exact_values``).
     1. Extract phrases from the user question.
     2. Seed exact values explicitly written by the user and retrieve
        approximate candidates through LSH.
@@ -1395,7 +1744,8 @@ def retrieve_relevant_values(
     4. Calculate edit-distance similarity.
     5. Calculate embedding cosine similarity.
     6. Calculate schema-context relevance.
-    7. Rank and fuse all scores.
+    7. Rank each score separately, fuse the three ranks with Reciprocal Rank
+       Fusion and return only the #1 candidate.
     """
 
     cleaned_question = question.strip()
@@ -1403,55 +1753,76 @@ def retrieve_relevant_values(
     if not cleaned_question:
         return []
 
-    phrases = extract_query_phrases(
-        cleaned_question
+    report_key = (cleaned_question, expected_column, raw_phrase)
+
+    exact_candidates = retrieve_exact_values(
+        cleaned_question,
+        maximum_results=maximum_results,
+        expected_column=expected_column,
+        raw_phrase=raw_phrase,
     )
+    if exact_candidates is not None:
+        selected = exact_candidates[:maximum_results]
+        print(
+            "[ValueRetrieval] pre-check | no word needs change | "
+            "path=exact-values -> MCTS | skipped LSH/edit/embedding | "
+            f"values={[candidate.value for candidate in selected]}"
+        )
+        _RETRIEVAL_REPORTS[report_key] = _format_retrieval_report(
+            question=cleaned_question,
+            expected_column=expected_column,
+            raw_phrase=raw_phrase,
+            path="exact",
+            words_needing_change=None,
+            ranked=exact_candidates,
+            selected_count=maximum_results,
+        )
+        return selected
+
+    words_needing_change = (
+        [raw_phrase]
+        if expected_column
+        else find_words_needing_change(cleaned_question)
+    )
+    print(
+        "[ValueRetrieval] pre-check | words needing change="
+        f"{words_needing_change} | "
+        "path=LSH -> edit distance -> embedding"
+    )
+
+    phrases = [raw_phrase] if raw_phrase else extract_query_phrases(cleaned_question)
+
+    def record(ranked, **extra):
+        _RETRIEVAL_REPORTS[report_key] = _format_retrieval_report(
+            question=cleaned_question,
+            expected_column=expected_column,
+            raw_phrase=raw_phrase,
+            path="lsh",
+            words_needing_change=words_needing_change,
+            ranked=ranked,
+            selected_count=maximum_results,
+            **extra,
+        )
 
     if not phrases:
+        record([], note="No searchable phrase in the question.")
         return []
 
-    lsh_candidates = retrieve_lsh_candidates(
-        cleaned_question
-    )
-
-    lsh_candidates = (
-        filter_candidates_by_table_context(
-            question=cleaned_question,
-            candidates=lsh_candidates,
-        )
-    )
-
+    # LSH is the candidate gate. Edit distance and embeddings below only
+    # score values that LSH returned.
+    pool_stats: dict = {}
+    lsh_candidates, embedding_by_id = retrieve_lsh_scoring_pool(
+        cleaned_question, phrases, expected_column=expected_column,
+        stats=pool_stats)
     if not lsh_candidates:
+        record([], stats=pool_stats, note="LSH found no similar candidate.")
         return []
-
-    lsh_candidates = limit_lsh_candidates_for_scoring(
-        lsh_candidates
-    )
-
-    database_values = [
-        database_value
-        for database_value, _
-        in lsh_candidates.values()
-    ]
-
-    candidate_strings = [
-        str(database_value.value)
-        for database_value
-        in database_values
-    ]
-
-    embedding_similarities = (
-        calculate_embedding_similarities(
-            phrases=phrases,
-            candidate_values=(
-                candidate_strings
-            ),
-        )
-    )
+    embedding_similarities = [embedding_by_id.get(key, 0.0) for key in lsh_candidates]
 
     scored_candidates: list[
         RetrievedCandidate
     ] = []
+    rejected: list[tuple[DatabaseValue, str, float, float]] = []
 
     for candidate_index, (
         database_value,
@@ -1514,6 +1885,9 @@ def retrieve_relevant_values(
             )
         )
 
+        if expected_column:
+            schema_context_score = 1.0
+
         passes_edit_threshold = (
             best_normalized_distance
             <= EDIT_DISTANCE_THRESHOLD
@@ -1536,6 +1910,14 @@ def retrieve_relevant_values(
             or passes_edit_threshold
             or passes_embedding_threshold
         ):
+            rejected.append(
+                (
+                    database_value,
+                    best_phrase,
+                    best_normalized_distance,
+                    embedding_similarity,
+                )
+            )
             continue
 
         scored_candidates.append(
@@ -1558,54 +1940,25 @@ def retrieve_relevant_values(
             )
         )
 
-    assign_ranks(
+    ranked = rank_by_rrf(
         scored_candidates
     )
-
-    calculate_rank_fusion(
-        scored_candidates
+    record(
+        ranked,
+        stats=pool_stats,
+        lsh_pool=list(lsh_candidates.values()),
+        rejected=rejected,
     )
-
-    # Prefer a strong multi-token ENTITY match over a weaker one-token
-    # category/topic match.  This is intentionally applied only after the
-    # existing LSH + edit + embedding + schema scoring has admitted candidates.
-    #
-    # Example:
-    #   "solar comp" -> vendors.vendor_name = 'SolarEdge Components'
-    # must rank ahead of:
-    #   "solar"      -> materials.material_category = 'Solar'
-    scored_candidates.sort(
-        key=lambda candidate: (
-            1
-            if is_explicit_database_value_mention(
-                question=cleaned_question,
-                database_value=candidate.database_value,
-            )
-            else 0,
-            1 if is_strong_entity_grounding_candidate(candidate) else 0,
-            (
-                len(candidate.matched_phrase.split())
-                if is_strong_entity_grounding_candidate(candidate)
-                else 0
-            ),
-            candidate.combined_rank_score,
-            candidate.schema_context_score,
-            candidate.edit_similarity,
-            candidate.embedding_similarity,
-        ),
-        reverse=True,
-    )
-
-    return scored_candidates[
-        :maximum_results
-    ]
+    return ranked[:maximum_results]
 
 
 def format_retrieved_values_for_prompt(
     question: str,
 ) -> str:
     """
-    Format the final ranked values for A3, A5 and A6.
+    Format the selected database value for A3, A5 and A6.
+
+    Only the #1 candidate by Reciprocal Rank Fusion is passed on.
     """
 
     referenced_tables = detect_referenced_tables(
@@ -1615,8 +1968,15 @@ def format_retrieved_values_for_prompt(
     candidates = retrieve_relevant_values(
         question
     )
+    wording_is_exact = not find_words_needing_change(question)
 
     if not candidates:
+        if wording_is_exact:
+            return (
+                "The question needs no value correction and names no "
+                "database value. Do not invent a filter value."
+            )
+
         if referenced_tables:
             table_list = ", ".join(
                 sorted(referenced_tables)
@@ -1636,41 +1996,16 @@ def format_retrieved_values_for_prompt(
 
     lines = [
         (
-            "The following real SQLite values were "
-            "retrieved using MinHash LSH and reranked "
-            "using edit distance, embedding similarity "
-            "and schema-context relevance:"
+            "The question needs no value correction. This real SQLite "
+            "value appears exactly in the question:"
+        )
+        if wording_is_exact
+        else (
+            "This real SQLite value was retrieved using MinHash LSH and "
+            "selected as #1 by Reciprocal Rank Fusion of edit distance, "
+            "embedding similarity and schema-context relevance:"
         )
     ]
-
-    strong_entity_candidates = [
-        candidate
-        for candidate in candidates
-        if is_strong_entity_grounding_candidate(candidate)
-    ]
-
-    if strong_entity_candidates:
-        lines.extend(
-            [
-                "",
-                "STRONG MULTI-TOKEN ENTITY GROUNDING:",
-            ]
-        )
-        for candidate in strong_entity_candidates:
-            lines.append(
-                "- "
-                f"{candidate.qualified_column} = {candidate.value!r} "
-                f"(matched user phrase {candidate.matched_phrase!r}; "
-                "prefer this full entity match over weaker one-word "
-                "category/topic matches)."
-            )
-
-        lines.extend(
-            [
-                "",
-                "FULL RANKED VALUE LIST:",
-            ]
-        )
 
     for candidate in candidates:
         lines.append(
@@ -1680,21 +2015,9 @@ def format_retrieved_values_for_prompt(
     lines.extend(
         [
             "",
-            (
-                "Use only relevant values from this "
-                "ranked list."
-            ),
-            (
-                "Copy their spelling and capitalization "
-                "exactly."
-            ),
-            (
-                "Do not use values from unrelated tables."
-            ),
-            (
-                "If no matching value exists in the "
-                "requested table, do not invent one."
-            ),
+            "Use this value only if the question filters on it.",
+            "Copy its spelling and capitalization exactly.",
+            "Do not invent any other filter value.",
         ]
     )
 

@@ -45,7 +45,7 @@ def main() -> None:
     # Token ceilings are output limits, not timeouts.
     assert action_executor.get_action_generation_settings(
         ActionType.QUESTION_REPHRASING, 0.8
-    ) == (0.0, 64)
+    ) == (0.55, 64)
     a5_temp, a5_tokens = action_executor.get_action_generation_settings(
         ActionType.SQL_GENERATION, 0.8
     )
@@ -84,7 +84,6 @@ def main() -> None:
         should_stop, reason = controller.should_stop_complex_search_early(
             nodes,
             completed_rollouts=5,
-            requested_rollouts=12,
         )
         assert should_stop, reason
         print(f"PASS | grounded consensus early-stop works | {reason}")
@@ -96,7 +95,6 @@ def main() -> None:
         should_stop, _ = controller.should_stop_complex_search_early(
             disagreement,
             completed_rollouts=5,
-            requested_rollouts=12,
         )
         assert not should_stop
         print("PASS | disagreement keeps full MCTS search running")

@@ -160,6 +160,24 @@ def _resolve_message_with_history(
     such as "what about unit price?" or "and its delivery status?".
     """
 
+    from app.alpha_sql.question_intent import detect_direct_projection_columns
+    from app.alpha_sql.question_intent import QuestionIntent
+    from app.alpha_sql.derived_contract import populate_derived_outputs
+    def output_signature(text):
+        derived = populate_derived_outputs(QuestionIntent(question=text)).derived_outputs
+        return (tuple(detect_direct_projection_columns(text)),
+                tuple((item.expression,item.grain) for item in derived))
+    current_signature = output_signature(message)
+    current_outputs = any(current_signature)
+    inherits_details = bool(re.search(r"\b(?:same|previous|those)\s+(?:details|fields|columns|information)\b",message,re.I))
+    references_history = bool(re.search(
+        r"\b(?:it|its|their|they|those|them|these|same|previous)\b|"
+        r"\bthat\s+(?:project|vendor|material|contractor|activity|order)\b|"
+        r"^\s*(?:what about|how about|and|also)\b",message,re.I))
+    # A complete current request has no reason to inherit a prior projection.
+    if current_outputs and not references_history and not inherits_details:
+        return message, False
+
     transcript = _format_history_for_context(history)
     if not transcript:
         return message, False
@@ -214,6 +232,12 @@ def _resolve_message_with_history(
         generated_text=generated,
         fallback_message=message,
     )
+
+    if current_outputs and not inherits_details:
+        if output_signature(resolved) != current_signature:
+            # Do not route a broadened or narrowed question to the SQL planner.
+            # The original request remains authoritative when resolution fails.
+            return message, False
 
     context_used = resolved.strip() != message.strip()
 

@@ -23,6 +23,10 @@ def main() -> None:
         "_next_canonical_sql",
         "_build_fastpath_intermediate_output",
         "[AlphaSQL fast-path]",
+        "build_project_expense_vendor_projection_sql",
+        "build_schema_wide_column_lookup_sql",
+        "build_schema_wide_column_lookup_statements",
+        "[AlphaSQL SQL deterministic]",
     ]
 
     combined_runtime = controller + "\n" + action_executor
@@ -34,7 +38,7 @@ def main() -> None:
 
     assert "DEFAULT_NUMBER_OF_ROLLOUTS = 12" in controller
     assert "run_single_rollout(" in controller
-    assert "add_genuine_recovery_candidates(" in controller
+    assert "run_recovery_until_confident(" in controller
     assert "generate_chat_completion(" in action_executor
     assert "ActionType.SQL_GENERATION" in action_executor
     assert "should_run_mcts=True" in chat

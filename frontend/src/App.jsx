@@ -642,51 +642,6 @@ function App() {
           )}
         </div>
 
-        <div className="sidebar-section quick-section">
-          <div className="sidebar-section-title">
-            Quick Queries
-          </div>
-
-          <button
-            type="button"
-            className="quick-query"
-            onClick={() =>
-              setQuestion(
-                "Show all active projects ordered by approved budget."
-              )
-            }
-            disabled={isSearching || isSelecting}
-          >
-            Active projects by budget
-          </button>
-
-          <button
-            type="button"
-            className="quick-query"
-            onClick={() =>
-              setQuestion(
-                "Which materials were delivered late?"
-              )
-            }
-            disabled={isSearching || isSelecting}
-          >
-            Delayed materials
-          </button>
-
-          <button
-            type="button"
-            className="quick-query"
-            onClick={() =>
-              setQuestion(
-                "Show activities that are behind schedule."
-              )
-            }
-            disabled={isSearching || isSelecting}
-          >
-            Delayed activities
-          </button>
-        </div>
-
         <div className="sidebar-footer">
           <div
             className={`system-status ${backendStatus}`}
@@ -1213,17 +1168,26 @@ function CandidateCard({
       : "Not available";
 
   const candidateFailed =
+    candidate.validation_passed === false ||
     Boolean(candidate.execution_error) ||
     !candidate.sql ||
     reward <= 0 ||
     candidate.execution_result?.semantic_success === false;
 
   return (
-    <article className="candidate-card">
+    <article
+      className={
+        candidateFailed
+          ? "candidate-card candidate-card-failed"
+          : "candidate-card"
+      }
+    >
       <div className="candidate-top">
         <div>
           <span className="eyebrow">
-            VALIDATED SQL OPTION
+            {candidateFailed
+              ? "FAILED VALIDATION · CANNOT BE APPROVED"
+              : "VALIDATED SQL OPTION"}
           </span>
           <h4>
             Candidate {candidate.rank}

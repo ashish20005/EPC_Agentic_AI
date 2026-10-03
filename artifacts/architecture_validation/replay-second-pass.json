@@ -1,0 +1,1094 @@
+[
+  {
+    "query": 1,
+    "question": "For Projec Alpha Refinary Expantion, show me the purchase order number, vendor name, material name, ordered quantity, delivered quantity, and delivery status for every material ordered for the project.",
+    "outputs": [
+      "delivered_quantity",
+      "delivery_status",
+      "material_name",
+      "ordered_quantity",
+      "po_number",
+      "vendor_name"
+    ],
+    "predicates": [
+      {
+        "column": "projects.project_name",
+        "operator": "=",
+        "value": "Project Alpha Refinery Expansion"
+      }
+    ],
+    "entities": [
+      {
+        "raw": "Projec Alpha Refinary Expantion",
+        "column": "projects.project_name",
+        "value": "Project Alpha Refinery Expansion",
+        "status": "grounded"
+      }
+    ],
+    "tables": [
+      "material_deliveries",
+      "materials",
+      "projects",
+      "purchase_order_items",
+      "purchase_orders",
+      "vendors"
+    ],
+    "derived": [],
+    "sql": "WITH delivery_totals AS (\n    SELECT\n        material_deliveries.po_item_id,\n        SUM(material_deliveries.delivered_quantity) AS delivered_quantity,\n        MAX(material_deliveries.delivery_status) AS delivery_status\n    FROM material_deliveries\n    GROUP BY material_deliveries.po_item_id\n)\nSELECT\n    purchase_orders.po_number,\n    vendors.vendor_name,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    COALESCE(delivery_totals.delivered_quantity, 0) AS delivered_quantity,\n    delivery_totals.delivery_status\nFROM projects\nJOIN purchase_orders\n    ON purchase_orders.project_id = projects.project_id\nJOIN vendors\n    ON purchase_orders.vendor_id = vendors.vendor_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON purchase_order_items.material_id = materials.material_id\nLEFT JOIN delivery_totals\n    ON delivery_totals.po_item_id = purchase_order_items.po_item_id\nWHERE projects.project_name = 'Project Alpha Refinery Expansion';",
+    "validation": {
+      "success": true,
+      "message": "Query executed successfully.",
+      "sql": "WITH delivery_totals AS (\n    SELECT\n        material_deliveries.po_item_id,\n        SUM(material_deliveries.delivered_quantity) AS delivered_quantity,\n        MAX(material_deliveries.delivery_status) AS delivery_status\n    FROM material_deliveries\n    GROUP BY material_deliveries.po_item_id\n)\nSELECT\n    purchase_orders.po_number,\n    vendors.vendor_name,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    COALESCE(delivery_totals.delivered_quantity, 0) AS delivered_quantity,\n    delivery_totals.delivery_status\nFROM projects\nJOIN purchase_orders\n    ON purchase_orders.project_id = projects.project_id\nJOIN vendors\n    ON purchase_orders.vendor_id = vendors.vendor_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON purchase_order_items.material_id = materials.material_id\nLEFT JOIN delivery_totals\n    ON delivery_totals.po_item_id = purchase_order_items.po_item_id\nWHERE projects.project_name = 'Project Alpha Refinery Expansion';",
+      "columns": [
+        "po_number",
+        "vendor_name",
+        "material_name",
+        "ordered_quantity",
+        "delivered_quantity",
+        "delivery_status"
+      ],
+      "rows": [
+        {
+          "po_number": "PO-ALPHA-001",
+          "vendor_name": "BuildSteel Industries",
+          "material_name": "Structural Steel Beam",
+          "ordered_quantity": 120.0,
+          "delivered_quantity": 120.0,
+          "delivery_status": "On Time"
+        },
+        {
+          "po_number": "PO-ALPHA-001",
+          "vendor_name": "BuildSteel Industries",
+          "material_name": "Reinforcement Bar",
+          "ordered_quantity": 80.0,
+          "delivered_quantity": 80.0,
+          "delivery_status": "Delayed"
+        },
+        {
+          "po_number": "PO-ALPHA-002",
+          "vendor_name": "FlowLine Piping Solutions",
+          "material_name": "Carbon Steel Pipe",
+          "ordered_quantity": 1500.0,
+          "delivered_quantity": 1000.0,
+          "delivery_status": "Partially Delivered"
+        },
+        {
+          "po_number": "PO-ALPHA-002",
+          "vendor_name": "FlowLine Piping Solutions",
+          "material_name": "Gate Valve",
+          "ordered_quantity": 150.0,
+          "delivered_quantity": 100.0,
+          "delivery_status": "Delayed"
+        },
+        {
+          "po_number": "PO-ALPHA-003",
+          "vendor_name": "ElectroTech Systems",
+          "material_name": "Industrial Control Panel",
+          "ordered_quantity": 20.0,
+          "delivered_quantity": 0.0,
+          "delivery_status": "Pending"
+        },
+        {
+          "po_number": "PO-ALPHA-003",
+          "vendor_name": "ElectroTech Systems",
+          "material_name": "High-Voltage Cable",
+          "ordered_quantity": 1500.0,
+          "delivered_quantity": 0.0,
+          "delivery_status": "Pending"
+        }
+      ],
+      "row_count": 6,
+      "value_grounding_success": true,
+      "value_grounding_errors": [],
+      "semantic_success": true,
+      "semantic_errors": [],
+      "semantic_warnings": [],
+      "semantic_quality_score": 1.0
+    },
+    "error": null,
+    "seconds": 24.11
+  },
+  {
+    "query": 2,
+    "question": "Show me all the projects supplied by ElectroTech Sytems, including the PO number, material name, ordered quantity, expected delivery date, actual delivery date, and delivery status.",
+    "outputs": [
+      "actual_delivery_date",
+      "delivery_status",
+      "expected_delivery_date",
+      "material_name",
+      "ordered_quantity",
+      "po_number",
+      "project_name"
+    ],
+    "predicates": [
+      {
+        "column": "vendors.vendor_name",
+        "operator": "=",
+        "value": "ElectroTech Systems"
+      }
+    ],
+    "entities": [
+      {
+        "raw": "ElectroTech Sytems",
+        "column": "vendors.vendor_name",
+        "value": "ElectroTech Systems",
+        "status": "grounded"
+      }
+    ],
+    "tables": [
+      "material_deliveries",
+      "materials",
+      "projects",
+      "purchase_order_items",
+      "purchase_orders",
+      "vendors"
+    ],
+    "derived": [],
+    "sql": "SELECT\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status\nFROM purchase_orders\nJOIN vendors\n    ON purchase_orders.vendor_id = vendors.vendor_id\nJOIN projects\n    ON purchase_orders.project_id = projects.project_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON purchase_order_items.material_id = materials.material_id\nJOIN material_deliveries\n    ON material_deliveries.po_item_id = purchase_order_items.po_item_id\nWHERE vendors.vendor_name = 'ElectroTech Systems';",
+    "validation": {
+      "success": true,
+      "message": "Query executed successfully.",
+      "sql": "SELECT\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    purchase_orders.expected_delivery_date,\n    material_deliveries.actual_delivery_date,\n    material_deliveries.delivery_status\nFROM purchase_orders\nJOIN vendors\n    ON purchase_orders.vendor_id = vendors.vendor_id\nJOIN projects\n    ON purchase_orders.project_id = projects.project_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON purchase_order_items.material_id = materials.material_id\nJOIN material_deliveries\n    ON material_deliveries.po_item_id = purchase_order_items.po_item_id\nWHERE vendors.vendor_name = 'ElectroTech Systems';",
+      "columns": [
+        "project_name",
+        "po_number",
+        "material_name",
+        "ordered_quantity",
+        "expected_delivery_date",
+        "actual_delivery_date",
+        "delivery_status"
+      ],
+      "rows": [
+        {
+          "project_name": "Project Alpha Refinery Expansion",
+          "po_number": "PO-ALPHA-003",
+          "material_name": "Industrial Control Panel",
+          "ordered_quantity": 20.0,
+          "expected_delivery_date": "2025-08-15",
+          "actual_delivery_date": null,
+          "delivery_status": "Pending"
+        },
+        {
+          "project_name": "Project Alpha Refinery Expansion",
+          "po_number": "PO-ALPHA-003",
+          "material_name": "High-Voltage Cable",
+          "ordered_quantity": 1500.0,
+          "expected_delivery_date": "2025-08-15",
+          "actual_delivery_date": null,
+          "delivery_status": "Pending"
+        },
+        {
+          "project_name": "Project Beta Solar Power Plant",
+          "po_number": "PO-BETA-002",
+          "material_name": "Industrial Control Panel",
+          "ordered_quantity": 25.0,
+          "expected_delivery_date": "2025-09-10",
+          "actual_delivery_date": null,
+          "delivery_status": "Pending"
+        },
+        {
+          "project_name": "Project Beta Solar Power Plant",
+          "po_number": "PO-BETA-002",
+          "material_name": "High-Voltage Cable",
+          "ordered_quantity": 1500.0,
+          "expected_delivery_date": "2025-09-10",
+          "actual_delivery_date": null,
+          "delivery_status": "Pending"
+        }
+      ],
+      "row_count": 4,
+      "value_grounding_success": true,
+      "value_grounding_errors": [],
+      "semantic_success": true,
+      "semantic_errors": [],
+      "semantic_warnings": [],
+      "semantic_quality_score": 1.0
+    },
+    "error": null,
+    "seconds": 8.5
+  },
+  {
+    "query": 3,
+    "question": "For Projec Alpha Refinary Expantion, give me the vendor name, PO number, ordered quantity, delivered quantity, inspection status, and delivery status for Structral Steel Bem.",
+    "outputs": [
+      "delivered_quantity",
+      "delivery_status",
+      "inspection_status",
+      "ordered_quantity",
+      "po_number",
+      "vendor_name"
+    ],
+    "predicates": [
+      {
+        "column": "projects.project_name",
+        "operator": "=",
+        "value": "Project Alpha Refinery Expansion"
+      },
+      {
+        "column": "materials.material_name",
+        "operator": "=",
+        "value": "Structural Steel Beam"
+      }
+    ],
+    "entities": [
+      {
+        "raw": "Projec Alpha Refinary Expantion",
+        "column": "projects.project_name",
+        "value": "Project Alpha Refinery Expansion",
+        "status": "grounded"
+      },
+      {
+        "raw": "Structral Steel Bem",
+        "column": "materials.material_name",
+        "value": "Structural Steel Beam",
+        "status": "grounded"
+      }
+    ],
+    "tables": [
+      "material_deliveries",
+      "materials",
+      "projects",
+      "purchase_order_items",
+      "purchase_orders",
+      "vendors"
+    ],
+    "derived": [],
+    "sql": "SELECT\n    v.vendor_name,\n    po.po_number,\n    poi.ordered_quantity,\n    COALESCE(md.delivered_quantity, 0) AS delivered_quantity,\n    md.inspection_status,\n    md.delivery_status\nFROM purchase_orders po\nJOIN projects p\n    ON po.project_id = p.project_id\nJOIN vendors v\n    ON po.vendor_id = v.vendor_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON poi.material_id = m.material_id\nLEFT JOIN (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        inspection_status,\n        delivery_status\n    FROM material_deliveries\n    GROUP BY po_item_id, inspection_status, delivery_status\n) md\n    ON md.po_item_id = poi.po_item_id\nWHERE p.project_name = 'Project Alpha Refinery Expansion'\n  AND m.material_name = 'Structural Steel Beam';",
+    "validation": {
+      "success": true,
+      "message": "Query executed successfully.",
+      "sql": "SELECT\n    v.vendor_name,\n    po.po_number,\n    poi.ordered_quantity,\n    COALESCE(md.delivered_quantity, 0) AS delivered_quantity,\n    md.inspection_status,\n    md.delivery_status\nFROM purchase_orders po\nJOIN projects p\n    ON po.project_id = p.project_id\nJOIN vendors v\n    ON po.vendor_id = v.vendor_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON poi.material_id = m.material_id\nLEFT JOIN (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        inspection_status,\n        delivery_status\n    FROM material_deliveries\n    GROUP BY po_item_id, inspection_status, delivery_status\n) md\n    ON md.po_item_id = poi.po_item_id\nWHERE p.project_name = 'Project Alpha Refinery Expansion'\n  AND m.material_name = 'Structural Steel Beam';",
+      "columns": [
+        "vendor_name",
+        "po_number",
+        "ordered_quantity",
+        "delivered_quantity",
+        "inspection_status",
+        "delivery_status"
+      ],
+      "rows": [
+        {
+          "vendor_name": "BuildSteel Industries",
+          "po_number": "PO-ALPHA-001",
+          "ordered_quantity": 120.0,
+          "delivered_quantity": 120.0,
+          "inspection_status": "Accepted",
+          "delivery_status": "On Time"
+        }
+      ],
+      "row_count": 1,
+      "value_grounding_success": true,
+      "value_grounding_errors": [],
+      "semantic_success": true,
+      "semantic_errors": [],
+      "semantic_warnings": [],
+      "semantic_quality_score": 1.0
+    },
+    "error": null,
+    "seconds": 10.72
+  },
+  {
+    "query": 4,
+    "question": "For Project Betta Solar Powr Plant, show the purchase orders containing Solar PV Moduel, along with the vendor name, vendor performance rating, ordered quantity, delivered quantity, and delivery status.",
+    "outputs": [
+      "delivered_quantity",
+      "delivery_status",
+      "ordered_quantity",
+      "performance_rating",
+      "po_number",
+      "vendor_name"
+    ],
+    "predicates": [
+      {
+        "column": "projects.project_name",
+        "operator": "=",
+        "value": "Project Beta Solar Power Plant"
+      },
+      {
+        "column": "materials.material_name",
+        "operator": "=",
+        "value": "Solar PV Module"
+      }
+    ],
+    "entities": [
+      {
+        "raw": "Project Betta Solar Powr Plant",
+        "column": "projects.project_name",
+        "value": "Project Beta Solar Power Plant",
+        "status": "grounded"
+      },
+      {
+        "raw": "Solar PV Moduel",
+        "column": "materials.material_name",
+        "value": "Solar PV Module",
+        "status": "grounded"
+      }
+    ],
+    "tables": [
+      "material_deliveries",
+      "materials",
+      "projects",
+      "purchase_order_items",
+      "purchase_orders",
+      "vendors"
+    ],
+    "derived": [],
+    "sql": "WITH delivery_totals AS (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        MAX(delivery_status) AS delivery_status\n    FROM material_deliveries\n    GROUP BY po_item_id\n)\nSELECT\n    purchase_orders.po_number,\n    vendors.vendor_name,\n    vendors.performance_rating,\n    purchase_order_items.ordered_quantity,\n    COALESCE(delivery_totals.delivered_quantity, 0) AS delivered_quantity,\n    delivery_totals.delivery_status\nFROM purchase_orders\nJOIN projects\n    ON purchase_orders.project_id = projects.project_id\nJOIN vendors\n    ON purchase_orders.vendor_id = vendors.vendor_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON purchase_order_items.material_id = materials.material_id\nLEFT JOIN delivery_totals\n    ON delivery_totals.po_item_id = purchase_order_items.po_item_id\nWHERE projects.project_name = 'Project Beta Solar Power Plant'\n  AND materials.material_name = 'Solar PV Module';",
+    "validation": {
+      "success": true,
+      "message": "Query executed successfully.",
+      "sql": "WITH delivery_totals AS (\n    SELECT\n        po_item_id,\n        SUM(delivered_quantity) AS delivered_quantity,\n        MAX(delivery_status) AS delivery_status\n    FROM material_deliveries\n    GROUP BY po_item_id\n)\nSELECT\n    purchase_orders.po_number,\n    vendors.vendor_name,\n    vendors.performance_rating,\n    purchase_order_items.ordered_quantity,\n    COALESCE(delivery_totals.delivered_quantity, 0) AS delivered_quantity,\n    delivery_totals.delivery_status\nFROM purchase_orders\nJOIN projects\n    ON purchase_orders.project_id = projects.project_id\nJOIN vendors\n    ON purchase_orders.vendor_id = vendors.vendor_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON purchase_order_items.material_id = materials.material_id\nLEFT JOIN delivery_totals\n    ON delivery_totals.po_item_id = purchase_order_items.po_item_id\nWHERE projects.project_name = 'Project Beta Solar Power Plant'\n  AND materials.material_name = 'Solar PV Module';",
+      "columns": [
+        "po_number",
+        "vendor_name",
+        "performance_rating",
+        "ordered_quantity",
+        "delivered_quantity",
+        "delivery_status"
+      ],
+      "rows": [
+        {
+          "po_number": "PO-BETA-001",
+          "vendor_name": "SolarEdge Components",
+          "performance_rating": 3.5,
+          "ordered_quantity": 2000.0,
+          "delivered_quantity": 1200.0,
+          "delivery_status": "Partially Delivered"
+        }
+      ],
+      "row_count": 1,
+      "value_grounding_success": true,
+      "value_grounding_errors": [],
+      "semantic_success": true,
+      "semantic_errors": [],
+      "semantic_warnings": [],
+      "semantic_quality_score": 1.0
+    },
+    "error": null,
+    "seconds": 12.21
+  },
+  {
+    "query": 5,
+    "question": "For FlowLine Piping Solutons, list the project name, PO number, material name, expected delivery date, actual delivery date, inspection status, and delivery status.",
+    "outputs": [
+      "actual_delivery_date",
+      "delivery_status",
+      "expected_delivery_date",
+      "inspection_status",
+      "material_name",
+      "po_number",
+      "project_name"
+    ],
+    "predicates": [
+      {
+        "column": "vendors.vendor_name",
+        "operator": "=",
+        "value": "FlowLine Piping Solutions"
+      }
+    ],
+    "entities": [
+      {
+        "raw": "FlowLine Piping Solutons",
+        "column": "vendors.vendor_name",
+        "value": "FlowLine Piping Solutions",
+        "status": "grounded"
+      }
+    ],
+    "tables": [
+      "material_deliveries",
+      "materials",
+      "projects",
+      "purchase_order_items",
+      "purchase_orders",
+      "vendors"
+    ],
+    "derived": [],
+    "sql": "SELECT\n  projects.project_name,\n  purchase_orders.po_number,\n  materials.material_name,\n  purchase_orders.expected_delivery_date,\n  material_deliveries.actual_delivery_date,\n  material_deliveries.inspection_status,\n  material_deliveries.delivery_status\nFROM vendors\nJOIN purchase_orders\n  ON purchase_orders.vendor_id = vendors.vendor_id\nJOIN projects\n  ON purchase_orders.project_id = projects.project_id\nJOIN purchase_order_items\n  ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n  ON purchase_order_items.material_id = materials.material_id\nJOIN material_deliveries\n  ON material_deliveries.po_item_id = purchase_order_items.po_item_id\nWHERE vendors.vendor_name = 'FlowLine Piping Solutions';",
+    "validation": {
+      "success": true,
+      "message": "Query executed successfully.",
+      "sql": "SELECT\n  projects.project_name,\n  purchase_orders.po_number,\n  materials.material_name,\n  purchase_orders.expected_delivery_date,\n  material_deliveries.actual_delivery_date,\n  material_deliveries.inspection_status,\n  material_deliveries.delivery_status\nFROM vendors\nJOIN purchase_orders\n  ON purchase_orders.vendor_id = vendors.vendor_id\nJOIN projects\n  ON purchase_orders.project_id = projects.project_id\nJOIN purchase_order_items\n  ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n  ON purchase_order_items.material_id = materials.material_id\nJOIN material_deliveries\n  ON material_deliveries.po_item_id = purchase_order_items.po_item_id\nWHERE vendors.vendor_name = 'FlowLine Piping Solutions';",
+      "columns": [
+        "project_name",
+        "po_number",
+        "material_name",
+        "expected_delivery_date",
+        "actual_delivery_date",
+        "inspection_status",
+        "delivery_status"
+      ],
+      "rows": [
+        {
+          "project_name": "Project Alpha Refinery Expansion",
+          "po_number": "PO-ALPHA-002",
+          "material_name": "Carbon Steel Pipe",
+          "expected_delivery_date": "2025-06-01",
+          "actual_delivery_date": "2025-06-18",
+          "inspection_status": "Accepted",
+          "delivery_status": "Partially Delivered"
+        },
+        {
+          "project_name": "Project Alpha Refinery Expansion",
+          "po_number": "PO-ALPHA-002",
+          "material_name": "Gate Valve",
+          "expected_delivery_date": "2025-06-01",
+          "actual_delivery_date": "2025-06-10",
+          "inspection_status": "Conditionally Accepted",
+          "delivery_status": "Delayed"
+        },
+        {
+          "project_name": "Project Gamma Water Treatment Facility",
+          "po_number": "PO-GAMMA-002",
+          "material_name": "Carbon Steel Pipe",
+          "expected_delivery_date": "2025-03-15",
+          "actual_delivery_date": "2025-03-12",
+          "inspection_status": "Accepted",
+          "delivery_status": "On Time"
+        },
+        {
+          "project_name": "Project Gamma Water Treatment Facility",
+          "po_number": "PO-GAMMA-002",
+          "material_name": "Gate Valve",
+          "expected_delivery_date": "2025-03-15",
+          "actual_delivery_date": "2025-03-20",
+          "inspection_status": "Rejected",
+          "delivery_status": "Delayed"
+        }
+      ],
+      "row_count": 4,
+      "value_grounding_success": true,
+      "value_grounding_errors": [],
+      "semantic_success": true,
+      "semantic_errors": [],
+      "semantic_warnings": [],
+      "semantic_quality_score": 1.0
+    },
+    "error": null,
+    "seconds": 8.47
+  },
+  {
+    "query": 6,
+    "question": "For Projct Gama Water Treatmant, show all the piping and mechanical materials ordered, together with their PO number, vendor name, ordered quantity, delivered quantity, inspection status, and delivery status.",
+    "outputs": [
+      "delivered_quantity",
+      "delivery_status",
+      "inspection_status",
+      "material_name",
+      "ordered_quantity",
+      "po_number",
+      "vendor_name"
+    ],
+    "predicates": [
+      {
+        "column": "materials.material_category",
+        "operator": "IN",
+        "value": [
+          "Mechanical",
+          "Piping"
+        ]
+      },
+      {
+        "column": "projects.project_name",
+        "operator": "=",
+        "value": "Project Gamma Water Treatment Facility"
+      }
+    ],
+    "entities": [
+      {
+        "raw": "Projct Gama Water Treatmant",
+        "column": "projects.project_name",
+        "value": "Project Gamma Water Treatment Facility",
+        "status": "grounded"
+      }
+    ],
+    "tables": [
+      "material_deliveries",
+      "materials",
+      "projects",
+      "purchase_order_items",
+      "purchase_orders",
+      "vendors"
+    ],
+    "derived": [],
+    "sql": "SELECT\n    po.po_number,\n    v.vendor_name,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(SUM(md.delivered_quantity), 0) AS delivered_quantity,\n    md.inspection_status,\n    md.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN vendors v\n    ON po.vendor_id = v.vendor_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON poi.material_id = m.material_id\nLEFT JOIN material_deliveries md\n    ON md.po_item_id = poi.po_item_id\nWHERE p.project_name = 'Project Gamma Water Treatment Facility'\n  AND m.material_category IN ('Mechanical', 'Piping')\nGROUP BY\n    poi.po_item_id,\n    po.po_number,\n    v.vendor_name,\n    m.material_name,\n    poi.ordered_quantity,\n    md.inspection_status,\n    md.delivery_status;",
+    "validation": {
+      "success": true,
+      "message": "Query executed successfully.",
+      "sql": "SELECT\n    po.po_number,\n    v.vendor_name,\n    m.material_name,\n    poi.ordered_quantity,\n    COALESCE(SUM(md.delivered_quantity), 0) AS delivered_quantity,\n    md.inspection_status,\n    md.delivery_status\nFROM projects p\nJOIN purchase_orders po\n    ON po.project_id = p.project_id\nJOIN vendors v\n    ON po.vendor_id = v.vendor_id\nJOIN purchase_order_items poi\n    ON poi.po_id = po.po_id\nJOIN materials m\n    ON poi.material_id = m.material_id\nLEFT JOIN material_deliveries md\n    ON md.po_item_id = poi.po_item_id\nWHERE p.project_name = 'Project Gamma Water Treatment Facility'\n  AND m.material_category IN ('Mechanical', 'Piping')\nGROUP BY\n    poi.po_item_id,\n    po.po_number,\n    v.vendor_name,\n    m.material_name,\n    poi.ordered_quantity,\n    md.inspection_status,\n    md.delivery_status;",
+      "columns": [
+        "po_number",
+        "vendor_name",
+        "material_name",
+        "ordered_quantity",
+        "delivered_quantity",
+        "inspection_status",
+        "delivery_status"
+      ],
+      "rows": [
+        {
+          "po_number": "PO-GAMMA-001",
+          "vendor_name": "AquaPure Systems",
+          "material_name": "Water Filtration Unit",
+          "ordered_quantity": 20.0,
+          "delivered_quantity": 20.0,
+          "inspection_status": "Accepted",
+          "delivery_status": "Delayed"
+        },
+        {
+          "po_number": "PO-GAMMA-001",
+          "vendor_name": "AquaPure Systems",
+          "material_name": "Centrifugal Pump",
+          "ordered_quantity": 12.0,
+          "delivered_quantity": 12.0,
+          "inspection_status": "Accepted",
+          "delivery_status": "On Time"
+        },
+        {
+          "po_number": "PO-GAMMA-002",
+          "vendor_name": "FlowLine Piping Solutions",
+          "material_name": "Carbon Steel Pipe",
+          "ordered_quantity": 900.0,
+          "delivered_quantity": 900.0,
+          "inspection_status": "Accepted",
+          "delivery_status": "On Time"
+        },
+        {
+          "po_number": "PO-GAMMA-002",
+          "vendor_name": "FlowLine Piping Solutions",
+          "material_name": "Gate Valve",
+          "ordered_quantity": 100.0,
+          "delivered_quantity": 100.0,
+          "inspection_status": "Rejected",
+          "delivery_status": "Delayed"
+        }
+      ],
+      "row_count": 4,
+      "value_grounding_success": true,
+      "value_grounding_errors": [],
+      "semantic_success": true,
+      "semantic_errors": [],
+      "semantic_warnings": [
+        "The aggregate query selects non-aggregate column(s) without explicitly grouping them: delivery_status. SQLite permits this in some cases, but explicitly grouping the selected columns is clearer and more portable."
+      ],
+      "semantic_quality_score": 0.95
+    },
+    "error": null,
+    "seconds": 10.5
+  },
+  {
+    "query": 7,
+    "question": "For Projec Alpha Refinary Expantion, show the delayed construction activities, contractor name, delay reason, delayed project milestones, and the total project expenses.",
+    "outputs": [
+      "activity_name",
+      "contractor_name",
+      "delay_reason",
+      "milestone_name",
+      "total_project_expenses"
+    ],
+    "predicates": [
+      {
+        "column": "activity_status",
+        "operator": "=",
+        "value": "Delayed"
+      },
+      {
+        "column": "construction_activities.activity_status",
+        "operator": "=",
+        "value": "Delayed"
+      },
+      {
+        "column": "project_milestones.milestone_status",
+        "operator": "=",
+        "value": "Delayed"
+      },
+      {
+        "column": "projects.project_name",
+        "operator": "=",
+        "value": "Project Alpha Refinery Expansion"
+      }
+    ],
+    "entities": [
+      {
+        "raw": "Projec Alpha Refinary Expantion",
+        "column": "projects.project_name",
+        "value": "Project Alpha Refinery Expansion",
+        "status": "grounded"
+      }
+    ],
+    "tables": [
+      "construction_activities",
+      "contractors",
+      "project_expenses",
+      "project_milestones",
+      "projects"
+    ],
+    "derived": [
+      {
+        "alias": "total_project_expenses",
+        "expression": "SUM(project_expenses.amount)",
+        "grain": [
+          "project_expenses.project_id"
+        ]
+      }
+    ],
+    "sql": "WITH project_total_expenses AS (\n    SELECT\n        p.project_id,\n        SUM(pe.amount) AS total_project_expenses\n    FROM projects p\n    JOIN project_expenses pe\n        ON pe.project_id = p.project_id\n    WHERE p.project_name = 'Project Alpha Refinery Expansion'\n    GROUP BY p.project_id, p.project_name\n)\nSELECT\n    ca.activity_name,\n    c.contractor_name,\n    ca.delay_reason,\n    pm.milestone_name,\n    pte.total_project_expenses\nFROM projects p\nJOIN construction_activities ca\n    ON ca.project_id = p.project_id\nJOIN contractors c\n    ON ca.contractor_id = c.contractor_id\nJOIN project_milestones pm\n    ON pm.project_id = p.project_id\nJOIN project_total_expenses pte\n    ON pte.project_id = p.project_id\nWHERE p.project_name = 'Project Alpha Refinery Expansion'\n  AND ca.activity_status = 'Delayed'\n  AND pm.milestone_status = 'Delayed'",
+    "validation": {
+      "success": true,
+      "message": "Query executed successfully.",
+      "sql": "WITH project_total_expenses AS (\n    SELECT\n        p.project_id,\n        SUM(pe.amount) AS total_project_expenses\n    FROM projects p\n    JOIN project_expenses pe\n        ON pe.project_id = p.project_id\n    WHERE p.project_name = 'Project Alpha Refinery Expansion'\n    GROUP BY p.project_id, p.project_name\n)\nSELECT\n    ca.activity_name,\n    c.contractor_name,\n    ca.delay_reason,\n    pm.milestone_name,\n    pte.total_project_expenses\nFROM projects p\nJOIN construction_activities ca\n    ON ca.project_id = p.project_id\nJOIN contractors c\n    ON ca.contractor_id = c.contractor_id\nJOIN project_milestones pm\n    ON pm.project_id = p.project_id\nJOIN project_total_expenses pte\n    ON pte.project_id = p.project_id\nWHERE p.project_name = 'Project Alpha Refinery Expansion'\n  AND ca.activity_status = 'Delayed'\n  AND pm.milestone_status = 'Delayed'",
+      "columns": [
+        "activity_name",
+        "contractor_name",
+        "delay_reason",
+        "milestone_name",
+        "total_project_expenses"
+      ],
+      "rows": [
+        {
+          "activity_name": "Structural steel erection",
+          "contractor_name": "MegaStructure Engineering",
+          "delay_reason": "Late reinforcement steel delivery",
+          "milestone_name": "Structural works completion",
+          "total_project_expenses": 105000000.0
+        },
+        {
+          "activity_name": "Process piping installation",
+          "contractor_name": "PipeCraft Engineering",
+          "delay_reason": "Partial pipe and valve delivery",
+          "milestone_name": "Structural works completion",
+          "total_project_expenses": 105000000.0
+        }
+      ],
+      "row_count": 2,
+      "value_grounding_success": true,
+      "value_grounding_errors": [],
+      "semantic_success": false,
+      "semantic_errors": [
+        "The WHERE clause is missing the required filter column activity_status.",
+        "The WHERE clause is missing the required value 'Delayed'.",
+        "The WHERE clause is missing the required filter column milestone_status."
+      ],
+      "semantic_warnings": [],
+      "semantic_quality_score": 0.0
+    },
+    "error": "SQL executed successfully but failed semantic validation: The WHERE clause is missing the required filter column activity_status.; The WHERE clause is missing the required value 'Delayed'.; The WHERE clause is missing the required filter column milestone_status.",
+    "seconds": 9.45
+  },
+  {
+    "query": 8,
+    "question": "Which projects have at least one construction activity marked as Delayd and at least one milestone marked as Delayd? Show the project name, delayed activity, contractor name, delayed milestone, and total project expense.",
+    "outputs": [
+      "activity_name",
+      "contractor_name",
+      "milestone_name",
+      "project_name",
+      "total_project_expense"
+    ],
+    "predicates": [
+      {
+        "column": "construction_activities.activity_status",
+        "operator": "=",
+        "value": "Delayed"
+      },
+      {
+        "column": "project_milestones.milestone_status",
+        "operator": "=",
+        "value": "Delayed"
+      }
+    ],
+    "entities": [],
+    "tables": [
+      "construction_activities",
+      "contractors",
+      "project_expenses",
+      "project_milestones",
+      "projects"
+    ],
+    "derived": [
+      {
+        "alias": "total_project_expense",
+        "expression": "SUM(project_expenses.amount)",
+        "grain": [
+          "project_expenses.project_id"
+        ]
+      }
+    ],
+    "sql": "WITH project_totals AS (\n    SELECT\n        projects.project_id,\n        SUM(project_expenses.amount) AS total_project_expense\n    FROM projects\n    JOIN project_expenses\n        ON project_expenses.project_id = projects.project_id\n    GROUP BY projects.project_id\n)\nSELECT\n    projects.project_name,\n    construction_activities.activity_name,\n    contractors.contractor_name,\n    project_milestones.milestone_name,\n    project_totals.total_project_expense\nFROM projects\nJOIN construction_activities\n    ON construction_activities.project_id = projects.project_id\nJOIN contractors\n    ON construction_activities.contractor_id = contractors.contractor_id\nJOIN project_milestones\n    ON project_milestones.project_id = projects.project_id\nJOIN project_totals\n    ON project_totals.project_id = projects.project_id\nWHERE construction_activities.activity_status = 'Delayed'\n  AND project_milestones.milestone_status = 'Delayed'",
+    "validation": {
+      "success": true,
+      "message": "Query executed successfully.",
+      "sql": "WITH project_totals AS (\n    SELECT\n        projects.project_id,\n        SUM(project_expenses.amount) AS total_project_expense\n    FROM projects\n    JOIN project_expenses\n        ON project_expenses.project_id = projects.project_id\n    GROUP BY projects.project_id\n)\nSELECT\n    projects.project_name,\n    construction_activities.activity_name,\n    contractors.contractor_name,\n    project_milestones.milestone_name,\n    project_totals.total_project_expense\nFROM projects\nJOIN construction_activities\n    ON construction_activities.project_id = projects.project_id\nJOIN contractors\n    ON construction_activities.contractor_id = contractors.contractor_id\nJOIN project_milestones\n    ON project_milestones.project_id = projects.project_id\nJOIN project_totals\n    ON project_totals.project_id = projects.project_id\nWHERE construction_activities.activity_status = 'Delayed'\n  AND project_milestones.milestone_status = 'Delayed'",
+      "columns": [
+        "project_name",
+        "activity_name",
+        "contractor_name",
+        "milestone_name",
+        "total_project_expense"
+      ],
+      "rows": [
+        {
+          "project_name": "Project Alpha Refinery Expansion",
+          "activity_name": "Structural steel erection",
+          "contractor_name": "MegaStructure Engineering",
+          "milestone_name": "Structural works completion",
+          "total_project_expense": 105000000.0
+        },
+        {
+          "project_name": "Project Alpha Refinery Expansion",
+          "activity_name": "Process piping installation",
+          "contractor_name": "PipeCraft Engineering",
+          "milestone_name": "Structural works completion",
+          "total_project_expense": 105000000.0
+        },
+        {
+          "project_name": "Project Beta Solar Power Plant",
+          "activity_name": "Solar module mounting structures",
+          "contractor_name": "EcoBuild Construction",
+          "milestone_name": "Solar module installation",
+          "total_project_expense": 69950000.0
+        }
+      ],
+      "row_count": 3,
+      "value_grounding_success": true,
+      "value_grounding_errors": [],
+      "semantic_success": true,
+      "semantic_errors": [],
+      "semantic_warnings": [],
+      "semantic_quality_score": 1.0
+    },
+    "error": null,
+    "seconds": 8.24
+  },
+  {
+    "query": 9,
+    "question": "For FoundationWorks Inda, show the projects they are working on, their construction activity names and statuses, project milestones and milestone statuses, and the project's total expenses.",
+    "outputs": [
+      "activity_name",
+      "activity_status",
+      "milestone_name",
+      "milestone_status",
+      "project_name",
+      "total_expenses"
+    ],
+    "predicates": [
+      {
+        "column": "contractors.contractor_name",
+        "operator": "=",
+        "value": "FoundationWorks India"
+      }
+    ],
+    "entities": [
+      {
+        "raw": "FoundationWorks Inda",
+        "column": "contractors.contractor_name",
+        "value": "FoundationWorks India",
+        "status": "grounded"
+      }
+    ],
+    "tables": [
+      "construction_activities",
+      "contractors",
+      "project_expenses",
+      "project_milestones",
+      "projects"
+    ],
+    "derived": [
+      {
+        "alias": "total_expenses",
+        "expression": "SUM(project_expenses.amount)",
+        "grain": [
+          "project_expenses.project_id"
+        ]
+      }
+    ],
+    "sql": "WITH project_expense_totals AS (\n    SELECT\n        project_expenses.project_id,\n        SUM(project_expenses.amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_expenses.project_id\n)\nSELECT\n    'entity_scope' AS result_scope,\n    projects.project_name,\n    construction_activities.activity_name,\n    construction_activities.activity_status,\n    NULL AS project_milestone_name,\n    NULL AS project_milestone_status,\n    project_expense_totals.total_expenses\nFROM construction_activities\nJOIN contractors\n    ON construction_activities.contractor_id = contractors.contractor_id\nJOIN projects\n    ON construction_activities.project_id = projects.project_id\nJOIN project_expense_totals\n    ON projects.project_id = project_expense_totals.project_id\nWHERE contractors.contractor_name = 'FoundationWorks India'\n\nUNION ALL\n\nSELECT\n    'project_scope' AS result_scope,\n    projects.project_name,\n    NULL AS activity_name,\n    NULL AS activity_status,\n    project_milestones.milestone_name AS project_milestone_name,\n    project_milestones.milestone_status AS project_milestone_status,\n    project_expense_totals.total_expenses\nFROM projects\nJOIN project_milestones\n    ON project_milestones.project_id = projects.project_id\nJOIN project_expense_totals\n    ON projects.project_id = project_expense_totals.project_id\nWHERE EXISTS (\n    SELECT 1\n    FROM construction_activities\n    JOIN contractors\n        ON construction_activities.contractor_id = contractors.contractor_id\n    WHERE construction_activities.project_id = projects.project_id\n      AND contractors.contractor_name = 'FoundationWorks India'\n)",
+    "validation": {
+      "success": true,
+      "message": "Query executed successfully.",
+      "sql": "WITH project_expense_totals AS (\n    SELECT\n        project_expenses.project_id,\n        SUM(project_expenses.amount) AS total_expenses\n    FROM project_expenses\n    GROUP BY project_expenses.project_id\n)\nSELECT\n    'entity_scope' AS result_scope,\n    projects.project_name,\n    construction_activities.activity_name,\n    construction_activities.activity_status,\n    NULL AS project_milestone_name,\n    NULL AS project_milestone_status,\n    project_expense_totals.total_expenses\nFROM construction_activities\nJOIN contractors\n    ON construction_activities.contractor_id = contractors.contractor_id\nJOIN projects\n    ON construction_activities.project_id = projects.project_id\nJOIN project_expense_totals\n    ON projects.project_id = project_expense_totals.project_id\nWHERE contractors.contractor_name = 'FoundationWorks India'\n\nUNION ALL\n\nSELECT\n    'project_scope' AS result_scope,\n    projects.project_name,\n    NULL AS activity_name,\n    NULL AS activity_status,\n    project_milestones.milestone_name AS project_milestone_name,\n    project_milestones.milestone_status AS project_milestone_status,\n    project_expense_totals.total_expenses\nFROM projects\nJOIN project_milestones\n    ON project_milestones.project_id = projects.project_id\nJOIN project_expense_totals\n    ON projects.project_id = project_expense_totals.project_id\nWHERE EXISTS (\n    SELECT 1\n    FROM construction_activities\n    JOIN contractors\n        ON construction_activities.contractor_id = contractors.contractor_id\n    WHERE construction_activities.project_id = projects.project_id\n      AND contractors.contractor_name = 'FoundationWorks India'\n)",
+      "columns": [
+        "result_scope",
+        "project_name",
+        "activity_name",
+        "activity_status",
+        "project_milestone_name",
+        "project_milestone_status",
+        "total_expenses"
+      ],
+      "rows": [
+        {
+          "result_scope": "entity_scope",
+          "project_name": "Project Alpha Refinery Expansion",
+          "activity_name": "Site preparation and excavation",
+          "activity_status": "Completed",
+          "project_milestone_name": null,
+          "project_milestone_status": null,
+          "total_expenses": 105000000.0
+        },
+        {
+          "result_scope": "entity_scope",
+          "project_name": "Project Beta Solar Power Plant",
+          "activity_name": "Solar plant foundation works",
+          "activity_status": "Completed",
+          "project_milestone_name": null,
+          "project_milestone_status": null,
+          "total_expenses": 69950000.0
+        },
+        {
+          "result_scope": "entity_scope",
+          "project_name": "Project Gamma Water Treatment Facility",
+          "activity_name": "Water-treatment building foundation",
+          "activity_status": "Completed",
+          "project_milestone_name": null,
+          "project_milestone_status": null,
+          "total_expenses": 61550000.0
+        },
+        {
+          "result_scope": "project_scope",
+          "project_name": "Project Alpha Refinery Expansion",
+          "activity_name": null,
+          "activity_status": null,
+          "project_milestone_name": "Engineering design completion",
+          "project_milestone_status": "Completed",
+          "total_expenses": 105000000.0
+        },
+        {
+          "result_scope": "project_scope",
+          "project_name": "Project Alpha Refinery Expansion",
+          "activity_name": null,
+          "activity_status": null,
+          "project_milestone_name": "Structural works completion",
+          "project_milestone_status": "Delayed",
+          "total_expenses": 105000000.0
+        },
+        {
+          "result_scope": "project_scope",
+          "project_name": "Project Alpha Refinery Expansion",
+          "activity_name": null,
+          "activity_status": null,
+          "project_milestone_name": "Mechanical completion",
+          "project_milestone_status": "Not Started",
+          "total_expenses": 105000000.0
+        },
+        {
+          "result_scope": "project_scope",
+          "project_name": "Project Beta Solar Power Plant",
+          "activity_name": null,
+          "activity_status": null,
+          "project_milestone_name": "Foundation completion",
+          "project_milestone_status": "Completed",
+          "total_expenses": 69950000.0
+        },
+        {
+          "result_scope": "project_scope",
+          "project_name": "Project Beta Solar Power Plant",
+          "activity_name": null,
+          "activity_status": null,
+          "project_milestone_name": "Solar module installation",
+          "project_milestone_status": "Delayed",
+          "total_expenses": 69950000.0
+        },
+        {
+          "result_scope": "project_scope",
+          "project_name": "Project Gamma Water Treatment Facility",
+          "activity_name": null,
+          "activity_status": null,
+          "project_milestone_name": "Civil works completion",
+          "project_milestone_status": "Completed",
+          "total_expenses": 61550000.0
+        },
+        {
+          "result_scope": "project_scope",
+          "project_name": "Project Gamma Water Treatment Facility",
+          "activity_name": null,
+          "activity_status": null,
+          "project_milestone_name": "Pipeline installation completion",
+          "project_milestone_status": "Completed",
+          "total_expenses": 61550000.0
+        },
+        {
+          "result_scope": "project_scope",
+          "project_name": "Project Gamma Water Treatment Facility",
+          "activity_name": null,
+          "activity_status": null,
+          "project_milestone_name": "Plant commissioning",
+          "project_milestone_status": "In Progress",
+          "total_expenses": 61550000.0
+        }
+      ],
+      "row_count": 11,
+      "value_grounding_success": true,
+      "value_grounding_errors": [],
+      "semantic_success": true,
+      "semantic_errors": [],
+      "semantic_warnings": [],
+      "semantic_quality_score": 1.0
+    },
+    "error": null,
+    "seconds": 11.89
+  },
+  {
+    "query": 10,
+    "question": "For projects supplied by AquaPure Sytems and having construction work handled by FoundationWorks Inda, show the project name, purchase order number, material name, ordered quantity, delivered quantity, delivery status, construction activity, activity status, milestone status, and total project expenses.",
+    "outputs": [
+      "activity_name",
+      "activity_status",
+      "delivered_quantity",
+      "delivery_status",
+      "material_name",
+      "milestone_status",
+      "ordered_quantity",
+      "po_number",
+      "project_name",
+      "total_project_expenses"
+    ],
+    "predicates": [
+      {
+        "column": "vendors.vendor_name",
+        "operator": "=",
+        "value": "AquaPure Systems"
+      },
+      {
+        "column": "contractors.contractor_name",
+        "operator": "=",
+        "value": "FoundationWorks India"
+      }
+    ],
+    "entities": [
+      {
+        "raw": "AquaPure Sytems",
+        "column": "vendors.vendor_name",
+        "value": "AquaPure Systems",
+        "status": "grounded"
+      },
+      {
+        "raw": "FoundationWorks Inda",
+        "column": "contractors.contractor_name",
+        "value": "FoundationWorks India",
+        "status": "grounded"
+      }
+    ],
+    "tables": [
+      "construction_activities",
+      "contractors",
+      "material_deliveries",
+      "materials",
+      "project_expenses",
+      "project_milestones",
+      "projects",
+      "purchase_order_items",
+      "purchase_orders",
+      "vendors"
+    ],
+    "derived": [
+      {
+        "alias": "total_project_expenses",
+        "expression": "SUM(project_expenses.amount)",
+        "grain": [
+          "project_expenses.project_id"
+        ]
+      }
+    ],
+    "sql": "WITH delivery_totals AS (\n    SELECT\n        material_deliveries.po_item_id,\n        SUM(material_deliveries.delivered_quantity) AS delivered_quantity,\n        material_deliveries.delivery_status\n    FROM material_deliveries\n    GROUP BY material_deliveries.po_item_id, material_deliveries.delivery_status\n),\nproject_expense_totals AS (\n    SELECT\n        project_expenses.project_id,\n        SUM(project_expenses.amount) AS total_project_expenses\n    FROM project_expenses\n    GROUP BY project_expenses.project_id\n)\nSELECT\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    COALESCE(delivery_totals.delivered_quantity, 0) AS delivered_quantity,\n    delivery_totals.delivery_status,\n    construction_activities.activity_name,\n    construction_activities.activity_status,\n    project_milestones.milestone_status,\n    project_expense_totals.total_project_expenses\nFROM projects\nJOIN purchase_orders\n    ON purchase_orders.project_id = projects.project_id\nJOIN vendors\n    ON purchase_orders.vendor_id = vendors.vendor_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON purchase_order_items.material_id = materials.material_id\nLEFT JOIN delivery_totals\n    ON delivery_totals.po_item_id = purchase_order_items.po_item_id\nJOIN construction_activities\n    ON construction_activities.project_id = projects.project_id\nJOIN contractors\n    ON construction_activities.contractor_id = contractors.contractor_id\nJOIN project_milestones\n    ON project_milestones.project_id = projects.project_id\nJOIN project_expense_totals\n    ON project_expense_totals.project_id = projects.project_id\nWHERE vendors.vendor_name = 'AquaPure Systems'\n  AND contractors.contractor_name = 'FoundationWorks India'",
+    "validation": {
+      "success": true,
+      "message": "Query executed successfully.",
+      "sql": "WITH delivery_totals AS (\n    SELECT\n        material_deliveries.po_item_id,\n        SUM(material_deliveries.delivered_quantity) AS delivered_quantity,\n        material_deliveries.delivery_status\n    FROM material_deliveries\n    GROUP BY material_deliveries.po_item_id, material_deliveries.delivery_status\n),\nproject_expense_totals AS (\n    SELECT\n        project_expenses.project_id,\n        SUM(project_expenses.amount) AS total_project_expenses\n    FROM project_expenses\n    GROUP BY project_expenses.project_id\n)\nSELECT\n    projects.project_name,\n    purchase_orders.po_number,\n    materials.material_name,\n    purchase_order_items.ordered_quantity,\n    COALESCE(delivery_totals.delivered_quantity, 0) AS delivered_quantity,\n    delivery_totals.delivery_status,\n    construction_activities.activity_name,\n    construction_activities.activity_status,\n    project_milestones.milestone_status,\n    project_expense_totals.total_project_expenses\nFROM projects\nJOIN purchase_orders\n    ON purchase_orders.project_id = projects.project_id\nJOIN vendors\n    ON purchase_orders.vendor_id = vendors.vendor_id\nJOIN purchase_order_items\n    ON purchase_order_items.po_id = purchase_orders.po_id\nJOIN materials\n    ON purchase_order_items.material_id = materials.material_id\nLEFT JOIN delivery_totals\n    ON delivery_totals.po_item_id = purchase_order_items.po_item_id\nJOIN construction_activities\n    ON construction_activities.project_id = projects.project_id\nJOIN contractors\n    ON construction_activities.contractor_id = contractors.contractor_id\nJOIN project_milestones\n    ON project_milestones.project_id = projects.project_id\nJOIN project_expense_totals\n    ON project_expense_totals.project_id = projects.project_id\nWHERE vendors.vendor_name = 'AquaPure Systems'\n  AND contractors.contractor_name = 'FoundationWorks India'",
+      "columns": [
+        "project_name",
+        "po_number",
+        "material_name",
+        "ordered_quantity",
+        "delivered_quantity",
+        "delivery_status",
+        "activity_name",
+        "activity_status",
+        "milestone_status",
+        "total_project_expenses"
+      ],
+      "rows": [
+        {
+          "project_name": "Project Gamma Water Treatment Facility",
+          "po_number": "PO-GAMMA-001",
+          "material_name": "Water Filtration Unit",
+          "ordered_quantity": 20.0,
+          "delivered_quantity": 20.0,
+          "delivery_status": "Delayed",
+          "activity_name": "Water-treatment building foundation",
+          "activity_status": "Completed",
+          "milestone_status": "Completed",
+          "total_project_expenses": 61550000.0
+        },
+        {
+          "project_name": "Project Gamma Water Treatment Facility",
+          "po_number": "PO-GAMMA-001",
+          "material_name": "Water Filtration Unit",
+          "ordered_quantity": 20.0,
+          "delivered_quantity": 20.0,
+          "delivery_status": "Delayed",
+          "activity_name": "Water-treatment building foundation",
+          "activity_status": "Completed",
+          "milestone_status": "Completed",
+          "total_project_expenses": 61550000.0
+        },
+        {
+          "project_name": "Project Gamma Water Treatment Facility",
+          "po_number": "PO-GAMMA-001",
+          "material_name": "Water Filtration Unit",
+          "ordered_quantity": 20.0,
+          "delivered_quantity": 20.0,
+          "delivery_status": "Delayed",
+          "activity_name": "Water-treatment building foundation",
+          "activity_status": "Completed",
+          "milestone_status": "In Progress",
+          "total_project_expenses": 61550000.0
+        },
+        {
+          "project_name": "Project Gamma Water Treatment Facility",
+          "po_number": "PO-GAMMA-001",
+          "material_name": "Centrifugal Pump",
+          "ordered_quantity": 12.0,
+          "delivered_quantity": 12.0,
+          "delivery_status": "On Time",
+          "activity_name": "Water-treatment building foundation",
+          "activity_status": "Completed",
+          "milestone_status": "Completed",
+          "total_project_expenses": 61550000.0
+        },
+        {
+          "project_name": "Project Gamma Water Treatment Facility",
+          "po_number": "PO-GAMMA-001",
+          "material_name": "Centrifugal Pump",
+          "ordered_quantity": 12.0,
+          "delivered_quantity": 12.0,
+          "delivery_status": "On Time",
+          "activity_name": "Water-treatment building foundation",
+          "activity_status": "Completed",
+          "milestone_status": "Completed",
+          "total_project_expenses": 61550000.0
+        },
+        {
+          "project_name": "Project Gamma Water Treatment Facility",
+          "po_number": "PO-GAMMA-001",
+          "material_name": "Centrifugal Pump",
+          "ordered_quantity": 12.0,
+          "delivered_quantity": 12.0,
+          "delivery_status": "On Time",
+          "activity_name": "Water-treatment building foundation",
+          "activity_status": "Completed",
+          "milestone_status": "In Progress",
+          "total_project_expenses": 61550000.0
+        }
+      ],
+      "row_count": 6,
+      "value_grounding_success": true,
+      "value_grounding_errors": [],
+      "semantic_success": true,
+      "semantic_errors": [],
+      "semantic_warnings": [],
+      "semantic_quality_score": 1.0
+    },
+    "error": null,
+    "seconds": 14.92
+  }
+]

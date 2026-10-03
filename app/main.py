@@ -25,6 +25,7 @@ from app.llm.client import (
 from app.value_retrieval.retriever import (
     get_embedding_model,
     get_value_index,
+    sync_value_embeddings,
 )
 
 
@@ -60,12 +61,20 @@ def _warm_value_retrieval() -> None:
     )
 
     model_elapsed = perf_counter() - model_started_at
+
+    # Store a ChromaDB vector for every database value (only new values are
+    # embedded), so queries only look up the LSH candidates' vectors.
+    vectors_started_at = perf_counter()
+    stored, added, removed = sync_value_embeddings()
+    vectors_elapsed = perf_counter() - vectors_started_at
     total_elapsed = perf_counter() - started_at
 
     print(
         "[AlphaSQL startup] value retrieval ready | "
         f"lsh_index={index_elapsed:.2f}s | "
         f"embedding_model={model_elapsed:.2f}s | "
+        f"chroma_vectors={stored} (added={added}, removed={removed}, "
+        f"{vectors_elapsed:.2f}s) | "
         f"total={total_elapsed:.2f}s"
     )
 

@@ -1,0 +1,289 @@
+scripts/test_a5_unrequested_order_guard.py::test_a5_prompt_forbids_unrequested_ordering
+scripts/test_a5_unrequested_order_guard.py::test_a5_prompt_contains_unsorted_counterexample
+scripts/test_a5_unrequested_order_guard.py::test_a5_prompt_keeps_explicit_ordering_example
+scripts/test_a5_unrequested_order_guard.py::test_a5_prompt_preserves_existing_calendar_year_grounding_rule
+scripts/test_a6_live_repair.py::test_wrong_aggregate_column_owner
+scripts/test_a6_live_repair.py::test_invented_vendor_filter
+scripts/test_a6_live_semantic_repair.py::test_reversed_budget_percentage_ratio
+scripts/test_a6_live_semantic_repair.py::test_row_level_material_ranking_instead_of_total
+scripts/test_a6_repair_ordering_contract.py::test_a6_removes_unrequested_ordering
+scripts/test_a6_repair_ordering_contract.py::test_a6_keeps_required_ranking_behavior
+scripts/test_a6_repair_ordering_contract.py::test_a6_contains_unsorted_repair_example
+scripts/test_a6_repair_ordering_contract.py::test_a5_guard_is_still_present
+scripts/test_action_executor.py::test_action_executor
+scripts/test_all_details_projection.py::test_vendor_all_details_requires_strict_wildcard
+scripts/test_all_details_projection.py::test_vendor_name_only_is_rejected
+scripts/test_all_details_projection.py::test_vendor_explicit_all_column_list_is_rejected
+scripts/test_all_details_projection.py::test_vendor_select_star_is_accepted
+scripts/test_all_details_projection.py::test_vendor_qualified_star_is_accepted
+scripts/test_all_details_projection.py::test_show_all_vendors_is_not_full_row_request
+scripts/test_all_details_projection.py::test_implicit_all_values_request_is_detected_before_table_is_known
+scripts/test_all_details_projection.py::test_client_name_a3_resolves_projects_table
+scripts/test_all_details_projection.py::test_runtime_constraint_resolves_projects_from_a3
+scripts/test_all_details_projection.py::test_client_project_name_only_is_rejected
+scripts/test_all_details_projection.py::test_client_partial_project_columns_are_rejected
+scripts/test_all_details_projection.py::test_client_select_star_is_accepted
+scripts/test_all_details_projection.py::test_implicit_request_constraint_is_safe_before_a3_runs
+scripts/test_all_details_projection.py::test_implicit_request_can_resolve_target_from_sql_when_a3_is_missing
+scripts/test_all_details_projection.py::test_multi_table_all_values_detects_both_wildcard_targets
+scripts/test_all_details_projection.py::test_multi_table_runtime_constraint_requires_every_table_wildcard
+scripts/test_all_details_projection.py::test_multi_table_resolver_returns_both_explicit_tables
+scripts/test_all_details_projection.py::test_multi_table_single_activity_wildcard_is_rejected
+scripts/test_all_details_projection.py::test_multi_table_single_contractor_wildcard_is_rejected
+scripts/test_all_details_projection.py::test_multi_table_unqualified_star_is_rejected
+scripts/test_all_details_projection.py::test_multi_table_both_qualified_wildcards_are_accepted
+scripts/test_all_details_projection.py::test_multi_table_alias_wildcards_are_accepted
+scripts/test_all_details_projection.py::test_multi_table_projection_normalizer_adds_missing_target_wildcard
+scripts/test_all_details_projection.py::test_multi_table_self_comparison_without_contractors_is_rejected
+scripts/test_all_details_projection.py::test_multi_table_no_filter_single_wildcard_is_rejected
+scripts/test_all_details_projection.py::test_multi_table_no_filter_both_wildcards_are_accepted
+scripts/test_all_details_projection.py::test_schema_wide_project_id_request_is_detected
+scripts/test_all_details_projection.py::test_schema_wide_project_id_discovers_multiple_live_owner_tables
+scripts/test_all_details_projection.py::test_schema_wide_project_id_builds_select_star_for_every_owner_table
+scripts/test_all_details_projection.py::test_schema_wide_project_id_rejects_projects_only_candidate
+scripts/test_all_details_projection.py::test_schema_wide_project_id_accepts_deterministic_live_schema_sql
+scripts/test_all_details_projection.py::test_relational_bundle_intent_detects_all_three_filters_and_tables
+scripts/test_all_details_projection.py::test_relational_bundle_rejects_bad_self_join_candidate_1
+scripts/test_all_details_projection.py::test_relational_bundle_rejects_vendor_only_candidate_2_without_a3
+scripts/test_all_details_projection.py::test_relational_bundle_rejects_bad_self_join_candidate_3
+scripts/test_all_details_projection.py::test_relational_bundle_accepts_correct_schema_path_and_all_wildcards
+scripts/test_all_details_projection.py::test_relational_bundle_accepts_alias_equivalent
+scripts/test_all_details_projection.py::test_exact_qualified_self_comparison_is_hard_rejected
+scripts/test_all_details_projection.py::test_exact_unqualified_self_comparison_is_hard_rejected
+scripts/test_all_details_projection.py::test_join_clause_must_reference_table_it_introduces
+scripts/test_all_details_projection.py::test_join_relationship_validator_rejects_self_equality_even_with_other_valid_join
+scripts/test_all_details_projection.py::test_selective_filter_bundle_keeps_output_and_filter_semantics_separate
+scripts/test_all_details_projection.py::test_direct_projection_parser_handles_catogery_typo_and_filter_boundary
+scripts/test_all_details_projection.py::test_selective_filter_bundle_builds_expected_exists_sql
+scripts/test_all_details_projection.py::test_selective_filter_bundle_accepts_correct_output_without_amount_or_vendor_name
+scripts/test_all_details_projection.py::test_selective_filter_bundle_rejects_old_nearly_correct_candidate_that_added_vendor_name
+scripts/test_all_details_projection.py::test_identifier_detection_still_returns_name_for_normal_entity_listing
+scripts/test_alpha_sql_actions.py::test_action_transitions
+scripts/test_alpha_sql_api.py::test_alpha_sql_api
+scripts/test_baseline_text_to_sql.py::test_baseline
+scripts/test_completion_filter_projection.py::test_projection_scope
+scripts/test_completion_filter_projection.py::test_completion_is_filter_only
+scripts/test_completion_filter_projection.py::test_correct_sql_is_high_quality
+scripts/test_completion_filter_projection.py::test_duplicate_contractor_rows_are_rejected
+scripts/test_completion_filter_projection.py::test_filter_column_is_not_forced_into_output
+scripts/test_completion_filter_projection.py::test_explicit_completion_output_still_works
+scripts/test_completion_filter_projection.py::test_vendor_id_regression_stays_fixed
+scripts/test_delivery_confidence_fix.py::test_delivery_output_intent_is_complete
+scripts/test_delivery_confidence_fix.py::test_correct_delivery_sql_is_high_quality
+scripts/test_delivery_confidence_fix.py::test_five_matching_correct_rollouts_stop_at_five
+scripts/test_delivery_problem_semantics.py::test_intent_contract
+scripts/test_delivery_problem_semantics.py::test_good_sql_is_confidence_eligible
+scripts/test_delivery_problem_semantics.py::test_status_is_not_null_is_rejected
+scripts/test_delivery_problem_semantics.py::test_status_not_equal_delivered_is_rejected
+scripts/test_delivery_problem_semantics.py::test_five_correct_matching_rollouts_stop_at_five
+scripts/test_derived_contract.py::test_expense_total_is_required_output
+scripts/test_derived_contract.py::test_generic_schema_aggregate
+scripts/test_derived_contract.py::test_missing_derived_projection_is_rejected
+scripts/test_duplicate_pruning.py::test_duplicate_pruning
+scripts/test_entity_contract.py::test_output_labels_do_not_retype_filter
+scripts/test_entity_contract.py::test_two_entities_are_preserved
+scripts/test_entity_contract.py::test_untyped_name_does_not_borrow_output_owner
+scripts/test_entity_contract.py::test_owner_comes_from_schema_not_example
+scripts/test_entity_contract.py::test_all_entities_required_with_correct_owners
+scripts/test_entity_contract.py::test_retrieval_failure_fails_closed
+scripts/test_entity_contract.py::test_state_contract_is_reused
+scripts/test_entity_lookup_filter_guard.py::test_filter_clauses_are_not_named_entities
+scripts/test_entity_lookup_filter_guard.py::test_completion_filter_no_longer_forces_contractor_grounding
+scripts/test_entity_lookup_filter_guard.py::test_real_named_entity_lookups_still_detected
+scripts/test_entity_lookup_filter_guard.py::test_fail_closed_behavior_is_preserved_for_real_entity_lookup
+scripts/test_equivalent_result_consensus.py::test_unordered_same_answer_different_row_order_agrees
+scripts/test_equivalent_result_consensus.py::test_equivalent_output_aliases_agree
+scripts/test_equivalent_result_consensus.py::test_explicit_order_remains_order_sensitive
+scripts/test_equivalent_result_consensus.py::test_different_unordered_answers_do_not_agree
+scripts/test_equivalent_result_early_stop.py::test_unordered_equivalent_results_trigger_early_stop
+scripts/test_equivalent_result_early_stop.py::test_three_cosmetic_variants_alone_are_not_independent_evidence
+scripts/test_equivalent_result_early_stop.py::test_explicit_order_difference_does_not_create_false_consensus
+scripts/test_execution_aware_actions.py::test_execution_aware_actions
+scripts/test_final_answer.py::test_delivery_rows_are_not_counted_as_projects
+scripts/test_final_answer.py::test_simple_project_list_keeps_entity_count
+scripts/test_general_chat.py::test_general_chat
+scripts/test_history_projection_contract.py::test_self_contained_outputs_bypass_history
+scripts/test_history_projection_contract.py::test_history_cannot_add_output
+scripts/test_history_projection_contract.py::test_pronoun_resolution_preserves_projection
+scripts/test_history_projection_contract.py::test_explicit_inherited_details_are_allowed
+scripts/test_human_selection.py::test_human_selection
+scripts/test_intent_router.py::test_intent_router
+scripts/test_llm_connection.py::test_llm_connection
+scripts/test_mcts_controller.py::test_mcts_controller
+scripts/test_mcts_expansion.py::test_expansion
+scripts/test_mcts_node.py::test_mcts_node
+scripts/test_mcts_rollout.py::test_single_rollout
+scripts/test_mcts_simulation.py::test_simulation
+scripts/test_project_budget_plan_contract.py::test_unsorted_remaining_budget_plan_has_no_percentage_or_ordering
+scripts/test_project_budget_plan_contract.py::test_unsorted_remaining_budget_canonical_sql_has_no_percentage_or_ordering
+scripts/test_project_budget_plan_contract.py::test_explicit_percentage_order_is_preserved
+scripts/test_projection_confidence.py::test_bare_entity_projection_words
+scripts/test_projection_confidence.py::test_contractor_sql_is_high_quality
+scripts/test_projection_confidence.py::test_trailing_including_projection_is_detected
+scripts/test_projection_confidence.py::test_late_delivery_sql_is_high_quality
+scripts/test_projection_confidence.py::test_filter_text_does_not_become_output
+scripts/test_query.py::test_delayed_materials_query
+scripts/test_query_complexity_safety_guard.py::test_simple_material_aggregate_ranking_stays_simple
+scripts/test_query_complexity_safety_guard.py::test_direct_vendor_listing_stays_simple
+scripts/test_query_complexity_safety_guard.py::test_budget_percentage_ranking_forced_complex
+scripts/test_query_complexity_safety_guard.py::test_delivery_balance_forced_complex
+scripts/test_query_complexity_safety_guard.py::test_two_aggregate_comparison_forced_complex
+scripts/test_query_executor.py::test_valid_query
+scripts/test_query_executor.py::test_invalid_query
+scripts/test_query_executor.py::test_join_query
+scripts/test_recovery_after_12.py::test_recovery_only_after_12
+scripts/test_recovery_after_12.py::test_early_confidence_skips_recovery
+scripts/test_recovery_after_12.py::test_recovery_hard_stops_after_12_attempts
+scripts/test_recovery_after_12.py::test_recovery_can_stop_before_12_on_confidence
+scripts/test_recovery_after_12.py::test_hitl_receives_top_three_highest_final_reward_candidates
+scripts/test_recovery_after_12.py::test_no_deadline_does_not_start_recovery
+scripts/test_response_parser.py::test_parser
+scripts/test_retrieval_union.py::test_lsh_miss_does_not_exclude_lexical_or_vector_candidates
+scripts/test_retrieval_union.py::test_embedding_failure_preserves_typo_candidates
+scripts/test_schema_reader.py::test_schema_reader
+scripts/test_semantic_validator_aggregate_alias_scope.py::test_direct_aggregate_ranking_is_valid
+scripts/test_semantic_validator_aggregate_alias_scope.py::test_derived_aggregate_alias_ranking_is_valid
+scripts/test_semantic_validator_aggregate_alias_scope.py::test_cte_aggregate_alias_ranking_is_valid
+scripts/test_semantic_validator_aggregate_alias_scope.py::test_raw_row_ranking_is_still_invalid
+scripts/test_semantic_validator_project_preservation.py::test_direct_left_join_preserves_every_project
+scripts/test_semantic_validator_project_preservation.py::test_preaggregated_left_join_preserves_every_project
+scripts/test_semantic_validator_project_preservation.py::test_cte_left_join_preserves_every_project
+scripts/test_semantic_validator_project_preservation.py::test_inner_join_does_not_preserve_projects_with_zero_expenses
+scripts/test_sql_validator.py::test_validator
+scripts/test_structural_contract.py::test_cte_key_lineage_and_disconnected_join
+scripts/test_structural_contract.py::test_guaranteed_filters_ignore_or_bypass_and_unused_cte
+scripts/test_structural_contract.py::test_correlated_exists_preserves_filter
+scripts/test_structural_contract.py::test_existential_one_is_not_ranking
+scripts/test_structural_contract.py::test_constant_alias_does_not_satisfy_output
+scripts/test_structural_contract.py::test_derived_expression_and_grain
+scripts/test_structural_contract.py::test_sibling_fanout_is_rejected
+scripts/test_structural_contract.py::test_later_output_clause_and_coordinated_statuses
+scripts/test_structural_contract.py::test_a3_checks_outer_filters_after_cte_where
+scripts/test_structural_contract.py::test_metadata_a3_grounding_uses_system_schema
+scripts/test_structured_contract.py::test_mention_without_predicate_has_no_filter_role
+scripts/test_structured_contract.py::test_output_and_predicate_have_both_roles
+scripts/test_structured_contract.py::test_negation_does_not_remove_predicate
+scripts/test_table_contract.py::test_entity_owner_in_required_and_allowed_tables
+scripts/test_table_contract.py::test_filter_owner_not_projected
+scripts/test_table_contract.py::test_minimal_fk_graph_is_schema_driven
+scripts/test_uct_selection.py::test_uct_selection
+scripts/test_unrequested_output_quality.py::test_clean_vendor_output_has_no_penalty
+scripts/test_unrequested_output_quality.py::test_extra_raw_vendor_column_gets_penalty
+scripts/test_unrequested_output_quality.py::test_unrequested_aggregate_helper_output_gets_penalty
+scripts/test_unrequested_output_quality.py::test_unrequested_percentage_output_gets_penalty
+scripts/test_unrequested_output_quality.py::test_requested_derived_outputs_are_not_called_unrequested
+scripts/test_value_retrieval.py::test_one_case
+scripts/test_value_retrieval.py::test_single_token_precision
+scripts/test_vendor_id_projection.py::test_exact_projection
+scripts/test_vendor_id_projection.py::test_plural_vendor_ids_do_not_imply_vendor_name
+scripts/test_vendor_id_projection.py::test_good_sql_passes_required_outputs
+scripts/test_vendor_id_projection.py::test_wrong_vendor_name_sql_is_rejected
+scripts/test_vendor_id_projection.py::test_good_sql_is_confidence_eligible
+scripts/test_vendor_id_projection.py::test_generic_vendor_list_still_uses_name
+scripts/test_vendor_id_projection.py::test_vendor_id_filter_does_not_become_output
+
+=================================== ERRORS ====================================
+_____________ ERROR collecting scripts/test_a5_output_contract.py _____________
+ImportError while importing test module 'C:\Users\ashis\EPC_Agentic_AI\scripts\test_a5_output_contract.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\test_a5_output_contract.py:1: in <module>
+    from app.alpha_sql.action_executor import build_a5_final_output_contract
+E   ImportError: cannot import name 'build_a5_final_output_contract' from 'app.alpha_sql.action_executor' (C:\Users\ashis\EPC_Agentic_AI\app\alpha_sql\action_executor.py)
+------------------------------- Captured stdout -------------------------------
+[AlphaSQL patch] fail-closed-entity-v2 action_executor loaded
+[AlphaSQL patch] typo-aware-entity-failclosed-v13 action_executor loaded
+[AlphaSQL patch] sql-generation-grounding-v14 action_executor loaded
+[AlphaSQL patch] filter-vs-entity-disambiguation-v15 action_executor loaded
+[AlphaSQL patch] text-predicate-disambiguation-v18 action_executor loaded
+[AlphaSQL patch] sibling-fk-path-prompt-v18 action_executor loaded
+[AlphaSQL patch] universal-result-grain-v1 action_executor loaded
+[AlphaSQL patch] relational-scope-runtime-v4 action_executor loaded
+[AlphaSQL patch] scoped-full-details-runtime-v2 action_executor loaded
+[AlphaSQL patch] action-observability-v24 action_executor loaded
+[AlphaSQL patch] date-scope-disambiguation-v10 loaded
+[AlphaSQL patch] relational-scope-plan-v3 loaded
+[AlphaSQL patch] scoped-full-details-v2 loaded
+[AlphaSQL patch] typo-tolerant-intent-v1 loaded
+[AlphaSQL patch] selective-projection-v10 loaded
+[AlphaSQL patch] schema-token-transposition-v12 loaded
+[AlphaSQL patch] projection-filter-boundary-v15 loaded
+[AlphaSQL patch] contextual-column-owner-v17 loaded
+[AlphaSQL patch] typo-filter-shorthand-v17 loaded
+[AlphaSQL patch] text-filter-grounding-v18 loaded
+[AlphaSQL patch] terminal-role-artifact-v19 loaded
+[AlphaSQL patch] unit-price-projection-v20 loaded
+[AlphaSQL patch] schema-output-registry-v21 loaded
+[AlphaSQL patch] explicit-only-projection-v23 loaded
+[AlphaSQL patch] sibling-scope-bridge-v18 loaded
+[AlphaSQL patch] role-aware-intent-v26 loaded
+[AlphaSQL patch] predicate-aware-with-v27 loaded
+[AlphaSQL patch] semantic-validator-date-scope-v8 loaded
+[AlphaSQL patch] relational-scope-v11 loaded
+[AlphaSQL patch] scoped-full-details-validator-v2 loaded
+[AlphaSQL patch] cte-final-projection-v3 loaded
+[AlphaSQL patch] scoped-semantic-quality-v6 loaded
+[AlphaSQL patch] selective-projection-quality-v10 loaded
+[AlphaSQL patch] distinct-projection-parser-v11 loaded
+[AlphaSQL patch] strict-all-actions-rollout-trace-v29 loaded
+[AlphaSQL patch] lsh-quality-v1 index loaded
+[AlphaSQL patch] retriever-explicit-entity-v3 loaded
+[AlphaSQL patch] typo-aware-entity-grounding-v5 loaded
+_____________ ERROR collecting scripts/test_failopen_hitl_v19.py ______________
+scripts\test_failopen_hitl_v19.py:16: in <module>
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:755: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:892: in get_code
+    ???
+<frozen importlib._bootstrap_external>:950: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\ashis\\EPC_Agentic_AI\\scripts\\question_intent.py'
+______________ ERROR collecting scripts/test_intent_owner_v17.py ______________
+scripts\test_intent_owner_v17.py:12: in <module>
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:755: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:892: in get_code
+    ???
+<frozen importlib._bootstrap_external>:950: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\ashis\\EPC_Agentic_AI\\scripts\\question_intent.py'
+________________ ERROR collecting scripts/test_mcts_reward.py _________________
+ImportError while importing test module 'C:\Users\ashis\EPC_Agentic_AI\scripts\test_mcts_reward.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\test_mcts_reward.py:8: in <module>
+    from app.alpha_sql.reward import (
+E   ImportError: cannot import name 'calculate_consistency_score' from 'app.alpha_sql.reward' (C:\Users\ashis\EPC_Agentic_AI\app\alpha_sql\reward.py)
+_____________ ERROR collecting scripts/test_parallel_mcts_v14.py ______________
+scripts\test_parallel_mcts_v14.py:4: in <module>
+    SOURCE = Path(__file__).with_name('controller.py').read_text(encoding='utf-8')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\ashis\\EPC_Agentic_AI\\scripts\\controller.py'
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\ashis\EPC_Agentic_AI\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR scripts/test_a5_output_contract.py
+ERROR scripts/test_failopen_hitl_v19.py - FileNotFoundError: [Errno 2] No suc...
+ERROR scripts/test_intent_owner_v17.py - FileNotFoundError: [Errno 2] No such...
+ERROR scripts/test_mcts_reward.py
+ERROR scripts/test_parallel_mcts_v14.py - FileNotFoundError: [Errno 2] No suc...
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!
+183 tests collected, 5 errors in 11.79s

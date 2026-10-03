@@ -52,6 +52,11 @@ RUNTIME_SEMANTIC_BASE_WEIGHT = 0.75
 RUNTIME_CONSISTENCY_WEIGHT = 0.20
 RUNTIME_SQL_SUPPORT_WEIGHT = 0.05
 
+# Provisional consistency when a rollout has no earlier result to compare
+# against (e.g. R1-R3 in the first parallel round). A rollout never counts as
+# agreeing with itself, so "no evidence" is neutral rather than full agreement.
+PROVISIONAL_NO_PEER_CONSISTENCY = 0.5
+
 
 ActionExecutor = Callable[
     [ReasoningState, ActionType, float],
@@ -1441,6 +1446,10 @@ def calculate_provisional_rollout_reward(
     - execution/semantic validity;
     - deterministic semantic-quality checks;
     - agreement with execution results already seen in the search.
+
+    Consistency is measured against OTHER terminal rollouts only. The node
+    itself is excluded, so a rollout with no peers gets the neutral
+    PROVISIONAL_NO_PEER_CONSISTENCY instead of an automatic 1.0.
     """
 
     if not node.is_terminal:
@@ -1467,24 +1476,25 @@ def calculate_provisional_rollout_reward(
     if target_fingerprint is None:
         return round(0.7 * semantic_score, 6)
 
-    comparable_nodes = [
+    peer_nodes = [
         item
-        for item in (terminal_nodes or [node])
+        for item in (terminal_nodes or [])
         if (
-            get_result_fingerprint(item) is not None
+            item is not node
+            and get_result_fingerprint(item) is not None
             and calculate_semantic_quality_score(item.state)[0] > 0.0
         )
     ]
 
-    if not comparable_nodes:
-        consistency = 1.0
+    if not peer_nodes:
+        consistency = PROVISIONAL_NO_PEER_CONSISTENCY
     else:
         matching = sum(
             1
-            for item in comparable_nodes
+            for item in peer_nodes
             if get_result_fingerprint(item) == target_fingerprint
         )
-        consistency = matching / len(comparable_nodes)
+        consistency = matching / len(peer_nodes)
 
     return combine_runtime_reward(
         semantic_score=semantic_score,

@@ -1,28 +1,108 @@
 from __future__ import annotations
 
-"""Human-readable Alpha-SQL A1-A7 file tracing.
+"""Clean per-rollout Alpha-SQL A1-A7 tracing.
 
-This module is intentionally diagnostic-only. It does not mutate reasoning
-state, change prompts, alter rewards, modify MCTS decisions, or participate in
-validation. Its only job is to make the existing reasoning pipeline visible as
-plain text log files inside the EPC_Agentic_AI project so they can be opened from
-VS Code Explorer.
+V30 is diagnostic-only. It does NOT change prompts, MCTS selection, rewards,
+SQL generation, validation, or execution.
 
-V25 intentionally does NOT print A1-A7 trace blocks to the terminal. Existing
-Uvicorn, LLM timing, MCTS performance and other legacy backend prints are not
-owned by this module and are therefore unchanged.
+The log is intentionally organized the way a human reads one rollout:
+
+    ROLLOUT R1
+    EXACT PATH: A1 -> A4 -> A5 -> A7
+
+    A1 ...
+      Purpose: ...
+      What happened: <actual A1 output from this selected path>
+
+    A4 ...
+      Purpose: ...
+      What happened: <actual A4 output from this selected path>
+
+    A5 ...
+      Purpose: ...
+      What happened: <actual SQL generated on this selected path>
+
+    A7 ...
+      Purpose: ...
+      What happened: <terminal SQL / validation>
+
+    FINAL SQL FOR R1: ...
+    REWARD SCORE: ...
+
+Only actions that belong to the FINAL selected path are printed in
+``latest_query.log``. MCTS exploration/expansion events are buffered internally
+and are not dumped into the human-readable log.
+
+All seven Alpha-SQL action states are supported generically: A1, A2, A3, A4,
+A5, A6, and A7. A rollout may contain any valid subset/order chosen by the
+real MCTS controller, and the logger prints only those selected actions.
 """
 
 import hashlib
 import os
+import re
 import threading
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable
 
 
+# ---------------------------------------------------------------------------
+# Human-readable action definitions
+# ---------------------------------------------------------------------------
+
+ACTION_INFO: dict[str, tuple[str, str]] = {
+    "A1": (
+        "Question Rephrasing",
+        "Clarify/rephrase the user question and preserve the requested conditions so later actions can reason from a cleaner database-oriented question.",
+    ),
+    "A2": (
+        "Schema Selection",
+        "Select the tables, columns, and relationships that are relevant to the question.",
+    ),
+    "A3": (
+        "Column Value Identification",
+        "Ground names, statuses, dates, categories, and other filters to actual database values.",
+    ),
+    "A4": (
+        "Column Function Identification",
+        "Identify SQL operations such as ORDER BY, GROUP BY, COUNT, SUM, AVG, MIN, MAX, ranking, or other required functions.",
+    ),
+    "A5": (
+        "SQL Generation",
+        "Generate the candidate SQL query using the question plus the available schema, grounded values, operations, and planning context.",
+    ),
+    "A6": (
+        "SQL Revision",
+        "Repair/revise the current SQL after execution, grounding, or semantic-validation feedback indicates a problem.",
+    ),
+    "A7": (
+        "Termination",
+        "Terminate this rollout and keep the current SQL as the rollout's terminal candidate for reward/ranking.",
+    ),
+}
+
+ACTION_OUTPUT_LABELS: dict[str, str] = {
+    "A1": "REPHRASED QUESTION / CONDITIONS",
+    "A2": "SELECTED SCHEMA / TABLES / COLUMNS / RELATIONSHIPS",
+    "A3": "IDENTIFIED / GROUNDED COLUMN VALUES",
+    "A4": "COLUMN FUNCTIONS / GROUPING / ORDERING / OPERATIONS",
+    "A5": "GENERATED SQL",
+    "A6": "REVISED SQL",
+    "A7": "TERMINAL SQL",
+}
+
+SUPPORTED_ACTIONS: tuple[str, ...] = ("A1", "A2", "A3", "A4", "A5", "A6", "A7")
+
+
+# ---------------------------------------------------------------------------
+# Runtime state used only by the tracer
+# ---------------------------------------------------------------------------
+
 _TRACE_LOCAL = threading.local()
 _FILE_LOCK = threading.RLock()
+_BUFFER_LOCK = threading.RLock()
 
 
 def _env_flag(name: str, default: bool) -> bool:
@@ -33,21 +113,22 @@ def _env_flag(name: str, default: bool) -> bool:
 
 
 TRACE_ENABLED = _env_flag("ALPHASQL_ACTION_TRACE", True)
-TRACE_MAX_CHARS = max(1000, int(os.getenv("ALPHASQL_ACTION_TRACE_MAX_CHARS", "8000")))
+TRACE_MAX_CHARS = max(
+    1000,
+    int(os.getenv("ALPHASQL_ACTION_TRACE_MAX_CHARS", "8000")),
+)
 
 # app/alpha_sql/action_trace.py -> project root is parents[2].
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 _DEFAULT_TRACE_DIR = _PROJECT_ROOT / "logs" / "alpha_sql"
-TRACE_DIR = Path(os.getenv("ALPHASQL_ACTION_TRACE_DIR", str(_DEFAULT_TRACE_DIR))).resolve()
+TRACE_DIR = Path(
+    os.getenv("ALPHASQL_ACTION_TRACE_DIR", str(_DEFAULT_TRACE_DIR))
+).resolve()
 TRACE_DIR.mkdir(parents=True, exist_ok=True)
 
 LATEST_TRACE_FILE = TRACE_DIR / "latest_query.log"
 SESSION_TRACE_FILE = TRACE_DIR / "all_queries.log"
 
-# ``latest_query.log`` is reset when a new Alpha-SQL question begins.
-# ``all_queries.log`` remains append-only for the current development history.
-# Set ALPHASQL_ACTION_TRACE_SESSION_RESET=true if you prefer it cleared each
-# time the backend process starts.
 if _env_flag("ALPHASQL_ACTION_TRACE_SESSION_RESET", False):
     SESSION_TRACE_FILE.write_text("", encoding="utf-8")
 
@@ -56,35 +137,63 @@ if not LATEST_TRACE_FILE.exists():
 if not SESSION_TRACE_FILE.exists():
     SESSION_TRACE_FILE.write_text("", encoding="utf-8")
 
-
-def set_action_trace_context(
-    *,
-    label: str,
-    phase: str,
-    round_number: int | None = None,
-) -> None:
-    """Attach a rollout/recovery label to the current worker thread."""
-
-    _TRACE_LOCAL.label = str(label)
-    _TRACE_LOCAL.phase = str(phase)
-    _TRACE_LOCAL.round_number = round_number
+print("[AlphaSQL patch] selected-node-rollout-trace-v30 loaded")
 
 
-def clear_action_trace_context() -> None:
-    """Clear worker-local diagnostic context."""
+@dataclass
+class _ActionRecord:
+    question_id: str
+    phase: str
+    label: str
+    round_number: int | None
+    parent_path: tuple[str, ...]
+    action: str
+    temperature: float
+    output: str
+    sql_before: str | None
+    execution_summary: str | None
+    error: str | None = None
 
-    for name in ("label", "phase", "round_number"):
-        if hasattr(_TRACE_LOCAL, name):
-            delattr(_TRACE_LOCAL, name)
+
+# Key:
+# (question_id, phase, rollout_label, parent_path, action)
+_ACTION_RECORDS: dict[
+    tuple[str, str, str, tuple[str, ...], str],
+    _ActionRecord,
+] = {}
+
+# V30 intentionally does not substitute shared-plan outputs for missing rollout records.
+
+# Map (phase, rollout label) -> question id so trace_rollout_summary() can find
+# the action records even though its public signature does not include question.
+_ROLLOUT_QUESTION_IDS: dict[tuple[str, str], str] = {}
+
+# latest_query.log is rewritten after each completed rollout so the file stays
+# ordered R1, R2, R3... even when worker threads finish out of order.
+_ACTIVE_QUESTION_ID: str | None = None
+_ACTIVE_QUESTION: str = ""
+_COMPLETED_LATEST_BLOCKS: dict[tuple[str, str], str] = {}
+# Value-retrieval reports for the active question, in first-use order.
+_RETRIEVAL_BLOCKS: dict[str, str] = {}
 
 
-def _context_prefix() -> str:
-    label = getattr(_TRACE_LOCAL, "label", None) or threading.current_thread().name
-    phase = getattr(_TRACE_LOCAL, "phase", None) or "DIRECT"
-    round_number = getattr(_TRACE_LOCAL, "round_number", None)
-    if round_number is None:
-        return f"[{phase}:{label}]"
-    return f"[{phase}:{label}:round={round_number}]"
+# ---------------------------------------------------------------------------
+# Small helpers
+# ---------------------------------------------------------------------------
+
+
+def _action_title(action_value: str) -> str:
+    return ACTION_INFO.get(
+        action_value,
+        (action_value, "Unknown action."),
+    )[0]
+
+
+def _action_purpose(action_value: str) -> str:
+    return ACTION_INFO.get(
+        action_value,
+        (action_value, "Unknown action."),
+    )[1]
 
 
 def _question_id(question: str | None) -> str:
@@ -94,10 +203,10 @@ def _question_id(question: str | None) -> str:
 
 def _clip(value: Any, max_chars: int = TRACE_MAX_CHARS) -> str:
     if value is None:
-        return "<none>"
+        return "NOT_AVAILABLE"
     text = str(value).strip()
     if not text:
-        return "<empty>"
+        return "NOT_AVAILABLE"
     if len(text) <= max_chars:
         return text
     omitted = len(text) - max_chars
@@ -110,38 +219,90 @@ def _safe_bool(value: Any) -> str:
     return str(bool(value))
 
 
-def _execution_summary(state: Any) -> str:
-    execution = getattr(state, "execution_result", None)
-    error = getattr(state, "execution_error", None)
-    if not isinstance(execution, dict):
+def _action_value(value: Any) -> str:
+    return str(getattr(value, "value", value))
+
+
+def _reasoning_path(state: Any) -> tuple[str, ...]:
+    """Return the action path in true reasoning-history order.
+
+    ``used_actions`` is a set in ReasoningState, so it must NOT be used to
+    reconstruct path order. ``reasoning_history`` is ordered and is therefore
+    the preferred source.
+    """
+
+    history = getattr(state, "reasoning_history", None)
+    if history:
+        values: list[str] = []
+        for step in history:
+            action = getattr(step, "action", None)
+            if action is None:
+                continue
+            values.append(_action_value(action))
+        return tuple(values)
+
+    return ()
+
+
+def _current_sql(state: Any) -> str | None:
+    current_sql = getattr(state, "current_sql", None)
+    if callable(current_sql):
+        value = current_sql()
+        if value is not None and str(value).strip():
+            return str(value).strip()
+    return None
+
+
+def _execution_summary_from_values(
+    execution_result: Any,
+    execution_error: Any,
+) -> str:
+    if not isinstance(execution_result, dict):
+        error_text = _clip(execution_error, 1800)
         return (
-            "execution_result=<none-or-non-dict>\n"
-            f"execution_error={_clip(error, 1800)}"
+            "success=n/a\n"
+            "semantic_success=n/a\n"
+            "semantic_quality_score=n/a\n"
+            "value_grounding_success=n/a\n"
+            "row_count=n/a\n"
+            "columns=n/a\n"
+            f"execution_error={error_text}"
         )
 
-    columns = execution.get("columns")
-    row_count = execution.get("row_count")
-    semantic_errors = execution.get("semantic_errors") or []
-    semantic_warnings = execution.get("semantic_warnings") or []
-    grounding_errors = execution.get("value_grounding_errors") or []
+    columns = execution_result.get("columns")
+    row_count = execution_result.get("row_count")
+    semantic_errors = execution_result.get("semantic_errors") or []
+    semantic_warnings = execution_result.get("semantic_warnings") or []
+    grounding_errors = execution_result.get("value_grounding_errors") or []
 
     parts = [
-        f"success={_safe_bool(execution.get('success'))}",
-        f"semantic_success={_safe_bool(execution.get('semantic_success'))}",
-        f"semantic_quality_score={execution.get('semantic_quality_score', 'n/a')}",
-        f"value_grounding_success={_safe_bool(execution.get('value_grounding_success'))}",
+        f"success={_safe_bool(execution_result.get('success'))}",
+        f"semantic_success={_safe_bool(execution_result.get('semantic_success'))}",
+        "semantic_quality_score="
+        f"{execution_result.get('semantic_quality_score', 'n/a')}",
+        "value_grounding_success="
+        f"{_safe_bool(execution_result.get('value_grounding_success'))}",
         f"row_count={row_count if row_count is not None else 'n/a'}",
         f"columns={columns if columns is not None else 'n/a'}",
     ]
+
     if semantic_errors:
         parts.append("semantic_errors=" + _clip(semantic_errors, 2200))
     if semantic_warnings:
         parts.append("semantic_warnings=" + _clip(semantic_warnings, 2200))
     if grounding_errors:
         parts.append("value_grounding_errors=" + _clip(grounding_errors, 2200))
-    if error:
-        parts.append("execution_error=" + _clip(error, 2200))
+    if execution_error:
+        parts.append("execution_error=" + _clip(execution_error, 2200))
+
     return "\n".join(parts)
+
+
+def _execution_summary(state: Any) -> str:
+    return _execution_summary_from_values(
+        getattr(state, "execution_result", None),
+        getattr(state, "execution_error", None),
+    )
 
 
 def _action_state_output(state: Any, action_value: str) -> str:
@@ -157,14 +318,73 @@ def _action_state_output(state: Any, action_value: str) -> str:
         return _clip(getattr(state, "generated_sql", None))
     if action_value == "A6":
         revised = getattr(state, "revised_sql", None)
-        if revised:
+        if revised is not None and str(revised).strip():
             return _clip(revised)
-        current_sql = getattr(state, "current_sql", None)
-        return _clip(current_sql() if callable(current_sql) else None)
+        return _clip(_current_sql(state))
     if action_value == "A7":
-        current_sql = getattr(state, "current_sql", None)
-        return _clip(current_sql() if callable(current_sql) else None)
-    return "<unknown action>"
+        return _clip(_current_sql(state))
+    return "UNKNOWN_ACTION_OUTPUT"
+
+
+def _format_action_record(
+    index: int,
+    action_value: str,
+    record: _ActionRecord | None,
+) -> str:
+    title = _action_title(action_value)
+    purpose = _action_purpose(action_value)
+
+    lines = [
+        "-" * 88,
+        f"ACTION {index}: {action_value} — {title}",
+        f"PURPOSE: {purpose}",
+    ]
+
+    if record is not None:
+        lines.append(f"CAPTURED IN: {record.phase}/{record.label} (selected tree node snapshot)")
+        lines.append(f"TEMPERATURE: {record.temperature:.2f}")
+        lines.append(
+            "PARENT PATH: "
+            + (" -> ".join(record.parent_path) if record.parent_path else "ROOT")
+        )
+
+        if action_value == "A6" and record.sql_before:
+            lines.append("SQL BEFORE REVISION:\n" + record.sql_before)
+
+        label = ACTION_OUTPUT_LABELS.get(action_value, "ACTION OUTPUT")
+        lines.append(
+            "WHAT HAPPENED INSIDE THIS ACTION:\n"
+            + label
+            + ":\n"
+            + record.output
+        )
+
+        if record.execution_summary and action_value in {"A5", "A6", "A7"}:
+            lines.append(
+                "EXECUTION / VALIDATION AFTER THIS ACTION:\n"
+                + record.execution_summary
+            )
+
+        if record.error:
+            lines.append("ACTION ERROR:\n" + record.error)
+
+        return "\n".join(lines)
+
+    lines.append(
+        "WHAT HAPPENED INSIDE THIS ACTION:\n"
+        "NOT CAPTURED FROM THIS EXACT MCTS PATH. Nothing was substituted or "
+        "inferred. The action appears here only because the MCTS controller "
+        "reported it in the authoritative final path."
+    )
+    return "\n".join(lines)
+
+
+def _natural_rollout_key(item: tuple[str, str]) -> tuple[int, int, str]:
+    phase, label = item
+    match = re.search(r"(\d+)", label)
+    number = int(match.group(1)) if match else 10**9
+    phase_rank = 0 if phase.upper() == "MCTS" else 1
+    return (phase_rank, number, label)
 
 
 def _append_text(path: Path, text: str) -> None:
@@ -175,69 +395,119 @@ def _append_text(path: Path, text: str) -> None:
         handle.flush()
 
 
-def _write_block(title: str, lines: Iterable[str]) -> None:
-    """Write one trace block to project log files, never to stdout/stderr."""
-
-    if not TRACE_ENABLED:
-        return
-    separator = "=" * 96
-    body = "\n".join(str(line) for line in lines)
+def _query_header(question: str, qid: str) -> str:
     timestamp = datetime.now().astimezone().isoformat(timespec="milliseconds")
-    block = (
-        f"\n{separator}\n"
-        f"timestamp={timestamp}\n"
-        f"{title}\n"
-        f"{body}\n"
+    separator = "=" * 96
+    return (
+        f"{separator}\n"
+        f"ALPHASQL QUERY TRACE | timestamp={timestamp} | question_id={qid}\n"
+        "QUESTION:\n"
+        f"{_clip(question, 4000)}\n"
+        f"{separator}\n\n"
+        "HOW TO READ THIS FILE:\n"
+        "- Each completed rollout is shown as ONE clean block.\n"
+        "- The first line inside each rollout block is the EXACT selected path.\n"
+        "- Only actions that belong to that exact path are explained.\n"
+        "- All action states A1, A2, A3, A4, A5, A6, A7 are supported.\n"
+        "- After the action details you will see that rollout's FINAL SQL and REWARD SCORE.\n"
+        "- Exploratory MCTS branches that were not selected are intentionally hidden from this file.\n- Reused tree nodes retain their original capture label; unrelated samples and shared planning are never substituted.\n- FINAL SQL and REWARD are printed exactly from the values supplied by the MCTS controller.\n"
+        "- VALUE RETRIEVAL blocks show the LSH candidates, the edit / cosine / schema rankings, the RRF scores and the selected #1 value.\n"
         f"{separator}\n"
     )
+
+
+def _rewrite_latest_query_file() -> None:
+    if not TRACE_ENABLED:
+        return
+
     with _FILE_LOCK:
-        _append_text(LATEST_TRACE_FILE, block)
-        _append_text(SESSION_TRACE_FILE, block)
+        qid = _ACTIVE_QUESTION_ID or "unknown"
+        header = _query_header(_ACTIVE_QUESTION, qid)
+        blocks = [
+            _COMPLETED_LATEST_BLOCKS[key]
+            for key in sorted(_COMPLETED_LATEST_BLOCKS, key=_natural_rollout_key)
+        ]
+        body = header
+        if _RETRIEVAL_BLOCKS:
+            body += "\n" + "\n\n".join(_RETRIEVAL_BLOCKS.values()) + "\n\n"
+        if blocks:
+            body += "\n\n".join(blocks) + "\n"
+        else:
+            body += "\nNo rollout has completed yet.\n"
+        LATEST_TRACE_FILE.write_text(body, encoding="utf-8")
 
 
-def _begin_query_trace(question: str) -> None:
-    """Start a clean latest-query file and append a session-level query header."""
+def begin_query_trace(question: str) -> None:
+    global _ACTIVE_QUESTION_ID, _ACTIVE_QUESTION
 
     if not TRACE_ENABLED:
         return
+
     qid = _question_id(question)
-    timestamp = datetime.now().astimezone().isoformat(timespec="milliseconds")
-    header = (
-        "=" * 96
-        + "\n"
-        + f"ALPHASQL QUERY TRACE START | timestamp={timestamp} | question_id={qid}\n"
-        + "QUESTION:\n"
-        + _clip(question, 4000)
-        + "\n"
-        + "=" * 96
-        + "\n"
-    )
+
+    with _BUFFER_LOCK:
+        _ACTIVE_QUESTION_ID = qid
+        _ACTIVE_QUESTION = question
+        _COMPLETED_LATEST_BLOCKS.clear()
+        _RETRIEVAL_BLOCKS.clear()
+        _ACTION_RECORDS.clear()
+        _ROLLOUT_QUESTION_IDS.clear()
+
+    _rewrite_latest_query_file()
+
+    # all_queries.log remains append-only and receives a simple query header.
     with _FILE_LOCK:
-        LATEST_TRACE_FILE.write_text(header, encoding="utf-8")
-        _append_text(SESSION_TRACE_FILE, "\n" + header)
+        _append_text(SESSION_TRACE_FILE, "\n" + _query_header(question, qid))
+        print(_query_header(question, qid), flush=True)
+
+
+# ---------------------------------------------------------------------------
+# Public API used by the existing Alpha-SQL code
+# ---------------------------------------------------------------------------
+
+
+def set_action_trace_context(
+    *,
+    label: str,
+    phase: str,
+    round_number: int | None = None,
+) -> None:
+    """Attach rollout/recovery identity to the current worker thread."""
+
+    _TRACE_LOCAL.label = str(label)
+    _TRACE_LOCAL.phase = str(phase)
+    _TRACE_LOCAL.round_number = round_number
+
+
+def clear_action_trace_context() -> None:
+    """Clear worker-local diagnostic context."""
+
+    for name in ("label", "phase", "round_number"):
+        if hasattr(_TRACE_LOCAL, name):
+            delattr(_TRACE_LOCAL, name)
 
 
 def trace_action_start(state: Any, action: Any, temperature: float) -> None:
-    """Log the action selected by the MCTS path before it executes."""
+    """Register rollout/question identity without writing exploration noise.
+
+    V30 deliberately does not print START blocks. The useful information is
+    buffered and emitted only after the controller supplies the exact final
+    rollout path.
+    """
 
     if not TRACE_ENABLED:
         return
-    action_value = getattr(action, "value", str(action))
-    action_name = getattr(action, "name", action_value)
+
     question = getattr(state, "question", "")
-    used_actions = [getattr(item, "value", str(item)) for item in getattr(state, "used_actions", set())]
-    current_sql = getattr(state, "current_sql", None)
-    current_sql_value = current_sql() if callable(current_sql) else None
-    _write_block(
-        f"[AlphaSQL TRACE]{_context_prefix()}[{action_value} {action_name}][START]",
-        [
-            f"question_id={_question_id(question)}",
-            "QUESTION:\n" + _clip(question, 3000),
-            f"temperature={temperature:.2f}",
-            "used_actions_before=" + (" -> ".join(sorted(used_actions)) if used_actions else "START"),
-            "current_sql_before:\n" + _clip(current_sql_value, 5000),
-        ],
+    qid = _question_id(question)
+    phase = str(getattr(_TRACE_LOCAL, "phase", None) or "DIRECT")
+    label = str(
+        getattr(_TRACE_LOCAL, "label", None)
+        or threading.current_thread().name
     )
+
+    with _BUFFER_LOCK:
+        _ROLLOUT_QUESTION_IDS[(phase, label)] = qid
 
 
 def trace_action_result(
@@ -246,58 +516,124 @@ def trace_action_result(
     action: Any,
     temperature: float,
 ) -> None:
-    """Log the stored A1-A7 output and validation/execution state."""
+    """Buffer the result of one explored action.
+
+    The snapshot is attached to the exact result state and survives tree copies.
+    The controller supplies its terminal node so identical action sequences from
+    different samples cannot overwrite the selected output.
+    """
 
     if not TRACE_ENABLED:
         return
-    action_value = getattr(action, "value", str(action))
-    action_name = getattr(action, "name", action_value)
-    question = getattr(after_state, "question", getattr(before_state, "question", ""))
 
-    details: list[str] = [
-        f"question_id={_question_id(question)}",
-        f"temperature={temperature:.2f}",
-    ]
+    action_value = _action_value(action)
+    question = getattr(
+        after_state,
+        "question",
+        getattr(before_state, "question", ""),
+    )
+    qid = _question_id(question)
+    phase = str(getattr(_TRACE_LOCAL, "phase", None) or "DIRECT")
+    label = str(
+        getattr(_TRACE_LOCAL, "label", None)
+        or threading.current_thread().name
+    )
+    round_number = getattr(_TRACE_LOCAL, "round_number", None)
 
-    labels = {
-        "A1": "REPHRASED QUESTION / CONDITIONS",
-        "A2": "SELECTED SCHEMA / TABLES / COLUMNS / RELATIONSHIPS",
-        "A3": "IDENTIFIED / GROUNDED COLUMN VALUES",
-        "A4": "COLUMN FUNCTIONS / GROUPING / ORDERING / OPERATIONS",
-        "A5": "GENERATED SQL",
-        "A6": "REVISED SQL",
-        "A7": "TERMINAL SQL",
-    }
-    details.append(labels.get(action_value, "ACTION OUTPUT") + ":\n" + _action_state_output(after_state, action_value))
+    parent_path = _reasoning_path(before_state)
 
-    if action_value == "A6":
-        before_sql = getattr(before_state, "current_sql", None)
-        before_sql_value = before_sql() if callable(before_sql) else None
-        details.insert(2, "SQL BEFORE REVISION:\n" + _clip(before_sql_value, 5000))
+    # Defensive fallback: some state implementations may not expose the parent
+    # history on before_state but do expose the new history on after_state.
+    if not parent_path:
+        after_path = _reasoning_path(after_state)
+        if after_path and after_path[-1] == action_value:
+            parent_path = after_path[:-1]
 
+    # Preserve the recorded payload verbatim, including long SQL and A7 output.
+    steps = getattr(after_state, "reasoning_history", ())
+    output = next((str(step.output) for step in reversed(steps)
+                   if _action_value(step.action) == action_value),
+                  _action_state_output(after_state, action_value))
+    sql_before = _current_sql(before_state)
+    execution_summary = None
     if action_value in {"A5", "A6", "A7"}:
-        details.append("EXECUTION / VALIDATION:\n" + _execution_summary(after_state))
+        execution_summary = _execution_summary(after_state)
 
-    _write_block(
-        f"[AlphaSQL TRACE]{_context_prefix()}[{action_value} {action_name}][DONE]",
-        details,
+    record = _ActionRecord(
+        question_id=qid,
+        phase=phase,
+        label=label,
+        round_number=round_number,
+        parent_path=parent_path,
+        action=action_value,
+        temperature=float(temperature),
+        output=output,
+        sql_before=sql_before,
+        execution_summary=execution_summary,
     )
 
+    # Travels with this exact state through deepcopy/tree reuse. A path alone
+    # cannot distinguish independently sampled siblings with identical actions.
+    after_state._action_trace_record = record
+    key = (qid, phase, label, parent_path, action_value)
 
-def trace_action_error(state: Any, action: Any, temperature: float, error: BaseException) -> None:
+    with _BUFFER_LOCK:
+        _ROLLOUT_QUESTION_IDS[(phase, label)] = qid
+        _ACTION_RECORDS[key] = record
+
+
+def trace_action_error(
+    state: Any,
+    action: Any,
+    temperature: float,
+    error: BaseException,
+) -> None:
+    """Buffer an action error instead of printing an exploration block."""
+
     if not TRACE_ENABLED:
         return
-    action_value = getattr(action, "value", str(action))
-    action_name = getattr(action, "name", action_value)
+
+    action_value = _action_value(action)
     question = getattr(state, "question", "")
-    _write_block(
-        f"[AlphaSQL TRACE]{_context_prefix()}[{action_value} {action_name}][ERROR]",
-        [
-            f"question_id={_question_id(question)}",
-            f"temperature={temperature:.2f}",
-            f"exception={type(error).__name__}: {_clip(error, 3000)}",
-        ],
+    qid = _question_id(question)
+    phase = str(getattr(_TRACE_LOCAL, "phase", None) or "DIRECT")
+    label = str(
+        getattr(_TRACE_LOCAL, "label", None)
+        or threading.current_thread().name
     )
+    round_number = getattr(_TRACE_LOCAL, "round_number", None)
+    parent_path = _reasoning_path(state)
+
+    record = _ActionRecord(
+        question_id=qid,
+        phase=phase,
+        label=label,
+        round_number=round_number,
+        parent_path=parent_path,
+        action=action_value,
+        temperature=float(temperature),
+        output="ACTION DID NOT COMPLETE",
+        sql_before=_current_sql(state),
+        execution_summary=_execution_summary(state)
+        if action_value in {"A5", "A6", "A7"}
+        else None,
+        error=f"{type(error).__name__}: {_clip(error, 3000)}",
+    )
+
+    key = (qid, phase, label, parent_path, action_value)
+    with _BUFFER_LOCK:
+        _ROLLOUT_QUESTION_IDS[(phase, label)] = qid
+        _ACTION_RECORDS[key] = record
+    block = (
+        f"ROLLOUT {label} | PHASE={phase} | question_id={qid}\n"
+        f"ACTION FAILED: {action_value} | COMPLETED PARENT PATH: "
+        + (" -> ".join(parent_path) or "ROOT") + "\n"
+        + _format_action_record(len(parent_path) + 1, action_value, record)
+        + "\nNo terminal SQL or reward is reported for this failed action."
+    )
+    with _FILE_LOCK:
+        _append_text(SESSION_TRACE_FILE, "\n" + block + "\n")
+        print(block, flush=True)
 
 
 def trace_shared_support_plan(
@@ -309,39 +645,119 @@ def trace_shared_support_plan(
     retrieved_values: str,
     action_outputs: dict[Any, str],
 ) -> None:
-    """Print the shared A1-A4 plan once before parallel workers begin."""
+    """Shared preparation is not an executed rollout action.
+
+    The controller starts the trace once per search, even without a shared plan.
+    Actual selected actions capture their own outputs when executed.
+    """
 
     if not TRACE_ENABLED:
         return
 
-    _begin_query_trace(question)
+    # Shared planning is context preparation, not a selected rollout action.
+    return
 
-    _write_block(
-        "[AlphaSQL TRACE][SHARED-PLAN][CONTEXT]",
+
+def trace_value_retrieval(key: str, report: str | None) -> None:
+    """Add one value-retrieval report to both logs, once per question."""
+
+    if not TRACE_ENABLED or not report:
+        return
+
+    separator = "=" * 96
+    with _BUFFER_LOCK:
+        if _ACTIVE_QUESTION_ID is None or key in _RETRIEVAL_BLOCKS:
+            return
+        block = f"{separator}\n{report}\n{separator}"
+        _RETRIEVAL_BLOCKS[key] = block
+
+    _rewrite_latest_query_file()
+
+    with _FILE_LOCK:
+        _append_text(SESSION_TRACE_FILE, "\n" + block + "\n")
+
+
+def _find_selected_action_record(
+    *,
+    qid: str,
+    phase: str,
+    label: str,
+    parent_path: tuple[str, ...],
+    action_value: str,
+) -> _ActionRecord | None:
+    # Legacy callers without a terminal node: never borrow across rollouts.
+    # If the exact record is missing, return None and print NOT CAPTURED.
+    exact_key = (qid, phase, label, parent_path, action_value)
+    return _ACTION_RECORDS.get(exact_key)
+
+
+def _build_rollout_block(
+    *,
+    qid: str,
+    label: str,
+    phase: str,
+    path_values: list[str],
+    sql: str | None,
+    execution_result: Any,
+    execution_error: Any,
+    reward: float | None,
+    selected_records: list[_ActionRecord | None] | None = None,
+) -> str:
+    separator = "=" * 96
+    path_text = " -> ".join(path_values) if path_values else "NO PATH RECORDED"
+
+    lines: list[str] = [
+        separator,
+        f"ROLLOUT {label} | PHASE={phase} | question_id={qid}",
+        f"EXACT SELECTED PATH: {path_text}",
+        "SUPPORTED ACTION STATES: A1, A2, A3, A4, A5, A6, A7",
+        separator,
+        "",
+    ]
+
+    parent_prefix: list[str] = []
+    for index, action_value in enumerate(path_values, start=1):
+        record = selected_records[index - 1] if selected_records is not None else _find_selected_action_record(
+            qid=qid,
+            phase=phase,
+            label=label,
+            parent_path=tuple(parent_prefix),
+            action_value=action_value,
+        )
+        lines.append(
+            _format_action_record(
+                index,
+                action_value,
+                record,
+            )
+        )
+        lines.append("")
+        parent_prefix.append(action_value)
+
+    final_sql = (
+        str(sql)
+        if sql is not None and str(sql).strip()
+        else "NO USABLE FINAL SQL WAS PRODUCED BY THIS ROLLOUT"
+    )
+    reward_text = repr(reward) if reward is not None else "N/A (controller did not supply a rollout reward)"
+
+    lines.extend(
         [
-            f"question_id={_question_id(question)}",
-            f"source={source}",
-            "ORIGINAL QUESTION:\n" + _clip(question, 3500),
-            "DETERMINISTIC INTENT CONSTRAINTS:\n" + _clip(intent_constraints, 7000),
-            "STRUCTURED QUERY PLAN / JOIN PATH:\n" + _clip(structured_plan, 7000),
-            "VALUE-RETRIEVAL CONTEXT:\n" + _clip(retrieved_values, 7000),
-        ],
+            "-" * 88,
+            f"FINAL SQL FOR {label}:",
+            final_sql,
+            "",
+            f"REWARD SCORE FOR {label}: {reward_text}",
+            "REWARD TYPE: provisional MCTS rollout reward; final HITL ranking may differ.",
+            "",
+            "FINAL EXECUTION / VALIDATION:",
+            _execution_summary_from_values(execution_result, execution_error),
+            "",
+            separator,
+        ]
     )
 
-    friendly_names = {
-        "A1": "Question Rephrasing",
-        "A2": "Schema Selection",
-        "A3": "Column Value Identification",
-        "A4": "Column Function Identification",
-    }
-    for action, output in action_outputs.items():
-        value = getattr(action, "value", str(action))
-        if value not in friendly_names:
-            continue
-        _write_block(
-            f"[AlphaSQL TRACE][SHARED-PLAN][{value} {friendly_names[value]}]",
-            ["OUTPUT:\n" + _clip(output, 8000)],
-        )
+    return "\n".join(lines)
 
 
 def trace_rollout_summary(
@@ -353,28 +769,70 @@ def trace_rollout_summary(
     execution_result: Any,
     execution_error: Any,
     reward: float | None = None,
+    terminal_node: Any = None,
 ) -> None:
-    """Write one compact end-of-rollout/recovery path summary."""
+    """Emit one clean authoritative block for a completed rollout.
+
+    The MCTS controller supplies ``path`` here, so this is the authoritative
+    selected path. With terminal_node, snapshots come from its actual ancestors,
+    including reused nodes. It prints each action separately, then final SQL +
+    reward for the rollout.
+    """
 
     if not TRACE_ENABLED:
         return
-    path_values = list(path)
-    temp_state = type("TraceState", (), {})()
-    temp_state.execution_result = execution_result
-    temp_state.execution_error = execution_error
-    _write_block(
-        f"[AlphaSQL TRACE][{phase}:{label}][PATH SUMMARY]",
-        [
-            "PATH=" + (" -> ".join(path_values) if path_values else "<none>"),
-            (f"provisional_reward={reward:.3f}" if reward is not None else "reward=n/a"),
-            "FINAL SQL:\n" + _clip(sql, 6000),
-            "FINAL EXECUTION / VALIDATION:\n" + _execution_summary(temp_state),
-        ],
-    )
+
+    phase_text = str(phase)
+    label_text = str(label)
+    path_values = [_action_value(value) for value in path]
+    selected_records = None
+    if terminal_node is not None:
+        nodes = []
+        node = terminal_node
+        while node.parent is not None:
+            nodes.append(node)
+            node = node.parent
+        nodes.reverse()
+        path_values = [_action_value(node.action) for node in nodes]
+        selected_records = []
+        for node in nodes:
+            record = getattr(node.state, "_action_trace_record", None)
+            # Never report an inherited parent's record as this node's action.
+            if record is not None and record.action != _action_value(node.action):
+                record = None
+            selected_records.append(record)
+
+    with _BUFFER_LOCK:
+        qid = _ROLLOUT_QUESTION_IDS.get(
+            (phase_text, label_text),
+            _ACTIVE_QUESTION_ID or "unknown",
+        )
+
+        block = _build_rollout_block(
+            qid=qid,
+            label=label_text,
+            phase=phase_text,
+            path_values=path_values,
+            sql=sql,
+            execution_result=execution_result,
+            execution_error=execution_error,
+            reward=reward,
+            selected_records=selected_records,
+        )
+
+        _COMPLETED_LATEST_BLOCKS[(phase_text, label_text)] = block
+
+    # Keep latest_query.log sorted by rollout number for easy reading.
+    _rewrite_latest_query_file()
+
+    # Keep historical session log append-only.
+    with _FILE_LOCK:
+        _append_text(SESSION_TRACE_FILE, "\n" + block + "\n")
+        print(block, flush=True)
 
 
 def get_action_trace_file_paths() -> dict[str, str]:
-    """Return the on-disk trace files used by V25 file observability."""
+    """Return the on-disk trace files used by the diagnostic tracer."""
 
     return {
         "latest_query": str(LATEST_TRACE_FILE),

@@ -169,8 +169,7 @@ textarea:disabled {
   padding-right: 4px;
 }
 
-.history-item,
-.quick-query {
+.history-item {
   width: 100%;
   border: 0;
   background: transparent;
@@ -199,8 +198,7 @@ textarea:disabled {
   color: #737579;
 }
 
-.history-item:hover,
-.quick-query:hover {
+.history-item:hover {
   color: #ffffff;
   background: rgba(211, 228, 254, 0.08);
 }
@@ -216,17 +214,6 @@ textarea:disabled {
   color: #66d8ef;
 }
 
-
-.quick-section {
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(197, 198, 202, 0.2);
-}
-
-.quick-query {
-  padding: 9px 10px;
-  font-size: 12px;
-}
 
 .sidebar-footer {
   margin-top: auto;
@@ -385,8 +372,7 @@ textarea:disabled {
 
 .icon-button:disabled,
 .primary-action:disabled,
-.history-item:disabled,
-.quick-query:disabled {
+.history-item:disabled {
   opacity: 0.48;
 }
 
@@ -720,6 +706,15 @@ textarea:disabled {
 
 .candidate-card {
   padding: 18px;
+}
+
+/* Shown for review only: failed semantic/value-grounding validation. */
+.candidate-card-failed {
+  border-color: #ba1a1a;
+}
+
+.candidate-card-failed .eyebrow {
+  color: #93000a;
 }
 
 .candidate-top {

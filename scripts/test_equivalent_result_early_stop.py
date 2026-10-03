@@ -107,7 +107,6 @@ def test_unordered_equivalent_results_trigger_early_stop():
             different_answer_2,
         ],
         completed_rollouts=5,
-        requested_rollouts=12,
     )
 
     assert should_stop is True, reason
@@ -163,7 +162,6 @@ def test_three_cosmetic_variants_alone_are_not_independent_evidence():
     should_stop, reason = should_stop_complex_search_early(
         nodes,
         completed_rollouts=5,
-        requested_rollouts=12,
     )
 
     assert should_stop is False
@@ -225,7 +223,6 @@ def test_explicit_order_difference_does_not_create_false_consensus():
     should_stop, reason = should_stop_complex_search_early(
         [asc_1, asc_2, desc_1, desc_2, third_answer],
         completed_rollouts=5,
-        requested_rollouts=12,
     )
 
     assert should_stop is False

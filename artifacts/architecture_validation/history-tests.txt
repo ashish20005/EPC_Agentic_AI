@@ -1,0 +1,20 @@
+[Conversation patch] history-context-v22 chat loaded
+[AlphaSQL patch] date-scope-disambiguation-v10 loaded
+[AlphaSQL patch] relational-scope-plan-v3 loaded
+[AlphaSQL patch] scoped-full-details-v2 loaded
+[AlphaSQL patch] typo-tolerant-intent-v1 loaded
+[AlphaSQL patch] selective-projection-v10 loaded
+[AlphaSQL patch] schema-token-transposition-v12 loaded
+[AlphaSQL patch] projection-filter-boundary-v15 loaded
+[AlphaSQL patch] contextual-column-owner-v17 loaded
+[AlphaSQL patch] typo-filter-shorthand-v17 loaded
+[AlphaSQL patch] text-filter-grounding-v18 loaded
+[AlphaSQL patch] terminal-role-artifact-v19 loaded
+[AlphaSQL patch] unit-price-projection-v20 loaded
+[AlphaSQL patch] schema-output-registry-v21 loaded
+[AlphaSQL patch] explicit-only-projection-v23 loaded
+[AlphaSQL patch] sibling-scope-bridge-v18 loaded
+[AlphaSQL patch] role-aware-intent-v26 loaded
+[AlphaSQL patch] predicate-aware-with-v27 loaded
+[Conversation context] resolved | history_items=1 | context_used=True | current='what about unit price?' | resolved='show me the unit price for the material Gate Valve'
+ALL CONVERSATION HISTORY V22 TESTS PASSED

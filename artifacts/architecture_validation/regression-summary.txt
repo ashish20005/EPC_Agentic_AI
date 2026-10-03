@@ -1,0 +1,145 @@
+............FF...............FF....................................FF... [ 40%]
+.F...................FFF..................................FFF......FFF.. [ 81%]
+............................F....                                        [100%]
+================================== FAILURES ===================================
+_____________________ test_vendor_select_star_is_accepted _____________________
+scripts\test_all_details_projection.py:77: in test_vendor_select_star_is_accepted
+    assert result.is_valid is True
+E   assert False is True
+E    +  where False = SQLSemanticValidationResult(is_valid=False, errors=['The SQL is missing the required grounded filter: vendor_name = \'electrotech systems".\'.'], warnings=[], quality_score=0.0).is_valid
+___________________ test_vendor_qualified_star_is_accepted ____________________
+scripts\test_all_details_projection.py:90: in test_vendor_qualified_star_is_accepted
+    assert result.is_valid is True
+E   assert False is True
+E    +  where False = SQLSemanticValidationResult(is_valid=False, errors=['The SQL is missing the required grounded filter: vendor_name = \'electrotech systems".\'.'], warnings=[], quality_score=0.0).is_valid
+___________ test_multi_table_both_qualified_wildcards_are_accepted ____________
+scripts\test_all_details_projection.py:295: in test_multi_table_both_qualified_wildcards_are_accepted
+    assert result.is_valid is True
+E   assert False is True
+E    +  where False = SQLSemanticValidationResult(is_valid=False, errors=["The SQL is missing the required grounded filter: contractor_name ...error: required predicate contractor_id = '2' is not guaranteed by the result query."], warnings=[], quality_score=0.0).is_valid
+________________ test_multi_table_alias_wildcards_are_accepted ________________
+scripts\test_all_details_projection.py:311: in test_multi_table_alias_wildcards_are_accepted
+    assert result.is_valid is True
+E   assert False is True
+E    +  where False = SQLSemanticValidationResult(is_valid=False, errors=["The SQL is missing the required grounded filter: contractor_name = '2 are the same from the database'."], warnings=[], quality_score=0.0).is_valid
+__________________ test_correct_delivery_sql_is_high_quality __________________
+scripts\test_delivery_confidence_fix.py:132: in test_correct_delivery_sql_is_high_quality
+    assert result.is_valid, result.errors
+E   AssertionError: ['A current delivery problem must be filtered by aggregated delivered_quantity < ordered_quantity.']
+E   assert False
+E    +  where False = SQLSemanticValidationResult(is_valid=False, errors=['A current delivery problem must be filtered by aggregated delivered_quantity < ordered_quantity.'], warnings=[], quality_score=0.0).is_valid
+______________ test_five_matching_correct_rollouts_stop_at_five _______________
+scripts\test_delivery_confidence_fix.py:199: in test_five_matching_correct_rollouts_stop_at_five
+    assert stop is True, reason
+E   AssertionError: minimum-rollouts-not-reached
+E   assert False is True
+______________ test_five_correct_matching_rollouts_stop_at_five _______________
+scripts\test_delivery_problem_semantics.py:276: in test_five_correct_matching_rollouts_stop_at_five
+    assert stop is True, reason
+E   AssertionError: minimum-rollouts-not-reached
+E   assert False is True
+____________ test_unordered_equivalent_results_trigger_early_stop _____________
+scripts\test_equivalent_result_early_stop.py:113: in test_unordered_equivalent_results_trigger_early_stop
+    assert should_stop is True, reason
+E   AssertionError: minimum-rollouts-not-reached
+E   assert False is True
+_______ test_three_cosmetic_variants_alone_are_not_independent_evidence _______
+scripts\test_equivalent_result_early_stop.py:170: in test_three_cosmetic_variants_alone_are_not_independent_evidence
+    assert reason == "needs-more-independent-evidence"
+E   AssertionError: assert 'minimum-rollouts-not-reached' == 'needs-more-i...dent-evidence'
+E     
+E     - needs-more-independent-evidence
+E     + minimum-rollouts-not-reached
+_______ test_explicit_order_difference_does_not_create_false_consensus ________
+scripts\test_equivalent_result_early_stop.py:232: in test_explicit_order_difference_does_not_create_false_consensus
+    assert reason in {
+E   AssertionError: assert 'minimum-rollouts-not-reached' in {'agreement-ratio-too-low', 'insufficient-result-agreement'}
+____________________ test_early_confidence_skips_recovery _____________________
+scripts\test_recovery_after_12.py:121: in test_early_confidence_skips_recovery
+    assert rollout_counter["count"] == 5, rollout_counter
+E   AssertionError: {'count': 6}
+E   assert 6 == 5
+---------------------------- Captured stdout call -----------------------------
+[AlphaSQL performance] rollout policy | initial_checkpoint=6 | max_mcts_budget=12 | parallel_workers=3 | round_size=3 | recovery_after_full_budget=True | max_recovery_attempts=3 | recovery_parallel_workers=3
+[LLM:PLAN] 1.76s | provider=wrench-chat | model=gpt-5.2-chat | max_tokens=420 | temperature=0.0 | sampling_params=sent | prompt_tokens=539 | completion_tokens=81
+[AlphaSQL performance] shared A1-A4 plan | ready=True | elapsed=1.83s
+[AlphaSQL performance] fixed A5 temperature | R1-R6=0.25 | R7-R12=0.55 | recovery=0.55
+[AlphaSQL performance] round-tree parallel MCTS | [R1 R2 R3] -> [R4 R5 R6] -> [R7 R8 R9] -> [R10 R11 R12]
+[AlphaSQL parallel] round=1 | rollouts=[1, 2, 3] | starting_from_shared_previous_round_tree=true
+[AlphaSQL performance] rollout=1/12 | worker_elapsed=0.01s | A5_temperature=0.25 | valid=False | provisional_reward=0.000
+[AlphaSQL performance] rollout=2/12 | worker_elapsed=0.00s | A5_temperature=0.25 | valid=False | provisional_reward=0.000
+[AlphaSQL performance] rollout=3/12 | worker_elapsed=0.00s | A5_temperature=0.25 | valid=False | provisional_reward=0.000
+[AlphaSQL parallel] round=1 complete | completed_rollouts=3/12 | wall_clock=0.01s
+[AlphaSQL parallel] round=2 | rollouts=[4, 5, 6] | starting_from_shared_previous_round_tree=true
+[AlphaSQL performance] rollout=4/12 | worker_elapsed=0.00s | A5_temperature=0.25 | valid=False | provisional_reward=0.000
+[AlphaSQL performance] rollout=5/12 | worker_elapsed=0.01s | A5_temperature=0.25 | valid=False | provisional_reward=0.000
+[AlphaSQL performance] rollout=6/12 | worker_elapsed=0.00s | A5_temperature=0.25 | valid=False | provisional_reward=0.000
+[AlphaSQL parallel] round=2 complete | completed_rollouts=6/12 | wall_clock=0.01s
+[AlphaSQL performance] confidence early-stop after 6/12 rollouts | round=2 | test-confidence
+[AlphaSQL performance] search_total=0.02s | rollouts_completed=6 | parallel_rounds=2 | recovery_attempts=0 | confident=True | confidence_reason=test-confidence | final_A5_temperature=0.25 | ranking=0.00s | hitl_candidates=0 | full_budget_fallback=False
+_________________ test_recovery_hard_stops_after_12_attempts __________________
+scripts\test_recovery_after_12.py:165: in test_recovery_hard_stops_after_12_attempts
+    assert controller.MCTS_MAX_RECOVERY_ATTEMPTS == 12
+E   assert 3 == 12
+E    +  where 3 = controller.MCTS_MAX_RECOVERY_ATTEMPTS
+---------------------------- Captured stdout call -----------------------------
+[AlphaSQL recovery parallel] attempts=[1, 2, 3] | workers=3 | temperature=0.55 | starting_from_same_post_R12_evidence=true
+[AlphaSQL recovery parallel] attempt=1 | accepted=False | worker_elapsed=0.00s
+[AlphaSQL recovery parallel] attempt=2 | accepted=False | worker_elapsed=0.00s
+[AlphaSQL recovery parallel] attempt=3 | accepted=False | worker_elapsed=0.00s
+[AlphaSQL recovery parallel] batch complete | attempts_completed=3/3 | valid_recovery_nodes=0 | wall_clock=0.00s
+[AlphaSQL recovery confidence] parallel_batch=true | stop=False | reason=test-no-confidence
+[AlphaSQL performance] recovery attempt budget exhausted | attempts=3/3 | confident=False | proceeding_to_candidate_ranking=True
+_______________ test_recovery_can_stop_before_12_on_confidence ________________
+scripts\test_recovery_after_12.py:207: in test_recovery_can_stop_before_12_on_confidence
+    assert confident is True
+E   assert False is True
+---------------------------- Captured stdout call -----------------------------
+[AlphaSQL recovery parallel] attempts=[1, 2, 3] | workers=3 | temperature=0.55 | starting_from_same_post_R12_evidence=true
+[AlphaSQL recovery parallel] attempt=1 | accepted=False | worker_elapsed=0.00s
+[AlphaSQL recovery parallel] attempt=2 | accepted=False | worker_elapsed=0.00s
+[AlphaSQL recovery parallel] attempt=3 | accepted=False | worker_elapsed=0.00s
+[AlphaSQL recovery parallel] batch complete | attempts_completed=3/3 | valid_recovery_nodes=0 | wall_clock=0.00s
+[AlphaSQL recovery confidence] parallel_batch=true | stop=False | reason=not-yet
+[AlphaSQL performance] recovery attempt budget exhausted | attempts=3/3 | confident=False | proceeding_to_candidate_ranking=True
+___________________ test_direct_aggregate_ranking_is_valid ____________________
+scripts\test_semantic_validator_aggregate_alias_scope.py:36: in test_direct_aggregate_ranking_is_valid
+    assert result.is_valid, result.errors
+E   AssertionError: ['The SELECT list is missing a required output: ordered_quantity.', 'Structural output error: missing source value purchase_order_items.ordered_quantity; aliases and NULL placeholders do not satisfy it.']
+E   assert False
+E    +  where False = SQLSemanticValidationResult(is_valid=False, errors=['The SELECT list is missing a required output: ordered_quantity.',...chase_order_items.ordered_quantity; aliases and NULL placeholders do not satisfy it.'], warnings=[], quality_score=0.0).is_valid
+________________ test_derived_aggregate_alias_ranking_is_valid ________________
+scripts\test_semantic_validator_aggregate_alias_scope.py:54: in test_derived_aggregate_alias_ranking_is_valid
+    assert result.is_valid, result.errors
+E   AssertionError: ['The SELECT list is missing a required output: ordered_quantity.', 'Structural output error: missing source value purchase_order_items.ordered_quantity; aliases and NULL placeholders do not satisfy it.']
+E   assert False
+E    +  where False = SQLSemanticValidationResult(is_valid=False, errors=['The SELECT list is missing a required output: ordered_quantity.',...chase_order_items.ordered_quantity; aliases and NULL placeholders do not satisfy it.'], warnings=[], quality_score=0.0).is_valid
+__________________ test_cte_aggregate_alias_ranking_is_valid __________________
+scripts\test_semantic_validator_aggregate_alias_scope.py:73: in test_cte_aggregate_alias_ranking_is_valid
+    assert result.is_valid, result.errors
+E   AssertionError: ['The SELECT list is missing a required output: ordered_quantity.', 'Structural output error: missing source value purchase_order_items.ordered_quantity; aliases and NULL placeholders do not satisfy it.']
+E   assert False
+E    +  where False = SQLSemanticValidationResult(is_valid=False, errors=['The SELECT list is missing a required output: ordered_quantity.',...chase_order_items.ordered_quantity; aliases and NULL placeholders do not satisfy it.'], warnings=[], quality_score=0.0).is_valid
+____________________ test_good_sql_passes_required_outputs ____________________
+scripts\test_vendor_id_projection.py:102: in test_good_sql_passes_required_outputs
+    raise AssertionError(f"correct vendor_id SQL should satisfy requested outputs; errors={errors}")
+E   AssertionError: correct vendor_id SQL should satisfy requested outputs; errors=['The SELECT list is missing a required output: po_number.']
+=========================== short test summary info ===========================
+FAILED scripts/test_all_details_projection.py::test_vendor_select_star_is_accepted
+FAILED scripts/test_all_details_projection.py::test_vendor_qualified_star_is_accepted
+FAILED scripts/test_all_details_projection.py::test_multi_table_both_qualified_wildcards_are_accepted
+FAILED scripts/test_all_details_projection.py::test_multi_table_alias_wildcards_are_accepted
+FAILED scripts/test_delivery_confidence_fix.py::test_correct_delivery_sql_is_high_quality
+FAILED scripts/test_delivery_confidence_fix.py::test_five_matching_correct_rollouts_stop_at_five
+FAILED scripts/test_delivery_problem_semantics.py::test_five_correct_matching_rollouts_stop_at_five
+FAILED scripts/test_equivalent_result_early_stop.py::test_unordered_equivalent_results_trigger_early_stop
+FAILED scripts/test_equivalent_result_early_stop.py::test_three_cosmetic_variants_alone_are_not_independent_evidence
+FAILED scripts/test_equivalent_result_early_stop.py::test_explicit_order_difference_does_not_create_false_consensus
+FAILED scripts/test_recovery_after_12.py::test_early_confidence_skips_recovery
+FAILED scripts/test_recovery_after_12.py::test_recovery_hard_stops_after_12_attempts
+FAILED scripts/test_recovery_after_12.py::test_recovery_can_stop_before_12_on_confidence
+FAILED scripts/test_semantic_validator_aggregate_alias_scope.py::test_direct_aggregate_ranking_is_valid
+FAILED scripts/test_semantic_validator_aggregate_alias_scope.py::test_derived_aggregate_alias_ranking_is_valid
+FAILED scripts/test_semantic_validator_aggregate_alias_scope.py::test_cte_aggregate_alias_ranking_is_valid
+FAILED scripts/test_vendor_id_projection.py::test_good_sql_passes_required_outputs
+17 failed, 160 passed, 1 warning in 60.83s (0:01:00)

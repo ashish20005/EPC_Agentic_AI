@@ -11,6 +11,9 @@ print('[AlphaSQL patch] distinct-projection-parser-v11 loaded')
 import re
 from dataclasses import dataclass, field
 
+import sqlglot
+from sqlglot import exp
+
 from app.alpha_sql.question_intent import (
     QuestionIntent,
     _direct_output_scope,
@@ -656,18 +659,6 @@ def _schema_table_columns_ordered() -> dict[str, list[str]]:
     return result
 
 
-def _quote_identifier(identifier: str) -> str:
-    """Safely quote a schema-owned SQLite identifier."""
-
-    return '"' + str(identifier).replace('"', '""') + '"'
-
-
-def _quote_sql_text(value: str) -> str:
-    """Return one SQL text literal."""
-
-    return "'" + str(value).replace("'", "''") + "'"
-
-
 def get_schema_wide_lookup_owner_tables(
     question: str,
 ) -> list[str]:
@@ -694,146 +685,183 @@ def get_schema_wide_lookup_owner_tables(
     ]
 
 
-def build_schema_wide_column_lookup_statements(
-    question: str,
-    identified_values: str | None = None,
-) -> list[tuple[str, str]]:
-    """Build deterministic SELECT * statements for every live owner table.
+def _parse_single_sqlite_statement(sql: str) -> exp.Expression | None:
+    """Parse one SQLite statement, or return None when it cannot be parsed."""
 
-    Each table is queried independently. This preserves the user's strict
-    wildcard requirement and avoids Cartesian multiplication between unrelated
-    one-to-many tables.
-    """
-
-    del identified_values
-
-    intent = build_question_intent(question)
-
-    if not intent.require_schema_wide_column_lookup:
-        return []
-
-    column_name = (
-        intent.schema_wide_lookup_column or ""
-    ).strip()
-
-    operator = (
-        intent.schema_wide_lookup_operator or "="
-    ).strip()
-
-    value = intent.schema_wide_lookup_value
-
-    if not column_name or value is None or operator != "=":
-        return []
-
-    owner_tables = get_schema_wide_lookup_owner_tables(
-        question
-    )
-
-    if not owner_tables:
-        return []
-
-    if intent.schema_wide_lookup_value_is_text:
-        filter_value_sql = _quote_sql_text(value)
-    else:
-        if re.fullmatch(r"-?\d+(?:\.\d+)?", value.strip()) is None:
-            return []
-        filter_value_sql = value.strip()
-
-    statements: list[tuple[str, str]] = []
-
-    for table_name in owner_tables:
-        statement = (
-            "SELECT * FROM "
-            + _quote_identifier(table_name)
-            + " WHERE "
-            + _quote_identifier(column_name)
-            + " = "
-            + filter_value_sql
-        )
-
-        statements.append(
-            (
-                table_name,
-                statement,
-            )
-        )
-
-    return statements
-
-
-def build_schema_wide_column_lookup_sql(
-    question: str,
-    identified_values: str | None = None,
-) -> str | None:
-    """Return the display/validation SQL batch for a schema-wide lookup.
-
-    The batch contains only deterministic read-only SELECT * statements built
-    from the live schema. It is executed statement-by-statement by the
-    Alpha-SQL action executor; it is never passed to SQLite as an arbitrary
-    multi-statement script.
-    """
-
-    statements = build_schema_wide_column_lookup_statements(
-        question=question,
-        identified_values=identified_values,
-    )
-
-    if not statements:
+    try:
+        statements = [
+            statement
+            for statement in sqlglot.parse(sql, read="sqlite")
+            if statement is not None
+        ]
+    except sqlglot.errors.ParseError:
         return None
 
-    return ";\n\n".join(
-        statement
-        for _table_name, statement in statements
-    ) + ";"
+    if len(statements) != 1:
+        return None
+    return statements[0]
+
+
+def _literal_matches(node: exp.Expression, expected: str) -> bool:
+    """True when ``node`` is a literal equal to ``expected`` (text or number)."""
+
+    if isinstance(node, exp.Neg) and isinstance(node.this, exp.Literal):
+        text = "-" + node.this.this
+    elif isinstance(node, exp.Literal):
+        text = node.this
+    else:
+        return False
+
+    try:
+        return float(text) == float(expected)
+    except ValueError:
+        return text.strip().casefold() == str(expected).strip().casefold()
+
+
+def _where_equalities(select: exp.Select) -> list[tuple[str, exp.Expression]]:
+    """(column name, compared expression) for every ``col = value`` in WHERE."""
+
+    where = select.args.get("where")
+    if where is None:
+        return []
+
+    pairs: list[tuple[str, exp.Expression]] = []
+    for equality in where.find_all(exp.EQ):
+        left, right = equality.left, equality.right
+        if isinstance(right, exp.Column) and not isinstance(left, exp.Column):
+            left, right = right, left
+        if isinstance(left, exp.Column):
+            pairs.append((left.name.casefold(), right))
+    return pairs
+
+
+def _outer_table_names(select: exp.Select) -> list[str]:
+    """Tables in this SELECT's own FROM/JOIN clauses (not in subqueries)."""
+
+    names: list[str] = []
+    sources = []
+    # sqlglot >= 30 stores FROM under "from_"; older versions use "from".
+    from_clause = select.args.get("from_") or select.args.get("from")
+    if from_clause is not None:
+        sources.append(from_clause.this)
+    sources.extend(join.this for join in select.args.get("joins") or [])
+    for source in sources:
+        if isinstance(source, exp.Table):
+            names.append(source.name.casefold())
+    return names
+
+
+def _union_branches(expression: exp.Expression) -> list[exp.Expression]:
+    if isinstance(expression, exp.Union):
+        return [
+            *_union_branches(expression.left),
+            *_union_branches(expression.right),
+        ]
+    return [expression]
+
 
 def validate_schema_wide_column_lookup(
     sql: str,
     question: str,
 ) -> list[str]:
-    """Hard-validate the schema-wide lookup against the live schema."""
+    """Check a schema-wide lookup against the question's rules.
+
+    Any SQL formulation is accepted when it:
+    - reads every live table that owns the lookup column, one branch each;
+    - filters each branch on ``column = value``;
+    - returns every live column of each table (``SELECT *`` for a single owner
+      table, or ``json_object`` over all columns inside a UNION ALL);
+    - never joins owner tables together.
+    """
 
     intent = build_question_intent(question)
 
     if not intent.require_schema_wide_column_lookup:
         return []
 
-    expected_sql = build_schema_wide_column_lookup_sql(
-        question=question,
-        identified_values=None,
-    )
+    column_name = (intent.schema_wide_lookup_column or "").strip().casefold()
+    value = intent.schema_wide_lookup_value
+    owner_tables = get_schema_wide_lookup_owner_tables(question)
 
-    if expected_sql is None:
+    if not column_name or value is None or not owner_tables:
         return [
-            "The schema-wide lookup could not be built because the requested "
+            "The schema-wide lookup could not be checked because the requested "
             "column/value was not grounded or no live table owns the column."
         ]
 
-    normalized_actual = re.sub(
-        r"\s+",
-        " ",
-        sql.strip().rstrip(";").strip(),
-    ).lower()
+    expected_owners = ", ".join(owner_tables)
+    shape_error = (
+        "The user requested all matching rows from EVERY live table that "
+        f"contains {intent.schema_wide_lookup_column}. Expected owner tables: "
+        f"{expected_owners}. Write one UNION ALL branch per owner table: "
+        "SELECT '<table>' AS source_table, json_object(<every column name, "
+        "column>) AS row_json FROM <table> WHERE "
+        f"{intent.schema_wide_lookup_column} = <value>. Do not join owner "
+        "tables together."
+    )
 
-    normalized_expected = re.sub(
-        r"\s+",
-        " ",
-        expected_sql.strip().rstrip(";").strip(),
-    ).lower()
+    parsed = _parse_single_sqlite_statement(sql)
+    if parsed is None:
+        return [shape_error]
 
-    if normalized_actual != normalized_expected:
-        owner_tables = get_schema_wide_lookup_owner_tables(
-            question
-        )
+    ordered_schema = _schema_table_columns_ordered()
+    errors: list[str] = []
+    seen_tables: list[str] = []
 
-        return [
-            "The user requested all matching rows from EVERY live table that "
-            f"contains {intent.schema_wide_lookup_column}. Expected owner tables: "
-            + ", ".join(owner_tables)
-            + ". Do not answer from only one table and do not join the owner "
-            "tables together. Use the deterministic schema-wide SELECT * batch."
-        ]
+    for branch in _union_branches(parsed):
+        if not isinstance(branch, exp.Select):
+            return [shape_error]
 
-    return []
+        tables = _outer_table_names(branch)
+        if len(tables) != 1 or branch.args.get("joins"):
+            errors.append(
+                "Each schema-wide branch must read exactly one owner table "
+                "without joins."
+            )
+            continue
+
+        table = tables[0]
+        seen_tables.append(table)
+
+        if not any(
+            name == column_name and _literal_matches(compared, value)
+            for name, compared in _where_equalities(branch)
+        ):
+            errors.append(
+                f"Branch for {table} must filter "
+                f"{intent.schema_wide_lookup_column} = {value}."
+            )
+
+        live_columns = {
+            column.casefold() for column in ordered_schema.get(table, [])
+        }
+        if any(isinstance(item, exp.Star) for item in branch.expressions):
+            if len(owner_tables) > 1:
+                errors.append(
+                    f"Branch for {table}: SELECT * cannot be combined across "
+                    "tables with different columns; use json_object over every "
+                    "column."
+                )
+            continue
+
+        json_columns = {
+            column.name.casefold()
+            for function in branch.find_all(exp.JSONObject)
+            for column in function.find_all(exp.Column)
+        }
+        missing = sorted(live_columns - json_columns)
+        if missing:
+            errors.append(
+                f"Branch for {table} must return every live column; missing: "
+                + ", ".join(missing)
+                + "."
+            )
+
+    expected = {table.casefold() for table in owner_tables}
+    if sorted(seen_tables) != sorted(expected) or len(seen_tables) != len(set(seen_tables)):
+        errors.insert(0, shape_error)
+
+    return errors
 
 def _column_owner_tables(column_name: str) -> set[str]:
     """Return schema tables that own ``column_name``."""
@@ -1550,71 +1578,24 @@ def validate_select_clause(
     return errors
 
 
-def validate_required_filters(
-    sql: str,
-    identified_values: str | None,
-) -> list[str]:
-    """
-    Ensure filters discovered by A3 are present in SQL.
-    """
-
-    errors: list[str] = []
-
-    requirements = (
-        extract_filter_requirements(
-            identified_values
-        )
-    )
-
+def validate_required_filters(sql: str, identified_values: str | None) -> list[str]:
+    """Verify A3 obligations in reachable predicate scopes, including CTEs."""
+    requirements=extract_filter_requirements(identified_values)
     if not requirements:
-        return errors
-
-    where_clause = normalize_text(
-        extract_where_clause(
-            sql
-        )
-    )
-
-    if not where_clause:
-        return [
-            (
-                "The SQL is missing a WHERE clause "
-                "even though A3 identified required "
-                "filters."
-            )
-        ]
-
-    for (
-        column_name,
-        value,
-    ) in requirements:
-        normalized_column = (
-            normalize_text(
-                column_name
-            )
-        )
-
-        normalized_value = normalize_text(
-            value
-        ).strip("'")
-
-        if normalized_column not in where_clause:
-            errors.append(
-                (
-                    "The WHERE clause is missing "
-                    "the required filter column "
-                    f"{column_name}."
-                )
-            )
-
-        if normalized_value not in where_clause:
-            errors.append(
-                (
-                    "The WHERE clause is missing "
-                    f"the required value {value!r}."
-                )
-            )
-
+        return []
+    from app.alpha_sql.structural_validator import SQLStructure
+    try:
+        structure=SQLStructure(sql)
+        proven=structure.guaranteed_predicates(structure.scopes[-1])
+    except Exception as error:
+        return [f"Cannot verify A3 filter scopes: {error}"]
+    errors=[]
+    for column,value in requirements:
+        bare=column.split('.')[-1].lower()
+        expected=normalize_text(value).strip("'")
+        matching=[p for p in proven if p[1].lower()==bare]
+        if not any(expected in [normalize_text(str(v)).strip("'") for v in (p[3] if isinstance(p[3],tuple) else (p[3],))] for p in matching):
+            errors.append(f"The result query is missing the required A3 predicate: {column} = {value!r}.")
     return errors
 
 
@@ -1903,106 +1884,27 @@ def detect_direct_requested_output_columns(
 
 
 
-def build_project_expense_vendor_projection_sql(
-    question: str,
-) -> str | None:
-    """Build deterministic SQL for the selective filter-bundle contract.
-
-    purchase_orders is used through EXISTS so multiple matching purchase orders
-    cannot duplicate one matching expense row.
-    """
-
-    intent = build_question_intent(question)
-
-    if not intent.require_project_expense_vendor_projection:
-        return None
-
-    if not (
-        intent.bundle_project_id
-        and intent.bundle_expense_amount
-        and intent.bundle_vendor_id
-    ):
-        return None
-
-    projection_map = {
-        "expense_category": "pe.expense_category",
-        "expense_date": "pe.expense_date",
-        "amount": "pe.amount",
-        "description": "pe.description",
-        "location": "p.location",
-        "project_name": "p.project_name",
-        "approved_budget": "p.approved_budget",
-        "project_status": "p.project_status",
-        "start_date": "p.start_date",
-        "planned_end_date": "p.planned_end_date",
-        "actual_end_date": "p.actual_end_date",
-        "client_name": "p.client_name",
-    }
-
-    output_order = (
-        intent.requested_output_order
-        or sorted(intent.required_output_columns)
-    )
-
-    if not output_order:
-        return None
-
-    # Vendor/PO display rows can have one-to-many cardinality and are left to
-    # normal SQL planning. The deterministic shortcut handles outputs owned by
-    # project_expenses/projects, which covers this failure mode exactly.
-    if any(column not in projection_map for column in output_order):
-        return None
-
-    projection = ", ".join(
-        projection_map[column]
-        for column in output_order
-    )
-
-    return (
-        f"SELECT {projection}\n"
-        "FROM project_expenses AS pe\n"
-        "JOIN projects AS p ON pe.project_id = p.project_id\n"
-        f"WHERE p.project_id = {intent.bundle_project_id}\n"
-        f"  AND pe.amount = {intent.bundle_expense_amount}\n"
-        "  AND EXISTS (\n"
-        "      SELECT 1\n"
-        "      FROM purchase_orders AS po\n"
-        "      WHERE po.project_id = p.project_id\n"
-        f"        AND po.vendor_id = {intent.bundle_vendor_id}\n"
-        "  )"
-    )
-
-
 def validate_project_expense_vendor_projection(
     sql: str,
     question: str,
 ) -> list[str]:
-    """Hard-check a recognized selective bundle against deterministic SQL."""
+    """Check the selective project/expense/vendor filter contract.
 
-    expected_sql = build_project_expense_vendor_projection_sql(question)
-    if expected_sql is None:
-        return [
-            "The selective project/expense/vendor projection could not be "
-            "constructed from the grounded question contract."
-        ]
-
-    def compact(value: str) -> str:
-        return re.sub(
-            r"\s+",
-            " ",
-            value.strip().rstrip(";").strip(),
-        ).lower()
-
-    if compact(sql) == compact(expected_sql):
-        return []
+    Any SQL formulation is accepted when it:
+    - returns exactly the requested output columns, in the requested order;
+    - filters project_id, the expense amount and vendor_id with the grounded
+      values;
+    - does not multiply expense rows through purchase_orders (use EXISTS/IN,
+      or DISTINCT/GROUP BY when purchase_orders is joined directly).
+    """
 
     intent = build_question_intent(question)
-    outputs = (
+    outputs = list(
         intent.requested_output_order
         or sorted(intent.required_output_columns)
     )
 
-    return [
+    contract_error = (
         "This question has a selective output contract. project_id, expense "
         "amount and vendor_id are filters only; they must not automatically "
         "become output columns or force project_name/vendor_name. Required "
@@ -2010,7 +1912,74 @@ def validate_project_expense_vendor_projection(
         + ", ".join(outputs)
         + ". Use project_expenses -> projects for the requested fields and "
         "an EXISTS check over purchase_orders.vendor_id for the vendor filter."
-    ]
+    )
+
+    if not (
+        intent.bundle_project_id
+        and intent.bundle_expense_amount
+        and intent.bundle_vendor_id
+        and outputs
+    ):
+        return [
+            "The selective project/expense/vendor contract could not be "
+            "grounded from the question."
+        ]
+
+    parsed = _parse_single_sqlite_statement(sql)
+    if not isinstance(parsed, exp.Select):
+        return [contract_error]
+
+    errors: list[str] = []
+
+    selected: list[str] = []
+    for item in parsed.expressions:
+        inner = item.this if isinstance(item, exp.Alias) else item
+        if isinstance(inner, exp.Column):
+            selected.append(inner.name.casefold())
+        else:
+            selected.append(item.alias_or_name.casefold())
+
+    if selected != [column.casefold() for column in outputs]:
+        errors.append(
+            contract_error
+            + " The SELECT list returns: "
+            + ", ".join(selected)
+            + "."
+        )
+
+    all_equalities: list[tuple[str, exp.Expression]] = []
+    for select in parsed.find_all(exp.Select):
+        all_equalities.extend(_where_equalities(select))
+
+    required_filters = (
+        ("project_id", intent.bundle_project_id),
+        ("amount", intent.bundle_expense_amount),
+        ("vendor_id", intent.bundle_vendor_id),
+    )
+    for column, value in required_filters:
+        if not any(
+            name == column and _literal_matches(compared, value)
+            for name, compared in all_equalities
+        ):
+            errors.append(f"Missing required filter {column} = {value}.")
+
+    outer_tables = _outer_table_names(parsed)
+    grain_protected = bool(
+        parsed.args.get("distinct") or parsed.args.get("group")
+    )
+    if "purchase_orders" in outer_tables and not grain_protected:
+        errors.append(
+            "purchase_orders is joined directly, so several matching purchase "
+            "orders duplicate each expense row. Use EXISTS over purchase_orders "
+            "for the vendor filter."
+        )
+
+    if "project_expenses" not in outer_tables:
+        errors.append(
+            "The requested expense rows must come from project_expenses."
+        )
+
+    return errors
 
 
 def _schema_column_names_for_table(
@@ -3366,74 +3335,15 @@ def validate_required_aggregation(
     return []
 
 
-def detect_project_spending_shape(
-    question: str,
-) -> str | None:
-    """
-    Detect special project-spending aggregation shapes.
-
-    Returns:
-        "per_project_total"
-        "highest_total"
-        "lowest_total"
-        None
-    """
-
-    q = normalize_text(
-        question
-    )
-
-    intent = build_question_intent(question)
-    if (
-        intent.rank_by_budget_percentage
-        or intent.require_separate_po_expense_preaggregation
-    ):
+def detect_project_spending_shape(question: str) -> str | None:
+    """Read the upstream aggregation/ranking contract; never reinterpret words."""
+    intent=build_question_intent(question)
+    if intent.rank_by_budget_percentage or intent.require_separate_po_expense_preaggregation:
         return None
-
-    project_topic = bool(
-        re.search(
-            r"\b(project|projects)\b",
-            q,
-        )
-    )
-
-    expense_topic = bool(
-        re.search(
-            (
-                r"\b(expense|expenses|spent|spending|"
-                r"expenditure|cost|costs|money)\b"
-            ),
-            q,
-        )
-    )
-
-    if not (
-        project_topic
-        and expense_topic
-    ):
-        return None
-
-    # Per-project reports stay per-project even when the wording contains
-    # phrases such as "highest percentage to lowest".  Those words describe
-    # sorting of all rows, not selection of one highest-expense project.
-    if re.search(
-        r"\b(each|every|per)\s+(?:epc\s+)?projects?\b",
-        q,
-    ):
+    if intent.require_left_join_project_expenses and intent.require_group_by_project:
         return "per_project_total"
-
-    if re.search(
-        r"\b(most|highest|largest|greatest)\b",
-        q,
-    ):
-        return "highest_total"
-
-    if re.search(
-        r"\b(least|lowest|smallest)\b",
-        q,
-    ):
-        return "lowest_total"
-
+    if intent.order_by == "total_expenses" and intent.limit == 1:
+        return "highest_total" if intent.order_direction == "DESC" else "lowest_total"
     return None
 
 
@@ -3838,14 +3748,20 @@ def validate_forbidden_unrequested_active_filter(
     return []
 
 
+# Lowest soft-quality score a semantically VALID SQL can receive. Stacked soft
+# penalties could otherwise push a valid query to 0.0, which the reward treats
+# the same as broken SQL. Hard errors still force 0.0 in validate_sql_semantics().
+VALID_SQL_MIN_SCORE = 0.10
+
+
 def calculate_semantic_quality(
     sql: str,
     question: str,
     identified_values: str | None = None,
 ) -> tuple[float, list[str]]:
     """
-    Calculate a soft semantic quality score from 0.0 to
-    1.0.
+    Calculate a soft semantic quality score from
+    VALID_SQL_MIN_SCORE (0.10) to 1.0.
 
     Hard semantic failures are handled separately by
     validate_sql_semantics(). This function penalizes
@@ -4119,7 +4035,7 @@ def calculate_semantic_quality(
             - len(set(normalized_group_expressions))
         )
         if duplicate_group_count > 0:
-            penalty = min(0.02 * duplicate_group_count, 0.06)
+            penalty = min(0.02 * duplicate_group_count, 0.15)
             score -= penalty
             warnings.append(
                 "The GROUP BY clause repeats an expression that is already grouped."
@@ -4220,7 +4136,7 @@ def calculate_semantic_quality(
     return (
         round(
             min(
-                max(score, 0.0),
+                max(score, VALID_SQL_MIN_SCORE),
                 1.0,
             ),
             6,
@@ -4289,6 +4205,12 @@ def _validate_contract_filters(sql: str, intent: QuestionIntent) -> list[str]:
     errors: list[str] = []
 
     for requirement in intent.required_filters:
+        entity = next((e for e in intent.entity_filters
+                       if e.column == requirement.column.split(".")[-1]
+                       and e.raw_text.casefold() == requirement.value.casefold()), None)
+        if entity and entity.grounding_status == "grounded":
+            from dataclasses import replace
+            requirement = replace(requirement, column=entity.qualified_column, value=entity.canonical_value)
         if not _sql_has_required_filter(
             sql,
             requirement.column,
@@ -7110,14 +7032,15 @@ def _validate_exact_direct_projection(
 
     return errors
 
-def validate_question_intent_contract(sql: str, question: str) -> list[str]:
+def validate_question_intent_contract(sql: str, question: str, semantic_contract=None) -> list[str]:
     """Validate high-confidence semantics extracted directly from the question."""
 
-    intent = build_question_intent(question)
+    intent = semantic_contract or build_question_intent(question)
     if not intent.has_contract:
         return []
 
     errors: list[str] = []
+    errors.extend(intent.contract_errors)
     errors.extend(_validate_database_table_listing(sql, intent))
     errors.extend(_validate_contract_tables(sql, intent))
     errors.extend(_validate_contract_filters(sql, intent))
@@ -7154,11 +7077,12 @@ def _deduplicate_errors(errors: list[str]) -> list[str]:
     return unique
 
 
-def validate_sql_semantics(
+def _validate_sql_semantics_impl(
     sql: str,
     question: str,
     identified_values: str | None = None,
     identified_functions: str | None = None,
+    semantic_contract=None,
 ) -> SQLSemanticValidationResult:
     """
     Check executable SQL against the user question and
@@ -7173,12 +7097,12 @@ def validate_sql_semantics(
 
     del identified_functions
 
-    intent = build_question_intent(question)
+    intent = semantic_contract or build_question_intent(question)
 
-    # Schema-wide lookup is a special heterogeneous-result contract. It is
-    # validated against a deterministic SQL statement built from the LIVE
-    # schema, so normal single-table projection/topic validators must not
-    # collapse it back to projects or reject its additional owner tables.
+    # Schema-wide lookup is a special heterogeneous-result contract checked
+    # against the LIVE schema, so normal single-table projection/topic
+    # validators must not collapse it back to projects or reject its
+    # additional owner tables.
     if intent.require_schema_wide_column_lookup:
         schema_wide_errors = validate_schema_wide_column_lookup(
             sql=sql,
@@ -7205,12 +7129,13 @@ def validate_sql_semantics(
             quality_score=0.0 if projection_errors else 1.0,
         )
 
-    errors: list[str] = []
+    errors: list[str] = validate_canonical_entities(sql, intent.entity_filters) if semantic_contract is not None else []
 
     errors.extend(
         validate_question_intent_contract(
             sql=sql,
             question=question,
+            semantic_contract=intent,
         )
     )
 
@@ -7350,3 +7275,41 @@ def validate_sql_semantics(
         warnings=warnings,
         quality_score=quality_score,
     )
+
+def validate_canonical_entities(sql, entities):
+    """Check every canonical obligation, never infer entity ownership from a question."""
+    from app.alpha_sql.action_executor import extract_sql_text_filters, _extract_base_table_aliases
+    aliases = _extract_base_table_aliases(sql)
+    filters = extract_sql_text_filters(sql)
+    errors = []
+    for entity in entities:
+        if entity.grounding_status != "grounded":
+            errors.append(f"Explicit entity lookup could not be grounded: {entity.qualified_column} "
+                          f"for {entity.raw_text!r} ({entity.grounding_status}). Do not delete or retype this condition.")
+            continue
+        found = False
+        for column, operator, value in filters:
+            parts = column.casefold().split(".")
+            table = aliases.get(parts[0], parts[0]) if len(parts) == 2 else None
+            if parts[-1] == entity.column and (table == entity.table or (table is None and entity.table in aliases.values())):
+                if operator == entity.operator and value.casefold() == entity.canonical_value.casefold():
+                    found = True
+        if not found:
+            errors.append("SQL dropped a strongly grounded entity condition: " + entity.to_prompt())
+    return errors
+
+
+def validate_sql_semantics(sql, question, identified_values=None, identified_functions=None, semantic_contract=None):
+    from app.alpha_sql.question_intent import _active_contract
+    from app.alpha_sql.structural_validator import validate_structure
+    intent = semantic_contract or build_question_intent(question)
+    token = _active_contract.set(intent)
+    try:
+        result = _validate_sql_semantics_impl(sql,question,identified_values,identified_functions,semantic_contract)
+        structural_errors = [] if intent.require_schema_wide_column_lookup else validate_structure(sql,intent,check_entities=semantic_contract is not None)
+        result.errors = _deduplicate_errors(result.errors + structural_errors)
+        result.is_valid = not result.errors
+        if result.errors: result.quality_score = 0.0
+        return result
+    finally:
+        _active_contract.reset(token)

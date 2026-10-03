@@ -5,19 +5,14 @@ import threading
 import time
 from uuid import uuid4
 
-from app.alpha_sql.action_executor import (
-    clear_intermediate_action_cache,
-    execute_action,
-)
+from app.alpha_sql.action_executor import execute_action
 from app.alpha_sql.controller import (
     MCTS_MAX_ROLLOUTS,
     MCTSResult,
     MCTSSearchDeadlineExceeded,
     RankedCandidate,
+    is_valid_terminal_node,
     run_mcts_search,
-)
-from app.alpha_sql.query_complexity import (
-    classify_query_complexity,
 )
 from app.alpha_sql.state import ReasoningState
 from app.alpha_sql.final_answer import (
@@ -149,6 +144,7 @@ def convert_candidate_to_response(
         reasoning_path=candidate.path,
         execution_result=candidate.execution_result,
         execution_error=candidate.execution_error,
+        validation_passed=is_valid_terminal_node(candidate.terminal_node),
         answer_preview=answer_preview,
     )
 
@@ -168,7 +164,6 @@ def _run_alpha_sql_search_unlocked(
     # Reward entries are search-local. Clearing here prevents stale
     # cache growth across unrelated user questions.
     clear_reward_cache()
-    clear_intermediate_action_cache()
 
     if not cleaned_question:
         raise ValueError(
@@ -205,59 +200,9 @@ def _run_alpha_sql_search_unlocked(
 
     database_schema = format_schema_for_llm()
 
-    complexity_result = classify_query_complexity(
-        question=cleaned_question,
-        database_schema=database_schema,
-    )
-
-    simple_rollouts = get_integer_environment_value(
-        name="MCTS_SIMPLE_ROLLOUTS",
-        default=6,
-    )
-
-    complex_rollouts = get_integer_environment_value(
-        name="MCTS_COMPLEX_ROLLOUTS",
-        default=12,
-    )
-
-    # Classification chooses only the *initial checkpoint*.
-    # SIMPLE always checkpoints at 6; COMPLEX starts with the 12-rollout target.
-    # Classifier confidence no longer converts a SIMPLE query into an early
-    # recovery path because every unconfident SIMPLE query can continue to 12.
-    if complexity_result.complexity.value.upper() == "SIMPLE":
-        initial_checkpoint_rollouts = min(
-            simple_rollouts,
-            MCTS_MAX_ROLLOUTS,
-        )
-    else:
-        initial_checkpoint_rollouts = min(
-            complex_rollouts,
-            MCTS_MAX_ROLLOUTS,
-        )
-
+    # Every question gets the same fixed 12-rollout budget; early stopping
+    # from rollout 6 is decided by answer agreement, not by a classifier.
     number_of_rollouts = MCTS_MAX_ROLLOUTS
-
-    raw_classifier_response = (
-        complexity_result.raw_response
-        .replace("\r", " ")
-        .replace("\n", " | ")
-        .strip()
-    )
-
-    print(
-        "[AlphaSQL complexity] "
-        f"class={complexity_result.complexity.value} | "
-        f"confidence={complexity_result.confidence:.2f} | "
-        f"initial_checkpoint={initial_checkpoint_rollouts} | "
-        f"max_rollouts={number_of_rollouts} | "
-        f"reason={complexity_result.reason}"
-    )
-
-    if raw_classifier_response:
-        print(
-            "[AlphaSQL complexity raw] "
-            f"{raw_classifier_response}"
-        )
 
     initial_state = ReasoningState(
         question=cleaned_question,
@@ -279,9 +224,6 @@ def _run_alpha_sql_search_unlocked(
             max_simulation_steps
         ),
         deadline_monotonic=deadline_monotonic,
-        initial_checkpoint_rollouts=(
-            initial_checkpoint_rollouts
-        ),
     )
 
     search_id = str(uuid4())
@@ -455,6 +397,18 @@ def select_alpha_sql_candidate(
         raise ValueError(
             "The selected candidate rank is not "
             "available for this search."
+        )
+
+    # Failed candidates are shown for transparency only; approval is refused
+    # here as well as in the UI.
+    if not is_valid_terminal_node(matching_candidate.terminal_node):
+        reason = (
+            matching_candidate.execution_error
+            or "it did not pass semantic/value-grounding validation"
+        )
+        raise ValueError(
+            f"Candidate {candidate_rank} failed validation and cannot be "
+            f"approved: {reason}"
         )
 
     # Build the user-facing answer from the ORIGINAL question and the

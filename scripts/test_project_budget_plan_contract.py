@@ -1,5 +1,4 @@
 from app.alpha_sql.query_planner import (
-    build_canonical_sql_candidates,
     build_query_plan_prompt,
 )
 
@@ -29,24 +28,8 @@ def test_unsorted_remaining_budget_plan_has_no_percentage_or_ordering():
     assert "operations: ORDER BY" not in prompt
 
 
-def test_unsorted_remaining_budget_canonical_sql_has_no_percentage_or_ordering():
-    candidates = build_canonical_sql_candidates(UNSORTED)
-
-    assert len(candidates) == 3
-    for sql in candidates:
-        assert "remaining_budget" in sql
-        assert "percentage_spent" not in sql
-        assert "ORDER BY" not in sql
-        assert "LIMIT " not in sql
-
-
 def test_explicit_percentage_order_is_preserved():
     prompt = build_query_plan_prompt(SORTED_PERCENTAGE)
-    candidates = build_canonical_sql_candidates(SORTED_PERCENTAGE)
 
     assert "percentage_spent =" in prompt
     assert "ORDER BY percentage_spent DESC" in prompt
-
-    for sql in candidates:
-        assert "percentage_spent" in sql
-        assert "ORDER BY percentage_spent DESC" in sql

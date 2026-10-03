@@ -10,6 +10,13 @@ from app.alpha_sql.state import ReasoningState
 
 QUESTION = "Which projects have spent more than 80% of their approved budget?"
 
+SUPPORT_ACTIONS = (
+    ActionType.QUESTION_REPHRASING,
+    ActionType.SCHEMA_SELECTION,
+    ActionType.COLUMN_VALUE_IDENTIFICATION,
+    ActionType.COLUMN_FUNCTION_IDENTIFICATION,
+)
+
 
 def make_state() -> ReasoningState:
     return ReasoningState(
@@ -26,143 +33,82 @@ def main() -> None:
     original_values = executor.get_value_retrieval_context
 
     try:
-        executor.clear_intermediate_action_cache()
         executor.get_value_retrieval_context = (
             lambda state: "No relevant categorical values retrieved."
         )
 
         calls: list[dict] = []
 
-        shared_response = """<A1>
-REPHRASED_QUESTION:
-Which projects have total expenses above 80 percent of approved budget?
-
-CONDITIONS:
-- None
-</A1>
-<A2>
-TABLES:
-- projects
-- project_expenses
-
-COLUMNS:
-- projects.project_id
-- projects.project_name
-- projects.approved_budget
-- project_expenses.project_id
-- project_expenses.amount
-
-RELATIONSHIPS:
-- project_expenses.project_id = projects.project_id
-</A2>
-<A3>
-FILTERS:
-- None
-</A3>
-<A4>
-FUNCTIONS:
-- SUM(project_expenses.amount)
-- GROUP BY projects.project_id, projects.project_name
-- HAVING SUM(project_expenses.amount) > projects.approved_budget * 0.8
-</A4>"""
-
         def fake_generate_chat_completion(**kwargs):
             calls.append(kwargs)
-            if kwargs.get("request_label") == "PLAN":
-                return shared_response
-            return "SELECT 1"
+            label = kwargs.get("request_label")
+            return {
+                "A1": "REPHRASED_QUESTION:\nsample\n\nCONDITIONS:\n- None",
+                "A2": "TABLES:\n- projects\n- project_expenses",
+                "A3": "FILTERS:\n- None",
+                "A4": "FUNCTIONS:\n- SUM(project_expenses.amount)",
+            }.get(label, "SELECT 1")
 
         executor.generate_chat_completion = fake_generate_chat_completion
 
-        state = make_state()
+        # 1. A1-A4 are genuine LLM actions: every execution is a fresh call
+        #    at the rollout temperature, never served from a shared plan.
+        for temperature in (0.25, 0.55):
+            for action in SUPPORT_ACTIONS:
+                before = len(calls)
+                for _ in range(2):
+                    executor.execute_action(make_state(), action, temperature)
+                action_calls = [
+                    item for item in calls[before:]
+                    if item.get("request_label") == action.value
+                ]
+                assert len(action_calls) == 2, (action, calls[before:])
+                assert all(
+                    item["temperature"] == temperature
+                    for item in action_calls
+                ), action_calls
+        assert not any(
+            item.get("request_label") == "PLAN" for item in calls
+        )
 
-        # 1. One shared planner call must serve all A1-A4 actions.
-        assert executor.prepare_shared_support_plan(state) is True
-
-        outputs = {}
-        for action in (
+        # 2. A2-A4 see the earlier reasoning steps on their own path.
+        state = executor.execute_action(
+            make_state(),
             ActionType.QUESTION_REPHRASING,
-            ActionType.SCHEMA_SELECTION,
-            ActionType.COLUMN_VALUE_IDENTIFICATION,
-            ActionType.COLUMN_FUNCTION_IDENTIFICATION,
-        ):
-            outputs[action] = executor._generate_or_reuse_action_response(
-                state=state,
-                action=action,
-                system_prompt="unused fallback system",
-                user_prompt="unused fallback user",
-                temperature=0.0,
-                max_tokens=100,
-            )
-
-        plan_calls = [
-            item for item in calls
-            if item.get("request_label") == "PLAN"
-        ]
-        assert len(plan_calls) == 1, calls
-        assert "REPHRASED_QUESTION:" in outputs[
-            ActionType.QUESTION_REPHRASING
-        ]
-        assert "projects" in outputs[
-            ActionType.SCHEMA_SELECTION
-        ]
-        assert "FILTERS:" in outputs[
-            ActionType.COLUMN_VALUE_IDENTIFICATION
-        ]
-        assert "FUNCTIONS:" in outputs[
-            ActionType.COLUMN_FUNCTION_IDENTIFICATION
-        ]
-
-        # 2. A5 must remain genuine and uncached.
+            0.25,
+        )
         before = len(calls)
-        for _ in range(2):
-            executor._generate_or_reuse_action_response(
-                state=state,
-                action=ActionType.SQL_GENERATION,
-                system_prompt="sql system",
-                user_prompt="sql user",
-                temperature=0.55,
-                max_tokens=100,
-            )
-        assert len(calls) == before + 2
+        executor.execute_action(state, ActionType.SCHEMA_SELECTION, 0.25)
+        a2_prompt = calls[before]["messages"][1]["content"]
+        assert "PREVIOUS REASONING STEPS ON THIS PATH:" in a2_prompt
+        assert "A1 - Question Rephrasing:" in a2_prompt
 
-        # 3. Complex rollout 1-5 use convergence temperature.
-        for rollout in range(1, 6):
+        # 3. Temperatures stay inside the fixed schedule's 0.55 cap.
+        for action in SUPPORT_ACTIONS:
+            temperature, _ = executor.get_action_generation_settings(
+                action, 0.9
+            )
+            assert temperature == 0.55
+        assert executor.get_action_generation_settings(
+            ActionType.SQL_REVISION, 0.55
+        )[0] == 0.0
+
+        # 4. R1-R6 use 0.25, R7-R12 use 0.55.
+        for rollout in range(1, 13):
             exp_t, sim_t = get_rollout_generation_temperatures(
                 rollout_number=rollout,
                 requested_rollouts=12,
                 expansion_temperature=0.55,
                 simulation_temperature=0.55,
             )
-            assert exp_t == 0.25
-            assert sim_t == 0.25
+            expected = 0.25 if rollout <= 6 else 0.55
+            assert exp_t == sim_t == expected, (rollout, exp_t)
 
-        # 4. Rollout 6+ restores normal diversity.
-        exp_t, sim_t = get_rollout_generation_temperatures(
-            rollout_number=6,
-            requested_rollouts=12,
-            expansion_temperature=0.55,
-            simulation_temperature=0.55,
-        )
-        assert exp_t == 0.55
-        assert sim_t == 0.55
-
-        # 5. Simple 6-rollout searches are not forced into this phase.
-        exp_t, sim_t = get_rollout_generation_temperatures(
-            rollout_number=1,
-            requested_rollouts=6,
-            expansion_temperature=0.55,
-            simulation_temperature=0.55,
-        )
-        assert exp_t == 0.55
-        assert sim_t == 0.55
-
-        print("General latency policy tests: 5/5 passed")
+        print("General latency policy tests: 4/4 passed")
 
     finally:
         executor.generate_chat_completion = original_generate
         executor.get_value_retrieval_context = original_values
-        executor.clear_intermediate_action_cache()
 
 
 if __name__ == "__main__":

@@ -11,6 +11,9 @@ load_dotenv(BASE_DIR / ".env")
 
 DATABASE_PATH = BASE_DIR / "data" / "epc_database.db"
 
+# Persistent ChromaDB store holding one embedding vector per database value.
+CHROMA_PATH = BASE_DIR / "data" / "chroma"
+
 SCHEMA_PATH = (
     BASE_DIR
     / "app"

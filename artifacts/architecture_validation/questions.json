@@ -1,0 +1,12 @@
+[
+  "For Projec Alpha Refinary Expantion, show me the purchase order number, vendor name, material name, ordered quantity, delivered quantity, and delivery status for every material ordered for the project.",
+  "Show me all the projects supplied by ElectroTech Sytems, including the PO number, material name, ordered quantity, expected delivery date, actual delivery date, and delivery status.",
+  "For Projec Alpha Refinary Expantion, give me the vendor name, PO number, ordered quantity, delivered quantity, inspection status, and delivery status for Structral Steel Bem.",
+  "For Project Betta Solar Powr Plant, show the purchase orders containing Solar PV Moduel, along with the vendor name, vendor performance rating, ordered quantity, delivered quantity, and delivery status.",
+  "For FlowLine Piping Solutons, list the project name, PO number, material name, expected delivery date, actual delivery date, inspection status, and delivery status.",
+  "For Projct Gama Water Treatmant, show all the piping and mechanical materials ordered, together with their PO number, vendor name, ordered quantity, delivered quantity, inspection status, and delivery status.",
+  "For Projec Alpha Refinary Expantion, show the delayed construction activities, contractor name, delay reason, delayed project milestones, and the total project expenses.",
+  "Which projects have at least one construction activity marked as Delayd and at least one milestone marked as Delayd? Show the project name, delayed activity, contractor name, delayed milestone, and total project expense.",
+  "For FoundationWorks Inda, show the projects they are working on, their construction activity names and statuses, project milestones and milestone statuses, and the project's total expenses.",
+  "For projects supplied by AquaPure Sytems and having construction work handled by FoundationWorks Inda, show the project name, purchase order number, material name, ordered quantity, delivered quantity, delivery status, construction activity, activity status, milestone status, and total project expenses."
+]

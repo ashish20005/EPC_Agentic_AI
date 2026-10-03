@@ -12,7 +12,6 @@ print('[AlphaSQL patch] scoped-full-details-runtime-v2 action_executor loaded')
 print('[AlphaSQL patch] action-observability-v24 action_executor loaded')
 
 import re
-import threading
 from copy import deepcopy
 from functools import lru_cache
 
@@ -22,6 +21,7 @@ from app.alpha_sql.actions import (
 )
 from app.alpha_sql.prompts import get_action_prompt
 from app.alpha_sql.question_intent import build_question_intent
+from app.alpha_sql.entity_contract import ground_entity_filters, entity_contract_prompt, entity_catalog
 from app.alpha_sql.query_planner import (
     build_query_plan,
     build_query_plan_hard_constraints_prompt,
@@ -30,10 +30,7 @@ from app.alpha_sql.query_planner import (
 )
 from app.alpha_sql.semantic_validator import (
     build_full_row_wildcard_constraint,
-    build_project_expense_vendor_projection_sql,
     build_relationship_scope_contract,
-    build_schema_wide_column_lookup_sql,
-    build_schema_wide_column_lookup_statements,
     force_full_row_wildcard_projection,
     validate_sql_semantics,
 )
@@ -42,7 +39,7 @@ from app.alpha_sql.action_trace import (
     trace_action_error,
     trace_action_result,
     trace_action_start,
-    trace_shared_support_plan,
+    trace_value_retrieval,
 )
 from app.database.query_executor import execute_safe_query
 from app.database.schema_reader import read_database_schema
@@ -51,561 +48,10 @@ from app.llm.response_parser import extract_sql_from_response
 from app.value_retrieval.retriever import (
     detect_referenced_tables,
     format_retrieved_values_for_prompt,
+    get_retrieval_report,
     is_strong_entity_grounding_candidate,
     retrieve_relevant_values,
 )
-
-
-# ------------------------------------------------------------------
-# Per-search LLM support-action caches
-# ------------------------------------------------------------------
-# A1-A4 are support/reasoning actions.  On a local 3B model, generating them
-# independently can dominate latency before A5 is even reached.  Complex
-# searches may therefore prepare ONE shared support plan containing A1-A4.
-# Individual MCTS actions still exist and still appear in paths; they simply
-# consume their section of the shared plan instead of issuing another LLM
-# request. A5/A6 are never served from the shared support-plan cache.
-_INTERMEDIATE_ACTION_RESPONSE_CACHE: dict[tuple[str, ...], str] = {}
-_SHARED_SUPPORT_PLAN_CACHE: dict[
-    tuple[str, str, str],
-    dict[ActionType, str],
-] = {}
-_SHARED_SUPPORT_PLAN_FAILED_KEYS: set[tuple[str, str, str]] = set()
-# A1-A4 may be read by three parallel rollout workers. The controller normally
-# pre-builds the shared plan before workers start; this re-entrant lock makes the
-# fallback path safe too. A5/A6 never take this lock and remain fully parallel.
-_SUPPORT_CACHE_LOCK = threading.RLock()
-
-
-def _intermediate_cache_key(
-    state: ReasoningState,
-    action: ActionType,
-) -> tuple[str, ...]:
-    question_key = " ".join(
-        state.question.strip().lower().split()
-    )
-
-    if action == ActionType.QUESTION_REPHRASING:
-        return (action.value, question_key)
-
-    if action == ActionType.SCHEMA_SELECTION:
-        return (
-            action.value,
-            question_key,
-            state.database_schema or "",
-        )
-
-    if action == ActionType.COLUMN_VALUE_IDENTIFICATION:
-        return (
-            action.value,
-            question_key,
-            state.selected_schema or state.database_schema or "",
-            get_value_retrieval_context(state),
-        )
-
-    if action == ActionType.COLUMN_FUNCTION_IDENTIFICATION:
-        return (
-            action.value,
-            question_key,
-            state.identified_values or "",
-        )
-
-    # A5/A6 are intentionally not served from this cache. This fallback key
-    # exists only for defensive completeness.
-    return (
-        action.value,
-        question_key,
-        state.current_sql() or "",
-    )
-
-
-def _shared_support_plan_key(
-    state: ReasoningState,
-) -> tuple[str, str, str]:
-    """Return a per-question/schema/value key for the shared A1-A4 plan."""
-
-    question_key = " ".join(
-        state.question.strip().lower().split()
-    )
-    schema_key = state.database_schema or ""
-    retrieved_key = get_value_retrieval_context(state)
-    return (
-        question_key,
-        schema_key,
-        retrieved_key,
-    )
-
-
-def _build_shared_support_plan_prompt(
-    state: ReasoningState,
-) -> str:
-    """
-    Build one compact prompt that plans A1-A4 together.
-
-    The deterministic intent/query-plan layers and retrieved DB values remain
-    authoritative.  The LLM is not asked to generate SQL here.
-    """
-
-    return f"""
-ORIGINAL USER QUESTION:
-{state.question}
-
-QUESTION DECOMPOSITION:
-{build_question_decomposition_prompt(state.question)}
-
-QUESTION INTENT CONSTRAINTS:
-{build_question_intent_constraints(state.question)}
-
-STRUCTURED QUERY PLAN:
-{build_structured_query_plan(state.question)}
-
-HARD PLANNER CONTRACT:
-{build_query_plan_hard_constraints_prompt(state.question)}
-
-DATABASE SCHEMA:
-{state.database_schema}
-
-RETRIEVED DATABASE VALUES:
-{get_value_retrieval_context(state)}
-
-Produce all four support-action outputs in EXACTLY these tagged blocks:
-
-<A1>
-REPHRASED_QUESTION:
-<clear rewrite>
-
-CONDITIONS:
-- <only literal/filtering conditions, or None>
-</A1>
-
-<A2>
-TABLES:
-- <minimum required table>
-
-COLUMNS:
-- <required table.column>
-
-RELATIONSHIPS:
-- <required schema-declared relationship, or None>
-</A2>
-
-<A3>
-FILTERS:
-- <grounded literal WHERE filter, or None>
-</A3>
-
-<A4>
-FUNCTIONS:
-- <required SQL operation, or None>
-</A4>
-
-RULES:
-- Do not generate SQL.
-- Use only real tables/columns/relationships from DATABASE SCHEMA.
-- A3 text values must come from RETRIEVED DATABASE VALUES or an exact
-  deterministic question-intent requirement.
-- Numeric A3 filters must be explicitly requested by the user.
-- Keep aggregation, GROUP BY, HAVING, ORDER BY and LIMIT in A4.
-- Keep ordinary row filters in A3.
-- HARD PLANNER CONTRACT is authoritative for result grain, column ownership,
-  aggregation ownership and derived expressions.
-- In A2, preserve the owner-qualified columns from HARD PLANNER CONTRACT.
-- In A4, preserve its aggregation grain and derived-expression requirements.
-- Never move a bound column to a different table merely because the column
-  name sounds plausible.
-- Do not invent values, dates, joins, tables or columns.
-- Return all four tagged blocks and nothing else.
-""".strip()
-
-
-def _parse_shared_support_plan(
-    output: str | None,
-) -> dict[ActionType, str] | None:
-    """Parse the exact tagged A1-A4 shared-plan response."""
-
-    if not isinstance(output, str) or not output.strip():
-        return None
-
-    mapping = {
-        "A1": ActionType.QUESTION_REPHRASING,
-        "A2": ActionType.SCHEMA_SELECTION,
-        "A3": ActionType.COLUMN_VALUE_IDENTIFICATION,
-        "A4": ActionType.COLUMN_FUNCTION_IDENTIFICATION,
-    }
-
-    parsed: dict[ActionType, str] = {}
-
-    for tag, action in mapping.items():
-        match = re.search(
-            rf"<{tag}>\s*(.*?)\s*</{tag}>",
-            output,
-            flags=re.IGNORECASE | re.DOTALL,
-        )
-        if match is None:
-            return None
-
-        section = match.group(1).strip()
-        if not section:
-            return None
-
-        parsed[action] = section
-
-    return parsed
-
-
-def _build_deterministic_complex_support_plan(
-    state: ReasoningState,
-) -> dict[ActionType, str] | None:
-    """
-    Build A1-A4 from deterministic intent/query-plan facts for recognized
-    complex/compound questions.  A1-A4 remain real MCTS actions and still
-    appear in reasoning paths; this only removes the redundant PLAN LLM call.
-    """
-
-    try:
-        intent = build_question_intent(
-            state.question
-        )
-    except Exception:
-        return None
-
-    if intent.require_project_expense_vendor_projection:
-        filters = [
-            requirement.to_sql_hint()
-            for requirement in intent.required_filters
-        ]
-        outputs = (
-            intent.requested_output_order
-            or sorted(intent.required_output_columns)
-        )
-
-        return {
-            ActionType.QUESTION_REPHRASING: "\n".join(
-                [
-                    "REPHRASED_QUESTION:",
-                    "Return only the explicitly requested expense/project fields "
-                    "for a row satisfying all three relational filters.",
-                    "",
-                    "OUTPUTS:",
-                    *[f"- {column}" for column in outputs],
-                    "",
-                    "CONDITIONS:",
-                    *[f"- {item}" for item in filters],
-                ]
-            ),
-            ActionType.SCHEMA_SELECTION: "\n".join(
-                [
-                    "TABLES:",
-                    "- project_expenses",
-                    "- projects",
-                    "- purchase_orders",
-                    "",
-                    "COLUMNS / OWNERSHIP:",
-                    "- expense_category -> project_expenses.expense_category",
-                    "- expense_date -> project_expenses.expense_date",
-                    "- location -> projects.location",
-                    "- project_id filter -> projects.project_id",
-                    "- expense amount filter -> project_expenses.amount",
-                    "- vendor_id filter -> purchase_orders.vendor_id",
-                    "",
-                    "RELATIONSHIPS:",
-                    "- project_expenses.project_id = projects.project_id",
-                    "- vendor existence uses purchase_orders.project_id = projects.project_id",
-                    "- do not join project_expenses directly to vendors",
-                ]
-            ),
-            ActionType.COLUMN_VALUE_IDENTIFICATION: "\n".join(
-                [
-                    "FILTERS:",
-                    *[f"- {item}" for item in filters],
-                ]
-            ),
-            ActionType.COLUMN_FUNCTION_IDENTIFICATION: "\n".join(
-                [
-                    "FUNCTIONS:",
-                    "- relational existence filter through purchase_orders",
-                    "- no aggregation",
-                    "- no ordering",
-                    "- no wildcard projection",
-                ]
-            ),
-        }
-
-    try:
-        plan = build_query_plan(
-            state.question
-        )
-    except Exception:
-        return None
-
-    if not plan.is_complex:
-        return None
-
-    filters = [
-        requirement.to_sql_hint()
-        for requirement in intent.required_filters
-    ]
-
-    decomposition = (
-        build_question_decomposition_prompt(
-            state.question
-        )
-    )
-
-    a1 = [
-        "REPHRASED_QUESTION:",
-        "Decompose and satisfy every instruction below as one database answer:",
-        decomposition,
-        "",
-        "CONDITIONS:",
-    ]
-    a1.extend(
-        [f"- {item}" for item in filters]
-        if filters
-        else ["- None"]
-    )
-
-    tables = sorted(
-        plan.allowed_tables
-        or intent.required_tables
-    )
-    a2 = [
-        "TABLES:",
-        *(
-            [f"- {table}" for table in tables]
-            if tables
-            else ["- None"]
-        ),
-        "",
-        "COLUMNS / OWNERSHIP:",
-    ]
-
-    if getattr(plan, "column_bindings", None):
-        a2.extend(
-            f"- {binding.to_prompt()}"
-            for binding in plan.column_bindings
-        )
-    elif intent.required_output_columns:
-        a2.extend(
-            f"- {column}"
-            for column in sorted(
-                intent.required_output_columns
-            )
-        )
-    else:
-        a2.append("- None")
-
-    a2.extend(
-        [
-            "",
-            "RELATIONSHIPS:",
-        ]
-    )
-    a2.extend(
-        [
-            f"- {edge.to_prompt()}"
-            for edge in plan.required_join_edges
-        ]
-        if plan.required_join_edges
-        else ["- None"]
-    )
-
-    a3 = [
-        "FILTERS:",
-        *(
-            [f"- {item}" for item in filters]
-            if filters
-            else ["- None"]
-        ),
-    ]
-
-    operations: list[str] = []
-    for stage in plan.stages:
-        for operation in stage.operations:
-            if operation not in operations:
-                operations.append(
-                    operation
-                )
-
-    a4 = [
-        "FUNCTIONS:",
-        *(
-            [f"- {item}" for item in operations]
-            if operations
-            else ["- None"]
-        ),
-    ]
-
-    hard_contract = (
-        build_query_plan_hard_constraints_prompt(
-            state.question
-        )
-    )
-    if (
-        hard_contract
-        and hard_contract
-        != "No additional hard planner constraints."
-    ):
-        a2.extend(
-            [
-                "",
-                "PLANNER HARD CONTRACT:",
-                hard_contract,
-            ]
-        )
-        a4.extend(
-            [
-                "",
-                "PLANNER HARD CONTRACT:",
-                hard_contract,
-            ]
-        )
-
-    return {
-        ActionType.QUESTION_REPHRASING: "\n".join(a1),
-        ActionType.SCHEMA_SELECTION: "\n".join(a2),
-        ActionType.COLUMN_VALUE_IDENTIFICATION: "\n".join(a3),
-        ActionType.COLUMN_FUNCTION_IDENTIFICATION: "\n".join(a4),
-    }
-
-
-def prepare_shared_support_plan(
-    state: ReasoningState,
-) -> bool:
-    """
-    Prepare one reusable A1-A4 support plan.
-
-    Returns True when a complete plan is available.  If generation or parsing
-    fails, callers simply fall back to the existing per-action LLM path.
-    """
-
-    cache_key = _shared_support_plan_key(state)
-
-    if cache_key in _SHARED_SUPPORT_PLAN_CACHE:
-        return True
-
-    if cache_key in _SHARED_SUPPORT_PLAN_FAILED_KEYS:
-        return False
-
-    deterministic_plan = (
-        _build_deterministic_complex_support_plan(
-            state
-        )
-    )
-    if deterministic_plan is not None:
-        _SHARED_SUPPORT_PLAN_CACHE[
-            cache_key
-        ] = deterministic_plan
-        print(
-            "[AlphaSQL performance] shared A1-A4 plan | "
-            "source=deterministic-complex-plan | llm_call=false"
-        )
-        trace_shared_support_plan(
-            question=state.question,
-            source="deterministic-complex-plan",
-            intent_constraints=build_question_intent_constraints(state.question),
-            structured_plan=build_structured_query_plan(state.question),
-            retrieved_values=get_value_retrieval_context(state),
-            action_outputs=deterministic_plan,
-        )
-        return True
-
-    try:
-        response = generate_chat_completion(
-            messages=[
-                {
-                    "role": "system",
-                    "content": (
-                        "You are the support-planning model inside an "
-                        "Alpha-SQL Text-to-SQL system. Plan A1-A4 only. "
-                        "Do not generate SQL. Follow the requested tagged "
-                        "format exactly."
-                    ),
-                },
-                {
-                    "role": "user",
-                    "content": _build_shared_support_plan_prompt(state),
-                },
-            ],
-            temperature=0.0,
-            max_tokens=420,
-            request_label="PLAN",
-        )
-    except Exception as error:
-        _SHARED_SUPPORT_PLAN_FAILED_KEYS.add(cache_key)
-        print(
-            "[AlphaSQL performance] shared A1-A4 plan unavailable | "
-            f"generation_error={error}"
-        )
-        return False
-
-    parsed = _parse_shared_support_plan(response)
-    if parsed is None:
-        _SHARED_SUPPORT_PLAN_FAILED_KEYS.add(cache_key)
-        print(
-            "[AlphaSQL performance] shared A1-A4 plan unavailable | "
-            "parse_failed=true"
-        )
-        return False
-
-    hard_contract = build_query_plan_hard_constraints_prompt(
-        state.question
-    )
-    if (
-        hard_contract
-        and hard_contract != "No additional hard planner constraints."
-    ):
-        parsed[ActionType.SCHEMA_SELECTION] = (
-            parsed[ActionType.SCHEMA_SELECTION].rstrip()
-            + "\n\nPLANNER HARD CONTRACT:\n"
-            + hard_contract
-        )
-        parsed[ActionType.COLUMN_FUNCTION_IDENTIFICATION] = (
-            parsed[ActionType.COLUMN_FUNCTION_IDENTIFICATION].rstrip()
-            + "\n\nPLANNER HARD CONTRACT:\n"
-            + hard_contract
-        )
-
-    _SHARED_SUPPORT_PLAN_CACHE[cache_key] = parsed
-    trace_shared_support_plan(
-        question=state.question,
-        source="llm-shared-support-plan",
-        intent_constraints=build_question_intent_constraints(state.question),
-        structured_plan=build_structured_query_plan(state.question),
-        retrieved_values=get_value_retrieval_context(state),
-        action_outputs=parsed,
-    )
-    return True
-
-
-def _get_shared_support_action_response(
-    state: ReasoningState,
-    action: ActionType,
-) -> str | None:
-    """Return one A1-A4 section from the shared plan when available."""
-
-    if action not in {
-        ActionType.QUESTION_REPHRASING,
-        ActionType.SCHEMA_SELECTION,
-        ActionType.COLUMN_VALUE_IDENTIFICATION,
-        ActionType.COLUMN_FUNCTION_IDENTIFICATION,
-    }:
-        return None
-
-    if not prepare_shared_support_plan(state):
-        return None
-
-    return _SHARED_SUPPORT_PLAN_CACHE[
-        _shared_support_plan_key(state)
-    ].get(action)
-
-
-def clear_intermediate_action_cache() -> None:
-    """Clear all per-search support-action caches."""
-    with _SUPPORT_CACHE_LOCK:
-        _INTERMEDIATE_ACTION_RESPONSE_CACHE.clear()
-        _SHARED_SUPPORT_PLAN_CACHE.clear()
-        _SHARED_SUPPORT_PLAN_FAILED_KEYS.clear()
 
 
 def _generate_chat_completion_text(
@@ -648,21 +94,22 @@ def _generate_chat_completion_text(
     raise RuntimeError(last_problem)
 
 
-def _generate_or_reuse_action_response(
+def _generate_action_response(
     *,
-    state: ReasoningState,
     action: ActionType,
     system_prompt: str,
     user_prompt: str,
     temperature: float,
     max_tokens: int,
 ) -> str:
-    deterministic_actions = {
-        ActionType.QUESTION_REPHRASING,
-        ActionType.SCHEMA_SELECTION,
-        ActionType.COLUMN_VALUE_IDENTIFICATION,
-        ActionType.COLUMN_FUNCTION_IDENTIFICATION,
-    }
+    """Run one Alpha-SQL action as a fresh LLM call.
+
+    A1-A4 are genuine LLM-as-Action-Model steps: every expansion or simulation
+    step samples its own output from the current path's state at the rollout
+    temperature. Nothing is cached or shared across nodes, so the same action
+    under different parents (or in different rollouts) can produce different
+    reasoning and give the tree real variety.
+    """
 
     messages = [
         {
@@ -674,40 +121,6 @@ def _generate_or_reuse_action_response(
             "content": user_prompt.strip(),
         },
     ]
-
-    if action in deterministic_actions:
-        # Only support actions are serialized. This avoids duplicate A1-A4
-        # fallback calls when multiple tree-parallel workers revisit the same
-        # state. SQL-generating A5 and repair A6 calls bypass this lock.
-        with _SUPPORT_CACHE_LOCK:
-            cache_key = _intermediate_cache_key(
-                state,
-                action,
-            )
-            cached = _INTERMEDIATE_ACTION_RESPONSE_CACHE.get(
-                cache_key
-            )
-            if isinstance(cached, str) and cached.strip():
-                return cached
-
-            # Prefer the one-call shared support plan. If it is unavailable,
-            # retain the per-action LLM generation fallback.
-            shared_response = _get_shared_support_action_response(
-                state,
-                action,
-            )
-            if isinstance(shared_response, str) and shared_response.strip():
-                _INTERMEDIATE_ACTION_RESPONSE_CACHE[cache_key] = shared_response
-                return shared_response
-
-            response = _generate_chat_completion_text(
-                messages=messages,
-                temperature=temperature,
-                max_tokens=max_tokens,
-                request_label=action.value,
-            )
-            _INTERMEDIATE_ACTION_RESPONSE_CACHE[cache_key] = response
-            return response
 
     return _generate_chat_completion_text(
         messages=messages,
@@ -984,6 +397,7 @@ def sanitize_a3_output(
     *,
     question: str,
     retrieved_context: str,
+    semantic_contract=None,
 ) -> str:
     """
     Validate and clean A3 filters.
@@ -1190,8 +604,18 @@ def sanitize_a3_output(
 
     # Add exact high-confidence filters from the deterministic question
     # contract even if the small model omitted A3 or used a synonym.
-    intent = build_question_intent(question)
+    intent = semantic_contract or build_question_intent(question)
+    if intent.entity_filters:
+        entity_columns = {column for _, column in entity_catalog()}
+        cleaned_filters = [value for value in cleaned_filters
+                           if value.split(" ")[0].split(".")[-1] not in entity_columns]
+        for entity in intent.entity_filters:
+            if entity.grounding_status == "grounded":
+                escaped = entity.canonical_value.replace("'", "''")
+                cleaned_filters.append(f"{entity.qualified_column} = '{escaped}'")
     for requirement in intent.required_filters:
+        if any(entity.column == requirement.column.split(".")[-1] for entity in intent.entity_filters):
+            continue
         expression = requirement.to_sql_hint()
         if expression not in cleaned_filters:
             cleaned_filters.append(expression)
@@ -1543,9 +967,16 @@ def get_value_retrieval_context(
         state.question.strip().split()
     )
 
-    return get_cached_value_retrieval_context(
+    context = get_cached_value_retrieval_context(
         normalized_question
     )
+    # Retrieval is cached per question, so replay its stored report into the
+    # active query trace (added once per search).
+    trace_value_retrieval(
+        "question-context",
+        get_retrieval_report(normalized_question),
+    )
+    return context
 
 
 def extract_retrieved_value_map(
@@ -1687,7 +1118,7 @@ def _intent_allows_text_filter(
 ) -> bool:
     """Return True when a deterministic question-intent filter authorizes the literal."""
 
-    intent = build_question_intent(state.question)
+    intent = get_state_semantic_contract(state)
     bare_column = column.lower().split(".")[-1]
     normalized_value = " ".join(sql_value.strip().casefold().split())
 
@@ -1715,8 +1146,16 @@ def validate_sql_value_grounding(
 
     retrieved_context = get_value_retrieval_context(state)
     value_map = extract_retrieved_value_map(retrieved_context)
+    for entity in get_state_semantic_contract(state).entity_filters:
+        if entity.grounding_status == "grounded":
+            value_map.setdefault(entity.qualified_column, set()).add(entity.canonical_value)
+            value_map.setdefault(entity.column, set()).add(entity.canonical_value)
+    intent = get_state_semantic_contract(state)
+    for predicate in intent.categorical_predicates:
+        values = predicate.value if isinstance(predicate.value,tuple) else (predicate.value,)
+        value_map.setdefault(predicate.column,set()).update(values)
+        value_map.setdefault(predicate.column.split('.')[-1],set()).update(values)
     errors: list[str] = []
-    intent = build_question_intent(state.question)
 
     placeholder_values = {
         "vendor_name",
@@ -2002,187 +1441,50 @@ def _looks_like_explicit_entity_value(text: str) -> bool:
     return any(re.search(r"[A-Za-z]", token) for token in tokens)
 
 
-def _detect_explicit_named_entity_lookup(
-    question: str,
-) -> tuple[str, str] | None:
-    """Detect a typed, explicit name lookup without guessing its DB value.
-
-    The name phrase is detected first, then bound to the nearest entity field
-    mentioned in the question.  This matters for queries such as:
-
-        "Find FlowLe Pip Solutons and show its vendor id ... material ids ..."
-
-    where the supplied name identifies the vendor, not the later material IDs.
-    """
-
-    compact = " ".join(question.strip().split())
-    if not compact:
-        return None
-
-    extraction_patterns = (
-        r"\bfind\s+(.+?)(?=\s+(?:and|then)\s+(?:show|give|list|display)\b|\s+show\b|,|$)",
-        r"\b(?:named|called|name\s+is)\s+['\"]?(.+?)['\"]?(?=,|\s+(?:and|then)\b|$)",
-        r"\b(?:of|for)\s+(.+?)(?=,|\s+(?:and|then)\s+(?:show|give|list|display)\b|$)",
-    )
-
-    target_match: re.Match[str] | None = None
-    user_entity_text: str | None = None
-
-    for pattern in extraction_patterns:
-        match = re.search(pattern, compact, flags=re.IGNORECASE)
-        if not match:
-            continue
-
-        candidate = match.group(1).strip()
-        if _looks_like_explicit_entity_value(candidate):
-            target_match = match
-            user_entity_text = candidate
-            break
-
-    if target_match is None or user_entity_text is None:
-        return None
-
-    target_center = (target_match.start(1) + target_match.end(1)) / 2.0
-    nearest: tuple[float, int, str] | None = None
-
-    for priority, (pattern, column) in enumerate(ENTITY_LOOKUP_COLUMN_PATTERNS):
-        for entity_match in re.finditer(pattern, compact, flags=re.IGNORECASE):
-            entity_center = (entity_match.start() + entity_match.end()) / 2.0
-            distance = abs(entity_center - target_center)
-            candidate_key = (distance, priority, column)
-            if nearest is None or candidate_key < nearest:
-                nearest = candidate_key
-
-    if nearest is None:
-        # The explicit entity TYPE itself may be misspelled (for example
-        # ``vender nam ...``). The value-retrieval layer already performs
-        # conservative typo-aware table detection. Reuse that signal only as a
-        # fail-closed fallback, and only when it identifies exactly ONE
-        # name-bearing entity table. This prevents an unresolved named entity
-        # from being weakened into LIKE/fuzzy SQL merely because the entity
-        # label had a typo.
-        table_to_name_column = {
-            "materials": "material_name",
-            "vendors": "vendor_name",
-            "contractors": "contractor_name",
-            "projects": "project_name",
-            "construction_activities": "activity_name",
-            "project_milestones": "milestone_name",
-        }
-        referenced_entity_columns = {
-            table_to_name_column[table_name]
-            for table_name in detect_referenced_tables(compact)
-            if table_name in table_to_name_column
-        }
-        if len(referenced_entity_columns) != 1:
-            return None
-        return next(iter(referenced_entity_columns)), user_entity_text
-
-    return nearest[2], user_entity_text
+def get_state_semantic_contract(state):
+    """One typed/grounded contract per reasoning state, copied with each trajectory."""
+    intent = getattr(state, "semantic_contract", None)
+    if intent is None or intent.question != state.question:
+        intent = build_question_intent(state.question)
+        state.semantic_contract = intent
+        state.entities_grounded = False
+    if intent.entity_filters and not getattr(state, "entities_grounded", False):
+        try:
+            candidates = []
+            for entity in intent.entity_filters:
+                if entity.table and entity.column:
+                    candidates.extend(retrieve_relevant_values(
+                        question=state.question,
+                        expected_column=entity.qualified_column, raw_phrase=entity.raw_text))
+                    trace_value_retrieval(
+                        f"entity:{entity.qualified_column}:{entity.raw_text}",
+                        get_retrieval_report(
+                            state.question,
+                            entity.qualified_column,
+                            entity.raw_text,
+                        ),
+                    )
+        except Exception:
+            candidates = []
+        intent.entity_filters = ground_entity_filters(
+            intent.entity_filters, candidates, is_strong_entity_grounding_candidate)
+        from app.alpha_sql.semantic_contract import populate_structured_contract
+        populate_structured_contract(intent)
+        state.entities_grounded = True
+    return intent
 
 
-def validate_required_retrieved_entity_filter(
-    state: ReasoningState,
-    sql: str,
-) -> list[str]:
-    """
-    Prevent A5/A6 from deleting a strongly grounded entity condition.
+def _detect_explicit_named_entity_lookup(question):
+    """Compatibility view of the upstream contract; no downstream owner heuristic."""
+    entities = build_question_intent(question).entity_filters
+    if entities and entities[0].column:
+        return entities[0].column, entities[0].raw_text
+    return None
 
-    MCTS paths are allowed to skip A3.  Therefore a strong entity value found
-    directly by the custom LSH + lexical + embedding retrieval pipeline must
-    still survive into the final SQL even when ``state.identified_values`` is
-    empty.
 
-    Only strong lexical/fuzzy evidence is promoted to a hard requirement; an
-    embedding-only semantic match is not enough to force a filter.
-    """
-
-    try:
-        # Inspect the full normal retrieval shortlist rather than only the
-        # top five. A strong full entity match can otherwise be hidden behind
-        # several weaker exact one-token values such as the category "Solar".
-        candidates = retrieve_relevant_values(
-            question=state.question,
-            maximum_results=15,
-        )
-    except Exception:
-        # The normal value-retrieval context already reports retrieval errors.
-        # Do not turn a secondary safeguard into a new runtime failure.
-        return []
-
-    # Use exactly the same strong-entity definition as the retriever's final
-    # ranking. This keeps prompt ranking and hard SQL validation consistent.
-    strong_candidates = [
-        candidate
-        for candidate in candidates
-        if is_strong_entity_grounding_candidate(candidate)
-    ]
-
-    explicit_lookup = _detect_explicit_named_entity_lookup(state.question)
-
-    if explicit_lookup is not None:
-        expected_lookup_column, user_entity_text = explicit_lookup
-
-        # When the question names a specific typed entity (for example a
-        # material) only a strong candidate from that entity-name column can
-        # satisfy the lookup.  A strong incidental value from another column
-        # must not mask a failed material/vendor/contractor lookup.
-        typed_strong_candidates = [
-            candidate
-            for candidate in strong_candidates
-            if candidate.column_name.strip().casefold()
-            == expected_lookup_column
-        ]
-
-        if not typed_strong_candidates:
-            return [
-                (
-                    "Explicit entity lookup could not be grounded. "
-                    f"The question supplies the specific {expected_lookup_column} "
-                    f"text {user_entity_text!r}, but value retrieval did not "
-                    "produce a strong exact database entity candidate for that "
-                    "column. Do not delete the entity condition, weaken it to an "
-                    "unrelated filter, or return unfiltered rows. Keep this SQL "
-                    "candidate invalid until value retrieval resolves the exact "
-                    "database value."
-                )
-            ]
-
-        strong_candidates = typed_strong_candidates
-
-    if not strong_candidates:
-        return []
-
-    best = max(
-        strong_candidates,
-        key=lambda candidate: (
-            candidate.edit_similarity,
-            len(candidate.matched_phrase.split()),
-            candidate.combined_rank_score,
-            candidate.embedding_similarity,
-            candidate.schema_context_score,
-        ),
-    )
-
-    expected_column = best.column_name.strip().casefold()
-    expected_value = str(best.value).strip().casefold()
-    normalized_sql = " ".join(sql.casefold().split())
-
-    if (
-        expected_column in normalized_sql
-        and expected_value in normalized_sql
-    ):
-        return []
-
-    return [
-        (
-            "SQL dropped a strongly grounded entity condition. "
-            f"The user's wording matched {best.qualified_column} = "
-            f"{best.value!r} with lexical similarity "
-            f"{best.edit_similarity:.3f}. Preserve that exact retrieved "
-            "entity filter instead of deleting or weakening it."
-        )
-    ]
+def validate_required_retrieved_entity_filter(state, sql):
+    from app.alpha_sql.semantic_validator import validate_canonical_entities
+    return validate_canonical_entities(sql, get_state_semantic_contract(state).entity_filters)
 
 
 def build_question_intent_constraints(
@@ -2282,14 +1584,15 @@ def build_standard_action_prompt(
     The previous implementation sent the full schema, retrieved values, full
     reasoning history, filters, operations, latest SQL and feedback to every
     action. On a local 3B model that made prompt prefill dominate runtime.
-    Each action now receives only the context it needs. Grounding rules are
+    Each action now receives only the context it needs. A2-A4 also see the
+    earlier reasoning steps on their own MCTS path. Grounding rules are
     unchanged and A5 still receives the full database schema plus the
     deterministic intent/plan/filter/operation context.
     """
 
     action_prompt = get_action_prompt(action)
     question = state.question
-    intent_constraints = build_question_intent_constraints(question)
+    intent_constraints = get_state_semantic_contract(state).to_prompt()
     query_plan = build_structured_query_plan(question)
     full_row_wildcard_constraint = build_full_row_wildcard_constraint(
         question=question,
@@ -2331,9 +1634,6 @@ ORIGINAL USER QUESTION:
 QUESTION DECOMPOSITION:
 {build_question_decomposition_prompt(question)}
 
-QUESTION DECOMPOSITION:
-{build_question_decomposition_prompt(question)}
-
 QUESTION INTENT CONSTRAINTS:
 {intent_constraints}
 
@@ -2342,6 +1642,9 @@ STRUCTURED QUERY PLAN:
 
 DATABASE SCHEMA:
 {state.database_schema}
+
+PREVIOUS REASONING STEPS ON THIS PATH:
+{build_reasoning_history(state)}
 
 CURRENT ACTION:
 {action.value} - {ACTION_NAMES[action]}
@@ -2372,6 +1675,9 @@ RELEVANT SCHEMA:
 RETRIEVED DATABASE VALUES:
 {retrieved_values}
 
+PREVIOUS REASONING STEPS ON THIS PATH:
+{build_reasoning_history(state)}
+
 CURRENT ACTION:
 {action.value} - {ACTION_NAMES[action]}
 
@@ -2399,6 +1705,9 @@ STRUCTURED QUERY PLAN:
 
 A3 IDENTIFIED FILTERS:
 {state.identified_values or "No filters identified."}
+
+PREVIOUS REASONING STEPS ON THIS PATH:
+{build_reasoning_history(state)}
 
 CURRENT ACTION:
 {action.value} - {ACTION_NAMES[action]}
@@ -3097,7 +2406,7 @@ ORIGINAL USER QUESTION:
 
 CURRENT QUESTION INTENT CONSTRAINTS:
 
-{build_question_intent_constraints(state.question)}
+{get_state_semantic_contract(state).to_prompt()}
 
 RUNTIME FULL-ROW WILDCARD CONTRACT:
 
@@ -3629,156 +2938,6 @@ def execute_sql_and_update_state(
     perform semantic validation.
     """
 
-    intent = build_question_intent(state.question)
-
-    # --------------------------------------------------------------
-    # Schema-wide lookup special execution.
-    # --------------------------------------------------------------
-    # The displayed candidate is a deterministic batch of SELECT * statements,
-    # one per live table that owns the requested column. We never pass that
-    # multi-statement text to SQLite as a script. Instead, each safe SELECT is
-    # executed independently with execute_safe_query(). This preserves every
-    # table's native columns and avoids Cartesian joins.
-    if intent.require_schema_wide_column_lookup:
-        expected_sql = build_schema_wide_column_lookup_sql(
-            question=state.question,
-            identified_values=state.identified_values,
-        )
-
-        normalized_actual = re.sub(
-            r"\\s+",
-            " ",
-            (sql or "").strip(),
-        ).lower()
-        normalized_expected = re.sub(
-            r"\\s+",
-            " ",
-            (expected_sql or "").strip(),
-        ).lower()
-
-        if not expected_sql or normalized_actual != normalized_expected:
-            message = (
-                "Schema-wide lookup SQL did not match the deterministic live-"
-                "schema SELECT * batch."
-            )
-            state.execution_result = {
-                "success": False,
-                "message": message,
-                "sql": sql,
-                "columns": [],
-                "rows": [],
-                "row_count": 0,
-                "result_sets": [],
-                "semantic_success": False,
-                "semantic_errors": [message],
-            }
-            state.execution_error = message
-            return
-
-        statements = build_schema_wide_column_lookup_statements(
-            question=state.question,
-            identified_values=state.identified_values,
-        )
-
-        result_sets: list[dict[str, object]] = []
-        flattened_rows: list[dict[str, object]] = []
-        total_rows = 0
-
-        for table_name, statement in statements:
-            table_result = execute_safe_query(
-                sql=statement,
-                row_limit=100,
-            )
-
-            if not table_result.get("success"):
-                message = (
-                    f"Schema-wide lookup failed for table {table_name}: "
-                    f"{table_result.get('message', 'Unknown execution error.')}"
-                )
-                state.execution_result = {
-                    "success": False,
-                    "message": message,
-                    "sql": sql,
-                    "columns": [],
-                    "rows": flattened_rows,
-                    "row_count": total_rows,
-                    "result_sets": result_sets,
-                    "semantic_success": False,
-                    "semantic_errors": [message],
-                }
-                state.execution_error = message
-                return
-
-            table_rows = table_result.get("rows", [])
-            if not isinstance(table_rows, list):
-                table_rows = []
-
-            table_columns = table_result.get("columns", [])
-            if not isinstance(table_columns, list):
-                table_columns = []
-
-            table_row_count = int(
-                table_result.get("row_count", len(table_rows))
-                or 0
-            )
-
-            result_sets.append(
-                {
-                    "table_name": table_name,
-                    "columns": table_columns,
-                    "rows": table_rows,
-                    "row_count": table_row_count,
-                }
-            )
-
-            for row in table_rows:
-                if isinstance(row, dict):
-                    flattened_rows.append(
-                        {
-                            "source_table": table_name,
-                            **row,
-                        }
-                    )
-
-            total_rows += table_row_count
-
-        semantic_result = validate_sql_semantics(
-            sql=sql,
-            question=state.question,
-            identified_values=state.identified_values,
-            identified_functions=state.identified_functions,
-        )
-
-        state.execution_result = {
-            "success": semantic_result.is_valid,
-            "message": (
-                "Schema-wide lookup executed successfully."
-                if semantic_result.is_valid
-                else "Schema-wide lookup failed semantic validation."
-            ),
-            "sql": sql,
-            "columns": [],
-            "rows": flattened_rows,
-            "row_count": total_rows,
-            "result_sets": result_sets,
-            "semantic_success": semantic_result.is_valid,
-            "semantic_errors": semantic_result.errors,
-            "semantic_warnings": semantic_result.warnings,
-            "semantic_quality_score": semantic_result.quality_score,
-            "value_grounding_success": True,
-            "value_grounding_errors": [],
-        }
-
-        if semantic_result.is_valid:
-            state.execution_error = None
-        else:
-            state.execution_error = (
-                "Schema-wide lookup failed semantic validation: "
-                + "; ".join(semantic_result.errors)
-            )
-
-        return
-
     ownership_errors = (
         _qualified_column_ownership_errors(
             sql
@@ -3885,6 +3044,7 @@ def execute_sql_and_update_state(
         identified_functions=(
             state.identified_functions
         ),
+        semantic_contract=get_state_semantic_contract(state),
     )
 
     execution["semantic_success"] = (
@@ -3924,37 +3084,38 @@ def get_action_generation_settings(
     Return action-specific temperature and output-token
     limits.
 
-    Intermediate reasoning actions are deterministic and concise.
-    A5 follows the controller's fixed two-phase schedule and is hard-capped at
-    0.55 so SQL-generation diversity cannot exceed the requested safety bound.
+    A1-A5 all follow the controller's fixed two-phase rollout schedule
+    (R1-R6=0.25, R7-R12=0.55, recovery=0.55), hard-capped at 0.55. A6 repair
+    stays deterministic.
     """
+
+    sampled_temperature = min(max(requested_temperature, 0.0), 0.55)
 
     # These are output-token ceilings, not wall-clock timeouts. They keep
     # concise action outputs from wandering into explanations while leaving
     # enough room for multi-stage SQLite SQL.
     if action == ActionType.QUESTION_REPHRASING:
-        return 0.0, 64
+        return sampled_temperature, 64
 
     if action == ActionType.SCHEMA_SELECTION:
-        return 0.0, 96
+        return sampled_temperature, 96
 
     if (
         action
         == ActionType.COLUMN_VALUE_IDENTIFICATION
     ):
-        return 0.0, 64
+        return sampled_temperature, 64
 
     if (
         action
         == ActionType.COLUMN_FUNCTION_IDENTIFICATION
     ):
-        return 0.0, 80
+        return sampled_temperature, 80
 
     if action == ActionType.SQL_GENERATION:
-        # Controller policy: R1-R6=0.25, R7-R12=0.55, recovery=0.55.
-        # Clamp here as a second safety boundary so no caller can accidentally
+        # Clamp is a second safety boundary so no caller can accidentally
         # reintroduce the old 0.85/1.00 SQL-generation temperatures.
-        return min(max(requested_temperature, 0.0), 0.55), 200
+        return sampled_temperature, 200
 
     if action == ActionType.SQL_REVISION:
         return 0.0, 220
@@ -4232,79 +3393,6 @@ def _execute_action_impl(
 
         return new_state
 
-    # Selective project/expense/vendor filter bundles are deterministic.
-    # The user explicitly named the output fields, while project_id, amount and
-    # vendor_id are WHERE/existence filters. Bypass A5/A6 LLM generation so
-    # filter-only fields cannot be promoted into SELECT output and repeated
-    # ownership-repair loops cannot consume the 290-second backend budget.
-    if action in {
-        ActionType.SQL_GENERATION,
-        ActionType.SQL_REVISION,
-    }:
-        selective_sql = build_project_expense_vendor_projection_sql(
-            question=new_state.question,
-        )
-
-        if selective_sql is not None:
-            if action == ActionType.SQL_GENERATION:
-                new_state.generated_sql = selective_sql
-            else:
-                new_state.revised_sql = selective_sql
-
-            execute_sql_and_update_state(
-                state=new_state,
-                sql=selective_sql,
-            )
-
-            print(
-                "[AlphaSQL SQL deterministic] selective project/expense/vendor "
-                "projection | "
-                + _compact_sql_for_log(selective_sql)
-            )
-
-            new_state.add_reasoning_step(
-                action=action,
-                action_name=ACTION_NAMES[action],
-                output=selective_sql,
-            )
-            return new_state
-
-    # Schema-wide column lookup is fully deterministic from the original
-    # question + live schema. Do not spend an A5/A6 LLM call guessing one table
-    # or building a giant Cartesian join. Every rollout that reaches SQL
-    # generation/revision receives the same complete read-only query.
-    if action in {
-        ActionType.SQL_GENERATION,
-        ActionType.SQL_REVISION,
-    }:
-        schema_wide_sql = build_schema_wide_column_lookup_sql(
-            question=new_state.question,
-            identified_values=new_state.identified_values,
-        )
-
-        if schema_wide_sql is not None:
-            if action == ActionType.SQL_GENERATION:
-                new_state.generated_sql = schema_wide_sql
-            else:
-                new_state.revised_sql = schema_wide_sql
-
-            execute_sql_and_update_state(
-                state=new_state,
-                sql=schema_wide_sql,
-            )
-
-            print(
-                "[AlphaSQL SQL deterministic] schema-wide column lookup | "
-                + _compact_sql_for_log(schema_wide_sql)
-            )
-
-            new_state.add_reasoning_step(
-                action=action,
-                action_name=ACTION_NAMES[action],
-                output=schema_wide_sql,
-            )
-            return new_state
-
     (
         generation_temperature,
         max_tokens,
@@ -4359,8 +3447,7 @@ def _execute_action_impl(
             )
         )
 
-    response = _generate_or_reuse_action_response(
-        state=state,
+    response = _generate_action_response(
         action=action,
         system_prompt=system_prompt,
         user_prompt=user_prompt,
@@ -4392,6 +3479,7 @@ def _execute_action_impl(
             output,
             question=new_state.question,
             retrieved_context=retrieved_context,
+            semantic_contract=get_state_semantic_contract(new_state),
         )
 
     elif (
@@ -4402,6 +3490,25 @@ def _execute_action_impl(
             output,
             question=new_state.question,
         )
+
+    # A5 sees the planner's correctness-critical constraints through the A2/A4
+    # outputs, so they are appended to whatever the LLM sampled for those steps.
+    if action in {
+        ActionType.SCHEMA_SELECTION,
+        ActionType.COLUMN_FUNCTION_IDENTIFICATION,
+    }:
+        hard_contract = build_query_plan_hard_constraints_prompt(
+            new_state.question
+        )
+        if (
+            hard_contract
+            and hard_contract != "No additional hard planner constraints."
+        ):
+            output = (
+                output.rstrip()
+                + "\n\nPLANNER HARD CONTRACT:\n"
+                + hard_contract
+            )
 
     if (
         action
@@ -4748,7 +3855,7 @@ def _execute_action_impl(
     return new_state
 
 
-def execute_action(
+def _execute_action_with_trace(
     state: ReasoningState,
     action: ActionType,
     temperature: float = 0.0,
@@ -4788,3 +3895,12 @@ def execute_action(
     )
     return result
 
+
+
+def execute_action(state, action, temperature=0.0):
+    from app.alpha_sql.question_intent import _active_contract
+    token = _active_contract.set(get_state_semantic_contract(state))
+    try:
+        return _execute_action_with_trace(state,action,temperature)
+    finally:
+        _active_contract.reset(token)

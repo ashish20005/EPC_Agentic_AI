@@ -18,7 +18,7 @@ class AlphaSQLSearchRequest(BaseModel):
 
 
 class CandidateResponse(BaseModel):
-    """One semantically validated SQL candidate shown during HITL review."""
+    """One SQL candidate shown during HITL review."""
 
     rank: int
     sql: str
@@ -29,6 +29,10 @@ class CandidateResponse(BaseModel):
     )
     execution_result: Any = None
     execution_error: str | None = None
+
+    # False when this SQL failed execution, value grounding or semantic
+    # validation. It is still shown for review but can never be approved.
+    validation_passed: bool = True
 
     # Provisional natural-language interpretation of THIS candidate's
     # already-executed result. It is deliberately worded as "This candidate"

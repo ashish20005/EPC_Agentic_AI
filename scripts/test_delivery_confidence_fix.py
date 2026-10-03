@@ -193,7 +193,6 @@ def test_five_matching_correct_rollouts_stop_at_five() -> None:
     stop, reason = controller.should_stop_complex_search_early(
         nodes,
         completed_rollouts=5,
-        requested_rollouts=12,
     )
 
     assert stop is True, reason

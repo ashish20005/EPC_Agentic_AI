@@ -59,7 +59,6 @@ def test_recovery_only_after_12() -> None:
             initial_state=_make_state(),
             number_of_rollouts=12,
             expansion_samples=1,
-            initial_checkpoint_rollouts=6,
             deadline_monotonic=time.perf_counter() + 30.0,
         )
 
@@ -92,7 +91,7 @@ def test_early_confidence_skips_recovery() -> None:
         terminal_nodes.append(node)
         return node, 0.0
 
-    def stop_at_five(terminal_nodes, *, completed_rollouts, requested_rollouts):
+    def stop_at_five(terminal_nodes, *, completed_rollouts):
         if completed_rollouts >= 5:
             return True, "test-confidence"
         return False, "not-yet"
@@ -114,7 +113,6 @@ def test_early_confidence_skips_recovery() -> None:
             initial_state=_make_state(),
             number_of_rollouts=12,
             expansion_samples=1,
-            initial_checkpoint_rollouts=6,
             deadline_monotonic=time.perf_counter() + 30.0,
         )
 
@@ -342,7 +340,6 @@ def test_no_deadline_does_not_start_recovery() -> None:
             initial_state=_make_state(),
             number_of_rollouts=12,
             expansion_samples=1,
-            initial_checkpoint_rollouts=6,
             deadline_monotonic=None,
         )
 

@@ -34,7 +34,7 @@ def make_state(
 
 
 def main() -> None:
-    original_generate = executor._generate_or_reuse_action_response
+    original_generate = executor._generate_action_response
     original_execute = executor.execute_sql_and_update_state
     original_retry = executor.try_sql_revision_once
 
@@ -60,7 +60,7 @@ def main() -> None:
             calls["retry"] += 1
             raise AssertionError("Clean valid SQL should not retry A6.")
 
-        executor._generate_or_reuse_action_response = fail_if_generated
+        executor._generate_action_response = fail_if_generated
         executor.try_sql_revision_once = fail_if_retried
 
         result = executor.execute_action(
@@ -101,7 +101,7 @@ def main() -> None:
             calls["retry"] += 1
             raise AssertionError("Valid first repair must not retry.")
 
-        executor._generate_or_reuse_action_response = first_good_repair
+        executor._generate_action_response = first_good_repair
         executor.execute_sql_and_update_state = fake_execute_first_good
         executor.try_sql_revision_once = retry_should_not_run
 
@@ -156,7 +156,7 @@ def main() -> None:
             calls["retry"] += 1
             return retry_good_repair, None, retry_good_repair
 
-        executor._generate_or_reuse_action_response = first_bad
+        executor._generate_action_response = first_bad
         executor.execute_sql_and_update_state = conditional_execute
         executor.try_sql_revision_once = good_retry
 
@@ -180,7 +180,7 @@ def main() -> None:
 
         calls = {"generate": 0, "retry": 0}
 
-        executor._generate_or_reuse_action_response = first_good_repair
+        executor._generate_action_response = first_good_repair
         executor.execute_sql_and_update_state = fake_execute_first_good
         executor.try_sql_revision_once = retry_should_not_run
 
@@ -195,7 +195,7 @@ def main() -> None:
         print("A6 revision-quality tests: 4/4 passed")
 
     finally:
-        executor._generate_or_reuse_action_response = original_generate
+        executor._generate_action_response = original_generate
         executor.execute_sql_and_update_state = original_execute
         executor.try_sql_revision_once = original_retry
 

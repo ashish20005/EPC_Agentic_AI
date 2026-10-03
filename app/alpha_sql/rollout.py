@@ -11,7 +11,9 @@ from app.alpha_sql.actions import ActionType
 from app.alpha_sql.expansion import (
     DEFAULT_EXPANSION_SAMPLES,
     DEFAULT_EXPANSION_TEMPERATURE,
+    expand_action,
     expand_node,
+    get_samples_for_action,
 )
 from app.alpha_sql.node import MCTSNode
 from app.alpha_sql.reward import (
@@ -122,9 +124,17 @@ def run_single_rollout(
     random_generator: Optional[
         random.Random
     ] = None,
+    forced_path: Optional[tuple[int, ...]] = None,
+    forced_action: Optional[ActionType] = None,
 ) -> tuple[MCTSNode, float]:
     """
     Execute one complete Alpha-SQL MCTS rollout.
+
+    ``forced_path`` / ``forced_action`` let the parallel controller hand each
+    worker a different branch (virtual-loss planning). ``forced_path`` is the
+    child-index path from the root to the node to expand; ``forced_action`` is
+    the single action this worker expands there. Without them, the normal
+    UCT selection and expand-all behaviour is used.
 
     The four paper phases are:
 
@@ -158,17 +168,22 @@ def run_single_rollout(
     # 1. SELECTION
     # ========================================================
 
-    selected_node = (
-        select_node_for_expansion(
-            root=root,
-            exploration_constant=(
-                exploration_constant
-            ),
-            samples_per_action=(
-                expansion_samples
-            ),
+    if forced_path is None:
+        selected_node = (
+            select_node_for_expansion(
+                root=root,
+                exploration_constant=(
+                    exploration_constant
+                ),
+                samples_per_action=(
+                    expansion_samples
+                ),
+            )
         )
-    )
+    else:
+        selected_node = root
+        for child_index in forced_path:
+            selected_node = selected_node.children[child_index]
 
     # ========================================================
     # 2. EXPANSION + 3. SIMULATION
@@ -180,18 +195,38 @@ def run_single_rollout(
         )
 
     else:
-        created_children = expand_node(
-            node=selected_node,
-            samples_per_action=(
-                expansion_samples
-            ),
-            temperature=(
-                expansion_temperature
-            ),
-            action_executor=(
-                action_executor
-            ),
-        )
+        created_children: list[MCTSNode] = []
+
+        if forced_action is not None:
+            created_children = expand_action(
+                node=selected_node,
+                action=forced_action,
+                samples=get_samples_for_action(
+                    action=forced_action,
+                    configured_samples=expansion_samples,
+                ),
+                temperature=expansion_temperature,
+                action_executor=action_executor,
+            )
+
+        # No assignment, or the assigned action produced nothing new and
+        # there is no existing child to continue from: expand normally.
+        if forced_action is None or (
+            not created_children
+            and not selected_node.children
+        ):
+            created_children = expand_node(
+                node=selected_node,
+                samples_per_action=(
+                    expansion_samples
+                ),
+                temperature=(
+                    expansion_temperature
+                ),
+                action_executor=(
+                    action_executor
+                ),
+            )
 
         simulation_start_node = (
             choose_expanded_child(

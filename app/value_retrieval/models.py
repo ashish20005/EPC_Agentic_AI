@@ -27,7 +27,8 @@ class DatabaseValue:
 @dataclass
 class RetrievedCandidate:
     """
-    One database value retrieved by LSH and ranked using:
+    One database value retrieved by LSH and ranked with Reciprocal Rank
+    Fusion of:
 
     - edit-distance similarity
     - embedding similarity

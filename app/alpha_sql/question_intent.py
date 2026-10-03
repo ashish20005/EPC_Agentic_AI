@@ -19,9 +19,12 @@ print('[AlphaSQL patch] role-aware-intent-v26 loaded')
 print('[AlphaSQL patch] predicate-aware-with-v27 loaded')
 
 import re
+from contextvars import ContextVar
+_active_contract = ContextVar("active_semantic_contract", default=None)
 from dataclasses import dataclass, field
 
 from rapidfuzz.distance import Levenshtein
+from app.alpha_sql.entity_contract import EntityFilter, extract_entity_filters, entity_contract_prompt
 
 
 @dataclass(frozen=True)
@@ -52,6 +55,19 @@ class QuestionIntent:
     """
 
     question: str
+    entity_filters: tuple[EntityFilter, ...] = ()
+    outputs: tuple = ()
+    predicates: tuple = ()
+    categorical_predicates: tuple = ()
+    relationship_conditions: tuple = ()
+    ordering: object | None = None
+    grouping: tuple = ()
+    aggregates: tuple = ()
+    derived_outputs: tuple = ()
+    negated_outputs: tuple = ()
+    column_owners: dict[str, str] = field(default_factory=dict)
+    required_endpoints: set[str] = field(default_factory=set)
+    contract_errors: list[str] = field(default_factory=list)
     required_tables: set[str] = field(default_factory=set)
     allowed_tables: set[str] | None = None
     required_output_columns: set[str] = field(default_factory=set)
@@ -195,7 +211,8 @@ class QuestionIntent:
     @property
     def has_contract(self) -> bool:
         return bool(
-            self.required_tables
+            self.entity_filters
+            or self.required_tables
             or self.required_output_columns
             or self.require_exact_direct_projection
             or self.column_roles
@@ -235,6 +252,13 @@ class QuestionIntent:
     def to_prompt(self) -> str:
         lines: list[str] = []
 
+        if self.entity_filters:
+            lines.append(entity_contract_prompt(self.entity_filters))
+
+        for predicate in self.categorical_predicates:
+            lines.append(f"Required predicate: {predicate.column} {predicate.operator} {predicate.value!r}.")
+        for output in self.derived_outputs:
+            lines.append(f"Required derived output: {output.alias} = {output.expression}; grain: {', '.join(output.grain) or 'whole selected set'}. Preserve this as a separate visible output.")
         if self.required_tables:
             lines.append(
                 "Required tables: "
@@ -351,10 +375,12 @@ class QuestionIntent:
                 f"{self.schema_wide_lookup_column} "
                 f"{self.schema_wide_lookup_operator or '='} {value_sql}. "
                 "Do NOT join unrelated owner tables together because that can "
-                "multiply rows. The backend will normalize this request into one "
-                "read-only UNION ALL result containing source_table and row_json, "
-                "with every row_json built from every live column of its source "
-                "table."
+                "multiply rows. Write ONE read-only query with one UNION ALL "
+                "branch per owner table: SELECT '<table>' AS source_table, "
+                "json_object('<column>', <column>, ...) AS row_json FROM <table> "
+                "WHERE ... ; json_object must list EVERY live column of that "
+                "table. If only one table owns the column, SELECT * FROM that "
+                "table is enough."
             )
 
         if self.require_project_expense_vendor_bundle:
@@ -2051,7 +2077,7 @@ def _detect_numeric_schema_filters(
     }
 
     for comparison in comparator_pattern.finditer(normalized):
-        left_text = normalized[:comparison.start()].rstrip()
+        left_text = re.split(r"\b(?:where|whose|and|with)\b|[,;]", normalized[:comparison.start()])[-1].rstrip()
         candidates: list[tuple[int, int, str]] = []
 
         for aliases, column_name in _DIRECT_PROJECTION_ALIASES:
@@ -2159,7 +2185,9 @@ def _detect_text_schema_filters(
     for match in pattern.finditer(normalized):
         label = " ".join(match.group("label").split())
         raw_value = match.group("value").strip()
-        value = raw_value.strip("'\"").strip()
+        # Trailing sentence punctuation can sit outside the closing quote
+        # ("ElectroTech Systems".), so strip quotes and punctuation together.
+        value = raw_value.strip(" '\".?!")
         if not value:
             continue
 
@@ -2176,6 +2204,11 @@ def _detect_text_schema_filters(
                 # side; this prevents a distant output word from becoming a
                 # filter owner.
                 if start > 0 or len(label) - end > 3:
+                    continue
+                # "contractor id" is the contractor_id column, not a short
+                # form of contractor_name.
+                leftover = label[end:].split()
+                if leftover and leftover[0] in {"id", "ids", "no", "number", "code"}:
                     continue
                 candidates.append((start, -(end - start), column_name))
 
@@ -2457,6 +2490,12 @@ def detect_direct_projection_columns(question: str) -> list[str]:
     phrase in another domain from being silently treated as a delivery field.
     """
 
+    # Coordinated labels retain the same schema owner (names and statuses).
+    from app.alpha_sql.entity_contract import entity_catalog
+    for table, column in entity_catalog():
+        prefix=column.removesuffix('_name').replace('_',' ')
+        question=re.sub(rf"\b{re.escape(prefix)}\s+names?\s+and\s+statuses\b",f"{prefix} names and {prefix} status",question,flags=re.I)
+    question=re.sub(r"\balong\s+with\b", "including",question,flags=re.I)
     only_scope = (
         _explicit_requested_projection_scope(question)
         or _explicit_only_projection_scope(question)
@@ -2513,6 +2552,11 @@ def detect_direct_projection_columns(question: str) -> list[str]:
                     # activity_name; the same rule applies to project id/status
                     # and other qualified entity fields.
                     after = scope[match_end:]
+                    from app.alpha_sql.table_contract import contract_schema
+                    prefix = alias.rstrip('s') + '_'
+                    suffixes = [name[len(prefix):].replace('_',' ') for name in contract_schema()['tables'] if name.startswith(prefix)]
+                    if any(re.match(r"\s+"+re.escape(suffix)+r"\b",after,re.I) for suffix in suffixes):
+                        continue
                     if re.match(
                         r"\s+(?:ids?|names?|status|category|rating|email|"
                         r"specialisation|specialization|percentage|reason)\b",
@@ -2971,32 +3015,42 @@ def _finalize_column_role_contract(intent: QuestionIntent) -> QuestionIntent:
             if column not in excluded
         ]
 
-    roles: dict[str, set[str]] = {}
-
-    def add_role(column: str | None, role: str) -> None:
-        if not column:
-            return
-        canonical = column.split(".")[-1]
-        roles.setdefault(canonical, set()).add(role)
-
-    for column in intent.required_output_columns:
-        add_role(column, "OUTPUT")
-    for item in intent.required_filters:
-        add_role(item.column, "FILTER")
-    for column in detect_filter_role_columns(intent.question):
-        add_role(column, "FILTER")
-    if intent.order_by and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", intent.order_by):
-        add_role(intent.order_by, "ORDER")
-    for column in intent.negated_output_columns:
-        add_role(column, "NEGATED_OUTPUT")
-
-    intent.column_roles = roles
-    return intent
+    # Every return path retains later explicit output clauses.
+    intent.required_output_columns.update(detect_direct_projection_columns(intent.question))
+    intent.required_output_columns.update(detect_relational_detail_outputs(" ".join(_direct_output_scopes(intent.question))))
+    if intent.require_exact_direct_projection:
+        intent.exact_direct_output_columns += [c for c in sorted(intent.required_output_columns) if c not in intent.exact_direct_output_columns]
+    intent.required_output_columns.difference_update(intent.negated_output_columns)
+    from app.alpha_sql.contract_completion import complete_predicates
+    complete_predicates(intent)
+    if 'activity_name' in detect_direct_projection_columns(intent.question):
+        intent.require_distinct_projects = False
+    intent.entity_filters = extract_entity_filters(intent.question, intent.required_filters)
+    from app.alpha_sql.derived_contract import populate_derived_outputs
+    populate_derived_outputs(intent)
+    if intent.derived_outputs and ',' in intent.question and re.search(r"\b(show|list|give|display)\b",intent.question,re.I) and not (intent.require_full_row_wildcard or intent.require_scoped_relationship_integrity or intent.require_aggregate_ranking):
+        from app.alpha_sql.table_contract import contract_schema
+        physical={c['column_name'] for info in contract_schema()['tables'].values() for c in info['columns']}
+        explicit=set(detect_direct_projection_columns(intent.question)) | detect_relational_detail_outputs(" ".join(_direct_output_scopes(intent.question)))
+        intent.required_output_columns.difference_update(physical-explicit)
+        intent.require_exact_direct_projection=True
+        intent.exact_direct_output_columns=sorted(intent.required_output_columns)
+    from app.alpha_sql.semantic_contract import populate_structured_contract
+    populate_structured_contract(intent)
+    from app.alpha_sql.table_contract import derive_table_contract
+    return derive_table_contract(intent)
 
 
 def build_question_intent(question: str) -> QuestionIntent:
+    active = _active_contract.get()
+    if active is not None and active.question == question:
+        return active
+    return _build_question_intent(question)
+
+
+def _build_question_intent(question: str) -> QuestionIntent:
     clean_question = _strip_terminal_ui_role_artifact(question)
-    q = _normalize(clean_question)
+    q = re.sub(r"\bat\s+(?:least|most)\s+(?:one|\d+)\b", "", _normalize(clean_question))
     intent = QuestionIntent(question=clean_question)
 
     intent.require_scoped_relationship_integrity = (

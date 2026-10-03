@@ -9,6 +9,7 @@ print('[AlphaSQL patch] full-budget-hitl-fallback-v19 controller loaded')
 print('[AlphaSQL patch] action-observability-v24 controller loaded')
 
 import json
+import math
 import os
 import random
 import re
@@ -19,13 +20,10 @@ from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any, Optional
 
-from app.alpha_sql.action_executor import (
-    clear_intermediate_action_cache,
-    execute_action,
-    prepare_shared_support_plan,
-)
+from app.alpha_sql.action_executor import execute_action
 from app.alpha_sql.actions import ActionType
 from app.alpha_sql.action_trace import (
+    begin_query_trace,
     clear_action_trace_context,
     set_action_trace_context,
     trace_rollout_summary,
@@ -40,6 +38,7 @@ from app.alpha_sql.reward import (
 )
 from app.alpha_sql.query_planner import build_query_plan
 from app.alpha_sql.rollout import run_single_rollout
+from app.alpha_sql.selection import DEFAULT_EXPLORATION_CONSTANT
 from app.alpha_sql.semantic_validator import validate_sql_semantics
 from app.alpha_sql.state import ReasoningState
 from app.database.query_executor import execute_safe_query
@@ -123,6 +122,13 @@ WRENCH_SAMPLING_PARAMS_ENABLED = os.getenv(
 MCTS_HEALTHY_CONFIDENCE_MIN_MATCHING = 2
 MCTS_HEALTHY_CONFIDENCE_MIN_MATCH_RATIO = 0.50
 
+# Time-budget early stop (soft): once at least 6 rollouts are done and only
+# 105 seconds or less remain of the backend budget, stop searching as soon as
+# at least one high-quality validated candidate exists, instead of risking the
+# hard deadline. Recovery is skipped in that case.
+MCTS_TIME_BUDGET_STOP_MIN_ROLLOUTS = 6
+MCTS_TIME_BUDGET_STOP_REMAINING_SECONDS = 105.0
+
 
 class MCTSSearchDeadlineExceeded(TimeoutError):
     """Raised when the Alpha-SQL search reaches its backend deadline."""
@@ -143,6 +149,16 @@ def _raise_if_search_deadline_exceeded(
     raise MCTSSearchDeadlineExceeded(
         "Alpha-SQL backend time limit reached "
         f"during {stage}."
+    )
+
+
+def _search_deadline_passed(
+    deadline_monotonic: float | None,
+) -> bool:
+    """Return True once the request time budget is exhausted."""
+    return (
+        deadline_monotonic is not None
+        and time.perf_counter() >= deadline_monotonic
     )
 
 
@@ -1464,6 +1480,7 @@ def _run_parallel_recovery_worker(
                 execution_result=terminal_node.state.execution_result,
                 execution_error=terminal_node.state.execution_error,
                 reward=None,
+                terminal_node=terminal_node,
             )
     finally:
         if deadline_monotonic is not None:
@@ -1550,9 +1567,14 @@ def run_recovery_until_confident(
         ]
 
         # Calls are already running concurrently. Collect in attempt-number
-        # order only to keep diagnostics deterministic.
+        # order only to keep diagnostics deterministic. An attempt cut off by
+        # the hard deadline is dropped, but attempts that finished are kept.
+        deadline_error: Exception | None = None
         for future in futures:
-            worker_results.append(future.result())
+            try:
+                worker_results.append(future.result())
+            except (MCTSSearchDeadlineExceeded, LLMDeadlineExceeded) as error:
+                deadline_error = deadline_error or error
 
     worker_results.sort(key=lambda item: item.attempt_number)
 
@@ -1600,6 +1622,15 @@ def run_recovery_until_confident(
 
     attempts_completed = len(worker_results)
     batch_elapsed = time.perf_counter() - batch_started_at
+
+    if deadline_error is not None:
+        # Finished attempts are already in terminal_nodes, so the controller's
+        # hard-deadline path ranks them together with the 12 rollouts for HITL.
+        print(
+            "[AlphaSQL recovery parallel] hard deadline during recovery | "
+            f"attempts_kept={attempts_completed}/{MCTS_MAX_RECOVERY_ATTEMPTS}"
+        )
+        raise deadline_error
 
     stop_recovery, stop_reason = should_stop_recovery_search_early(
         terminal_nodes,
@@ -2231,6 +2262,12 @@ def _hitl_review_tiebreak(node: MCTSNode) -> tuple[int, float, int]:
 
 def rank_full_budget_hitl_candidates(
     terminal_nodes: list[MCTSNode],
+    *,
+    full_budget: bool = True,
+    fallback_reason: str = (
+        "Full 15-attempt budget exhausted; surfaced for human review "
+        "even if semantic/value-grounding validation rejected it."
+    ),
 ) -> list[RankedCandidate]:
     """Fail-open HUMAN review ranking after the complete 12+3 budget.
 
@@ -2283,14 +2320,11 @@ def rank_full_budget_hitl_candidates(
         execution = node.state.execution_result
         if isinstance(execution, dict):
             execution["hitl_fallback_eligible"] = True
-            execution["hitl_fallback_full_budget"] = True
+            execution["hitl_fallback_full_budget"] = full_budget
             execution["hitl_fallback_validation_bypassed"] = (
                 not is_valid_terminal_node(node)
             )
-            execution["hitl_fallback_reason"] = (
-                "Full 15-attempt budget exhausted; surfaced for human review "
-                "even if semantic/value-grounding validation rejected it."
-            )
+            execution["hitl_fallback_reason"] = fallback_reason
 
         reviewable.append(
             (node, reward, _hitl_review_tiebreak(node), attempt_index)
@@ -2470,11 +2504,56 @@ def is_validated_confidence_healthy(
     )
 
 
+def should_stop_for_time_budget(
+    terminal_nodes: list[MCTSNode],
+    *,
+    completed_rollouts: int,
+    deadline_monotonic: float | None,
+) -> tuple[bool, str]:
+    """Soft time-budget stop.
+
+    Stops only when all of these hold:
+      * at least 6 rollouts completed;
+      * 105 seconds or less remain before the backend deadline;
+      * at least one high-quality validated candidate exists (valid and
+        executable SQL, semantic validation passed, value grounding passed,
+        semantic quality >= the configured threshold).
+    """
+
+    if deadline_monotonic is None:
+        return False, "no-deadline"
+
+    if completed_rollouts < MCTS_TIME_BUDGET_STOP_MIN_ROLLOUTS:
+        return False, "minimum-rollouts-not-reached"
+
+    remaining_seconds = deadline_monotonic - time.perf_counter()
+    if remaining_seconds > MCTS_TIME_BUDGET_STOP_REMAINING_SECONDS:
+        return False, f"time-remaining={remaining_seconds:.1f}s"
+
+    high_quality_count = sum(
+        1
+        for node in terminal_nodes
+        if _high_quality_confidence_node(node) is not None
+    )
+    if high_quality_count <= 0:
+        return (
+            False,
+            f"no-high-quality-candidate | time-remaining={remaining_seconds:.1f}s",
+        )
+
+    return (
+        True,
+        f"time-remaining={remaining_seconds:.1f}s "
+        f"<= {MCTS_TIME_BUDGET_STOP_REMAINING_SECONDS:.0f}s, "
+        f"completed_rollouts={completed_rollouts}, "
+        f"high_quality_candidates={high_quality_count}",
+    )
+
+
 def should_stop_complex_search_early(
     terminal_nodes: list[MCTSNode],
     *,
     completed_rollouts: int,
-    requested_rollouts: int,
 ) -> tuple[bool, str]:
     """Stop only after strong grounded answer agreement.
 
@@ -2493,9 +2572,6 @@ def should_stop_complex_search_early(
 
     if not MCTS_COMPLEX_EARLY_STOP_ENABLED:
         return False, "disabled"
-
-    if requested_rollouts < 12:
-        return False, "not-complex-budget"
 
     effective_min_rollouts = max(
         MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS,
@@ -2695,6 +2771,122 @@ def _merge_worker_tree_delta(
         )
 
 
+@dataclass(frozen=True)
+class _RolloutAssignment:
+    """The branch one parallel worker explores in a round.
+
+    ``path`` is the child-index path from the round snapshot's root to the
+    node to expand; ``action`` is the single action to expand there (None when
+    the path ends at an already-terminal node).
+    """
+
+    path: tuple[int, ...]
+    action: ActionType | None
+
+
+def _virtual_uct_child_index(
+    node: MCTSNode,
+    virtual_visits: dict[int, int],
+    random_generator: random.Random,
+) -> int:
+    """UCT child choice where planned-but-unfinished visits count as losses."""
+
+    parent_visits = node.visits + virtual_visits.get(id(node), 0)
+    scores: list[float] = []
+    for child in node.children:
+        visits = child.visits + virtual_visits.get(id(child), 0)
+        if visits == 0 or parent_visits == 0:
+            scores.append(float("inf"))
+            continue
+        # A virtual visit adds to the count but not to the reward, so a branch
+        # another worker is already exploring looks worse to the next worker.
+        scores.append(
+            child.total_reward / visits
+            + DEFAULT_EXPLORATION_CONSTANT
+            * math.sqrt(math.log(parent_visits) / visits)
+        )
+    best = max(scores)
+    return random_generator.choice(
+        [index for index, score in enumerate(scores) if score == best]
+    )
+
+
+def plan_parallel_round(
+    root: MCTSNode,
+    *,
+    worker_count: int,
+    samples_per_action: int,
+    random_generator: random.Random,
+) -> list[_RolloutAssignment]:
+    """Give each worker in a round its own branch (tree-parallel virtual loss).
+
+    Workers are planned one after another on the frozen round tree:
+    - at a node that still needs expansion, each worker reserves a different
+      action (A5 first, so one worker always takes the direct SQL path);
+    - when descending, UCT counts other workers' planned visits as losses, so
+      the next worker is pushed towards a different branch.
+    Only when no different branch exists do two workers share one.
+    """
+
+    virtual_visits: dict[int, int] = {}
+    reserved_actions: dict[int, set[ActionType]] = {}
+    assignments: list[_RolloutAssignment] = []
+
+    for _ in range(worker_count):
+        node = root
+        visited = [root]
+        path: list[int] = []
+        action: ActionType | None = None
+
+        while not node.is_terminal:
+            needing = node.get_actions_needing_samples(samples_per_action)
+            taken = reserved_actions.setdefault(id(node), set())
+            free = [item for item in needing if item not in taken]
+            if free:
+                action = (
+                    ActionType.SQL_GENERATION
+                    if ActionType.SQL_GENERATION in free
+                    else random_generator.choice(free)
+                )
+                taken.add(action)
+                break
+            if node.children:
+                index = _virtual_uct_child_index(
+                    node,
+                    virtual_visits,
+                    random_generator,
+                )
+                path.append(index)
+                node = node.children[index]
+                visited.append(node)
+                continue
+            # Every open action here is already taken and there is nothing to
+            # descend into: share an action rather than stall the worker.
+            action = random_generator.choice(needing) if needing else None
+            break
+
+        for item in visited:
+            virtual_visits[id(item)] = virtual_visits.get(id(item), 0) + 1
+        assignments.append(_RolloutAssignment(tuple(path), action))
+
+    return assignments
+
+
+def _describe_assignment(
+    root: MCTSNode,
+    assignment: _RolloutAssignment,
+) -> str:
+    node = root
+    labels = ["ROOT"]
+    for index in assignment.path:
+        node = node.children[index]
+        labels.append(node.action.value if node.action else "?")
+    labels.append(
+        f"expand {assignment.action.value}" if assignment.action else "terminal"
+    )
+    return " -> ".join(labels)
+
+
 @dataclass
 class _ParallelRolloutWorkerResult:
     rollout_number: int
@@ -2715,6 +2907,7 @@ def _run_parallel_rollout_worker(
     max_simulation_steps: int,
     worker_seed: int,
     deadline_monotonic: float | None,
+    assignment: _RolloutAssignment | None = None,
 ) -> _ParallelRolloutWorkerResult:
     """Run one rollout on a private snapshot for safe tree parallelism.
 
@@ -2748,6 +2941,8 @@ def _run_parallel_rollout_worker(
             simulation_temperature=temperature,
             max_simulation_steps=max_simulation_steps,
             random_generator=worker_rng,
+            forced_path=assignment.path if assignment else None,
+            forced_action=assignment.action if assignment else None,
         )
         trace_rollout_summary(
             label=f"R{rollout_number}",
@@ -2757,6 +2952,7 @@ def _run_parallel_rollout_worker(
             execution_result=terminal_node.state.execution_result,
             execution_error=terminal_node.state.execution_error,
             reward=provisional_reward,
+            terminal_node=terminal_node,
         )
     finally:
         if deadline_monotonic is not None:
@@ -2782,7 +2978,6 @@ def run_mcts_search(
     max_simulation_steps: int = DEFAULT_MAX_SIMULATION_STEPS,
     random_seed: Optional[int] = None,
     deadline_monotonic: float | None = None,
-    initial_checkpoint_rollouts: int | None = None,
 ) -> MCTSResult:
     """Run round-synchronous tree-parallel Alpha-SQL MCTS.
 
@@ -2801,6 +2996,13 @@ def run_mcts_search(
       candidates as before. After all 12 normal + 3 recovery attempts finish,
       V19 fail-opens only the HITL display gate and surfaces the top 3 real SQL
       attempts by existing final reward, even if validators rejected them.
+    - Time-budget early stop: after >=6 rollouts, if <=105s of the backend
+      budget remain and at least one high-quality validated candidate exists,
+      the search stops (recovery skipped) and ranks normally.
+    - Hard time limit: once the backend deadline passes, the search stops and
+      the top 3 real SQL attempts by final reward go to HITL (same fail-open
+      display as the full-budget fallback). Only if no SQL was generated at
+      all does the timeout error reach the user.
     """
 
     if number_of_rollouts <= 0:
@@ -2811,11 +3013,6 @@ def run_mcts_search(
         raise ValueError("max_simulation_steps must be greater than zero.")
 
     normal_rollout_budget = min(number_of_rollouts, MCTS_MAX_ROLLOUTS)
-    checkpoint_rollouts = (
-        normal_rollout_budget
-        if initial_checkpoint_rollouts is None
-        else max(1, min(initial_checkpoint_rollouts, normal_rollout_budget))
-    )
 
     _raise_if_search_deadline_exceeded(
         deadline_monotonic,
@@ -2834,12 +3031,11 @@ def run_mcts_search(
             f"{effective_expansion_samples}."
         )
 
-    clear_intermediate_action_cache()
+    begin_query_trace(initial_state.question)
     clear_reward_cache()
 
     print(
         "[AlphaSQL performance] rollout policy | "
-        f"initial_checkpoint={checkpoint_rollouts} | "
         f"max_mcts_budget={normal_rollout_budget} | "
         f"parallel_workers={MCTS_PARALLEL_WORKERS} | "
         f"round_size={MCTS_PARALLEL_ROUND_SIZE} | "
@@ -2847,24 +3043,10 @@ def run_mcts_search(
         f"recovery_parallel_workers={MCTS_RECOVERY_PARALLEL_WORKERS}"
     )
 
-    # Prebuild A1-A4 once BEFORE threads start. This avoids three workers racing
-    # to populate the same plain-dict support caches and ensures each worker in
-    # the first round receives identical intent/schema/value planning evidence.
-    _raise_if_search_deadline_exceeded(
-        deadline_monotonic,
-        stage="shared A1-A4 planning",
-    )
-    plan_started_at = time.perf_counter()
-    shared_plan_ready = prepare_shared_support_plan(initial_state)
-    plan_elapsed = time.perf_counter() - plan_started_at
     print(
-        "[AlphaSQL performance] shared A1-A4 plan | "
-        f"ready={shared_plan_ready} | elapsed={plan_elapsed:.2f}s"
-    )
-
-    print(
-        "[AlphaSQL performance] fixed A5 temperature | "
-        "R1-R6=0.25 | R7-R12=0.55 | recovery=0.55"
+        "[AlphaSQL performance] fixed A1-A5 temperature | "
+        "R1-R6=0.25 | R7-R12=0.55 | recovery=0.55 | "
+        "A1-A4 sampled per node by the LLM (no shared plan)"
     )
     if not WRENCH_SAMPLING_PARAMS_ENABLED:
         print(
@@ -2887,6 +3069,13 @@ def run_mcts_search(
     confidence_stop_reason = ""
     adaptive_temperature = MCTS_INITIAL_TEMPERATURE
 
+    # Soft stop: little time left but a high-quality candidate already exists.
+    time_budget_stopped = False
+    # Hard stop: the backend deadline passed. Whatever rollouts finished are
+    # ranked and the top 3 by reward go to HITL instead of a timeout error.
+    hard_deadline_reached = False
+    hard_deadline_stage = ""
+
     if random_seed is None:
         seed_base = random.SystemRandom().randint(1, 2_000_000_000)
     else:
@@ -2908,10 +3097,10 @@ def run_mcts_search(
         )
         next_rollout_number = round_rollout_numbers[-1] + 1
 
-        _raise_if_search_deadline_exceeded(
-            deadline_monotonic,
-            stage=f"before parallel round {round_number}",
-        )
+        if _search_deadline_passed(deadline_monotonic):
+            hard_deadline_reached = True
+            hard_deadline_stage = f"before parallel round {round_number}"
+            break
 
         # Frozen round baseline: all same-round workers see exactly the evidence
         # from PREVIOUS rounds, never each other's partially completed mutations.
@@ -2935,6 +3124,29 @@ def run_mcts_search(
             "starting_from_shared_previous_round_tree=true"
         )
 
+        # Virtual loss: plan a different branch for each worker before they
+        # start, so parallel rollouts explore A, B, C instead of A, A, A.
+        assignments = dict(
+            zip(
+                round_rollout_numbers,
+                plan_parallel_round(
+                    round_root_snapshot,
+                    worker_count=len(round_rollout_numbers),
+                    samples_per_action=effective_expansion_samples,
+                    random_generator=random.Random(seed_base + round_number),
+                ),
+            )
+        )
+        print(
+            "[AlphaSQL parallel] "
+            f"round={round_number} | branch assignments: "
+            + " | ".join(
+                f"R{number}: "
+                + _describe_assignment(round_root_snapshot, assignment)
+                for number, assignment in assignments.items()
+            )
+        )
+
         worker_results: list[_ParallelRolloutWorkerResult] = []
         with ThreadPoolExecutor(
             max_workers=min(MCTS_PARALLEL_WORKERS, len(round_rollout_numbers)),
@@ -2952,14 +3164,21 @@ def run_mcts_search(
                     max_simulation_steps=max_simulation_steps,
                     worker_seed=(seed_base + rollout_number * 1009),
                     deadline_monotonic=deadline_monotonic,
+                    assignment=assignments[rollout_number],
                 )
                 for rollout_number in round_rollout_numbers
             ]
 
             # Preserve deterministic rollout-number ordering in logs/result list
             # while still letting the actual LLM/database work run concurrently.
+            # A worker cut off by the hard deadline is dropped; rollouts that
+            # finished in the same round are still kept for HITL.
             for future in futures:
-                worker_results.append(future.result())
+                try:
+                    worker_results.append(future.result())
+                except (MCTSSearchDeadlineExceeded, LLMDeadlineExceeded):
+                    hard_deadline_reached = True
+                    hard_deadline_stage = f"during parallel round {round_number}"
 
         worker_results.sort(key=lambda item: item.rollout_number)
 
@@ -2999,15 +3218,17 @@ def run_mcts_search(
             f"wall_clock={round_elapsed:.2f}s"
         )
 
-        _raise_if_search_deadline_exceeded(
-            deadline_monotonic,
-            stage=f"after parallel round {round_number}",
-        )
+        if hard_deadline_reached or _search_deadline_passed(deadline_monotonic):
+            hard_deadline_reached = True
+            hard_deadline_stage = (
+                hard_deadline_stage
+                or f"after parallel round {round_number}"
+            )
+            break
 
         stop_early, stop_reason = should_stop_complex_search_early(
             terminal_nodes,
             completed_rollouts=completed_rollouts,
-            requested_rollouts=normal_rollout_budget,
         )
 
         if stop_early:
@@ -3020,6 +3241,25 @@ def run_mcts_search(
             )
             break
 
+        time_stop, time_stop_reason = should_stop_for_time_budget(
+            terminal_nodes,
+            completed_rollouts=completed_rollouts,
+            deadline_monotonic=deadline_monotonic,
+        )
+
+        if time_stop:
+            time_budget_stopped = True
+            confidence_stop_reason = (
+                "time-budget early-stop | " + time_stop_reason
+            )
+            print(
+                "[AlphaSQL performance] time-budget early-stop after "
+                f"{completed_rollouts}/{normal_rollout_budget} rollouts | "
+                f"round={round_number} | {time_stop_reason} | "
+                "recovery skipped"
+            )
+            break
+
         if completed_rollouts >= MCTS_EARLY_STOP_MIN_ROLLOUTS:
             print(
                 "[AlphaSQL confidence] "
@@ -3027,33 +3267,22 @@ def run_mcts_search(
                 f"stop=False | reason={stop_reason}"
             )
 
-        if (
-            completed_rollouts >= checkpoint_rollouts
-            and checkpoint_rollouts < normal_rollout_budget
-            and completed_rollouts - len(worker_results) < checkpoint_rollouts
-        ):
-            print(
-                "[AlphaSQL performance] SIMPLE checkpoint reached at "
-                f"rollout {checkpoint_rollouts}; confidence not achieved, "
-                f"continuing normal MCTS through rollout {normal_rollout_budget}. "
-                "Recovery remains disabled until all 12 normal rollouts finish."
-            )
-
     completed_rollouts = len(rollout_results)
 
     recovery_attempts = 0
     if (
         not search_confident
+        and not time_budget_stopped
+        and not hard_deadline_reached
         and normal_rollout_budget == MCTS_MAX_ROLLOUTS
         and completed_rollouts == MCTS_MAX_ROLLOUTS
     ):
         confidence_stop_reason = "normal MCTS budget reached without convergence"
-        _raise_if_search_deadline_exceeded(
-            deadline_monotonic,
-            stage="before recovery mode",
-        )
 
-        if deadline_monotonic is None:
+        if _search_deadline_passed(deadline_monotonic):
+            hard_deadline_reached = True
+            hard_deadline_stage = "before recovery mode"
+        elif deadline_monotonic is None:
             print(
                 "[AlphaSQL performance] recovery skipped because no backend "
                 "deadline was supplied to this direct controller call."
@@ -3067,18 +3296,22 @@ def run_mcts_search(
                 f"parallel_workers={MCTS_RECOVERY_PARALLEL_WORKERS}"
             )
 
-            (
-                search_confident,
-                adaptive_temperature,
-                recovery_attempts,
-            ) = run_recovery_until_confident(
-                initial_state=initial_state,
-                root=root,
-                terminal_nodes=terminal_nodes,
-                action_executor=action_executor,
-                deadline_monotonic=deadline_monotonic,
-                starting_temperature=MCTS_RECOVERY_MAX_TEMPERATURE,
-            )
+            try:
+                (
+                    search_confident,
+                    adaptive_temperature,
+                    recovery_attempts,
+                ) = run_recovery_until_confident(
+                    initial_state=initial_state,
+                    root=root,
+                    terminal_nodes=terminal_nodes,
+                    action_executor=action_executor,
+                    deadline_monotonic=deadline_monotonic,
+                    starting_temperature=MCTS_RECOVERY_MAX_TEMPERATURE,
+                )
+            except (MCTSSearchDeadlineExceeded, LLMDeadlineExceeded):
+                hard_deadline_reached = True
+                hard_deadline_stage = "during recovery"
 
             if search_confident:
                 confidence_stop_reason = "grounded recovery convergence"
@@ -3097,15 +3330,45 @@ def run_mcts_search(
     # must still run even if the wall-clock deadline is reached at that exact
     # boundary. The expensive LLM/database work is already finished; this
     # in-memory ranking step is the user's guaranteed HITL handoff.
-    if not full_fifteen_attempt_budget_finished:
-        _raise_if_search_deadline_exceeded(
-            deadline_monotonic,
-            stage="candidate ranking",
-        )
+    if (
+        not full_fifteen_attempt_budget_finished
+        and not hard_deadline_reached
+        and _search_deadline_passed(deadline_monotonic)
+    ):
+        hard_deadline_reached = True
+        hard_deadline_stage = "candidate ranking"
 
     ranking_started_at = time.perf_counter()
 
-    if full_fifteen_attempt_budget_finished:
+    if hard_deadline_reached and not full_fifteen_attempt_budget_finished:
+        # Hard backend deadline: no more search is possible. Surface the top 3
+        # real SQL attempts by final reward for HITL instead of an error.
+        ranked_candidates = rank_full_budget_hitl_candidates(
+            terminal_nodes,
+            full_budget=False,
+            fallback_reason=(
+                "Backend time limit reached; surfaced for human review "
+                "even if semantic/value-grounding validation rejected it."
+            ),
+        )
+        confidence_stop_reason = (
+            f"hard time limit reached {hard_deadline_stage}"
+        )
+        print(
+            "[AlphaSQL HITL fallback] hard time limit reached "
+            f"{hard_deadline_stage} | "
+            f"rollouts_completed={len(rollout_results)} | "
+            f"review_candidates={len(ranked_candidates)}"
+        )
+
+        if not ranked_candidates:
+            # Nothing usable was generated before the deadline, so there is
+            # nothing to review; keep the existing timeout error path.
+            raise MCTSSearchDeadlineExceeded(
+                "Alpha-SQL backend time limit reached "
+                f"{hard_deadline_stage} before any SQL candidate was generated."
+            )
+    elif full_fifteen_attempt_budget_finished:
         ranked_candidates = rank_full_budget_hitl_candidates(terminal_nodes)
         print(
             "[AlphaSQL HITL fallback] full 15-attempt budget finished | "
@@ -3133,7 +3396,9 @@ def run_mcts_search(
         f"final_A5_temperature={adaptive_temperature:.2f} | "
         f"ranking={ranking_elapsed:.2f}s | "
         f"hitl_candidates={len(ranked_candidates)} | "
-        f"full_budget_fallback={full_fifteen_attempt_budget_finished}"
+        f"full_budget_fallback={full_fifteen_attempt_budget_finished} | "
+        f"time_budget_stop={time_budget_stopped} | "
+        f"hard_time_limit={hard_deadline_reached}"
     )
 
     return MCTSResult(

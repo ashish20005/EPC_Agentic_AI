@@ -482,6 +482,10 @@ def generate_chat_completion(
         max_tokens=max_tokens,
     )
 
+
+    print("payloadpayloadpayloadpayload",payload)
+
+
     endpoint = (
         get_chat_completion_endpoint()
     )
@@ -515,6 +519,8 @@ def generate_chat_completion(
                 json=payload,
                 timeout=request_timeout,
             )
+
+            print("response.response",response)
 
             response.raise_for_status()
 
