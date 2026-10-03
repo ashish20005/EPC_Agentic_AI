@@ -1,0 +1,194 @@
+# Refactoring Tracker
+
+Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at the end of every session.
+
+**How to run a phase:** open a session and say *"Continue the refactoring: run Phase N from docs/REFACTORING_TRACKER.md"*. One phase per session (CLAUDE.md rule 6). A phase only starts when the previous phase's gate is ✅ and the lead has signed it off.
+
+**Status legend:** ⬜ not started · 🟡 in progress · ✅ done · ⏸ blocked / needs decision · ⏭ skipped (see Plan adjustments log)
+
+---
+
+## Phase overview
+
+| Phase | Name | Status | Gate | Lead sign-off |
+|---|---|---|---|---|
+| — | Baseline (CLAUDE.md "First session") | ✅ | Baseline recorded below | |
+| 0 | Safety net | ✅ | Golden suite passes 3× under different `PYTHONHASHSEED` | |
+| 1 | Hygiene | 🟡 (1.1 done early, as plan PR #1) | Golden + replay unchanged; app starts; `/health`, `/docs` load | |
+| 2 | Boundaries: ports, adapters, context | ⬜ | Golden + replay unchanged; API tests pass with `FakeLLMClient` | |
+| 3 | Domain isolation | ⬜ | Golden + replay unchanged; contract test green | |
+| 4 | Decompose god modules | ⬜ | After **each** split: golden + replay unchanged, no new import cycles | |
+| 5 | Types and API polish | ⬜ | Golden + replay unchanged; mypy clean on new packages | |
+| 6 | Frontend | ⬜ | `npm run build` + `npm run lint`; MSW UI tests (approve + reject flows) | |
+| 7 | Documentation and onboarding | ⬜ | Docs reviewed | |
+
+---
+
+## Step checklist
+
+### Baseline
+
+| Step | What | Status | Notes |
+|---|---|---|---|
+| B.1 | Python 3.12 venv + deps | ✅ | `.venv` (pip; uv not installed). `requirements-dev.txt` for pytest/ruff |
+| B.2 | Stand-in DB created and seeded | ✅ | |
+| B.3 | Run every `scripts/test_*.py`, record pass/fail | ✅ | 45 pass / 27 fail, see *Baseline results* |
+| B.4 | Record differences from plan assumptions in the adjustments log | ✅ | |
+
+### Phase 0 — Safety net
+
+| Step | PR | What | Status | Notes |
+|---|---|---|---|---|
+| 0.1 | 2 | pytest, `tests/conftest.py`, markers (`unit`, `golden`, `integration`, `live_llm`, `needs_embeddings`) | ✅ | `pytest.ini`, `tests/conftest.py`; live/embedding tests opt-in via `--run-live-llm` / `--run-embeddings` |
+| 0.2 | 2 | Session fixture: temp SQLite DB from `schema.sql` + seed | ✅ | Session temp DB; `.env` and app env vars ignored in tests; caches cleared per test |
+| 0.3 | 3 | `FakeLLMClient` (scripted + record/replay) | ✅ | `tests/fakes/fake_llm.py` (scripted/replay/record). No recordings yet (no endpoint on this machine) |
+| 0.4 | 3 | `HashingEmbedder` (tests only) | ✅ | `tests/fakes/hashing_embedder.py` |
+| 0.5 | 4 | Golden corpus + snapshots (intent, plan, sanitizers, prompts, deterministic SQL, validator, scoring, answers, parser, router) | ✅ | 104 snapshots (7.8 MB): intent, planning, validation, action prompts (byte-for-byte), action SQL, scoring, answers, services. Corpus: `tests/fixtures/corpus.json` (114 questions, 137 SQL) |
+| 0.6 | 5 | End-to-end replay of `run_mcts_search` + API tests via `TestClient` | ✅ | 5 replayed searches (`e2e__*`) + 9 API snapshots incl. OpenAPI schema |
+| 0.7 | 6 | Triage the 72 scripts → `tests/` or `scripts/legacy/`; replace source-text tests | ✅ | 45 scripts ported to `tests/unit/legacy`, `tests/integration/legacy`; 27 moved to `scripts/legacy/` (README); 5 source-text scripts replaced by `tests/unit/test_replaced_source_text_checks.py`. Originals of ported scripts kept pending approval |
+| 0.8 | 2 | `make check` (or a cross-platform equivalent) = ruff lint + offline pytest | ✅ | `python -m scripts.check [--gate]`; `Makefile` wraps it; `ruff.toml` |
+| 0.G | — | **Gate:** golden suite green 3× with different `PYTHONHASHSEED` | ✅ | 2026-10-03: lint clean; 311 passed / 8 skipped / 4 xfailed under default, 1, 2, 3 |
+
+### Phase 1 — Hygiene
+
+| Step | PR | What | Status | Notes |
+|---|---|---|---|---|
+| 1.1 | 1 | Remove org endpoint from `client.py`, add `.env.example`, warn if `WRENCH_CHAT_URL` unset | ✅ | Done 2026-10-03, before Phase 0 as plan §7 PR #1 orders |
+| 1.2 | 7 | Delete the `[AlphaSQL patch]` banners | ⬜ | |
+| 1.3 | 7 | `print` → `logging` (keep message text and prefixes) | ⬜ | |
+| 1.4 | 9 | Remove import-time side effects (`action_trace` dirs, httpx client lazy) | ⬜ | |
+| 1.5 | 8 | One `Settings` object; drop unused config; deprecate overridden vars | ⬜ | |
+| 1.6 | 9 | Rename look-alike helpers by purpose; shared SQL helpers → `common/sql_text.py` | ⬜ | |
+| 1.7 | 10 | Move script-only code to `research/` | ⬜ | |
+| 1.8 | 11 | `requirements.txt` → UTF-8; `pyproject.toml` + uv; pins; dev deps; Python ≥ 3.12 | ⬜ | |
+| 1.9 | 12 | `ruff format` alone in its own commit | ⬜ | |
+| 1.G | — | **Gate** | ⬜ | |
+
+### Phase 2 — Boundaries
+
+| Step | PR | What | Status | Notes |
+|---|---|---|---|---|
+| 2.1 | 13 | `LLMClient` port, `WrenchChatClient`, `FakeLLMClient`; split `response_shapes.py` | ⬜ | |
+| 2.2 | 14 | `Embedder` port + adapters; retriever receives an embedder | ⬜ | |
+| 2.3 | 15 | `Database` port (`SqliteDatabase`), per-process schema cache | ⬜ | |
+| 2.4 | 16 | `SearchContext` wrapping existing caches/deadline; remove globals one by one | ⬜ | |
+| 2.5 | 17 | `container.py` composition root + FastAPI `Depends` | ⬜ | |
+| 2.6 | 17 | `ChatService` + `AlphaSqlService` facades; thin routes | ⬜ | |
+| 2.7 | 17 | Migrate monkeypatching tests to injection (**before Phase 4**) | ⬜ | |
+| 2.G | — | **Gate** | ⬜ | |
+
+### Phase 3 — Domain isolation
+
+| Step | PR | What | Status | Notes |
+|---|---|---|---|---|
+| 3.1 | 18 | `domain/catalog.py` | ⬜ | |
+| 3.2 | 18 | `domain/vocabulary.py` | ⬜ | |
+| 3.3 | 18 | `domain/business_rules.py` | ⬜ | |
+| 3.4 | 18 | Contract test vs `schema.sql` + live FKs | ⬜ | |
+| 3.5a | 19 | Point `question_intent.py` at `domain/` | ⬜ | |
+| 3.5b | 19 | Point `query_planner.py` at `domain/` | ⬜ | |
+| 3.5c | 20 | Point `semantic_validator.py` at `domain/` | ⬜ | |
+| 3.5d | 20 | Point `retriever.py` at `domain/` | ⬜ | |
+| 3.5e | 21 | Point `final_answer.py` and remaining modules at `domain/` | ⬜ | |
+| 3.6 | 21 | `docs/PORTING_TO_A_NEW_SCHEMA.md` | ⬜ | |
+| 3.G | — | **Gate** | ⬜ | |
+
+### Phase 4 — Decompose god modules (one per PR, golden after each)
+
+| Step | PR | Module | Status | Notes |
+|---|---|---|---|---|
+| 4.1 | 22 | `action_executor.py` → `actions/` (Strategy + Registry) | ⬜ | |
+| 4.2 | 23 | `question_intent.py` → `intent/` (Pipeline) | ⬜ | |
+| 4.3 | 24 | `semantic_validator.py` → `validation/` (Rule Object) | ⬜ | |
+| 4.4 | 25 | `controller.py` → `search/` | ⬜ | |
+| 4.5 | 26 | `query_planner.py` → `planning/` | ⬜ | |
+| 4.6 | 27 | `final_answer.py` → `answer/` | ⬜ | |
+| 4.7 | 28 | `retriever.py` → `value_retrieval/*` | ⬜ | |
+| 4.8 | 29 | `client.py` → adapter modules | ⬜ | |
+| 4.9 | 30 | Remove re-export shims | ⬜ | |
+| 4.G | — | **Gate** (+ import-linter, no new cycles) | ⬜ | |
+
+### Phase 5 — Types and API polish
+
+| Step | PR | What | Status | Notes |
+|---|---|---|---|---|
+| 5.1 | 31 | `TypedDict`s: `ExecutionResult`, `CandidatePayload`, retrieval rows | ⬜ | |
+| 5.2 | 32 | mypy on `domain/`, `ports/`, `adapters/`, `actions/` | ⬜ | |
+| 5.3 | 33 | `SearchStore` protocol + `InMemorySearchStore` (TTL off by default) | ⬜ | |
+| 5.4 | — | *Optional, behaviour change:* 504/409 status codes | ⏸ | Needs lead sign-off |
+
+### Phase 6 — Frontend
+
+| Step | PR | What | Status | Notes |
+|---|---|---|---|---|
+| 6.1 | 34 | Split `App.jsx` into components/hooks/utils | ⬜ | |
+| 6.2 | 35 | Vitest + RTL + MSW tests | ⬜ | |
+| 6.3 | — | *Optional:* OpenAPI-generated TS types | ⬜ | |
+
+### Phase 7 — Docs
+
+| Step | PR | What | Status | Notes |
+|---|---|---|---|---|
+| 7.1 | 36 | Module READMEs | ⬜ | |
+| 7.2 | 36 | ADRs (`docs/adr/`) | ⬜ | |
+| 7.3 | 36 | How-to guides (rule, detector, action, porting) | ⬜ | |
+| 7.4 | 36 | Update PROCESS_FLOW.md file references | ⬜ | |
+
+---
+
+## Baseline results
+
+Run 2026-10-03, Windows 11, Python 3.12, offline (`WRENCH_CHAT_URL` pointed at a dead port, HF offline with the cached MiniLM model), stand-in DB. Each script run as `python -m scripts.<name>`.
+
+**45 pass / 27 fail** (plan measured 44 / 28 on the preparation system).
+
+| Category | Count | Scripts |
+|---|---|---|
+| Stale import | 2 | `test_a5_output_contract`, `test_mcts_reward` |
+| Reads app source text / wrong path | 4 | `test_intent_filter_v15`, `test_intent_owner_v17`, `test_parallel_mcts_v14`, `test_mcts_only_runtime` |
+| Needs live LLM | 4 | `test_a6_live_repair`, `test_a6_live_semantic_repair`, `test_action_executor`, `test_query_complexity_live_edges` |
+| Pre-existing assertion (code moved on) | 17 | `test_a6_revision_quality`, `test_aggregate_filter_runtime`, `test_complex_canonical_queries`, `test_complex_speed_fastpath`, `test_delivery_confidence_fix`, `test_delivery_problem_semantics`, `test_epc_semantic_benchmark`, `test_equivalent_result_early_stop`, `test_general_latency_policy`, `test_generic_aggregate_ranking`, `test_issue2_value_grounding`, `test_latency_v7`, `test_recovery_after_12`, `test_relational_scope_v2`, `test_runtime_resilience`, `test_temporal_date_grounding`, `test_vendor_id_projection` |
+
+`test_failopen_hitl_v19` passes but also asserts on app source text, so there are **5** source-text scripts, not 4.
+
+---
+
+## Session log
+
+| Date | Phase / steps | Outcome | Golden identical? | Notes |
+|---|---|---|---|---|
+| 2026-10-03 | 1.1, tracker created | 1.1 done | n/a (no golden suite yet) | |
+| 2026-10-03 | Baseline + Phase 0 (0.1–0.8) | Phase 0 gate green | Created (311 tests, 4 seeds) | Awaiting lead sign-off before Phase 1 |
+
+---
+
+## Behaviour-change backlog (out of scope for refactoring — plan §8)
+
+Things noticed during refactoring that would change behaviour. Record them here; **do not fix them in a refactoring commit**.
+
+| Date | Found in | Description | Plan §8 item? |
+|---|---|---|---|
+| 2026-10-03 | reward.py | `calculate_terminal_reward` cache key ignores the peer set: a no-peer call can return a reward cached from an earlier call with peers (0.875 vs 1.0). | No |
+| 2026-10-03 | reward.py / controller.py | `calculate_terminal_reward` / `score_terminal_nodes` don't check for SELECT; a non-SELECT node with a cached quality score can rank first (it is filtered later by `rank_valid_distinct_candidates`). | No |
+| 2026-10-03 | controller.py | `is_valid_terminal_node` ignores semantic quality, so reward-0.0 candidates can fill the top-3 HITL slots. | Related (fail-open ranking) |
+| 2026-10-03 | response_parser.py | `extract_sql_from_response` pulls a broken `SELECT … )` fragment out of an `UPDATE … IN (SELECT …)` statement. | No (safety-adjacent: needs security review) |
+| 2026-10-03 | final_answer.py | A row with `result_scope = ""` takes the scoped-answer path (`is not None` check). | No |
+| 2026-10-03 | semantic_validator.py | Validator rejects valid aggregate rankings that don't project the aggregated column ("missing a required output"); root cause of several stale legacy scripts. | No |
+| 2026-10-03 | semantic_validator.py | `detect_required_topic_tables`: "PO item" maps only to materials, "purchase order item" to purchase_orders. | No |
+| 2026-10-03 | semantic_validator.py | Grounded text filters keep trailing punctuation from the question (e.g. `'electrotech systems".'`), so correct `SELECT *` SQL for quoted names is rejected. | No |
+| 2026-10-03 | semantic_validator.py | A text filter can be extracted from junk wording (e.g. `contractor_name = '2 are the same from the database'`), invalidating correct SQL. | No |
+| 2026-10-03 | controller.py | When two correct SQLs tie on reward, which one ranks first depends on occurrence counts, which vary with `MCTS_PARALLEL_WORKERS` (1 in tests, 3 in production). | Related (parallel rounds) |
+| 2026-10-03 | controller.py | `run_mcts_search` skips recovery mode when `deadline_monotonic` is None, so direct calls behave differently from the API path. | No |
+| 2026-10-03 | controller.py | After the full 12+3 budget, fail-open ranking can fill HITL slots with duplicate SQL and marks every payload `hitl_fallback_*` even for valid candidates. | Yes (fail-open ranking) |
+| 2026-10-03 | question_intent.py | "What is the total approved budget of all projects?" is treated as a selective projection requiring project_name + approved_budget, so every `SUM(...)` candidate is rejected. | No |
+| 2026-10-03 | value_retrieval/index.py | Value-index construction consumes the global `random` state, so MCTS selection differs between a cold and a warm process. | No |
+| 2026-10-03 | api/alpha_sql_service.py | With the LLM offline, `/alpha-sql/search` returns 500 ("MCTS expansion could not create any child nodes"); `/health/llm` returns HTTP 200 with `status: "error"`. | Related (5.4 status codes) |
+| 2026-10-03 | value_retrieval (datasketch) | `MinHashLSH.query` returns ids from a set, so equally scored retrieval candidates change order with `PYTHONHASHSEED`, which changes the A3/A5/A6 prompt text between processes. Tests sort ids; production does not. | No |
+| 2026-10-03 | action_executor.py | `_detect_explicit_named_entity_lookup` treats "its/their approved budget" as a project name, so budget-percentage questions always fail validation and A6 is skipped. | No |
+| 2026-10-03 | action_executor.py | `extract_sql_text_filters` reads `STRFTIME('%Y', order_date) = '2026'` as a text literal, so a correct year filter fails value grounding. | No |
+| 2026-10-03 | action_executor.py | `normalize_generated_aggregate_filter_shape` inserts `GROUP BY projects.project_id, …` even when `projects` is aliased, producing SQL that fails in SQLite. | No |
+| 2026-10-03 | action_executor.py | A3 sanitizer keeps duplicate qualified/bare filters, lowercases intent-added vendor filters, keeps `order_date >= 2026` and `!=` filters; A4 sanitizer accepts any `COUNT`. | No |
+| 2026-10-03 | action_executor.py | `extract_retrieved_value_map` regex `['"]([^'"]+)['"]` can never ground values containing apostrophes (e.g. O'Brien). | No |
+| 2026-10-03 | action_executor.py | The "explicit entity not grounded" A6 skip only fires when that error comes first; otherwise A6 makes LLM calls anyway. | No |
+| 2026-10-03 | prompts / action_executor.py | A2 prompt contains the "QUESTION DECOMPOSITION:" section twice. | Yes (prompt wording) |
+| 2026-10-03 | scripts/ | Baseline overstated coverage: about 9 scripts never ran their checks (no `main()`/`__main__`) and ~13 only printed results. Ports now assert the baseline values; 4 genuine failures in `test_all_details_projection` are `xfail(strict=True)`. | n/a (test debt) |

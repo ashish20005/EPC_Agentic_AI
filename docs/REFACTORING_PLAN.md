@@ -625,4 +625,10 @@ Record every deviation from this plan here: date, what changed, why, and who app
 
 | Date | Phase / step | Adjustment | Reason | Approved by |
 |---|---|---|---|---|
-| | | | | |
+| 2026-10-03 | Baseline | This machine has no `.env` / LLM endpoint configured, so constraint C2 (no LLM) still applies. Recording real LLM responses (step 0.3 record mode) is deferred; the gate uses scripted fakes. | Environment as found | Pending lead |
+| 2026-10-03 | Baseline | The MiniLM embedding model is cached locally, so `needs_embeddings` tests can run with `--run-embeddings`. The regression gate still uses `HashingEmbedder`. | Environment as found | n/a (plan already allows) |
+| 2026-10-03 | Baseline / 1.8 | Python 3.12 venv built with pip from a UTF-8 copy of `requirements.txt` (uv not installed). Dev tools pinned in `requirements-dev.txt` until step 1.8 moves them into `pyproject.toml`. | uv unavailable on this machine | n/a |
+| 2026-10-03 | Baseline | Legacy scripts: 45 pass / 27 fail (plan: 44 / 28). 5 scripts assert on source text (plan: 4); `test_failopen_hitl_v19` is the extra one. | Measured | n/a |
+| 2026-10-03 | 1.1 | Done before Phase 0, as plan §7 orders (PR #1). Default `WRENCH_CHAT_URL` is now an unroutable placeholder and a warning is logged when unset. Note: the old URL remains in git history and on the remote; purging it needs a history rewrite. | Sanitisation | Pending lead (history purge) |
+| 2026-10-03 | 0.3 | Until the LLM port exists (Phase 2), the fake LLM is installed by replacing every module-level reference to `generate_chat_completion` in loaded `app` modules (conftest imports all `app` modules first). | No port yet | n/a |
+| 2026-10-03 | 0.8 | `make` is not available on Windows. `python -m scripts.check [--gate]` is the primary entry point; `Makefile` targets `check`/`gate` wrap it. Ruff rule set pinned in `ruff.toml` to `F` + `E9` (a user-level ruff config enables many more rules), with one temporary ignore for an unused import in `semantic_validator.py` (Phase 1 cleanup). Legacy `scripts/` is excluded from lint. | Platform / avoid code changes in Phase 0 | n/a |
