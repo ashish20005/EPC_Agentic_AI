@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import atexit
+import logging
 import os
 import threading
 import time
@@ -19,10 +20,20 @@ from app.config import LLM_TIMEOUT_SECONDS
 # These use NEW environment variable names on purpose so an old .env entry
 # such as LLM_BASE_URL=http://127.0.0.1:8001/v1 or LLM_MODEL=qwen...
 # cannot silently route the project back to llama.cpp/Qwen.
+# The real endpoint is organisation-specific and must be supplied via .env
+# (see .env.example). The placeholder below is deliberately unroutable.
+_WRENCH_CHAT_URL_PLACEHOLDER = "https://llm-endpoint.invalid/chat"
+
 WRENCH_CHAT_URL = os.getenv(
     "WRENCH_CHAT_URL",
-    "https://llm-endpoint.invalid/chat",
+    _WRENCH_CHAT_URL_PLACEHOLDER,
 ).strip()
+
+if WRENCH_CHAT_URL == _WRENCH_CHAT_URL_PLACEHOLDER:
+    logging.getLogger(__name__).warning(
+        "WRENCH_CHAT_URL is not set; LLM calls will fail until it is "
+        "configured in .env (see .env.example)."
+    )
 
 WRENCH_CHAT_MODEL = os.getenv(
     "WRENCH_CHAT_MODEL",
@@ -442,7 +453,7 @@ def generate_chat_completion(
     """
     Send the project's existing chat messages to:
 
-        POST https://llm-endpoint.invalid/chat
+        POST <WRENCH_CHAT_URL>
 
     using model:
 
