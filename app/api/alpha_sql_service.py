@@ -324,6 +324,18 @@ def run_alpha_sql_search(
     using llama.cpp, which makes every LLM call dramatically slower.
     """
 
+    # Validate the timeout BEFORE taking the lock. A malformed value must
+    # never leave the single-search lock held for the life of the process.
+    timeout_seconds = get_float_environment_value(
+        name="ALPHA_SQL_BACKEND_TIMEOUT_SECONDS",
+        default=DEFAULT_ALPHA_SQL_BACKEND_TIMEOUT_SECONDS,
+    )
+
+    if timeout_seconds <= 0:
+        raise ValueError(
+            "ALPHA_SQL_BACKEND_TIMEOUT_SECONDS must be greater than zero."
+        )
+
     acquired = _ALPHA_SQL_SEARCH_LOCK.acquire(
         blocking=False
     )
@@ -332,17 +344,6 @@ def run_alpha_sql_search(
         raise ValueError(
             "Another Alpha-SQL search is still running. "
             "Wait for it to finish before starting a new one."
-        )
-
-    timeout_seconds = get_float_environment_value(
-        name="ALPHA_SQL_BACKEND_TIMEOUT_SECONDS",
-        default=DEFAULT_ALPHA_SQL_BACKEND_TIMEOUT_SECONDS,
-    )
-
-    if timeout_seconds <= 0:
-        _ALPHA_SQL_SEARCH_LOCK.release()
-        raise ValueError(
-            "ALPHA_SQL_BACKEND_TIMEOUT_SECONDS must be greater than zero."
         )
 
     started_at = time.perf_counter()
