@@ -84,6 +84,16 @@ def test_full_sql_and_no_fabricated_reward(logs):
     assert 'omitted' not in text
 
 
+def test_rollout_logs_include_token_usage(logs):
+    trace.set_action_trace_context(label='R2',phase='MCTS')
+    node=child(MCTSNode(ReasoningState('test query','')),'A5','SELECT 1')
+    emit(child(node,'A7','finished'),'R2', reward=.5)
+    text=(logs/'latest.log').read_text()
+    assert 'LLM TOKEN USAGE FOR R2' in text
+    assert 'input_tokens=' in text
+    assert 'output_tokens=' in text
+
+
 def test_parallel_rollouts_sorted_and_isolated(logs):
     def worker(n):
         trace.set_action_trace_context(label=f'R{n}',phase='MCTS')

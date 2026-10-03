@@ -723,6 +723,14 @@ def decompose_question(
     aggregation logic stated in the first sentence.
     """
 
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        intent = build_question_intent(question)
+        return [QueryClause(index=1, text=question, roles=('output',),
+                            requested_outputs=tuple(intent.required_output_columns),
+                            required_tables=tuple(intent.required_tables), sql_operations=())]
+
+
     units = _split_question_into_instruction_units(
         question
     )
@@ -842,6 +850,17 @@ def build_query_plan(question: str, semantic_contract=None) -> QueryPlan:
 
 def _build_query_plan(question: str, intent) -> QueryPlan:
     """Return the strongest high-confidence plan for the current EPC question."""
+
+    from app.database.project_profile import is_wrench_schema, GUIDANCE
+    if is_wrench_schema():
+        from app.database.schema_reader import get_foreign_key_relationships
+        return QueryPlan(question=question, kind='wrench_schema',
+                         allowed_tables=set(intent.required_tables), notes=[GUIDANCE],
+                         column_bindings=[ColumnBinding(c, f'{t}.{c}') for c, t in intent.column_owners.items()],
+                         required_join_edges=[JoinEdge(f['child_table'], f['child_column'], f['parent_table'], f['parent_column'])
+                                              for f in get_foreign_key_relationships()
+                                              if {f['child_table'], f['parent_table']} <= intent.required_tables])
+
 
     q = _normalize(question)
 

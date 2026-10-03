@@ -25,6 +25,7 @@ class ReasoningState:
     question: str
     database_schema: str
 
+    retrieval_snapshot: Any = None
     semantic_contract: Any = None
     entities_grounded: bool = False
 

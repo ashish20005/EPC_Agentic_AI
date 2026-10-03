@@ -166,13 +166,25 @@ def execution_result_is_valid(
         ):
             return False
 
-        if (
-            execution_result.get(
-                "value_grounding_success",
-                True,
+        grounding_success = execution_result.get(
+            "value_grounding_success",
+            True,
+        )
+        grounding_status = execution_result.get(
+            "value_grounding_status"
+        )
+
+        # None means grounding was not required only when the producer says so
+        # explicitly. A missing legacy field still defaults to True; explicit
+        # failures and unknown None states remain invalid.
+        grounding_is_valid = (
+            grounding_success is True
+            or (
+                grounding_success is None
+                and grounding_status == "not_required"
             )
-            is not True
-        ):
+        )
+        if not grounding_is_valid:
             return False
 
         if execution_result.get(
@@ -1156,6 +1168,7 @@ def calculate_semantic_quality_score(
         question=state.question,
         identified_values=state.identified_values,
         identified_functions=state.identified_functions,
+        semantic_contract=state.semantic_contract,
     )
 
     if not result.is_valid:
@@ -1445,11 +1458,13 @@ def calculate_provisional_rollout_reward(
     The provisional score uses:
     - execution/semantic validity;
     - deterministic semantic-quality checks;
-    - agreement with execution results already seen in the search.
+    - agreement with execution results already seen in the search;
+    - exact-SQL support (P) among those same results.
 
-    Consistency is measured against OTHER terminal rollouts only. The node
-    itself is excluded, so a rollout with no peers gets the neutral
-    PROVISIONAL_NO_PEER_CONSISTENCY instead of an automatic 1.0.
+    Consistency and P are measured against OTHER terminal rollouts only. The
+    node itself is excluded, so a rollout with no peers gets the neutral
+    PROVISIONAL_NO_PEER_CONSISTENCY instead of an automatic 1.0 (P keeps its
+    default of 1.0 when there is nothing to compare against).
     """
 
     if not node.is_terminal:
@@ -1496,9 +1511,24 @@ def calculate_provisional_rollout_reward(
         )
         consistency = matching / len(peer_nodes)
 
+    # P: share of comparable rollouts that produced this exact SQL, computed
+    # the same way as the final ranking reward.
+    target_sql_fingerprint = get_sql_candidate_fingerprint(node)
+
+    if target_sql_fingerprint is None or not peer_nodes:
+        sql_support = 1.0
+    else:
+        matching_sql = sum(
+            1
+            for item in peer_nodes
+            if get_sql_candidate_fingerprint(item) == target_sql_fingerprint
+        )
+        sql_support = matching_sql / len(peer_nodes)
+
     return combine_runtime_reward(
         semantic_score=semantic_score,
         consistency=consistency,
+        sql_support=sql_support,
     )
 
 

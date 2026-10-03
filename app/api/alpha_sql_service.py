@@ -25,6 +25,8 @@ from app.api.alpha_sql_schemas import (
     AlphaSQLSelectionResponse,
     CandidateResponse,
 )
+from app.database.query_executor import execute_safe_query
+from app.llm.client import WRENCH_CHAT_API_KEY
 from app.api.alpha_sql_store import (
     delete_search,
     get_search,
@@ -209,6 +211,9 @@ def _run_alpha_sql_search_unlocked(
         database_schema=database_schema,
     )
 
+    from app.alpha_sql.retrieval_snapshot import prepare_value_retrieval
+    prepare_value_retrieval(initial_state)
+
     result: MCTSResult = run_mcts_search(
         initial_state=initial_state,
         action_executor=execute_action,
@@ -226,7 +231,12 @@ def _run_alpha_sql_search_unlocked(
         deadline_monotonic=deadline_monotonic,
     )
 
-    search_id = str(uuid4())
+    return _store_search_response(cleaned_question, result)
+
+
+def _store_search_response(cleaned_question, result):
+    from app.alpha_sql.performance import current_request_id
+    search_id = current_request_id() or str(uuid4())
 
     save_search(
         search_id=search_id,
@@ -238,11 +248,28 @@ def _run_alpha_sql_search_unlocked(
         result.ranked_candidates[:3]
     )
 
+    contract = getattr(result.root.state, "semantic_contract", None)
+    issues = getattr(contract, "contract_errors", [])
+    if issues:
+        top_candidates = []
+        delete_search(search_id)
+    else:
+        top_candidates = [c for c in top_candidates if not c.execution_error
+                          and (c.execution_result or {}).get('success') is True
+                          and (c.execution_result or {}).get('semantic_success') is not False
+                          and (c.execution_result or {}).get('value_grounding_success') is not False]
+
     return AlphaSQLSearchResponse(
+        clarification=" ".join(issues) if issues else None,
         search_id=search_id,
         question=cleaned_question,
         rollouts_completed=len(
             result.rollout_results
+        ),
+        stopped_at_time_limit=getattr(
+            result,
+            "stopped_at_time_limit",
+            False,
         ),
         candidates=[
             convert_candidate_to_response(
@@ -250,6 +277,51 @@ def _run_alpha_sql_search_unlocked(
                 question=cleaned_question,
             )
             for candidate in top_candidates
+        ],
+    )
+
+
+def _offline_simple_table_result(question: str) -> AlphaSQLSearchResponse | None:
+    """Allow simple table-list queries to work even when the remote Wrench API key is blank."""
+
+    if WRENCH_CHAT_API_KEY:
+        return None
+
+    cleaned = question.strip()
+    if not cleaned:
+        return None
+
+    normalized = " ".join(cleaned.split()).lower()
+    import re
+    match = re.search(
+        r"(?:show|list|display|get|view)\b.*?(?:all\s+)?(?:values?|rows?|records?)?(?:\s+inside|\s+from)?\s*(?:the\s+)?table\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+        normalized,
+    )
+    if not match:
+        return None
+
+    table_name = match.group(1)
+    sql = f"SELECT * FROM {table_name} LIMIT 100;"
+    execution = execute_safe_query(sql, row_limit=100)
+    if not execution.get("success"):
+        return None
+
+    return AlphaSQLSearchResponse(
+        search_id=str(uuid4()),
+        question=cleaned,
+        rollouts_completed=0,
+        clarification="Offline table fallback used because the Wrench chat API key is not configured.",
+        candidates=[
+            CandidateResponse(
+                rank=1,
+                sql=sql,
+                reward=1.0,
+                occurrence_count=0,
+                reasoning_path=["offline_table_fallback"],
+                execution_result=execution,
+                execution_error=None,
+                answer_preview=f"This table query was answered from the local SQLite database while the Wrench model was unavailable.",
+            )
         ],
     )
 
@@ -265,6 +337,10 @@ def run_alpha_sql_search(
     a timeout starts a second MCTS search while the first one is still
     using llama.cpp, which makes every LLM call dramatically slower.
     """
+
+    offline_fallback = _offline_simple_table_result(question)
+    if offline_fallback is not None:
+        return offline_fallback
 
     acquired = _ALPHA_SQL_SEARCH_LOCK.acquire(
         blocking=False
@@ -287,6 +363,8 @@ def run_alpha_sql_search(
             "ALPHA_SQL_BACKEND_TIMEOUT_SECONDS must be greater than zero."
         )
 
+    from app.alpha_sql.performance import begin, end, event
+    begin(question)
     started_at = time.perf_counter()
     deadline_monotonic = (
         started_at
@@ -331,6 +409,8 @@ def run_alpha_sql_search(
     finally:
         # Always clear the LLM deadline and release the single-search lock.
         # This runs for success, validation errors, LLM failures and timeout.
+        event('search_total', (time.perf_counter() - started_at) * 1000)
+        end()
         clear_search_deadline()
         _ALPHA_SQL_SEARCH_LOCK.release()
 
@@ -411,8 +491,24 @@ def select_alpha_sql_candidate(
             f"approved: {reason}"
         )
 
-    # Build the user-facing answer from the ORIGINAL question and the
-    # already-executed approved candidate. No SQL is executed again here.
+    payload = matching_candidate.execution_result
+    if isinstance(payload, dict) and (payload.get('success') is not True or payload.get('semantic_success') is False or payload.get('value_grounding_success') is False):
+        raise ValueError('This candidate failed validation and cannot be approved. Please refine the question.')
+    approved_execution_result = matching_candidate.execution_result
+
+    # Only the approved query is fetched in full; search workers retain previews.
+    if not matching_candidate.execution_error:
+        from app.database.query_executor import execute_safe_query
+        complete = execute_safe_query(matching_candidate.sql, row_limit=None)
+        if not complete.get("success"):
+            raise RuntimeError(complete.get("message", "Full result execution failed."))
+        previous = approved_execution_result if isinstance(approved_execution_result, dict) else {}
+        approved_execution_result = {**previous, **complete}
+        from app.alpha_sql.result_units import units_for_sql
+        approved_execution_result["column_units"] = units_for_sql(
+            matching_candidate.sql, complete["columns"])
+
+    # Build the user-facing answer from the original question and full result.
     original_question = (
         matching_candidate
         .terminal_node
@@ -425,7 +521,7 @@ def select_alpha_sql_candidate(
             question=original_question,
             approved_sql=matching_candidate.sql,
             execution_result=(
-                matching_candidate.execution_result
+                approved_execution_result
             ),
             execution_error=(
                 matching_candidate.execution_error
@@ -438,6 +534,17 @@ def select_alpha_sql_candidate(
             "The database result is shown below."
         )
 
+    snapshot = getattr(matching_candidate.terminal_node.state, 'retrieval_snapshot', None)
+    prefixes = [r for r in getattr(snapshot, 'resolutions', ()) if r.status == 'prefix']
+    corrections = [r for r in getattr(snapshot, 'resolutions', ()) if r.status == 'spelling']
+    if prefixes:
+        final_answer = "\n".join(f"Used prefix matching for {r.column}: starts with {r.original!r}; all matching names are included."
+                                 for r in prefixes) + "\n\n" + final_answer
+    if corrections:
+        final_answer = "\n".join(
+            f"Interpreted {r.original!r} as stored value {r.value!r} in {r.column}."
+            for r in corrections) + "\n\n" + final_answer
+
     delete_search(
         cleaned_search_id
     )
@@ -448,7 +555,7 @@ def select_alpha_sql_candidate(
         selected_rank=matching_candidate.rank,
         final_sql=matching_candidate.sql,
         execution_result=(
-            matching_candidate.execution_result
+            approved_execution_result
         ),
         execution_error=(
             matching_candidate.execution_error

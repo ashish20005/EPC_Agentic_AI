@@ -46,6 +46,10 @@ class AlphaSQLSearchResponse(BaseModel):
     search_id: str
     question: str
     rollouts_completed: int
+    clarification: str | None = None
+    # True when the backend time limit stopped the search early; candidates
+    # are then the best of the rollouts completed before the limit.
+    stopped_at_time_limit: bool = False
     candidates: list[CandidateResponse] = Field(
         default_factory=list
     )

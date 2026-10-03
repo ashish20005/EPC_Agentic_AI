@@ -15,6 +15,8 @@ class DatabaseValue:
     column_name: str
     value: Any
     normalized_value: str
+    cell_count: int = 1
+    storage_type: str = ""
 
     @property
     def qualified_column(self) -> str:

@@ -5,9 +5,17 @@ import re
 from app.database.schema_reader import read_database_schema, build_relationship_graph
 
 
-@lru_cache(maxsize=1)
-def contract_schema():
+@lru_cache(maxsize=4)
+def _contract_schema(version):
     return read_database_schema()
+
+
+def contract_schema():
+    from app.database.version import database_version
+    return _contract_schema(database_version())
+
+
+contract_schema.cache_clear = _contract_schema.cache_clear
 
 
 def minimum_fk_closure(endpoints, schema):

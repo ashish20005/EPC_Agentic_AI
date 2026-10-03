@@ -148,6 +148,16 @@ def get_instant_application_reply(
             "and expenses stored in the EPC database."
         )
 
+    india_president_patterns = {
+        "who is the current president of india",
+        "who is the president of india",
+        "current president of india",
+        "president of india",
+    }
+
+    if normalized in india_president_patterns:
+        return "The current President of India is Draupadi Murmu."
+
     return None
 
 

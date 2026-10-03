@@ -33,6 +33,12 @@ ACTION_NAMES = {
 }
 
 
+# Support actions keep a fixed order, A1 -> A2 -> A3 -> A4, and each one is
+# optional: a path may skip any of them but never goes back to an earlier one
+# (A3 -> A2 is not allowed). This deliberately narrows the paper's Table 1,
+# where A2-A4 may appear in any order, so the 12-rollout search spreads over
+# 16 support paths instead of 32 and reuses more cached path-conditioned
+# support outputs. Every path still ends in A5 -> (A6) -> A7.
 VALID_TRANSITIONS = {
     START_STATE: [
         ActionType.QUESTION_REPHRASING,
@@ -53,13 +59,10 @@ VALID_TRANSITIONS = {
         ActionType.SQL_GENERATION,
     ],
     ActionType.COLUMN_VALUE_IDENTIFICATION: [
-        ActionType.SCHEMA_SELECTION,
         ActionType.COLUMN_FUNCTION_IDENTIFICATION,
         ActionType.SQL_GENERATION,
     ],
     ActionType.COLUMN_FUNCTION_IDENTIFICATION: [
-        ActionType.SCHEMA_SELECTION,
-        ActionType.COLUMN_VALUE_IDENTIFICATION,
         ActionType.SQL_GENERATION,
     ],
     ActionType.SQL_GENERATION: [

@@ -1,4 +1,5 @@
 from __future__ import annotations
+from app.alpha_sql.performance import timed
 
 from collections import deque
 from typing import Any
@@ -124,6 +125,17 @@ def read_database_schema() -> dict[str, Any]:
             "foreign_keys": get_foreign_keys(table_name),
         }
 
+    from app.database.project_profile import RELATIONSHIPS, is_wrench_schema
+    if is_wrench_schema(schema):
+        for child, column, parent, key in RELATIONSHIPS:
+            child_columns = {c['column_name'] for c in schema['tables'][child]['columns']}
+            parent_columns = {c['column_name'] for c in schema['tables'][parent]['columns']}
+            if column in child_columns and key in parent_columns:
+                keys = schema['tables'][child]['foreign_keys']
+                if not any(f['from_column'] == column and f['referenced_table'] == parent and f['referenced_column'] == key for f in keys):
+                    keys.append({'from_column': column, 'referenced_table': parent,
+                                 'referenced_column': key, 'on_update': 'NO ACTION',
+                                 'on_delete': 'NO ACTION', 'source': 'Wrench logical relationship'})
     return schema
 
 
@@ -328,7 +340,14 @@ def format_relationships_for_llm(
     return "\n".join(lines)
 
 
+@timed("schema")
 def format_schema_for_llm() -> str:
+    from app.database.version import database_version
+    return _format_schema_for_llm(database_version())
+
+
+@__import__('functools').lru_cache(maxsize=4)
+def _format_schema_for_llm(version) -> str:
     """
     Convert the database schema into readable text for an LLM.
 
@@ -383,4 +402,7 @@ def format_schema_for_llm() -> str:
         )
     )
 
+    from app.database.project_profile import GUIDANCE, is_wrench_schema
+    if is_wrench_schema(schema):
+        lines.append(GUIDANCE)
     return "\n".join(lines).strip()

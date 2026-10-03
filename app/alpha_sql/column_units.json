@@ -1,0 +1,11 @@
+{
+  "projectdetails.planpercentage": "unknown",
+  "projectdetails.forecastpercentage": "unknown",
+  "projectdetails.actualpercentage": "unknown",
+  "projectdetails.timecompletionpercentage": "unknown",
+  "projectdetails.costcompletionpercentage": "unknown",
+  "projectdetails.invoicecompletionpercentage": "unknown",
+  "wbstaskdetails.planpercentage": "unknown",
+  "wbstaskdetails.forecastpercentage": "unknown",
+  "wbstaskdetails.actualpercentage": "unknown"
+}

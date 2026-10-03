@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from collections.abc import Callable
 from copy import deepcopy
 from dataclasses import dataclass
+from functools import wraps
 from typing import Any, Optional
 
 from app.alpha_sql.action_executor import execute_action
@@ -33,11 +34,16 @@ from app.alpha_sql.node import MCTSNode
 from app.alpha_sql.reward import (
     calculate_terminal_reward,
     clear_reward_cache,
+    execution_result_is_valid,
     normalize_execution_result,
     question_requires_order_sensitive_result,
 )
 from app.alpha_sql.query_planner import build_query_plan
 from app.alpha_sql.rollout import run_single_rollout
+from app.alpha_sql.rollout_memory import (
+    clear_previous_rollouts_prompt,
+    set_previous_rollouts_prompt,
+)
 from app.alpha_sql.selection import DEFAULT_EXPLORATION_CONSTANT
 from app.alpha_sql.semantic_validator import validate_sql_semantics
 from app.alpha_sql.state import ReasoningState
@@ -54,6 +60,8 @@ from app.config import (
     MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS,
     MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY,
     MCTS_RUNTIME_EXPANSION_SAMPLES,
+    MCTS_TIME_BUDGET_STOP_MIN_ROLLOUTS,
+    MCTS_TIME_BUDGET_STOP_REMAINING_SECONDS,
 )
 
 
@@ -122,12 +130,15 @@ WRENCH_SAMPLING_PARAMS_ENABLED = os.getenv(
 MCTS_HEALTHY_CONFIDENCE_MIN_MATCHING = 2
 MCTS_HEALTHY_CONFIDENCE_MIN_MATCH_RATIO = 0.50
 
-# Time-budget early stop (soft): once at least 6 rollouts are done and only
-# 105 seconds or less remain of the backend budget, stop searching as soon as
-# at least one high-quality validated candidate exists, instead of risking the
-# hard deadline. Recovery is skipped in that case.
-MCTS_TIME_BUDGET_STOP_MIN_ROLLOUTS = 6
-MCTS_TIME_BUDGET_STOP_REMAINING_SECONDS = 105.0
+# Time-budget early stop (soft): once at least MCTS_TIME_BUDGET_STOP_MIN_ROLLOUTS
+# (6) rollouts are done and only MCTS_TIME_BUDGET_STOP_REMAINING_SECONDS (105)
+# or less remain of the backend budget, stop searching as soon as at least one
+# high-quality validated candidate exists, instead of risking the hard
+# deadline. Recovery is skipped in that case. Both values come from app.config.
+
+# Earlier rounds' SQL and outcomes are summarised for the next round's prompt.
+PREVIOUS_ROLLOUTS_PROMPT_MAX_ENTRIES = 6
+PREVIOUS_ROLLOUTS_PROMPT_MAX_SQL_CHARS = 400
 
 
 class MCTSSearchDeadlineExceeded(TimeoutError):
@@ -273,6 +284,9 @@ class MCTSResult:
     rollout_results: list[RolloutResult]
     terminal_nodes: list[MCTSNode]
     ranked_candidates: list[RankedCandidate]
+    # True when the backend time limit stopped the search and the candidates
+    # come from the rollouts completed before it.
+    stopped_at_time_limit: bool = False
 
 
 def remove_sql_comments(
@@ -467,38 +481,7 @@ def is_valid_real_execution_result(
     SQLite query executor.
     """
 
-    if execution_result.get("success") is not True:
-        return False
-
-    semantic_success = execution_result.get(
-        "semantic_success",
-        True,
-    )
-
-    if semantic_success is not True:
-        return False
-
-    semantic_errors = execution_result.get(
-        "semantic_errors",
-        [],
-    )
-
-    if semantic_errors:
-        return False
-
-    if execution_result.get(
-        "value_grounding_success",
-        True,
-    ) is not True:
-        return False
-
-    if execution_result.get(
-        "value_grounding_errors",
-        [],
-    ):
-        return False
-
-    return True
+    return execution_result_is_valid(execution_result)
 
 
 def is_valid_terminal_node(
@@ -2084,6 +2067,7 @@ def build_fallback_candidate(
             validate_sql_semantics(
                 sql=cleaned_sql,
                 question=source_state.question,
+                semantic_contract=source_state.semantic_contract,
                 identified_values=(
                     source_state.identified_values
                 ),
@@ -2896,6 +2880,94 @@ class _ParallelRolloutWorkerResult:
     elapsed_seconds: float
 
 
+def _rollout_failure_reason(node: MCTSNode) -> str:
+    state = node.state
+    if not state.current_sql():
+        return state.execution_error or "No SQL was produced."
+
+    if state.execution_error:
+        return state.execution_error
+
+    execution = state.execution_result
+    if isinstance(execution, dict):
+        problems = [
+            *(execution.get("semantic_errors") or []),
+            *(execution.get("value_grounding_errors") or []),
+        ]
+        if problems:
+            return "; ".join(str(problem) for problem in problems)
+        if execution.get("message"):
+            return str(execution["message"])
+
+    return "Failed execution or validation."
+
+
+def build_previous_rollouts_prompt(
+    rollout_results: list[RolloutResult],
+) -> str | None:
+    """
+    Summarise completed rollouts for the next round's A5 prompt.
+
+    Equivalent SQL is listed once with every rollout that produced it. Only the
+    most recent distinct SQL entries are kept so the prompt stays small.
+    """
+
+    entries: dict[str, dict[str, Any]] = {}
+
+    for result in rollout_results:
+        node = result.terminal_node
+        sql = (node.state.current_sql() or "").strip()
+        key = normalize_sql(sql) if sql else f"no-sql-{result.rollout_number}"
+
+        entry = entries.pop(key, None) or {
+            "rollouts": [],
+            "sql": " ".join(sql.split()),
+        }
+        entry["rollouts"].append(result.rollout_number)
+
+        if is_valid_terminal_node(node):
+            execution = node.state.execution_result
+            row_count = (
+                execution.get("row_count")
+                if isinstance(execution, dict)
+                else None
+            )
+            entry["status"] = (
+                f"VALID | rows={row_count}"
+                if row_count is not None
+                else "VALID"
+            )
+        else:
+            reason = " ".join(_rollout_failure_reason(node).split())
+            entry["status"] = f"FAILED | {reason[:240]}"
+
+        # Re-insert so the dict keeps entries ordered by latest occurrence.
+        entries[key] = entry
+
+    if not entries:
+        return None
+
+    lines = ["PREVIOUS ROLLOUT RESULTS (earlier MCTS rounds, for reference):"]
+    for entry in list(entries.values())[-PREVIOUS_ROLLOUTS_PROMPT_MAX_ENTRIES:]:
+        labels = ", ".join(f"R{number}" for number in entry["rollouts"])
+        lines.append(f"- {labels} | {entry['status']}")
+        sql = entry["sql"]
+        if sql:
+            if len(sql) > PREVIOUS_ROLLOUTS_PROMPT_MAX_SQL_CHARS:
+                sql = sql[:PREVIOUS_ROLLOUTS_PROMPT_MAX_SQL_CHARS] + " ..."
+            lines.append(f"  {sql}")
+
+    lines.extend(
+        [
+            "HOW TO USE THEM:",
+            "- Do not repeat a FAILED SQL; fix the problem named in its error.",
+            "- Reuse a VALID SQL only if it is genuinely the correct answer to "
+            "the ORIGINAL USER QUESTION. Do not copy it just because it passed.",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def _run_parallel_rollout_worker(
     *,
     rollout_number: int,
@@ -2908,6 +2980,7 @@ def _run_parallel_rollout_worker(
     worker_seed: int,
     deadline_monotonic: float | None,
     assignment: _RolloutAssignment | None = None,
+    previous_rollouts_prompt: str | None = None,
 ) -> _ParallelRolloutWorkerResult:
     """Run one rollout on a private snapshot for safe tree parallelism.
 
@@ -2930,6 +3003,7 @@ def _run_parallel_rollout_worker(
 
     if deadline_monotonic is not None:
         set_search_deadline(deadline_monotonic)
+    set_previous_rollouts_prompt(previous_rollouts_prompt)
 
     try:
         terminal_node, provisional_reward = run_single_rollout(
@@ -2958,6 +3032,7 @@ def _run_parallel_rollout_worker(
         if deadline_monotonic is not None:
             clear_search_deadline()
         clear_action_trace_context()
+        clear_previous_rollouts_prompt()
 
     return _ParallelRolloutWorkerResult(
         rollout_number=rollout_number,
@@ -2968,7 +3043,7 @@ def _run_parallel_rollout_worker(
     )
 
 
-def run_mcts_search(
+def _run_mcts_search_impl(
     initial_state: ReasoningState,
     action_executor: ActionExecutor = execute_action,
     number_of_rollouts: int = DEFAULT_NUMBER_OF_ROLLOUTS,
@@ -3031,7 +3106,10 @@ def run_mcts_search(
             f"{effective_expansion_samples}."
         )
 
-    begin_query_trace(initial_state.question)
+    begin_query_trace(
+        initial_state.question,
+        initial_state.retrieval_snapshot,
+    )
     clear_reward_cache()
 
     print(
@@ -3106,6 +3184,10 @@ def run_mcts_search(
         # from PREVIOUS rounds, never each other's partially completed mutations.
         round_root_snapshot = deepcopy(root)
         prior_terminal_nodes = list(terminal_nodes)
+        # Earlier rounds' SQL/outcomes also reach the LLM, not only UCT.
+        previous_rollouts_prompt = build_previous_rollouts_prompt(
+            rollout_results
+        )
         round_started_at = time.perf_counter()
 
         temperatures = {
@@ -3165,6 +3247,7 @@ def run_mcts_search(
                     worker_seed=(seed_base + rollout_number * 1009),
                     deadline_monotonic=deadline_monotonic,
                     assignment=assignments[rollout_number],
+                    previous_rollouts_prompt=previous_rollouts_prompt,
                 )
                 for rollout_number in round_rollout_numbers
             ]
@@ -3406,5 +3489,33 @@ def run_mcts_search(
         rollout_results=rollout_results,
         terminal_nodes=terminal_nodes,
         ranked_candidates=ranked_candidates,
+        stopped_at_time_limit=hard_deadline_reached,
     )
+
+
+@wraps(_run_mcts_search_impl)
+def run_mcts_search(initial_state, *args, **kwargs):
+    """Run the search with the request's value evidence and contract in place.
+
+    Value retrieval runs once, before any worker starts. The API service
+    prepares it; a direct call with the real action executor prepares it here.
+    Calls with a stub executor (unit tests) do not need it.
+    """
+
+    from app.alpha_sql.retrieval_snapshot import prepare_value_retrieval
+    from app.alpha_sql.question_intent import _active_contract
+    from app.alpha_sql.action_executor import get_state_semantic_contract
+
+    action_executor = kwargs.get("action_executor", args[0] if args else execute_action)
+    if (
+        initial_state.retrieval_snapshot is None
+        and action_executor is execute_action
+    ):
+        prepare_value_retrieval(initial_state)
+
+    token = _active_contract.set(get_state_semantic_contract(initial_state))
+    try:
+        return _run_mcts_search_impl(initial_state, *args, **kwargs)
+    finally:
+        _active_contract.reset(token)
 

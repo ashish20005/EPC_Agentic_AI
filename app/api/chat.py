@@ -61,6 +61,12 @@ _MAX_RESOLVED_MESSAGE_CHARS = 2400
 def looks_like_epc_database_query(message: str) -> bool:
     """Return True for a clear request about EPC database data."""
 
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        from app.services.intent_router import is_database_query
+        return is_database_query(message)
+
+
     normalized = " ".join(message.strip().split())
 
     if not normalized:
@@ -170,12 +176,16 @@ def _resolve_message_with_history(
     current_signature = output_signature(message)
     current_outputs = any(current_signature)
     inherits_details = bool(re.search(r"\b(?:same|previous|those)\s+(?:details|fields|columns|information)\b",message,re.I))
+    from app.alpha_sql.schema_resolution import mentions_back_reference
     references_history = bool(re.search(
         r"\b(?:it|its|their|they|those|them|these|same|previous)\b|"
         r"\bthat\s+(?:project|vendor|material|contractor|activity|order)\b|"
-        r"^\s*(?:what about|how about|and|also)\b",message,re.I))
+        r"^\s*(?:what about|how about|and|also)\b",message,re.I)
+        # "the above table", "that project", "these records": a referring
+        # word + a live-schema noun (table names, aliases, generic nouns).
+        or mentions_back_reference(message))
     # A complete current request has no reason to inherit a prior projection.
-    if current_outputs and not references_history and not inherits_details:
+    if not references_history and not inherits_details:
         return message, False
 
     transcript = _format_history_for_context(history)
@@ -191,7 +201,8 @@ def _resolve_message_with_history(
         "the current message. Resolve pronouns and omitted subjects such as 'it', "
         "'that', 'those', 'what about', 'and its', or similar follow-ups from the "
         "history. If the current message is already self-contained, return it "
-        "essentially unchanged. Preserve user spellings and literal database-value "
+        "essentially unchanged. Never add a project restriction to all-table requests. "
+        "Preserve explanation/definition intent and do not copy formatted percentages as facts. Preserve user spellings and literal database-value "
         "wording unless the prior assistant response explicitly supplied the exact "
         "canonical value. Return ONLY the standalone rewritten message."
     )
@@ -237,6 +248,11 @@ def _resolve_message_with_history(
         if output_signature(resolved) != current_signature:
             # Do not route a broadened or narrowed question to the SQL planner.
             # The original request remains authoritative when resolution fails.
+            print(
+                "[Conversation context] rewrite discarded (requested outputs changed) | "
+                f"current={message!r} outputs={current_signature[0]} | "
+                f"rewrite={resolved!r} outputs={output_signature(resolved)[0]}"
+            )
             return message, False
 
     context_used = resolved.strip() != message.strip()

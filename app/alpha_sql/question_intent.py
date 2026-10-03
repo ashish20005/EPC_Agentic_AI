@@ -68,6 +68,11 @@ class QuestionIntent:
     column_owners: dict[str, str] = field(default_factory=dict)
     required_endpoints: set[str] = field(default_factory=set)
     contract_errors: list[str] = field(default_factory=list)
+    # (phrase, message) pairs the parser could not settle on its own: a lookup
+    # value that is not an exact stored value, or an "in/inside X" label that
+    # is not a table (X may be a value). Retrieval + literal binding decide
+    # before MCTS; a message becomes a contract error only if X stays unbound.
+    deferred_value_errors: list[tuple[str, str]] = field(default_factory=list)
     required_tables: set[str] = field(default_factory=set)
     allowed_tables: set[str] | None = None
     required_output_columns: set[str] = field(default_factory=set)
@@ -1393,6 +1398,12 @@ def _detect_full_row_tables(q: str) -> set[str]:
     must require BOTH ``construction_activities.*`` and ``contractors.*``.
     """
 
+    from app.database.project_profile import is_wrench_schema, mentioned_tables
+    if is_wrench_schema():
+        tables = mentioned_tables(q)
+        return mentioned_tables(q)
+
+
     if not _is_full_row_wildcard_request(q):
         return set()
 
@@ -1406,6 +1417,12 @@ def _detect_full_row_tables(q: str) -> set[str]:
 
 def _detect_full_row_table(q: str) -> str | None:
     """Backward-compatible singleton full-row table detector."""
+
+    from app.database.project_profile import is_wrench_schema, mentioned_tables
+    if is_wrench_schema():
+        tables = mentioned_tables(q)
+        return next(iter(tables)) if len(tables) == 1 else None
+
 
     tables = _detect_full_row_tables(q)
     if len(tables) == 1:
@@ -2490,6 +2507,12 @@ def detect_direct_projection_columns(question: str) -> list[str]:
     phrase in another domain from being silently treated as a delivery field.
     """
 
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        from app.alpha_sql.wrench_contract import build_intent
+        return build_intent(question).requested_output_order
+
+
     # Coordinated labels retain the same schema owner (names and statuses).
     from app.alpha_sql.entity_contract import entity_catalog
     for table, column in entity_catalog():
@@ -3049,6 +3072,12 @@ def build_question_intent(question: str) -> QuestionIntent:
 
 
 def _build_question_intent(question: str) -> QuestionIntent:
+
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        from app.alpha_sql.wrench_contract import build_intent
+        return build_intent(question)
+
     clean_question = _strip_terminal_ui_role_artifact(question)
     q = re.sub(r"\bat\s+(?:least|most)\s+(?:one|\d+)\b", "", _normalize(clean_question))
     intent = QuestionIntent(question=clean_question)

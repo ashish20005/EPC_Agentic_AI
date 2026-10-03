@@ -172,9 +172,8 @@ _ROLLOUT_QUESTION_IDS: dict[tuple[str, str], str] = {}
 # ordered R1, R2, R3... even when worker threads finish out of order.
 _ACTIVE_QUESTION_ID: str | None = None
 _ACTIVE_QUESTION: str = ""
+_ACTIVE_RETRIEVAL: str = ""
 _COMPLETED_LATEST_BLOCKS: dict[tuple[str, str], str] = {}
-# Value-retrieval reports for the active question, in first-use order.
-_RETRIEVAL_BLOCKS: dict[str, str] = {}
 
 
 # ---------------------------------------------------------------------------
@@ -282,9 +281,16 @@ def _execution_summary_from_values(
         f"{execution_result.get('semantic_quality_score', 'n/a')}",
         "value_grounding_success="
         f"{_safe_bool(execution_result.get('value_grounding_success'))}",
+        f"value_grounding_status={execution_result.get('value_grounding_status', 'unknown')}",
         f"row_count={row_count if row_count is not None else 'n/a'}",
+        f"is_complete={execution_result.get('is_complete', 'unknown')}",
+        f"has_more={execution_result.get('has_more', 'unknown')}",
+        f"total_row_count={execution_result.get('total_row_count', 'unknown')}",
         f"columns={columns if columns is not None else 'n/a'}",
     ]
+
+    if execution_result.get('has_more'):
+        parts.append('result_scope=internal evaluation preview; row_count is not the total result count')
 
     if semantic_errors:
         parts.append("semantic_errors=" + _clip(semantic_errors, 2200))
@@ -395,23 +401,47 @@ def _append_text(path: Path, text: str) -> None:
         handle.flush()
 
 
+def retrieval_trace_summary(snapshot) -> str:
+    if snapshot is None:
+        return ""
+    lines = ["PRE-MCTS VALUE RETRIEVAL (prepared once):"]
+    lines.append(f"Grounding status: {getattr(snapshot, 'grounding_status', 'unknown')}")
+    if snapshot.error:
+        lines.append(f"Error: {snapshot.error}")
+    lines.extend(getattr(snapshot, 'diagnostics', ()) or ('LSH / EDIT DISTANCE / EMBEDDING: no stage diagnostics captured for this request.',))
+    lines.append('FINAL FILTER DECISION (authoritative; similarity candidates alone are not corrections):')
+    for note in getattr(snapshot, 'schema_notes', ()):
+        lines.append(f'  {note}')
+    if not snapshot.resolutions:
+        lines.append('No text equality filters required literal correction.')
+    for resolution in snapshot.resolutions:
+        lines.append(f"{resolution.column}: {resolution.original!r} -> {resolution.operator} {resolution.value!r} [{resolution.status}]")
+        if resolution.alternatives:
+            lines.append(f"Matching alternatives: {resolution.alternatives!r}")
+    lines.append(f"Retrieved candidate count: {len(snapshot.candidates)}")
+    return "\n".join(lines) + "\n\n"
+
+
 def _query_header(question: str, qid: str) -> str:
+    from app.alpha_sql.performance import current_request_id
+    request_id = current_request_id() or "standalone"
     timestamp = datetime.now().astimezone().isoformat(timespec="milliseconds")
     separator = "=" * 96
     return (
         f"{separator}\n"
-        f"ALPHASQL QUERY TRACE | timestamp={timestamp} | question_id={qid}\n"
+        f"ALPHASQL QUERY TRACE | timestamp={timestamp} | question_id={qid} | request_id={request_id}\n"
         "QUESTION:\n"
         f"{_clip(question, 4000)}\n"
         f"{separator}\n\n"
+        f"{_ACTIVE_RETRIEVAL}"
         "HOW TO READ THIS FILE:\n"
         "- Each completed rollout is shown as ONE clean block.\n"
         "- The first line inside each rollout block is the EXACT selected path.\n"
         "- Only actions that belong to that exact path are explained.\n"
         "- All action states A1, A2, A3, A4, A5, A6, A7 are supported.\n"
         "- After the action details you will see that rollout's FINAL SQL and REWARD SCORE.\n"
-        "- Exploratory MCTS branches that were not selected are intentionally hidden from this file.\n- Reused tree nodes retain their original capture label; unrelated samples and shared planning are never substituted.\n- FINAL SQL and REWARD are printed exactly from the values supplied by the MCTS controller.\n"
-        "- VALUE RETRIEVAL blocks show the LSH candidates, the edit / cosine / schema rankings, the RRF scores and the selected #1 value.\n"
+        "- Exploratory MCTS branches that were not selected are intentionally hidden from this file.\n- Reused tree nodes retain their original capture label; unrelated samples and shared planning are never substituted.\n- FINAL SQL and REWARD are printed exactly from the values supplied by the search runner.\n"
+        "- The PRE-MCTS VALUE RETRIEVAL block shows the LSH candidates, the edit / cosine / schema rankings, the RRF scores and the selected #1 value.\n"
         f"{separator}\n"
     )
 
@@ -428,8 +458,6 @@ def _rewrite_latest_query_file() -> None:
             for key in sorted(_COMPLETED_LATEST_BLOCKS, key=_natural_rollout_key)
         ]
         body = header
-        if _RETRIEVAL_BLOCKS:
-            body += "\n" + "\n\n".join(_RETRIEVAL_BLOCKS.values()) + "\n\n"
         if blocks:
             body += "\n\n".join(blocks) + "\n"
         else:
@@ -437,8 +465,8 @@ def _rewrite_latest_query_file() -> None:
         LATEST_TRACE_FILE.write_text(body, encoding="utf-8")
 
 
-def begin_query_trace(question: str) -> None:
-    global _ACTIVE_QUESTION_ID, _ACTIVE_QUESTION
+def begin_query_trace(question: str, retrieval_snapshot=None) -> None:
+    global _ACTIVE_QUESTION_ID, _ACTIVE_QUESTION, _ACTIVE_RETRIEVAL
 
     if not TRACE_ENABLED:
         return
@@ -448,10 +476,16 @@ def begin_query_trace(question: str) -> None:
     with _BUFFER_LOCK:
         _ACTIVE_QUESTION_ID = qid
         _ACTIVE_QUESTION = question
+        _ACTIVE_RETRIEVAL = retrieval_trace_summary(retrieval_snapshot)
         _COMPLETED_LATEST_BLOCKS.clear()
-        _RETRIEVAL_BLOCKS.clear()
         _ACTION_RECORDS.clear()
         _ROLLOUT_QUESTION_IDS.clear()
+
+    try:
+        from app.llm.client import clear_rollout_token_usage
+        clear_rollout_token_usage()
+    except Exception:
+        pass
 
     _rewrite_latest_query_file()
 
@@ -485,6 +519,16 @@ def clear_action_trace_context() -> None:
     for name in ("label", "phase", "round_number"):
         if hasattr(_TRACE_LOCAL, name):
             delattr(_TRACE_LOCAL, name)
+
+
+def get_active_trace_context() -> dict[str, str] | None:
+    """Return the current rollout context for the active thread, if any."""
+
+    phase = getattr(_TRACE_LOCAL, "phase", None)
+    label = getattr(_TRACE_LOCAL, "label", None)
+    if phase is None and label is None:
+        return None
+    return {"phase": str(phase or ""), "label": str(label or "")}
 
 
 def trace_action_start(state: Any, action: Any, temperature: float) -> None:
@@ -651,30 +695,8 @@ def trace_shared_support_plan(
     Actual selected actions capture their own outputs when executed.
     """
 
-    if not TRACE_ENABLED:
-        return
-
     # Shared planning is context preparation, not a selected rollout action.
     return
-
-
-def trace_value_retrieval(key: str, report: str | None) -> None:
-    """Add one value-retrieval report to both logs, once per question."""
-
-    if not TRACE_ENABLED or not report:
-        return
-
-    separator = "=" * 96
-    with _BUFFER_LOCK:
-        if _ACTIVE_QUESTION_ID is None or key in _RETRIEVAL_BLOCKS:
-            return
-        block = f"{separator}\n{report}\n{separator}"
-        _RETRIEVAL_BLOCKS[key] = block
-
-    _rewrite_latest_query_file()
-
-    with _FILE_LOCK:
-        _append_text(SESSION_TRACE_FILE, "\n" + block + "\n")
 
 
 def _find_selected_action_record(
@@ -741,11 +763,32 @@ def _build_rollout_block(
     )
     reward_text = repr(reward) if reward is not None else "N/A (controller did not supply a rollout reward)"
 
+    try:
+        from app.llm.client import get_rollout_token_usage
+        input_tokens, output_tokens = get_rollout_token_usage(phase=phase, label=label)
+    except Exception:
+        input_tokens, output_tokens = None, None
+
+    if input_tokens is None and output_tokens is None:
+        token_usage_text = (
+            f"LLM TOKEN USAGE FOR {label}: "
+            "input_tokens=n/a | "
+            "output_tokens=n/a"
+        )
+    else:
+        token_usage_text = (
+            f"LLM TOKEN USAGE FOR {label}: "
+            f"input_tokens={input_tokens if input_tokens is not None else 'n/a'} | "
+            f"output_tokens={output_tokens if output_tokens is not None else 'n/a'}"
+        )
+
     lines.extend(
         [
             "-" * 88,
             f"FINAL SQL FOR {label}:",
             final_sql,
+            "",
+            token_usage_text,
             "",
             f"REWARD SCORE FOR {label}: {reward_text}",
             "REWARD TYPE: provisional MCTS rollout reward; final HITL ranking may differ.",

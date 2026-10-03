@@ -3,6 +3,16 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 import app.alpha_sql.action_executor as action_executor
+from app.alpha_sql.retrieval_snapshot import ValueRetrievalSnapshot
+
+
+def _state_without_retrieved_values(question):
+    # Value retrieval runs once before MCTS; an empty snapshot means nothing
+    # was retrieved for the question.
+    return SimpleNamespace(
+        question=question,
+        retrieval_snapshot=ValueRetrievalSnapshot(question, "", ()),
+    )
 
 
 FILTER_QUESTION = (
@@ -54,25 +64,20 @@ def test_filter_clauses_are_not_named_entities() -> None:
 
 
 def test_completion_filter_no_longer_forces_contractor_grounding() -> None:
-    original_retriever = action_executor.retrieve_relevant_values
-    try:
-        # Empty retrieval is intentional. If this output-only contractor wording is
-        # still falsely treated as an explicit contractor lookup, the fail-closed
-        # validator will emit the exact grounding error seen in the runtime log.
-        action_executor.retrieve_relevant_values = lambda **_kwargs: []
-        state = SimpleNamespace(question=FILTER_QUESTION)
-        errors = action_executor.validate_required_retrieved_entity_filter(
-            state,
-            """
-            SELECT c.contractor_name, c.specialisation
-            FROM contractors c
-            JOIN construction_activities ca
-              ON ca.contractor_id = c.contractor_id
-            WHERE ca.completion_percentage = 100;
-            """.strip(),
-        )
-    finally:
-        action_executor.retrieve_relevant_values = original_retriever
+    # Empty retrieval is intentional. If this output-only contractor wording is
+    # still falsely treated as an explicit contractor lookup, the fail-closed
+    # validator will emit the exact grounding error seen in the runtime log.
+    state = _state_without_retrieved_values(FILTER_QUESTION)
+    errors = action_executor.validate_required_retrieved_entity_filter(
+        state,
+        """
+        SELECT c.contractor_name, c.specialisation
+        FROM contractors c
+        JOIN construction_activities ca
+          ON ca.contractor_id = c.contractor_id
+        WHERE ca.completion_percentage = 100;
+        """.strip(),
+    )
 
     if errors:
         raise AssertionError(
@@ -92,26 +97,33 @@ def test_real_named_entity_lookups_still_detected() -> None:
 
 
 def test_fail_closed_behavior_is_preserved_for_real_entity_lookup() -> None:
-    original_retriever = action_executor.retrieve_relevant_values
-    try:
-        action_executor.retrieve_relevant_values = lambda **_kwargs: []
-        state = SimpleNamespace(
-            question=(
-                "Show me the contractor id of FoundtionWorks Inda, its correct "
-                "contractor name, and all activity ids"
-            )
-        )
-        errors = action_executor.validate_required_retrieved_entity_filter(
-            state,
-            "SELECT contractor_id, contractor_name FROM contractors;",
-        )
-    finally:
-        action_executor.retrieve_relevant_values = original_retriever
+    # An unquoted name is a guessed entity: an ungrounded one is reported as a
+    # soft warning (lower semantic score), not a hard rejection.
+    from app.alpha_sql.semantic_validator import unconfirmed_entity_warnings
 
-    if not errors or "Explicit entity lookup could not be grounded" not in errors[0]:
+    sql = "SELECT contractor_id, contractor_name FROM contractors;"
+    state = _state_without_retrieved_values(
+        "Show me the contractor id of FoundtionWorks Inda, its correct "
+        "contractor name, and all activity ids"
+    )
+    entities = action_executor.get_state_semantic_contract(state).entity_filters
+    warnings = unconfirmed_entity_warnings(sql, entities)
+
+    if not warnings or "Explicit entity lookup could not be grounded" not in warnings[0]:
         raise AssertionError(
-            "real explicit entity lookups must remain fail-closed when retrieval "
-            f"cannot ground them; errors={errors}"
+            "real entity lookups must still be reported when retrieval "
+            f"cannot ground them; warnings={warnings}"
+        )
+
+    # A quoted name is explicit and still fails closed.
+    quoted = _state_without_retrieved_values(
+        "Show me the contractor id of 'FoundtionWorks Inda' and its contractor name"
+    )
+    errors = action_executor.validate_required_retrieved_entity_filter(quoted, sql)
+    if not errors or "could not be grounded" not in errors[0]:
+        raise AssertionError(
+            "explicit (quoted) entity lookups must remain fail-closed; "
+            f"errors={errors}"
         )
 
 

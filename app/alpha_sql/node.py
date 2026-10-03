@@ -12,7 +12,12 @@ from app.alpha_sql.actions import (
 from app.alpha_sql.state import ReasoningState
 
 
-@dataclass
+# eq=False: tree nodes are compared by identity. The generated value __eq__
+# compared state, parent and children recursively, so "node in terminal_nodes"
+# walked the whole tree and raised RecursionError on deep trees (seen as a
+# 500 "maximum recursion depth exceeded"). Two distinct nodes holding equal
+# data are still different nodes in the tree.
+@dataclass(eq=False)
 class MCTSNode:
     """
     Represents one node in the Alpha-SQL MCTS tree.

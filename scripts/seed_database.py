@@ -662,7 +662,7 @@ def insert_project_milestones(connection) -> None:
 
 
 def seed_database() -> None:
-    connection = get_connection()
+    connection = get_connection(read_only=False)
 
     try:
         clear_existing_data(connection)

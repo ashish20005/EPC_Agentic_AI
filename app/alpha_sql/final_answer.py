@@ -1,4 +1,6 @@
 from __future__ import annotations
+from app.alpha_sql.performance import timed
+from app.alpha_sql.result_units import with_result_units, format_percentage
 
 print("[AlphaSQL patch] final-answer-row-count-v4 loaded")
 print("[AlphaSQL patch] mixed-scope-preview-v3 loaded")
@@ -87,7 +89,14 @@ COLUMN_LABELS: dict[str, str] = {
 }
 
 
+# Current workbook labels also work for packed (non-snake-case) headers.
+from app.database.project_profile import COLUMN_ALIASES, column_label
+for _column, _aliases in COLUMN_ALIASES.items():
+    COLUMN_LABELS[_column] = _aliases[0]
+
+
 IDENTITY_COLUMNS: tuple[str, ...] = (
+    "projectdescription", "projectid", "number", "name", "username", "loginname",
     "project_name",
     "vendor_name",
     "po_number",
@@ -100,6 +109,7 @@ IDENTITY_COLUMNS: tuple[str, ...] = (
 
 
 PREFERRED_DETAIL_COLUMNS: tuple[str, ...] = (
+    "projectdescription", "actualcost", "number", "status", "name", "actualpercentage", "username", "designation",
     "project_name",
     "vendor_name",
     "po_number",
@@ -239,6 +249,9 @@ def _format_value(
         return "not recorded"
 
     if isinstance(value, (int, float)) and not isinstance(value, bool):
+        percentage_text = format_percentage(column, value)
+        if percentage_text is not None:
+            return percentage_text
         return _format_number(
             value,
             percentage=_is_percentage_column(column),
@@ -1295,6 +1308,8 @@ def _candidateize_deterministic_answer(
     )
 
 
+@timed("preview_formatting")
+@with_result_units
 def generate_candidate_preview(
     *,
     question: str,
@@ -1344,6 +1359,9 @@ def generate_candidate_preview(
     if not rows:
         return _build_empty_candidate_preview(question)
 
+    if isinstance(execution_result, Mapping) and execution_result.get('has_more'):
+        return f"This candidate has more than {len(rows)} matching rows. This is a preview; approval displays the full result."
+
     if len(rows) == 1:
         deterministic_answer = _build_single_row_answer(
             rows[0],
@@ -1360,6 +1378,8 @@ def generate_candidate_preview(
         row_count=len(rows),
     )
 
+@timed("answer_formatting")
+@with_result_units
 def generate_final_answer(
     *,
     question: str,
@@ -1404,6 +1424,9 @@ def generate_final_answer(
         execution_result
     )
 
+    if re.search(r"\b(explain|meaning|definition|define)\b|\bwhat\b.*\bmeans?\b", question, re.I):
+        return _explain_result(question, approved_sql, rows)
+
     if not rows:
         return _build_empty_answer(
             question
@@ -1414,6 +1437,9 @@ def generate_final_answer(
             rows[0],
             question,
         )
+
+    if len(rows) > DEFAULT_MAX_SUMMARY_ROWS:
+        return f"Returned all {len(rows):,} matching rows. Every returned row and column is shown in the result table below."
 
     llm_answer = _generate_llm_summary(
         question=question,
@@ -1428,3 +1454,35 @@ def generate_final_answer(
         rows,
         question,
     )
+
+
+def _explain_result(question, sql, rows):
+    """Explain schema concepts after MCTS and approval, without guessing units/formulas."""
+    from app.alpha_sql.structural_validator import SQLStructure
+    descriptions = {
+        'forecastpercentage': 'Forecast percentage represents progress according to the forecast schedule. It differs from actual percentage, which records achieved progress, and planned percentage, which follows the planned schedule.',
+        'planpercentage': 'Planned percentage represents progress according to the planned schedule, rather than progress actually achieved.',
+        'actualpercentage': 'Actual percentage represents recorded progress achieved, rather than planned or forecast progress.',
+    }
+    try:
+        structure = SQLStructure(sql)
+        root = structure.scopes[-1]
+        fields = {c for projection in root.expression.selects for _, c in structure.origins(projection, root)}
+    except Exception:
+        fields = set()
+    descriptions_used = [text for field, text in descriptions.items() if field in fields]
+    if descriptions_used:
+        text = ' '.join(descriptions_used)
+        text += ' The imported data does not document the exact calculation or reporting date for this metric.'
+        if rows:
+            text += ' Returned values: ' + '; '.join(', '.join(f'{_humanize_column(k)}: {_format_value(k, v)}' for k, v in row.items()) for row in rows[:3]) + '.'
+        else:
+            text += ' No matching database row was found.'
+        return text
+    try:
+        return generate_chat_completion(messages=[
+            {'role': 'system', 'content': 'Explain the requested database field in plain language. Use the supplied schema field names and raw result only. Distinguish a general definition from undocumented project-specific formulas. Do not assume percentage units, invent facts or merely repeat a number.'},
+            {'role': 'user', 'content': json.dumps({'question': question, 'sql': sql, 'raw_rows': rows[:3]}, default=str)}
+        ], temperature=0, max_tokens=260, retries=0, timeout_seconds=25)
+    except Exception:
+        return 'The returned values are shown in the table. A definition for this field is not documented in the imported schema; I cannot establish its exact business meaning.'

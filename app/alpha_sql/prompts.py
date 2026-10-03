@@ -656,4 +656,8 @@ def get_action_prompt(
     Alpha-SQL reasoning action.
     """
 
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        from app.alpha_sql.wrench_prompts import ACTION_PROMPTS as current_prompts
+        return current_prompts[action].strip()
     return ACTION_PROMPTS[action].strip()

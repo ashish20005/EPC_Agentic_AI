@@ -135,6 +135,8 @@ class SQLStructure:
                     operator={'>':'<','<':'>','>=':'<=','<=':'>='}.get(operator,operator)
                 if isinstance(column,exp.Column) and isinstance(value,exp.Literal):
                     result.extend((t,c,operator,value.this) for t,c in self.origins(column,scope))
+                if isinstance(column, (exp.Lower, exp.Upper)) and isinstance(column.this, exp.Column) and isinstance(value, exp.Literal):
+                    result.extend((t, c, operator + 'CI', value.this.casefold()) for t, c in self.origins(column, scope))
             elif isinstance(atom,exp.In) and isinstance(atom.args.get('query'),exp.Subquery):
                 # x IN (SELECT y FROM t WHERE p): every kept x equals a y from a
                 # t row satisfying p, like a correlated EXISTS on x = y.
@@ -178,6 +180,32 @@ class SQLStructure:
                     closed.append(item)
         return closed
 
+    def guaranteed_links(self, scope, seen=frozenset()):
+        if id(scope) in seen:return set()
+        seen=seen|{id(scope)}
+        if isinstance(scope.expression, exp.SetOperation):
+            branches=[self.guaranteed_links(s,seen) for s in scope.union_scopes]
+            return set.intersection(*branches) if branches else set()
+        atoms=mandatory_atoms(scope.expression.args.get('where'))
+        for join in scope.expression.args.get('joins',[]):
+            atoms+=mandatory_atoms(join.args.get('on'))
+        links=set()
+        for atom in atoms:
+            if isinstance(atom,exp.EQ) and isinstance(atom.left,exp.Column) and isinstance(atom.right,exp.Column):
+                links.update(frozenset((a,b)) for a in self.origins(atom.left,scope) for b in self.origins(atom.right,scope))
+            if isinstance(atom,exp.Exists):
+                child=self.by_expression.get(id(atom.this))
+                if child:links.update(self.guaranteed_links(child,seen))
+            if isinstance(atom,exp.In) and isinstance(atom.args.get('query'),exp.Subquery):
+                # x IN (SELECT y FROM t ...) links x to y, like EXISTS on x = y.
+                child=self.by_expression.get(id(atom.args['query'].this))
+                if child and len(child.expression.selects)==1:
+                    links.update(self.guaranteed_links(child,seen))
+                    links.update(frozenset((a,b)) for a in self.origins(atom.this,scope) for b in self.origins(child.expression.selects[0],child))
+        for _,source in scope.selected_sources.values():
+            if isinstance(source,Scope):links.update(self.guaranteed_links(source,seen))
+        return links
+
     def derived_matches(self,output,projection,scope):
         value=projection.this if isinstance(projection,exp.Alias) else projection
         value=self.expand(value,scope)
@@ -191,15 +219,33 @@ class SQLStructure:
         if not self.scopes:return ['Structural validation could not identify a SELECT scope.']
         root=self.scopes[-1]
         proven=self.guaranteed_predicates(root)
+        # A filtered child record and requested parent fields require their
+        # direct declared key relationship, not an alternate shared ancestor.
+        output_tables={intent.column_owners.get(c) for c in intent.required_output_columns} | set(intent.required_full_row_tables)
+        links=self.guaranteed_links(root)
+        for requirement in intent.required_filters:
+            child=requirement.column.split('.')[0]
+            for fk in self.schema.get(child,{}).get('foreign_keys',[]):
+                parent=fk['referenced_table']
+                edge=frozenset(((child,fk['from_column']),(parent,fk['referenced_column'])))
+                if parent in output_tables and edge not in links:
+                    errors.append(f"Structural relationship error: preserve {child}.{fk['from_column']} = {parent}.{fk['referenced_column']}; shared ancestor membership does not identify the requested record.")
         entity_columns={e.qualified_column for e in intent.entity_filters}
+        # Values a parser only guessed are soft (scored in wrench_contract),
+        # never structural requirements; that includes their other fields.
+        guessed_columns={e.qualified_column for e in intent.entity_filters if not getattr(e,'explicit',True)}
+        guessed_columns|={f'{t}.{c}' for e in intent.entity_filters if not getattr(e,'explicit',True)
+                          for t,c,_ in getattr(e,'alternative_columns',())}
         for predicate in intent.predicates:
             if predicate.column in entity_columns and not check_entities:continue
+            if predicate.column in guessed_columns:continue
             if '.' in predicate.column:table,column=predicate.column.split('.',1)
             else:column=predicate.column;table=intent.column_owners.get(column)
             if not table:continue
             value=predicate.value
             expected=(table,column,predicate.operator,value)
-            if expected not in proven:
+            casefold_expected = (table, column, predicate.operator + 'CI', value.casefold()) if isinstance(value, str) else None
+            if expected not in proven and casefold_expected not in proven:
                 errors.append(f"Structural filter error: required predicate {predicate.column} {predicate.operator} {value!r} is not guaranteed by the result query.")
         for scope in self.scopes:
             query=scope.expression

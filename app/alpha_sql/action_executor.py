@@ -1,4 +1,5 @@
 from __future__ import annotations
+from app.alpha_sql.performance import timed
 
 print('[AlphaSQL patch] fail-closed-entity-v2 action_executor loaded')
 print('[AlphaSQL patch] typo-aware-entity-failclosed-v13 action_executor loaded')
@@ -13,7 +14,6 @@ print('[AlphaSQL patch] action-observability-v24 action_executor loaded')
 
 import re
 from copy import deepcopy
-from functools import lru_cache
 
 from app.alpha_sql.actions import (
     ACTION_NAMES,
@@ -39,7 +39,6 @@ from app.alpha_sql.action_trace import (
     trace_action_error,
     trace_action_result,
     trace_action_start,
-    trace_value_retrieval,
 )
 from app.database.query_executor import execute_safe_query
 from app.database.schema_reader import read_database_schema
@@ -47,10 +46,7 @@ from app.llm.client import generate_chat_completion
 from app.llm.response_parser import extract_sql_from_response
 from app.value_retrieval.retriever import (
     detect_referenced_tables,
-    format_retrieved_values_for_prompt,
-    get_retrieval_report,
     is_strong_entity_grounding_candidate,
-    retrieve_relevant_values,
 )
 
 
@@ -92,6 +88,90 @@ def _generate_chat_completion_text(
         )
 
     raise RuntimeError(last_problem)
+
+
+# ------------------------------------------------------------------
+# Path helpers for the Wrench-schema prompt builder (wrench_contract.py)
+# ------------------------------------------------------------------
+SUPPORT_ACTIONS = frozenset(
+    {
+        ActionType.QUESTION_REPHRASING,
+        ActionType.SCHEMA_SELECTION,
+        ActionType.COLUMN_VALUE_IDENTIFICATION,
+        ActionType.COLUMN_FUNCTION_IDENTIFICATION,
+    }
+)
+
+
+def get_support_path_steps(
+    state: ReasoningState,
+) -> list[tuple[ActionType, str]]:
+    """
+    Return the A1-A4 steps already taken on this MCTS path, in order.
+
+    Prompt-only notes appended to reasoning_history (for example the A5
+    diversity requirement) are not real actions and are skipped.
+    """
+
+    return [
+        (step.action, step.output)
+        for step in state.reasoning_history
+        if step.action in SUPPORT_ACTIONS
+        and step.action_name == ACTION_NAMES[step.action]
+    ]
+
+
+def build_guidance_notes_prompt(
+    state: ReasoningState,
+) -> str | None:
+    """
+    Return prompt-only guidance stored in reasoning_history, such as recovery
+    guidance or the A5 diversity requirement. These are not MCTS actions.
+    """
+
+    notes = [
+        step.output
+        for step in state.reasoning_history
+        if step.action_name != ACTION_NAMES.get(step.action)
+        and step.output
+    ]
+    if not notes:
+        return None
+
+    return "ADDITIONAL GUIDANCE:\n" + "\n\n".join(notes)
+
+
+def build_reasoning_path_prompt(
+    state: ReasoningState,
+    include_outputs: bool = True,
+) -> str:
+    """
+    Describe the actions taken so far on this MCTS path.
+
+    Prompts that already show each A1-A4 output in its own field pass
+    include_outputs=False to avoid repeating that text.
+    """
+
+    steps = get_support_path_steps(state)
+    if not steps:
+        return "REASONING PATH SO FAR:\nROOT (no support actions yet)"
+
+    lines = [
+        "REASONING PATH SO FAR:",
+        "ROOT -> " + " -> ".join(action.value for action, _ in steps),
+    ]
+    if not include_outputs:
+        return "\n".join(lines)
+
+    for action, output in steps:
+        lines.extend(
+            [
+                "",
+                f"{action.value} - {ACTION_NAMES[action]} OUTPUT:",
+                output,
+            ]
+        )
+    return "\n".join(lines)
 
 
 def _generate_action_response(
@@ -927,56 +1007,10 @@ def build_reasoning_history(
     ).strip()
 
 
-@lru_cache(maxsize=128)
-def get_cached_value_retrieval_context(
-    question: str,
-) -> str:
-    """
-    Retrieve ranked database values once per unique
-    normalized question.
-
-    Alpha-SQL can execute several actions and rollouts for
-    the same question. Caching prevents the value-retrieval
-    pipeline from repeating identical work for every action.
-    """
-
-    try:
-        return (
-            format_retrieved_values_for_prompt(
-                question=question,
-            )
-        )
-
-    except Exception as error:
-        return (
-            "Value retrieval failed. "
-            "Do not invent database values. "
-            f"Error: {error}"
-        )
-
-
-def get_value_retrieval_context(
-    state: ReasoningState,
-) -> str:
-    """
-    Return cached retrieved-value context for the current
-    user question.
-    """
-
-    normalized_question = " ".join(
-        state.question.strip().split()
-    )
-
-    context = get_cached_value_retrieval_context(
-        normalized_question
-    )
-    # Retrieval is cached per question, so replay its stored report into the
-    # active query trace (added once per search).
-    trace_value_retrieval(
-        "question-context",
-        get_retrieval_report(normalized_question),
-    )
-    return context
+def get_value_retrieval_context(state: ReasoningState) -> str:
+    """Read the pre-MCTS snapshot; never perform lazy retrieval."""
+    from app.alpha_sql.retrieval_snapshot import require_snapshot
+    return require_snapshot(state).context
 
 
 def extract_retrieved_value_map(
@@ -1143,6 +1177,11 @@ def validate_sql_value_grounding(
     Validate SQL string literals against retrieved SQLite values and reject
     obvious placeholder literals even when A3 was skipped.
     """
+
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        from app.alpha_sql.wrench_runtime import validate_grounding
+        return validate_grounding(state, sql)
 
     retrieved_context = get_value_retrieval_context(state)
     value_map = extract_retrieved_value_map(retrieved_context)
@@ -1448,24 +1487,12 @@ def get_state_semantic_contract(state):
         intent = build_question_intent(state.question)
         state.semantic_contract = intent
         state.entities_grounded = False
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        return intent
     if intent.entity_filters and not getattr(state, "entities_grounded", False):
-        try:
-            candidates = []
-            for entity in intent.entity_filters:
-                if entity.table and entity.column:
-                    candidates.extend(retrieve_relevant_values(
-                        question=state.question,
-                        expected_column=entity.qualified_column, raw_phrase=entity.raw_text))
-                    trace_value_retrieval(
-                        f"entity:{entity.qualified_column}:{entity.raw_text}",
-                        get_retrieval_report(
-                            state.question,
-                            entity.qualified_column,
-                            entity.raw_text,
-                        ),
-                    )
-        except Exception:
-            candidates = []
+        from app.alpha_sql.retrieval_snapshot import require_snapshot
+        candidates = require_snapshot(state).candidates
         intent.entity_filters = ground_entity_filters(
             intent.entity_filters, candidates, is_strong_entity_grounding_candidate)
         from app.alpha_sql.semantic_contract import populate_structured_contract
@@ -1589,6 +1616,12 @@ def build_standard_action_prompt(
     unchanged and A5 still receives the full database schema plus the
     deterministic intent/plan/filter/operation context.
     """
+
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        from app.alpha_sql.wrench_contract import build_prompt
+        return build_prompt(state, action)
+
 
     action_prompt = get_action_prompt(action)
     question = state.question
@@ -2364,6 +2397,12 @@ def build_sql_revision_prompt(
     Build the focused A6 SQL repair prompt.
     """
 
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        from app.alpha_sql.wrench_contract import build_prompt
+        return build_prompt(state, ActionType.SQL_REVISION)
+
+
     failed_sql = state.current_sql()
 
     if not failed_sql:
@@ -2929,6 +2968,7 @@ def normalize_generated_aggregate_filter_shape(
     return working.strip()
 
 
+@timed("execution_and_validation")
 def execute_sql_and_update_state(
     state: ReasoningState,
     sql: str,
@@ -3027,9 +3067,13 @@ def execute_sql_and_update_state(
         )
         return
 
-    execution[
-        "value_grounding_success"
-    ] = True
+    grounding_status = getattr(state.retrieval_snapshot, "grounding_status", "unknown")
+    execution["value_grounding_status"] = grounding_status
+    execution["value_grounding_success"] = (
+        True if grounding_status == "required_and_found"
+        else False if grounding_status in ("error", "required_ambiguous")
+        else None
+    )
 
     execution[
         "value_grounding_errors"
@@ -3901,6 +3945,47 @@ def execute_action(state, action, temperature=0.0):
     from app.alpha_sql.question_intent import _active_contract
     token = _active_contract.set(get_state_semantic_contract(state))
     try:
-        return _execute_action_with_trace(state,action,temperature)
+        from app.alpha_sql.performance import span
+        with span("action_" + action.value):
+            return _execute_action_with_trace(state,action,temperature)
     finally:
         _active_contract.reset(token)
+
+
+# Only validated results are reused, within one serialized search. Return deep
+# copies because downstream actions attach feedback to their execution payload.
+_EXECUTION_CACHE = {}
+_EXECUTION_CACHE_LOCK = __import__('threading').Lock()
+_execute_sql_uncached = execute_sql_and_update_state
+
+
+def _clear_execution_cache():
+    with _EXECUTION_CACHE_LOCK:
+        _EXECUTION_CACHE.clear()
+
+
+def execute_sql_and_update_state(state, sql):
+    import copy
+    import sqlglot
+    from app.database.version import database_version
+    from app.alpha_sql.performance import event
+    try:
+        normalized = sqlglot.parse_one(sql, read='sqlite').sql(comments=False)
+    except Exception:
+        normalized = sql
+    version = database_version()
+    key = (version, state.question, normalized, state.identified_values,
+           state.identified_functions, repr(get_state_semantic_contract(state)))
+    with _EXECUTION_CACHE_LOCK:
+        cached = _EXECUTION_CACHE.get(key)
+    if cached is not None:
+        state.execution_result = copy.deepcopy(cached)
+        state.execution_result['sql'] = sql
+        state.execution_error = None
+        event('execution_cache_hit', 0)
+        return
+    _execute_sql_uncached(state, sql)
+    if state.execution_error is None and state.execution_result and state.execution_result.get('semantic_success') and database_version() == version:
+        with _EXECUTION_CACHE_LOCK:
+            if len(_EXECUTION_CACHE) < 256:
+                _EXECUTION_CACHE[key] = copy.deepcopy(state.execution_result)

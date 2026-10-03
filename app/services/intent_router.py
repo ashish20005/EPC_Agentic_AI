@@ -139,6 +139,15 @@ def is_database_query(
     Detect questions that require actual EPC database records.
     """
 
+    from app.database.project_profile import is_wrench_schema, mentioned_tables, projection_registry
+    if is_wrench_schema():
+        from app.alpha_sql.table_contract import contract_schema
+        normalized = normalize_message(message).replace('_', ' ')
+        action = re.search(r'\b(show|list|find|give|display|count|total|sum|average|compare|which|what|how many|how much|fetch|get|retrieve|highest|lowest)\b', normalized)
+        field = any(re.search(r'\b' + re.escape(alias) + r'\b', normalized) for aliases, _ in projection_registry(contract_schema()) for alias in aliases)
+        return bool(re.search(r'\bdatabase\b|\btables?\b|\brecords?\b', normalized) or (action and (mentioned_tables(normalized) or field)))
+
+
     normalized = normalize_message(message)
 
     has_database_keyword = contains_phrase(
@@ -200,6 +209,9 @@ def classify_message(
 
     if not message or not message.strip():
         return MessageIntent.GENERAL_CHAT
+
+    if is_database_query(message):
+        return MessageIntent.DATABASE_QUERY
 
     if is_classification_request(message):
         return MessageIntent.CLASSIFICATION

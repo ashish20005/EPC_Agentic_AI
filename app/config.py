@@ -9,7 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
-DATABASE_PATH = BASE_DIR / "data" / "epc_database.db"
+DATABASE_PATH = (BASE_DIR / "data" / "epc_database.db").resolve()
 
 # Persistent ChromaDB store holding one embedding vector per database value.
 CHROMA_PATH = BASE_DIR / "data" / "chroma"
@@ -69,13 +69,26 @@ MCTS_RUNTIME_EXPANSION_SAMPLES = int(
     os.getenv("MCTS_RUNTIME_EXPANSION_SAMPLES", "1")
 )
 
+# Time-budget early stop (notes 8.7): once at least MIN_ROLLOUTS attempts are
+# done, at most REMAINING_SECONDS of the backend budget are left, and at least
+# one high-quality candidate exists, stop and hand the candidates to HITL
+# rather than risk the hard time limit mid-round.
+MCTS_TIME_BUDGET_STOP_MIN_ROLLOUTS = int(
+    # 6 = two complete parallel rounds of 3; stops are only checked at round ends.
+    os.getenv("MCTS_TIME_BUDGET_STOP_MIN_ROLLOUTS", "6")
+)
+MCTS_TIME_BUDGET_STOP_REMAINING_SECONDS = float(
+    os.getenv("MCTS_TIME_BUDGET_STOP_REMAINING_SECONDS", "105")
+)
+
 MCTS_COMPLEX_EARLY_STOP_ENABLED = _env_bool(
     "MCTS_COMPLEX_EARLY_STOP_ENABLED",
     True,
 )
 
 MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS = int(
-    os.getenv("MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS", "5")
+    # 6 = two complete parallel rounds of 3 (R1-R6 all finished).
+    os.getenv("MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS", "6")
 )
 
 MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING = int(

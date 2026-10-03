@@ -1,17 +1,21 @@
-from pathlib import Path
 import sqlite3
 
 
-BASE_DIR = Path(__file__).resolve().parents[2]  #stores the path to your project’s main folder
-DATABASE_PATH = BASE_DIR / "data" / "epc_database.db"
+from app.config import DATABASE_PATH
 
 
-def get_connection() -> sqlite3.Connection:
+def get_connection(read_only: bool = True) -> sqlite3.Connection:
     """
     Create and return a connection to the EPC SQLite database.
+
+    The app only reads, so connections are read-only by default. Database
+    setup scripts that write pass read_only=False.
     """
 
-    connection = sqlite3.connect(DATABASE_PATH)
+    if read_only:
+        connection = sqlite3.connect(DATABASE_PATH.as_uri() + "?mode=ro", uri=True)
+    else:
+        connection = sqlite3.connect(DATABASE_PATH)
 
     # Return rows that can be accessed using column names.
     connection.row_factory = sqlite3.Row

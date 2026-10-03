@@ -14,6 +14,7 @@ from app.database.schema_reader import (
     get_table_columns,
     get_table_names,
 )
+from app.value_retrieval.diagnostics import emit
 from app.value_retrieval.index import (
     ValueLSHIndex,
     build_value_lsh_index,
@@ -287,7 +288,7 @@ def rebuild_value_index() -> ValueLSHIndex:
     _value_index = build_value_lsh_index()
     sync_value_embeddings()
 
-    retrieve_relevant_values.cache_clear()
+    _retrieve_relevant_values_cached.cache_clear()
     _RETRIEVAL_REPORTS.clear()
 
     return _value_index
@@ -1725,8 +1726,49 @@ def _format_retrieval_report(
     return "\n".join(lines)
 
 
-@lru_cache(maxsize=256)
 def retrieve_relevant_values(
+    question: str,
+    maximum_results: int = MAX_RESULTS,
+    expected_column: str | None = None,
+    raw_phrase: str | None = None,
+    filters=(),
+) -> list[RetrievedCandidate]:
+    """
+    Run the value-retrieval pipeline (see ``_retrieve_relevant_values_cached``).
+
+    ``filters`` (FilterRequirement items) runs it once per distinct
+    column/value, with the value as the raw phrase, so each text filter keeps
+    its own #1 candidate. Each call's step-by-step report is also emitted to
+    the active retrieval diagnostics (the pre-MCTS snapshot trace).
+    """
+
+    calls = (
+        [(item.column, item.value) for item in filters]
+        if filters
+        else [(expected_column, raw_phrase)]
+    )
+    result = []
+    seen = set()
+    for column, phrase in calls:
+        if (column, phrase) in seen:
+            continue
+        seen.add((column, phrase))
+        result.extend(
+            _retrieve_relevant_values_cached(
+                question,
+                maximum_results,
+                column,
+                phrase,
+            )
+        )
+        report = get_retrieval_report(question, column, phrase)
+        if report:
+            emit(report)
+    return result
+
+
+@lru_cache(maxsize=256)
+def _retrieve_relevant_values_cached(
     question: str,
     maximum_results: int = MAX_RESULTS,
     expected_column: str | None = None,
@@ -1961,13 +2003,22 @@ def format_retrieved_values_for_prompt(
     Only the #1 candidate by Reciprocal Rank Fusion is passed on.
     """
 
+    return format_retrieved_candidates_for_prompt(
+        question,
+        retrieve_relevant_values(question),
+    )
+
+
+def format_retrieved_candidates_for_prompt(
+    question: str,
+    candidates: list[RetrievedCandidate],
+) -> str:
+    """Format already-retrieved candidates without running retrieval again."""
+
     referenced_tables = detect_referenced_tables(
         question
     )
 
-    candidates = retrieve_relevant_values(
-        question
-    )
     wording_is_exact = not find_words_needing_change(question)
 
     if not candidates:
@@ -2022,3 +2073,5 @@ def format_retrieved_values_for_prompt(
     )
 
     return "\n".join(lines)
+
+retrieve_relevant_values.cache_clear = _retrieve_relevant_values_cached.cache_clear

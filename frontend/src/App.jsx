@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import {
   checkBackendHealth,
@@ -52,6 +59,41 @@ function makeChatTitle(text) {
 }
 
 
+// Module-level so its reference never changes; memoised cards that receive
+// it as a prop then skip re-rendering while the user types.
+// Shared empty list: a fresh [] on every render would change hook
+// dependencies and re-run the auto-scroll effect on each keystroke.
+const EMPTY_LIST = [];
+
+
+function getDisplayText(
+  value,
+  fallback = "An unexpected error occurred."
+) {
+  if (typeof value === "string") {
+    return value;
+  }
+
+  if (value === null || value === undefined) {
+    return fallback;
+  }
+
+  if (typeof value?.detail === "string") {
+    return value.detail;
+  }
+
+  if (typeof value?.message === "string") {
+    return value.message;
+  }
+
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return fallback;
+  }
+}
+
+
 function App() {
   const initialChatRef = useRef(null);
 
@@ -71,6 +113,7 @@ function App() {
   const [backendStatus, setBackendStatus] = useState("checking");
 
   const chatEndRef = useRef(null);
+  const commandInputRef = useRef(null);
   const isSelecting = selectingRank !== null;
 
   const activeChat = useMemo(
@@ -91,9 +134,9 @@ function App() {
     [chats]
   );
 
-  const messages = activeChat?.messages ?? [];
+  const messages = activeChat?.messages ?? EMPTY_LIST;
   const searchId = activeChat?.searchId ?? null;
-  const candidates = activeChat?.candidates ?? [];
+  const candidates = activeChat?.candidates ?? EMPTY_LIST;
   const queryElapsedMs = activeChat?.queryElapsedMs ?? null;
   const rolloutsCompleted = activeChat?.rolloutsCompleted ?? null;
 
@@ -152,34 +195,6 @@ function App() {
   ]);
 
 
-  const getDisplayText = (
-    value,
-    fallback = "An unexpected error occurred."
-  ) => {
-    if (typeof value === "string") {
-      return value;
-    }
-
-    if (value === null || value === undefined) {
-      return fallback;
-    }
-
-    if (typeof value?.detail === "string") {
-      return value.detail;
-    }
-
-    if (typeof value?.message === "string") {
-      return value.message;
-    }
-
-    try {
-      return JSON.stringify(value);
-    } catch {
-      return fallback;
-    }
-  };
-
-
   const formatElapsedTime = (milliseconds) => {
     if (
       milliseconds === null ||
@@ -205,7 +220,8 @@ function App() {
   const runAlphaSQLSearch = async (
     resolvedQuestion,
     queryStartedAt,
-    chatId
+    chatId,
+    requestId
   ) => {
     updateChat(chatId, (chat) => ({
       ...chat,
@@ -217,7 +233,7 @@ function App() {
           type: "assistant",
           text: (
             "Searching the EPC database with Alpha-SQL. " +
-            "MCTS is generating and validating SQL candidates."
+            "Generating and validating your query."
           ),
           loading: true,
         },
@@ -226,13 +242,16 @@ function App() {
 
     try {
       const result = await searchAlphaSQL(
-        resolvedQuestion
+        resolvedQuestion,
+        requestId
       );
 
       const elapsedMs = Math.max(
         0,
         performance.now() - queryStartedAt
       );
+
+      console.info("[EPC timing]", { requestId, stage: "browser_search_total", elapsedMs });
 
       const returnedCandidates = Array.isArray(
         result.candidates
@@ -262,13 +281,19 @@ function App() {
               : "error",
             text: returnedCandidates.length > 0
               ? (
-                  `Completed ${result.rollouts_completed ?? 0} ` +
-                  "MCTS rollout(s). Review the validated SQL " +
+                  result.rollouts_completed === 0
+                    ? "Query validated. Review the result below."
+                    : result.stopped_at_time_limit
+                      ? "Search stopped at the time limit after " +
+                        `${result.rollouts_completed ?? 0} MCTS rollout(s). ` +
+                        "Review the highest-scoring candidates found so far below."
+                      : `Completed ${result.rollouts_completed ?? 0} ` +
+                  "MCTS rollout(s). Review the validated " +
                   "candidates below."
                 )
               : (
-                  "Alpha-SQL completed the search, but no valid SQL " +
-                  "candidate was available for approval."
+                  result.clarification || ("Alpha-SQL completed the search, but no valid SQL " +
+                  "candidate was available for approval.")
                 ),
           },
         ],
@@ -317,6 +342,7 @@ function App() {
 
     const chatId = activeChat.id;
     const queryStartedAt = performance.now();
+    const requestId = crypto.randomUUID();
 
     // Only stable conversational turns are sent back to /chat. UI status
     // messages, loading cards, candidate previews and SQL are deliberately
@@ -372,7 +398,8 @@ function App() {
     try {
       const chatResult = await routeChatMessage(
         cleanedQuestion,
-        historySnapshot
+        historySnapshot,
+        requestId
       );
 
       setBackendStatus("connected");
@@ -415,7 +442,8 @@ function App() {
       await runAlphaSQLSearch(
         resolvedQuestion,
         queryStartedAt,
-        chatId
+        chatId,
+        requestId
       );
     } catch (error) {
       updateChat(chatId, (chat) => ({
@@ -496,7 +524,7 @@ function App() {
       } else {
         const rejectionMessage = getDisplayText(
           result.message,
-          "The SQL candidates were rejected."
+          "The candidates were rejected."
         );
 
         updateChat(chatId, (chat) => ({
@@ -530,6 +558,15 @@ function App() {
       setSelectingRank(null);
     }
   };
+
+  // Stable identity for the memoised candidate cards; it always calls the
+  // latest handleCandidateSelection, so no state is read stale.
+  const candidateSelectionRef = useRef(handleCandidateSelection);
+  candidateSelectionRef.current = handleCandidateSelection;
+  const onCandidateSelect = useCallback(
+    (candidateRank) => candidateSelectionRef.current(candidateRank),
+    []
+  );
 
 
   const handleNewChat = () => {
@@ -691,11 +728,15 @@ function App() {
               type="button"
               className="primary-action"
               onClick={() =>
-                setQuestion(
-                  "Which project has spent the highest percentage of its approved budget?"
-                )
+                handleSubmit({
+                  preventDefault: () => {},
+                })
               }
-              disabled={isSearching || isSelecting}
+              disabled={
+                isSearching ||
+                isSelecting ||
+                !question.trim()
+              }
             >
               Run EPC Query
             </button>
@@ -775,10 +816,10 @@ function App() {
                       <span className="eyebrow">
                         HUMAN-IN-THE-LOOP REVIEW
                       </span>
-                      <h3>Select the final SQL candidate</h3>
+                      <h3>Select the final candidate</h3>
                       <p>
                         Review the answer preview, reasoning path,
-                        SQL, score and database result before approving.
+                        score and database result before approving.
                       </p>
                     </div>
 
@@ -804,7 +845,7 @@ function App() {
                           selectingRank === candidate.rank
                         }
                         onSelect={
-                          handleCandidateSelection
+                          onCandidateSelect
                         }
                       />
                     ))}
@@ -838,6 +879,7 @@ function App() {
 
               <div className="command-row">
                 <textarea
+                  ref={commandInputRef}
                   id="epc-command"
                   value={question}
                   onChange={(event) =>
@@ -963,7 +1005,7 @@ function App() {
               <WorkflowStep
                 number="04"
                 title="Final Result"
-                text="Approved SQL and its execution result are shown in chat."
+                text="The approved query's execution result is shown in chat."
                 active={false}
               />
             </section>
@@ -1014,7 +1056,7 @@ function App() {
 }
 
 
-function MessageCard({
+const MessageCard = memo(function MessageCard({
   message,
   getDisplayText,
 }) {
@@ -1035,7 +1077,7 @@ function MessageCard({
         <div className="task-card-header">
           <span className="agent-label">
             {isUser
-              ? "PROJECT USER"
+              ? "USER"
               : isError
                 ? "SYSTEM ALERT"
                 : "EPC AGENT"}
@@ -1075,14 +1117,6 @@ function MessageCard({
               </div>
             )}
 
-            <h4>Approved SQL</h4>
-
-            <pre className="sql-block approved-sql">
-              <code>
-                {message.sql}
-              </code>
-            </pre>
-
             <h4>Execution result</h4>
 
             {message.executionError ? (
@@ -1108,7 +1142,7 @@ function MessageCard({
       )}
     </div>
   );
-}
+});
 
 
 function StatusMetric({
@@ -1151,7 +1185,7 @@ function WorkflowStep({
 }
 
 
-function CandidateCard({
+const CandidateCard = memo(function CandidateCard({
   candidate,
   disabled,
   selecting,
@@ -1171,8 +1205,10 @@ function CandidateCard({
     candidate.validation_passed === false ||
     Boolean(candidate.execution_error) ||
     !candidate.sql ||
-    reward <= 0 ||
-    candidate.execution_result?.semantic_success === false;
+    !candidate.execution_result ||
+    candidate.execution_result.success !== true ||
+    candidate.execution_result.semantic_success === false ||
+    candidate.execution_result.value_grounding_success === false;
 
   return (
     <article
@@ -1187,7 +1223,7 @@ function CandidateCard({
           <span className="eyebrow">
             {candidateFailed
               ? "FAILED VALIDATION · CANNOT BE APPROVED"
-              : "VALIDATED SQL OPTION"}
+              : "VALIDATED OPTION"}
           </span>
           <h4>
             Candidate {candidate.rank}
@@ -1222,19 +1258,6 @@ function CandidateCard({
         <span className="provisional-label">
           Provisional until approved
         </span>
-      </div>
-
-      <div className="candidate-data-block">
-        <span className="mini-label">
-          CANDIDATE SQL
-        </span>
-
-        <pre className="sql-block">
-          <code>
-            {candidate.sql ||
-              "No SQL was generated."}
-          </code>
-        </pre>
       </div>
 
       <div className="candidate-data-block">
@@ -1276,10 +1299,19 @@ function CandidateCard({
       </button>
     </article>
   );
-}
+});
 
 
-function ResultTable({ result }) {
+// Rows drawn at a time. The full result stays in memory; only the DOM is
+// limited, so a 6,890-row approved result does not draw 200k cells at once.
+const RESULT_ROW_PAGE_SIZE = 100;
+
+
+const ResultTable = memo(function ResultTable({ result }) {
+  const [visibleRowCount, setVisibleRowCount] = useState(
+    RESULT_ROW_PAGE_SIZE
+  );
+
   const rows = Array.isArray(result)
     ? result
     : result?.rows;
@@ -1339,7 +1371,11 @@ function ResultTable({ result }) {
     ? reportedRowCount
     : rows.length;
 
-  const rowSummary = totalRows > rows.length
+  const hiddenRowCount = Math.max(0, rows.length - visibleRowCount);
+
+  const rowSummary = result?.has_more
+    ? `Preview: ${rows.length} rows. Approve to display the full result.`
+    : totalRows > rows.length
     ? `Showing ${rows.length} of ${totalRows} rows`
     : `${rows.length} ${rows.length === 1 ? "row" : "rows"}`;
 
@@ -1347,6 +1383,10 @@ function ResultTable({ result }) {
     <div className="result-container">
       <div className="result-summary">
         {rowSummary}
+
+        {Object.values(result?.column_units || {}).includes("unknown") && (
+          <div>Percentage columns show raw database values; their units are unconfirmed.</div>
+        )}
       </div>
 
       <div className="table-wrapper">
@@ -1362,7 +1402,7 @@ function ResultTable({ result }) {
           </thead>
 
           <tbody>
-            {rows.map((row, rowIndex) => (
+            {rows.slice(0, visibleRowCount).map((row, rowIndex) => (
               <tr key={rowIndex}>
                 {columns.map((column, columnIndex) => (
                   <td
@@ -1380,9 +1420,33 @@ function ResultTable({ result }) {
           </tbody>
         </table>
       </div>
+
+      {hiddenRowCount > 0 && (
+        <div className="result-more">
+          <span>
+            Showing {visibleRowCount} of {rows.length} rows
+          </span>
+          <button
+            type="button"
+            onClick={() =>
+              setVisibleRowCount(
+                (count) => count + RESULT_ROW_PAGE_SIZE
+              )
+            }
+          >
+            Show {Math.min(RESULT_ROW_PAGE_SIZE, hiddenRowCount)} more
+          </button>
+          <button
+            type="button"
+            onClick={() => setVisibleRowCount(rows.length)}
+          >
+            Show all {rows.length}
+          </button>
+        </div>
+      )}
     </div>
   );
-}
+});
 
 
 function formatTableValue(value) {

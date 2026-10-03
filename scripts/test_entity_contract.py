@@ -2,8 +2,9 @@ from dataclasses import replace
 from types import SimpleNamespace
 from app.alpha_sql.entity_contract import extract_entity_filters, EntityFilter, ground_entity_filters
 from app.alpha_sql.question_intent import build_question_intent
-from app.alpha_sql.semantic_validator import validate_canonical_entities
+from app.alpha_sql.semantic_validator import unconfirmed_entity_warnings, validate_canonical_entities
 import app.alpha_sql.action_executor as ae
+from app.alpha_sql.retrieval_snapshot import ValueRetrievalSnapshot
 
 
 def test_output_labels_do_not_retype_filter():
@@ -38,15 +39,28 @@ def test_all_entities_required_with_correct_owners():
     assert validate_canonical_entities("SELECT * FROM vendors v WHERE v.contractor_name='South' AND v.vendor_name='North'",entities)
 
 
+def _state_with_snapshot(question, error=None):
+    # Value retrieval runs once before MCTS; actions read this snapshot.
+    snapshot = ValueRetrievalSnapshot(question, '', (), error=error)
+    return SimpleNamespace(question=question, retrieval_snapshot=snapshot)
+
+
 def test_retrieval_failure_fails_closed(monkeypatch):
-    monkeypatch.setattr(ae, 'retrieve_relevant_values', lambda **kw: (_ for _ in ()).throw(RuntimeError('offline')))
-    state = SimpleNamespace(question='For Project Unknown Facility, show vendor name.')
+    # A quoted value is explicit: an ungrounded one is a hard error.
+    state = _state_with_snapshot("Show vendors for project 'Unknown Facility'", error='offline')
     assert ae.validate_required_retrieved_entity_filter(state, 'SELECT * FROM vendors')
 
 
+def test_ungrounded_guessed_entity_is_a_soft_warning(monkeypatch):
+    # A value only guessed from loose wording lowers the score instead.
+    state = _state_with_snapshot('For Project Unknown Facility, show vendor name.', error='offline')
+    assert not ae.validate_required_retrieved_entity_filter(state, 'SELECT * FROM vendors')
+    entities = ae.get_state_semantic_contract(state).entity_filters
+    assert unconfirmed_entity_warnings('SELECT * FROM vendors', entities)
+
+
 def test_state_contract_is_reused(monkeypatch):
-    monkeypatch.setattr(ae, 'retrieve_relevant_values', lambda **kw: [])
-    state = SimpleNamespace(question='For Project Unknown Facility, show vendor name.')
+    state = _state_with_snapshot('For Project Unknown Facility, show vendor name.')
     first = ae.get_state_semantic_contract(state)
     monkeypatch.setattr(ae, 'build_question_intent', lambda q: (_ for _ in ()).throw(AssertionError('reparsed')))
     assert ae.get_state_semantic_contract(state) is first

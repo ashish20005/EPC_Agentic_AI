@@ -234,3 +234,26 @@ def baseline_query(
     return generate_baseline_sql(
         question=request.question,
     )
+
+@app.middleware('http')
+async def request_timing(request, call_next):
+    from uuid import UUID
+    from app.alpha_sql.performance import request_context, event, current_request_id
+    try:
+        request_id = str(UUID(request.headers.get('X-Request-ID', '')))
+    except ValueError:
+        request_id = None
+    with request_context(request_id):
+        # Record the real HTTP outcome: route errors come back as 4xx/5xx
+        # responses, not exceptions, and were previously logged as "ok".
+        started = perf_counter()
+        status, status_code = 'error', 500
+        try:
+            response = await call_next(request)
+            status_code = response.status_code
+            status = 'ok' if status_code < 500 else 'error'
+        finally:
+            event('http_' + request.url.path, (perf_counter() - started) * 1000,
+                  status=status, status_code=status_code)
+        response.headers['X-Request-ID'] = current_request_id()
+        return response

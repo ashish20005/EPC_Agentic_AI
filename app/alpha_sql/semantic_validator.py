@@ -1,4 +1,5 @@
 from __future__ import annotations
+from app.alpha_sql.performance import timed
 
 print('[AlphaSQL patch] semantic-validator-date-scope-v8 loaded')
 print('[AlphaSQL patch] relational-scope-v11 loaded')
@@ -1331,6 +1332,11 @@ def detect_required_identifier_columns(
     identify the projects being shown.
     """
 
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        return set(build_question_intent(question).required_output_columns)
+
+
     normalized_question = normalize_text(
         _direct_output_scope(question)
     )
@@ -1431,6 +1437,11 @@ def detect_explicit_output_columns(
     converted into output columns. They belong in WHERE,
     not necessarily in SELECT.
     """
+
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        return set(build_question_intent(question).required_output_columns)
+
 
     normalized_question = (
         normalize_text(
@@ -1578,9 +1589,16 @@ def validate_select_clause(
     return errors
 
 
-def validate_required_filters(sql: str, identified_values: str | None) -> list[str]:
+def validate_required_filters(sql: str, identified_values: str | None, authoritative_filters=()) -> list[str]:
     """Verify A3 obligations in reachable predicate scopes, including CTEs."""
     requirements=extract_filter_requirements(identified_values)
+    # The frozen user contract is checked structurally. A3 suggestions must not
+    # replace its operator/value (e.g. grounded prefix LIKE with guessed EQ).
+    qualified={f.column.casefold() for f in authoritative_filters}
+    bare={c.split('.')[-1] for c in qualified}
+    requirements=[(c,v) for c,v in requirements
+                  if (c.casefold() not in qualified if '.' in c else c.casefold() not in bare)]
+
     if not requirements:
         return []
     from app.alpha_sql.structural_validator import SQLStructure
@@ -1848,6 +1866,11 @@ def detect_direct_requested_output_columns(
     protects the material -> PO item -> PO -> project -> vendor query family
     from the old extra-column bug even while the broader intent parser evolves.
     """
+
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        return set(build_question_intent(question).required_output_columns)
+
 
     requested = set(
         detect_direct_projection_columns(question)
@@ -2283,6 +2306,11 @@ def detect_required_topic_tables(
     hallucinations such as answering an expense question with
     an active-projects query.
     """
+
+    from app.database.project_profile import is_wrench_schema, mentioned_tables
+    if is_wrench_schema():
+        return mentioned_tables(question)
+
 
     q = normalize_text(question)
     required: set[str] = set()
@@ -7277,29 +7305,66 @@ def _validate_sql_semantics_impl(
     )
 
 def validate_canonical_entities(sql, entities):
-    """Check every canonical obligation, never infer entity ownership from a question."""
+    """Hard errors for values the user stated explicitly (quoted or field = value)."""
+    return [problem for problem, entity in _canonical_entity_problems(sql, entities)
+            if getattr(entity, "explicit", False)]
+
+
+def unconfirmed_entity_warnings(sql, entities):
+    """
+    Soft problems for values a parser only guessed from loose wording.
+
+    A wrong guess must not reject every candidate: these lower the SQL's
+    semantic score instead, and the candidates still reach human review.
+    """
+    return [problem for problem, entity in _canonical_entity_problems(sql, entities)
+            if not getattr(entity, "explicit", False)]
+
+
+def _canonical_entity_problems(sql, entities):
+    """(problem, entity) for every canonical value obligation the SQL misses."""
     from app.alpha_sql.action_executor import extract_sql_text_filters, _extract_base_table_aliases
     aliases = _extract_base_table_aliases(sql)
     filters = extract_sql_text_filters(sql)
     errors = []
     for entity in entities:
         if entity.grounding_status != "grounded":
-            errors.append(f"Explicit entity lookup could not be grounded: {entity.qualified_column} "
-                          f"for {entity.raw_text!r} ({entity.grounding_status}). Do not delete or retype this condition.")
+            errors.append((f"Explicit entity lookup could not be grounded: {entity.qualified_column} "
+                           f"for {entity.raw_text!r} ({entity.grounding_status}). Do not delete or retype this condition.", entity))
             continue
         found = False
+        # The entity's own field, plus other fields storing the same exact value.
+        owners = [(entity.table, entity.column, entity.operator, entity.canonical_value)] + [
+            (t, c, "=", v) for t, c, v in getattr(entity, "alternative_columns", ())
+        ]
         for column, operator, value in filters:
             parts = column.casefold().split(".")
             table = aliases.get(parts[0], parts[0]) if len(parts) == 2 else None
-            if parts[-1] == entity.column and (table == entity.table or (table is None and entity.table in aliases.values())):
-                if operator == entity.operator and value.casefold() == entity.canonical_value.casefold():
+            for owner_table, owner_column, owner_operator, owner_value in owners:
+                if parts[-1] != owner_column or not (
+                    table == owner_table or (table is None and owner_table in aliases.values())
+                ):
+                    continue
+                if operator == owner_operator and value.casefold() == owner_value.casefold():
+                    found = True
+                # A unique prefix completion: "= value" returns the same rows.
+                elif operator == "=" and value.casefold() in {
+                    v.casefold() for v in getattr(entity, "equivalent_values", ())
+                }:
                     found = True
         if not found:
-            errors.append("SQL dropped a strongly grounded entity condition: " + entity.to_prompt())
+            errors.append(("SQL dropped a strongly grounded entity condition: " + entity.to_prompt(), entity))
     return errors
 
 
+@timed("semantic_validation")
 def validate_sql_semantics(sql, question, identified_values=None, identified_functions=None, semantic_contract=None):
+
+    from app.database.project_profile import is_wrench_schema
+    if is_wrench_schema():
+        from app.alpha_sql.wrench_contract import validate
+        return validate(sql, question, identified_values, semantic_contract or build_question_intent(question))
+
     from app.alpha_sql.question_intent import _active_contract
     from app.alpha_sql.structural_validator import validate_structure
     intent = semantic_contract or build_question_intent(question)

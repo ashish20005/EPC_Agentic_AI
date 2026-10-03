@@ -1,3 +1,4 @@
+import re
 from typing import Any
 
 from app.database.query_executor import (
@@ -8,6 +9,7 @@ from app.database.schema_reader import (
 )
 from app.llm.client import (
     LLMConnectionError,
+    WRENCH_CHAT_API_KEY,
     generate_chat_completion,
 )
 from app.llm.response_parser import (
@@ -34,6 +36,26 @@ Rules:
 7. Return only the SQL query.
 8. Do not include an explanation.
 """
+
+
+def _offline_simple_table_query(question: str) -> str | None:
+    """Return a safe single-table query for trivial database listing requests."""
+
+    normalized = " ".join(question.strip().split()).lower()
+    if not normalized:
+        return None
+
+    match = re.search(
+        r"(?:show|list|display|get|view)\b.*?"
+        r"(?:all\s+)?(?:values?|rows?|records?)?"
+        r"(?:\s+inside|\s+from)?\s*(?:the\s+)?table\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+        normalized,
+    )
+    if not match:
+        return None
+
+    table_name = match.group(1)
+    return f"SELECT * FROM {table_name} LIMIT 100;"
 
 
 def generate_baseline_sql(

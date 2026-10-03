@@ -915,8 +915,42 @@ textarea:disabled {
 
 .table-wrapper {
   width: 100%;
-  overflow-x: auto;
+  max-height: 480px;
+  overflow: auto;
   border: 1px solid #1a1c1e;
+}
+
+/* Header stays visible while scrolling inside a long result. */
+.table-wrapper thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.result-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: #5d5e61;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+}
+
+.result-more button {
+  padding: 4px 10px;
+  border: 1px solid #1a1c1e;
+  background: #ffffff;
+  color: #1a1c1e;
+  font-family: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.result-more button:hover {
+  background: #1a1c1e;
+  color: #ffffff;
 }
 
 table {

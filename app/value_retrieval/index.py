@@ -42,7 +42,7 @@ def normalize_text(text: str) -> str:
     )
 
     normalized = re.sub(
-        r"[^a-z0-9\s]",
+        r"[^\w\s]",
         " ",
         normalized,
     )
@@ -53,7 +53,8 @@ def normalize_text(text: str) -> str:
         normalized,
     )
 
-    return normalized.strip()
+    # Keep Unicode letters and punctuation-only values searchable as well.
+    return normalized.strip() or str(text).casefold().strip()
 
 
 def create_character_ngrams(
@@ -226,6 +227,7 @@ def is_searchable_column(
         "VARCHAR",
         "DATE",
         "DATETIME",
+        "TIMESTAMP",
     )
 
     return (
@@ -278,50 +280,34 @@ def read_distinct_values(
 
 def load_database_values() -> list[DatabaseValue]:
     """
-    Load the searchable distinct values from all
-    relevant SQLite columns.
+    Represent every cell in every user table, without type or value limits.
+
+    Equal values in a column share one bucket entry and carry their occurrence
+    count. SQLite storage type is part of identity, so NULL, empty text, zero,
+    text zero and blobs remain distinguishable. No table data is modified.
     """
 
-    database_values: list[DatabaseValue] = []
-
-    value_number = 0
-
-    for table_name in get_table_names():
-        columns = get_table_columns(table_name)
-
-        for column in columns:
-            if not is_searchable_column(column):
-                continue
-
-            column_name = str(
-                column["column_name"]
-            )
-
-            values = read_distinct_values(
-                table_name=table_name,
-                column_name=column_name,
-            )
-
-            for value in values:
-                normalized_value = normalize_text(
-                    str(value)
-                )
-
-                if not normalized_value:
-                    continue
-
-                value_number += 1
-
-                database_values.append(
-                    DatabaseValue(
-                        value_id=f"value-{value_number}",
-                        table_name=table_name,
-                        column_name=column_name,
-                        value=value,
-                        normalized_value=normalized_value,
-                    )
-                )
-
+    database_values = []
+    connection = get_connection()
+    try:
+        connection.execute('BEGIN')
+        for table_name in get_table_names():
+            for column in get_table_columns(table_name):
+                column_name = column['column_name']
+                quoted = quote_identifier(column_name)
+                rows = connection.execute(
+                    f'SELECT {quoted}, typeof({quoted}), COUNT(*) '
+                    f'FROM {quote_identifier(table_name)} '
+                    f'GROUP BY typeof({quoted}), {quoted} COLLATE BINARY')
+                for value, storage_type, count in rows:
+                    text = value.hex() if isinstance(value, bytes) else '' if value is None else str(value)
+                    database_values.append(DatabaseValue(
+                        value_id=f'value-{len(database_values)+1}',
+                        table_name=table_name, column_name=column_name,
+                        value=value, normalized_value=normalize_text(text),
+                        cell_count=count, storage_type=storage_type))
+    finally:
+        connection.close()
     return database_values
 
 
@@ -385,10 +371,19 @@ def build_value_lsh_index() -> ValueLSHIndex:
 
     database_values = load_database_values()
 
+    signature_cache = {}
     for database_value in database_values:
-        signature = create_minhash(
-            database_value.normalized_value
-        )
+        # NULL and blank cells are represented, but are not spelling targets.
+        # Their typed marker never replaces the original value in the mapping.
+        marker = (database_value.storage_type, database_value.normalized_value)
+        signature = signature_cache.get(marker)
+        if signature is None:
+            if database_value.value is None or not database_value.normalized_value:
+                signature = MinHash(num_perm=MINHASH_PERMUTATIONS)
+                signature.update(('empty-cell:' + database_value.storage_type + ':' + repr(database_value.value)).encode('utf-8'))
+            else:
+                signature = create_minhash(database_value.normalized_value)
+            signature_cache[marker] = signature
 
         lsh.insert(
             database_value.value_id,

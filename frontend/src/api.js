@@ -8,8 +8,10 @@ const browserHostname =
     ? window.location.hostname
     : "127.0.0.1";
 
-export const API_BASE_URL = configuredBaseUrl ||
-  `http://${browserHostname}:8000`;
+// The FastAPI backend runs on 8000 (README). 8001 is the local LLM server
+// (app/config.py LLM_BASE_URL), not this API. Override with VITE_API_BASE_URL.
+export const API_BASE_URL =
+  configuredBaseUrl || `http://${browserHostname}:8000`;
 
 const commonHeaders = {
   "Content-Type": "application/json",
@@ -37,7 +39,6 @@ const alphaSqlClient = axios.create({
   headers: commonHeaders,
   timeout: 300000,
 });
-
 
 function getErrorMessage(
   error,
@@ -103,7 +104,6 @@ function getErrorMessage(
   return fallbackMessage;
 }
 
-
 function ensureObjectResponse(
   data,
   endpointName
@@ -121,7 +121,6 @@ function ensureObjectResponse(
   return data;
 }
 
-
 export async function checkBackendHealth() {
   try {
     await healthClient.get("/health");
@@ -131,10 +130,10 @@ export async function checkBackendHealth() {
   }
 }
 
-
 export async function routeChatMessage(
   message,
-  history = []
+  history = [],
+  requestId
 ) {
   try {
     const safeHistory = Array.isArray(history)
@@ -142,7 +141,10 @@ export async function routeChatMessage(
           .filter(
             (item) =>
               item &&
-              (item.role === "user" || item.role === "assistant") &&
+              (
+                item.role === "user" ||
+                item.role === "assistant"
+              ) &&
               typeof item.content === "string" &&
               item.content.trim()
           )
@@ -159,7 +161,8 @@ export async function routeChatMessage(
         {
           message,
           history: safeHistory,
-        }
+        },
+        { headers: { "X-Request-ID": requestId } }
       );
 
     return ensureObjectResponse(
@@ -171,14 +174,15 @@ export async function routeChatMessage(
       getErrorMessage(
         error,
         "General chat took too long or the local model is unavailable."
-      )
+      ),
+      { cause: error }
     );
   }
 }
 
-
 export async function searchAlphaSQL(
-  question
+  question,
+  requestId
 ) {
   try {
     const response =
@@ -186,7 +190,8 @@ export async function searchAlphaSQL(
         "/alpha-sql/search",
         {
           question,
-        }
+        },
+        { headers: { "X-Request-ID": requestId } }
       );
 
     const data =
@@ -205,11 +210,11 @@ export async function searchAlphaSQL(
       getErrorMessage(
         error,
         "Alpha-SQL did not finish within five minutes."
-      )
+      ),
+      { cause: error }
     );
   }
 }
-
 
 export async function selectCandidate(
   searchId,
@@ -223,7 +228,8 @@ export async function selectCandidate(
           search_id: searchId,
           candidate_rank:
             candidateRank,
-        }
+        },
+        { headers: { "X-Request-ID": searchId } }
       );
 
     return ensureObjectResponse(
@@ -235,7 +241,8 @@ export async function selectCandidate(
       getErrorMessage(
         error,
         "Candidate selection failed."
-      )
+      ),
+      { cause: error }
     );
   }
 }

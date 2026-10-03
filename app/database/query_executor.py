@@ -1,3 +1,4 @@
+from app.alpha_sql.performance import timed
 from typing import Any
 
 from app.database.connection import get_connection
@@ -17,10 +18,11 @@ def normalize_query_result(
     return [dict(row) for row in rows]
 
 
+@timed("sql_execution")
 def execute_safe_query(
     sql: str,
     parameters: tuple[Any, ...] = (),
-    row_limit: int = DEFAULT_ROW_LIMIT,
+    row_limit: int | None = DEFAULT_ROW_LIMIT,
 ) -> dict[str, Any]:
     """
     Validate and execute a read-only SQL query.
@@ -41,7 +43,7 @@ def execute_safe_query(
             "row_count": 0,
         }
 
-    if row_limit <= 0:
+    if row_limit is not None and row_limit <= 0:
         return {
             "success": False,
             "message": "Row limit must be greater than zero.",
@@ -63,7 +65,10 @@ def execute_safe_query(
             parameters,
         )
 
-        rows = cursor.fetchmany(row_limit)
+        rows = cursor.fetchall() if row_limit is None else cursor.fetchmany(row_limit + 1)
+        has_more = row_limit is not None and len(rows) > row_limit
+        if has_more:
+            rows = rows[:row_limit]
 
         normalized_rows = normalize_query_result(rows)
 
@@ -82,6 +87,9 @@ def execute_safe_query(
             "columns": columns,
             "rows": normalized_rows,
             "row_count": len(normalized_rows),
+            "has_more": has_more,
+            "is_complete": not has_more,
+            "total_row_count": None if has_more else len(normalized_rows),
         }
 
     except Exception as error:

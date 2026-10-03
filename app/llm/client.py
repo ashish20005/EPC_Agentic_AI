@@ -1,4 +1,5 @@
 from __future__ import annotations
+from app.alpha_sql.performance import timed
 
 import atexit
 import os
@@ -71,6 +72,32 @@ class LLMDeadlineExceeded(LLMConnectionError):
 # process concurrently. Keep the deadline thread-local so a database-search
 # deadline never leaks into an unrelated request.
 _search_deadline_local = threading.local()
+
+# Aggregated token usage keyed by the active Alpha-SQL rollout context.
+# Each rollout can trigger multiple model calls, and the final trace block needs
+# the combined usage for that rollout rather than the last single request.
+_ROLLOUT_TOKEN_USAGE: dict[tuple[str, str], dict[str, int]] = {}
+
+
+def _safe_int(value: Any) -> int | None:
+    if value is None:
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def get_rollout_token_usage(*, phase: str, label: str) -> tuple[int | None, int | None]:
+    key = (str(phase), str(label))
+    usage = _ROLLOUT_TOKEN_USAGE.get(key)
+    if usage is None:
+        return None, None
+    return usage.get("prompt_tokens"), usage.get("completion_tokens")
+
+
+def clear_rollout_token_usage() -> None:
+    _ROLLOUT_TOKEN_USAGE.clear()
 
 
 def set_search_deadline(
@@ -431,6 +458,16 @@ def _build_payload(
     return payload
 
 
+def _validate_wrench_chat_configuration() -> None:
+    """Fail fast with a clear message when the Wrench backend is not configured."""
+
+    # WRENCH_CHAT_API_KEY is optional: the Wrench endpoint accepts requests
+    # without an Authorization header (see _build_default_headers).
+    if not WRENCH_CHAT_URL:
+        raise LLMConnectionError("WRENCH_CHAT_URL is empty.")
+
+
+@timed("model_call")
 def generate_chat_completion(
     messages: list[dict[str, str]],
     temperature: float = 0.0,
@@ -475,6 +512,8 @@ def generate_chat_completion(
             1.0,
         ),
     )
+
+    _validate_wrench_chat_configuration()
 
     payload = _build_payload(
         messages,
@@ -568,12 +607,35 @@ def generate_chat_completion(
                 usage,
                 dict,
             ):
-                prompt_tokens = usage.get(
-                    "prompt_tokens"
+                prompt_tokens = _safe_int(
+                    usage.get(
+                        "prompt_tokens"
+                    )
                 )
-                completion_tokens = usage.get(
-                    "completion_tokens"
+                completion_tokens = _safe_int(
+                    usage.get(
+                        "completion_tokens"
+                    )
                 )
+
+            try:
+                from app.alpha_sql import action_trace as trace
+                trace_context = trace.get_active_trace_context()
+                if trace_context is not None:
+                    phase = trace_context["phase"]
+                    label = trace_context["label"]
+                    if phase and label:
+                        key = (str(phase), str(label))
+                        current = _ROLLOUT_TOKEN_USAGE.setdefault(
+                            key,
+                            {"prompt_tokens": 0, "completion_tokens": 0},
+                        )
+                        if prompt_tokens is not None:
+                            current["prompt_tokens"] += prompt_tokens
+                        if completion_tokens is not None:
+                            current["completion_tokens"] += completion_tokens
+            except Exception:
+                pass
 
             label_text = (
                 request_label
@@ -645,11 +707,21 @@ def generate_chat_completion(
                 error.response.text
             )
 
-            error_message = (
-                "The Wrench chat API returned an error: "
-                f"{error.response.status_code} "
-                f"{response_text}"
-            )
+            status_code = error.response.status_code
+            status_detail = response_text.strip() or "empty response body"
+
+            if status_code == 403:
+                error_message = (
+                    "The Wrench chat API rejected the request with HTTP 403. "
+                    "This usually means the Wrench backend is blocking your IP or the "
+                    "WRENCH_CHAT_API_KEY is missing/invalid. Response: "
+                    f"{status_code} {status_detail}"
+                )
+            else:
+                error_message = (
+                    "The Wrench chat API returned an error: "
+                    f"{status_code} {status_detail}"
+                )
 
         except LLMConnectionError as error:
             last_error = error
