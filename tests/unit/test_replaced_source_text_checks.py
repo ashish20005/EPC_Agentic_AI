@@ -16,6 +16,7 @@ import pytest
 
 from app.alpha_sql import action_executor as ae
 from app.alpha_sql import controller
+from app.alpha_sql.search import recovery
 from app.alpha_sql.actions import ActionType
 from app.alpha_sql.question_intent import (
     _direct_output_scope,
@@ -237,13 +238,13 @@ def _record_recovery_workers(monkeypatch):
         return None
 
     monkeypatch.setattr(
-        controller, "build_recovery_terminal_node", fake_build_recovery_terminal_node
+        recovery, "build_recovery_terminal_node", fake_build_recovery_terminal_node
     )
     monkeypatch.setattr(
-        controller, "set_search_deadline", lambda d: deadline_events.append(("set", d))
+        recovery, "set_search_deadline", lambda d: deadline_events.append(("set", d))
     )
     monkeypatch.setattr(
-        controller, "clear_search_deadline", lambda: deadline_events.append(("clear",))
+        recovery, "clear_search_deadline", lambda: deadline_events.append(("clear",))
     )
     return calls, deadline_events
 
@@ -263,7 +264,7 @@ def test_v14_recovery_runs_all_attempts_as_one_parallel_batch(monkeypatch):
         return False, "test"
 
     monkeypatch.setattr(
-        controller, "should_stop_recovery_search_early", fake_should_stop
+        recovery, "should_stop_recovery_search_early", fake_should_stop
     )
 
     stopped, temperature, attempts = controller.run_recovery_until_confident(
@@ -288,7 +289,7 @@ def test_v14_recovery_workers_propagate_search_deadline(monkeypatch):
 
     _, deadline_events = _record_recovery_workers(monkeypatch)
     monkeypatch.setattr(
-        controller, "should_stop_recovery_search_early", lambda *a, **k: (False, "test")
+        recovery, "should_stop_recovery_search_early", lambda *a, **k: (False, "test")
     )
 
     far_future = 10**12

@@ -27,6 +27,7 @@ from copy import deepcopy
 import pytest
 
 from app.alpha_sql import controller
+from app.alpha_sql.search import recovery
 from app.alpha_sql.actions import ACTION_NAMES, ActionType
 from app.alpha_sql.node import MCTSNode
 from app.alpha_sql.question_intent import build_question_intent
@@ -349,7 +350,7 @@ def test_only_valid_recovery_attempts_count_as_recovery_evidence(
         seen["terminal_nodes"] = len(terminal_nodes)
         return False, "spy"
 
-    monkeypatch.setattr(controller, "should_stop_recovery_search_early", spy)
+    monkeypatch.setattr(recovery, "should_stop_recovery_search_early", spy)
 
     root = new_root()
     terminal_nodes: list[MCTSNode] = []
