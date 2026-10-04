@@ -1,4 +1,4 @@
-"""validate_sql_semantics: runs every semantic rule and builds the result.
+"""validate_sql_semantics: runs the ordered semantic rules and builds the result.
 
 Defines SQLSemanticValidationResult. Used by reward.py, action_executor.py and
 research/ (via the semantic_validator facade).
@@ -6,6 +6,7 @@ research/ (via the semantic_validator facade).
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from app.alpha_sql.intent.pipeline import build_question_intent
@@ -82,6 +83,77 @@ def _deduplicate_errors(errors: list[str]) -> list[str]:
     return unique
 
 
+@dataclass(frozen=True)
+class _RuleInputs:
+    """The arguments every semantic rule reads, bundled so rules share one signature."""
+
+    sql: str
+    question: str
+    identified_values: str | None
+
+
+# A rule takes the shared inputs and returns its error messages (possibly empty).
+_Rule = Callable[[_RuleInputs], list[str]]
+
+
+def _short_circuit_result(errors: list[str]) -> SQLSemanticValidationResult:
+    """Build the result for a special contract that replaces all normal rules."""
+    return SQLSemanticValidationResult(
+        is_valid=not errors,
+        errors=_deduplicate_errors(errors),
+        warnings=[],
+        quality_score=0.0 if errors else 1.0,
+    )
+
+
+# Each lambda looks its validator up in this module's globals at CALL time, so
+# a monkeypatch of e.g. ``validator.validate_select_clause`` still takes effect.
+# Keyword vs positional argument forms are copied verbatim from the original.
+# ORDER IS LOAD-BEARING: errors are concatenated in this order and then
+# de-duplicated keeping the FIRST occurrence, so reordering changes output.
+_ERROR_RULES: tuple[_Rule, ...] = (
+    lambda c: validate_question_intent_contract(sql=c.sql, question=c.question),
+    lambda c: validate_select_clause(c.sql),
+    lambda c: validate_required_filters(
+        sql=c.sql, identified_values=c.identified_values
+    ),
+    lambda c: validate_requested_ordering(sql=c.sql, question=c.question),
+    lambda c: validate_required_output_columns(
+        sql=c.sql, question=c.question, identified_values=c.identified_values
+    ),
+    lambda c: validate_scoped_anchor_full_details(
+        sql=c.sql, question=c.question, identified_values=c.identified_values
+    ),
+    lambda c: validate_question_topic_alignment(sql=c.sql, question=c.question),
+    lambda c: validate_tautological_column_comparisons(sql=c.sql),
+    lambda c: validate_join_on_clause_coverage(sql=c.sql),
+    lambda c: validate_join_relationships(sql=c.sql),
+    lambda c: validate_required_aggregation(sql=c.sql, question=c.question),
+    lambda c: validate_project_spending_aggregation_shape(
+        sql=c.sql, question=c.question
+    ),
+    lambda c: validate_relative_time_filter(sql=c.sql, question=c.question),
+    lambda c: validate_forbidden_unrequested_active_filter(
+        sql=c.sql, question=c.question
+    ),
+    lambda c: validate_scoped_relationship_integrity(
+        sql=c.sql, question=c.question, identified_values=c.identified_values
+    ),
+    lambda c: validate_peer_comparison_coverage(
+        sql=c.sql, question=c.question, identified_values=c.identified_values
+    ),
+    lambda c: validate_target_peer_scope_separation(sql=c.sql, question=c.question),
+)
+
+
+def _run_error_rules(inputs: _RuleInputs) -> list[str]:
+    """Run every normal rule in order and concatenate their errors (not yet de-duplicated)."""
+    errors: list[str] = []
+    for rule in _ERROR_RULES:
+        errors.extend(rule(inputs))
+    return errors
+
+
 def validate_sql_semantics(
     sql: str,
     question: str,
@@ -108,145 +180,26 @@ def validate_sql_semantics(
     # schema, so normal single-table projection/topic validators must not
     # collapse it back to projects or reject its additional owner tables.
     if intent.require_schema_wide_column_lookup:
-        schema_wide_errors = validate_schema_wide_column_lookup(
-            sql=sql,
-            question=question,
-        )
-
-        return SQLSemanticValidationResult(
-            is_valid=not schema_wide_errors,
-            errors=_deduplicate_errors(schema_wide_errors),
-            warnings=[],
-            quality_score=0.0 if schema_wide_errors else 1.0,
+        return _short_circuit_result(
+            validate_schema_wide_column_lookup(
+                sql=sql,
+                question=question,
+            )
         )
 
     if intent.require_project_expense_vendor_projection:
-        projection_errors = validate_project_expense_vendor_projection(
-            sql=sql,
-            question=question,
+        return _short_circuit_result(
+            validate_project_expense_vendor_projection(
+                sql=sql,
+                question=question,
+            )
         )
 
-        return SQLSemanticValidationResult(
-            is_valid=not projection_errors,
-            errors=_deduplicate_errors(projection_errors),
-            warnings=[],
-            quality_score=0.0 if projection_errors else 1.0,
-        )
-
-    errors: list[str] = []
-
-    errors.extend(
-        validate_question_intent_contract(
-            sql=sql,
-            question=question,
-        )
-    )
-
-    errors.extend(validate_select_clause(sql))
-
-    errors.extend(
-        validate_required_filters(
-            sql=sql,
-            identified_values=(identified_values),
-        )
-    )
-
-    errors.extend(
-        validate_requested_ordering(
-            sql=sql,
-            question=question,
-        )
-    )
-
-    errors.extend(
-        validate_required_output_columns(
+    errors = _run_error_rules(
+        _RuleInputs(
             sql=sql,
             question=question,
             identified_values=identified_values,
-        )
-    )
-
-    errors.extend(
-        validate_scoped_anchor_full_details(
-            sql=sql,
-            question=question,
-            identified_values=identified_values,
-        )
-    )
-
-    errors.extend(
-        validate_question_topic_alignment(
-            sql=sql,
-            question=question,
-        )
-    )
-
-    errors.extend(
-        validate_tautological_column_comparisons(
-            sql=sql,
-        )
-    )
-
-    errors.extend(
-        validate_join_on_clause_coverage(
-            sql=sql,
-        )
-    )
-
-    errors.extend(
-        validate_join_relationships(
-            sql=sql,
-        )
-    )
-
-    errors.extend(
-        validate_required_aggregation(
-            sql=sql,
-            question=question,
-        )
-    )
-
-    errors.extend(
-        validate_project_spending_aggregation_shape(
-            sql=sql,
-            question=question,
-        )
-    )
-
-    errors.extend(
-        validate_relative_time_filter(
-            sql=sql,
-            question=question,
-        )
-    )
-
-    errors.extend(
-        validate_forbidden_unrequested_active_filter(
-            sql=sql,
-            question=question,
-        )
-    )
-
-    errors.extend(
-        validate_scoped_relationship_integrity(
-            sql=sql,
-            question=question,
-            identified_values=identified_values,
-        )
-    )
-
-    errors.extend(
-        validate_peer_comparison_coverage(
-            sql=sql,
-            question=question,
-            identified_values=identified_values,
-        )
-    )
-
-    errors.extend(
-        validate_target_peer_scope_separation(
-            sql=sql,
-            question=question,
         )
     )
 
