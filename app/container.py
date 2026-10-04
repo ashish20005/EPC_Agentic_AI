@@ -13,18 +13,26 @@ import threading
 from dataclasses import dataclass, replace
 from typing import Callable
 
+from app.ports.embeddings import Embedder
 from app.ports.llm import LLMClient
 
 
 @dataclass(frozen=True)
 class Container:
     llm: LLMClient
+    embedder: Embedder
 
 
 def _build_default() -> Container:
+    from app.adapters.embeddings.sentence_transformer import (
+        SentenceTransformerEmbedder,
+    )
     from app.adapters.llm.wrench_chat import WrenchChatClient
 
-    return Container(llm=WrenchChatClient())
+    return Container(
+        llm=WrenchChatClient(),
+        embedder=SentenceTransformerEmbedder(),
+    )
 
 
 _container: Container | None = None
@@ -59,3 +67,7 @@ def override(**parts) -> Callable[[], None]:
 
 def get_llm() -> LLMClient:
     return get_container().llm
+
+
+def get_embedder() -> Embedder:
+    return get_container().embedder

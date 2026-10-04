@@ -91,6 +91,6 @@ def test_hashing_embedder_is_deterministic_and_normalised():
 
 
 def test_retriever_uses_the_hashing_embedder():
-    from app.value_retrieval import retriever
+    from app.container import get_embedder
 
-    assert isinstance(retriever.get_embedding_model(), HashingEmbedder)
+    assert isinstance(get_embedder(), HashingEmbedder)

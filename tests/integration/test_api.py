@@ -78,14 +78,14 @@ def client(monkeypatch):
     monkeypatch.setattr(random, "SystemRandom", _FixedSeedSource)
 
     from app.main import app
-    from app.value_retrieval import retriever
+    from app.container import get_embedder
     from tests.fakes.hashing_embedder import HashingEmbedder
 
     clear_server_state()
     random.seed(RANDOM_SEED)
     with TestClient(app) as test_client:
         # The warm-up must have used the offline embedder, not a downloaded model.
-        assert isinstance(retriever._embedding_model, HashingEmbedder)
+        assert isinstance(get_embedder(), HashingEmbedder)
         yield test_client
     clear_server_state()
 

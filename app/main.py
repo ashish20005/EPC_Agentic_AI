@@ -24,10 +24,9 @@ from app.llm.client import (
     LLMConnectionError,
 )
 from app.value_retrieval.retriever import (
-    get_embedding_model,
     get_value_index,
 )
-from app.container import get_llm
+from app.container import get_embedder, get_llm
 
 
 configure_logging()
@@ -51,16 +50,10 @@ def _warm_value_retrieval() -> None:
     index_elapsed = perf_counter() - index_started_at
 
     model_started_at = perf_counter()
-    model = get_embedding_model()
 
-    # Run one minimal inference to initialize the tokenizer / Torch path.
-    # This does not touch the retrieval-result cache and is not user data.
-    model.encode(
-        ["value retrieval warmup"],
-        convert_to_numpy=True,
-        normalize_embeddings=True,
-        show_progress_bar=False,
-    )
+    # Loads the model and runs one minimal inference (not user data, and it
+    # does not touch the retrieval-result cache).
+    get_embedder().warm_up()
 
     model_elapsed = perf_counter() - model_started_at
     total_elapsed = perf_counter() - started_at

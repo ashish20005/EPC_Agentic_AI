@@ -46,7 +46,7 @@ os.environ["ALPHASQL_ACTION_TRACE_DIR"] = _TRACE_DIR
 os.environ["FINAL_ANSWER_USE_LLM"] = "false"
 
 from app.adapters.llm.fake import FakeLLMClient  # noqa: E402
-from tests.fakes.hashing_embedder import HashingEmbedder  # noqa: E402
+from app.adapters.embeddings.hashing import HashingEmbedder  # noqa: E402
 from tests.golden import snapshot  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -127,14 +127,15 @@ def test_database(tmp_path_factory):
 def _offline_embedder(request, test_database):
     """Use the deterministic embedder unless real embeddings were requested."""
 
+    from app import container
     from app.value_retrieval import retriever
 
     if request.config.getoption("--run-embeddings"):
         yield None
         return
 
-    original = retriever._embedding_model
-    retriever._embedding_model = HashingEmbedder()
+    embedder = HashingEmbedder()
+    restore = container.override(embedder=embedder)
     retriever._value_index = None
     retriever.retrieve_relevant_values.cache_clear()
     # Build the value index up front: its MinHash construction consumes the
@@ -148,9 +149,9 @@ def _offline_embedder(request, test_database):
     original_query = lsh.query
     lsh.query = lambda signature: sorted(original_query(signature))
 
-    yield retriever._embedding_model
+    yield embedder
     lsh.query = original_query
-    retriever._embedding_model = original
+    restore()
 
 
 @pytest.fixture(autouse=True)

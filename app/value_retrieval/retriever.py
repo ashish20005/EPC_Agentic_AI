@@ -6,7 +6,6 @@ from functools import lru_cache
 
 import numpy as np
 from rapidfuzz.distance import Levenshtein
-from sentence_transformers import SentenceTransformer
 
 from app.value_retrieval.index import (
     ValueLSHIndex,
@@ -38,7 +37,7 @@ ENTITY_NAME_COLUMNS = {
     "milestone_name",
 }
 
-EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+from app.container import get_embedder
 
 
 # Reciprocal Rank Fusion configuration.
@@ -206,7 +205,6 @@ SCHEMA_SYNONYMS = {
 
 
 _value_index: ValueLSHIndex | None = None
-_embedding_model: SentenceTransformer | None = None
 
 
 def get_value_index() -> ValueLSHIndex:
@@ -234,19 +232,6 @@ def rebuild_value_index() -> ValueLSHIndex:
     retrieve_relevant_values.cache_clear()
 
     return _value_index
-
-
-def get_embedding_model() -> SentenceTransformer:
-    """
-    Load the embedding model only once.
-    """
-
-    global _embedding_model
-
-    if _embedding_model is None:
-        _embedding_model = SentenceTransformer(EMBEDDING_MODEL_NAME)
-
-    return _embedding_model
 
 
 def tokenize_text(
@@ -1080,21 +1065,11 @@ def calculate_embedding_similarities(
     candidate value and the user-query phrases.
     """
 
-    model = get_embedding_model()
+    embedder = get_embedder()
 
-    phrase_embeddings = model.encode(
-        phrases,
-        convert_to_numpy=True,
-        normalize_embeddings=True,
-        show_progress_bar=False,
-    )
+    phrase_embeddings = embedder.embed(phrases)
 
-    candidate_embeddings = model.encode(
-        candidate_values,
-        convert_to_numpy=True,
-        normalize_embeddings=True,
-        show_progress_bar=False,
-    )
+    candidate_embeddings = embedder.embed(candidate_values)
 
     cosine_matrix = candidate_embeddings @ phrase_embeddings.T
 
