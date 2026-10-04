@@ -16,8 +16,8 @@ Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at
 | 0 | Safety net | ✅ | Golden suite passes 3× under different `PYTHONHASHSEED` | 2026-10-03 ("run phase 1") |
 | 1 | Hygiene | ✅ | Golden + replay unchanged; app starts; `/health`, `/docs` load | 2026-10-04 ("run phase 2") |
 | 2 | Boundaries: ports, adapters, context | ✅ | Golden + replay unchanged; API tests pass with `FakeLLMClient` | 2026-10-04 ("run phase 3") |
-| 3 | Domain isolation | ✅ (module-level data; inline literals deferred — see 3.5a) | Golden + replay unchanged; contract test green | |
-| 4 | Decompose god modules | ⬜ | After **each** split: golden + replay unchanged, no new import cycles | |
+| 3 | Domain isolation | ✅ (module-level data; inline literals deferred to Phase 4 — see 3.5a) | Golden + replay unchanged; contract test green | 2026-10-04 ("run phase 4") |
+| 4 | Decompose god modules | 🟡 Pass 1 (pure-move splits) in progress | After **each** split: golden + replay unchanged, no new import cycles | |
 | 5 | Types and API polish | ⬜ | Golden + replay unchanged; mypy clean on new packages | |
 | 6 | Frontend | ⬜ | `npm run build` + `npm run lint`; MSW UI tests (approve + reject flows) | |
 | 7 | Documentation and onboarding | ⬜ | Docs reviewed | |
@@ -162,7 +162,7 @@ Run 2026-10-03, Windows 11, Python 3.12, offline (`WRENCH_CHAT_URL` pointed at a
 | 2026-10-03 | Phase 1 (1.2–1.9) | Phase 1 gate green | Yes — no snapshot changed | Signed off 2026-10-04 |
 | 2026-10-04 | Follow-ups approved by lead | 45 ported scripts deleted (last commit that still has them: `c0836cd`; regenerate `corpus.json` from there). Old endpoint URL purged from all branches with git-filter-repo; all commit hashes changed (hashes in this file updated) | Yes — tree unchanged | |
 | 2026-10-04 | Phase 2 (2.1–2.7) | Phase 2 gate green | Yes — no snapshot changed (incl. OpenAPI) | Signed off 2026-10-04 |
-| 2026-10-04 | Phase 3 (3.1–3.6) | Phase 3 gate green | Yes — no snapshot changed | Awaiting lead sign-off before Phase 4; decision needed on inline literals (3.5a) |
+| 2026-10-04 | Phase 3 (3.1–3.6) | Phase 3 gate green | Yes — no snapshot changed | Signed off 2026-10-04; inline-literal deferral accepted by proceeding to Phase 4 |
 
 ---
 
