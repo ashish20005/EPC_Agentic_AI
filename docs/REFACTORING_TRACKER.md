@@ -15,8 +15,8 @@ Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at
 | — | Baseline (CLAUDE.md "First session") | ✅ | Baseline recorded below | |
 | 0 | Safety net | ✅ | Golden suite passes 3× under different `PYTHONHASHSEED` | 2026-10-03 ("run phase 1") |
 | 1 | Hygiene | ✅ | Golden + replay unchanged; app starts; `/health`, `/docs` load | 2026-10-04 ("run phase 2") |
-| 2 | Boundaries: ports, adapters, context | ✅ | Golden + replay unchanged; API tests pass with `FakeLLMClient` | |
-| 3 | Domain isolation | ⬜ | Golden + replay unchanged; contract test green | |
+| 2 | Boundaries: ports, adapters, context | ✅ | Golden + replay unchanged; API tests pass with `FakeLLMClient` | 2026-10-04 ("run phase 3") |
+| 3 | Domain isolation | ✅ (module-level data; inline literals deferred — see 3.5a) | Golden + replay unchanged; contract test green | |
 | 4 | Decompose god modules | ⬜ | After **each** split: golden + replay unchanged, no new import cycles | |
 | 5 | Types and API polish | ⬜ | Golden + replay unchanged; mypy clean on new packages | |
 | 6 | Frontend | ⬜ | `npm run build` + `npm run lint`; MSW UI tests (approve + reject flows) | |
@@ -81,17 +81,17 @@ Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at
 
 | Step | PR | What | Status | Notes |
 |---|---|---|---|---|
-| 3.1 | 18 | `domain/catalog.py` | ⬜ | |
-| 3.2 | 18 | `domain/vocabulary.py` | ⬜ | |
-| 3.3 | 18 | `domain/business_rules.py` | ⬜ | |
-| 3.4 | 18 | Contract test vs `schema.sql` + live FKs | ⬜ | |
-| 3.5a | 19 | Point `question_intent.py` at `domain/` | ⬜ | |
-| 3.5b | 19 | Point `query_planner.py` at `domain/` | ⬜ | |
-| 3.5c | 20 | Point `semantic_validator.py` at `domain/` | ⬜ | |
-| 3.5d | 20 | Point `retriever.py` at `domain/` | ⬜ | |
-| 3.5e | 21 | Point `final_answer.py` and remaining modules at `domain/` | ⬜ | |
-| 3.6 | 21 | `docs/PORTING_TO_A_NEW_SCHEMA.md` | ⬜ | |
-| 3.G | — | **Gate** | ⬜ | |
+| 3.1 | 18 | `domain/catalog.py` | ✅ | `app/domain/catalog.py`: `TABLE_COLUMNS`, `JoinEdge` + 9 `JOIN_EDGES`, `COLUMN_OWNER_TABLES`, entity columns. Commit `36ed546` |
+| 3.2 | 18 | `domain/vocabulary.py` | ✅ | `app/domain/vocabulary.py`: projection/column/table aliases, synonyms, clause patterns, keywords, answer labels. Commit `36ed546` |
+| 3.3 | 18 | `domain/business_rules.py` | ✅ | `app/domain/business_rules.py`: `STATUS_VALUES` (from CHECKs), budget-utilisation metric, `DERIVED_OUTPUT_NAMES`. Commit `36ed546` |
+| 3.4 | 18 | Contract test vs `schema.sql` + live FKs | ✅ | `tests/unit/test_domain_contract.py` (8 tests); join edges equal the live FKs exactly. Commit `8ddd264` |
+| 3.5a | 19 | Point `question_intent.py` at `domain/` | ✅ | `_DIRECT_COLUMN_OWNER_TABLES`, `_DIRECT_PROJECTION_ALIASES` moved; 325 inline literals remain (see porting guide) — **needs lead decision** |
+| 3.5b | 19 | Point `query_planner.py` at `domain/` | ✅ | Join edges + `_CLAUSE_OUTPUT_PATTERNS` moved; 105 inline literals remain |
+| 3.5c | 20 | Point `semantic_validator.py` at `domain/` | ✅ | `COLUMN_ALIASES`, `ENTITY_IDENTIFIER_COLUMNS` moved; 76 inline literals remain |
+| 3.5d | 20 | Point `retriever.py` at `domain/` | ✅ | `ENTITY_NAME_COLUMNS`, `TABLE_PHRASE_ALIASES`, `SCHEMA_SYNONYMS` moved |
+| 3.5e | 21 | Point `final_answer.py` and remaining modules at `domain/` | ✅ | final_answer labels/columns, action_executor word lists and lookup patterns, intent_router keywords moved |
+| 3.6 | 21 | `docs/PORTING_TO_A_NEW_SCHEMA.md` | ✅ | `docs/PORTING_TO_A_NEW_SCHEMA.md` (incl. inventory of remaining inline names) |
+| 3.G | — | **Gate** | ✅ | 2026-10-04: lint clean; 351 passed / 8 skipped / 4 xfailed under default, 1, 2, 3; contract test green |
 
 ### Phase 4 — Decompose god modules (one per PR, golden after each)
 
@@ -161,7 +161,8 @@ Run 2026-10-03, Windows 11, Python 3.12, offline (`WRENCH_CHAT_URL` pointed at a
 | 2026-10-03 | Baseline + Phase 0 (0.1–0.8) | Phase 0 gate green | Created (311 tests, 4 seeds) | Signed off; committed on branch `refactor/phase-0-1` |
 | 2026-10-03 | Phase 1 (1.2–1.9) | Phase 1 gate green | Yes — no snapshot changed | Signed off 2026-10-04 |
 | 2026-10-04 | Follow-ups approved by lead | 45 ported scripts deleted (last commit that still has them: `c0836cd`; regenerate `corpus.json` from there). Old endpoint URL purged from all branches with git-filter-repo; all commit hashes changed (hashes in this file updated) | Yes — tree unchanged | |
-| 2026-10-04 | Phase 2 (2.1–2.7) | Phase 2 gate green | Yes — no snapshot changed (incl. OpenAPI) | Awaiting lead sign-off before Phase 3 |
+| 2026-10-04 | Phase 2 (2.1–2.7) | Phase 2 gate green | Yes — no snapshot changed (incl. OpenAPI) | Signed off 2026-10-04 |
+| 2026-10-04 | Phase 3 (3.1–3.6) | Phase 3 gate green | Yes — no snapshot changed | Awaiting lead sign-off before Phase 4; decision needed on inline literals (3.5a) |
 
 ---
 
