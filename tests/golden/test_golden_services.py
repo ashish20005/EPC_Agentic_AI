@@ -28,7 +28,7 @@ from typing import Any
 import pytest
 
 from app.alpha_sql import query_complexity
-from app.api import chat as chat_api
+from app.services import chat_service as chat_api
 from app.database import sql_validator
 from app.llm import client as llm_client
 from app.llm import response_parser

@@ -81,6 +81,22 @@ def get_database() -> Database:
     return get_container().db
 
 
+def get_alpha_sql_service():
+    """FastAPI dependency: the Alpha-SQL facade."""
+
+    from app.services.alpha_sql_service import AlphaSqlService
+
+    return AlphaSqlService()
+
+
+def get_chat_service():
+    """FastAPI dependency: the chat facade."""
+
+    from app.services.chat_service import ChatService
+
+    return ChatService()
+
+
 def _default_database_path():
     from app.config import DATABASE_PATH
 

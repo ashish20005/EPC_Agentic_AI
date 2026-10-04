@@ -1,77 +1,28 @@
+"""
+HTTP layer for chat (plan step 2.6): request/response models and a thin route.
+The logic lives in ``app.services.chat_service.ChatService``.
+"""
+
 from __future__ import annotations
 
-import logging
-import re
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from app.llm.client import LLMConnectionError
-from app.services.general_chat import generate_general_reply
-from app.services.intent_router import MessageIntent, classify_message
-from app.container import get_llm
-
-
-logger = logging.getLogger(__name__)
+from app.container import get_chat_service
+from app.services.chat_service import (
+    ChatService,
+    ChatUnavailableError,
+    EmptyMessageError,
+)
+from app.services.intent_router import MessageIntent
 
 
 router = APIRouter(
     prefix="/chat",
     tags=["Chat"],
 )
-
-
-# Routing guard only. This does NOT generate SQL or answer a database question.
-# It prevents obvious EPC database requests from being mistaken for general chat.
-# After this guard returns DATABASE_QUERY, the normal Alpha-SQL MCTS search runs.
-_EPC_DATABASE_ENTITY_PATTERN = re.compile(
-    r"\b("
-    r"projects?|vendors?|suppliers?|materials?|"
-    r"purchase\s+orders?|po(?:s)?|"
-    r"deliver(?:y|ies|ed)?|contractors?|"
-    r"construction\s+activit(?:y|ies)|activities?|"
-    r"project\s+expenses?|expenses?|costs?|"
-    r"project\s+milestones?|milestones?|"
-    r"approved\s+budget|budgets?"
-    r")\b",
-    flags=re.IGNORECASE,
-)
-
-_EPC_DATABASE_REQUEST_PATTERN = re.compile(
-    r"\b("
-    r"show|list|give|display|find|"
-    r"count|total|sum|average|avg|highest|lowest|largest|smallest|"
-    r"compare|calculate|spent|delayed|active|completed|planning|"
-    r"pending|delivered|remaining|percentage|status|names?|details?|"
-    r"assigned|working|supplied|awarded|ordered|all"
-    r")\b",
-    flags=re.IGNORECASE,
-)
-
-_CONTEXT_PREFIX_PATTERN = re.compile(
-    r"^(?:standalone(?:\s+(?:message|question))?|rewritten(?:\s+message)?|"
-    r"resolved(?:\s+message)?|answer)\s*:\s*",
-    flags=re.IGNORECASE,
-)
-
-_MAX_HISTORY_ITEMS = 12
-_MAX_HISTORY_ITEM_CHARS = 1800
-_MAX_RESOLVED_MESSAGE_CHARS = 2400
-
-
-def looks_like_epc_database_query(message: str) -> bool:
-    """Return True for a clear request about EPC database data."""
-
-    normalized = " ".join(message.strip().split())
-
-    if not normalized:
-        return False
-
-    return bool(
-        _EPC_DATABASE_ENTITY_PATTERN.search(normalized)
-        and _EPC_DATABASE_REQUEST_PATTERN.search(normalized)
-    )
 
 
 class ChatHistoryItem(BaseModel):
@@ -107,131 +58,13 @@ class ChatResponse(BaseModel):
     context_used: bool
 
 
-def _format_history_for_context(
-    history: list[ChatHistoryItem],
-) -> str:
-    """Build a bounded transcript for contextual follow-up resolution."""
-
-    bounded_history = history[-_MAX_HISTORY_ITEMS:]
-    transcript_lines: list[str] = []
-
-    for item in bounded_history:
-        content = " ".join(item.content.strip().split())
-        if not content:
-            continue
-
-        if len(content) > _MAX_HISTORY_ITEM_CHARS:
-            content = content[:_MAX_HISTORY_ITEM_CHARS].rstrip() + "…"
-
-        speaker = "USER" if item.role == "user" else "ASSISTANT"
-        transcript_lines.append(f"{speaker}: {content}")
-
-    return "\n".join(transcript_lines)
-
-
-def _clean_context_resolution(
-    generated_text: str,
-    fallback_message: str,
-) -> str:
-    """Keep the resolver output small, plain-text, and safe to route."""
-
-    resolved = generated_text.strip().strip("`").strip()
-    resolved = _CONTEXT_PREFIX_PATTERN.sub("", resolved).strip()
-
-    if not resolved or len(resolved) > _MAX_RESOLVED_MESSAGE_CHARS:
-        return fallback_message
-
-    # The resolver is asked for one standalone message only. Collapse accidental
-    # formatting while preserving the actual wording and database values.
-    resolved = " ".join(resolved.split())
-    return resolved or fallback_message
-
-
-def _resolve_message_with_history(
-    message: str,
-    history: list[ChatHistoryItem],
-) -> tuple[str, bool]:
-    """
-    Resolve a follow-up into one standalone message before intent routing.
-
-    This layer never executes SQL and never changes Alpha-SQL/MCTS logic. It only
-    supplies the existing pipeline with enough conversational context for inputs
-    such as "what about unit price?" or "and its delivery status?".
-    """
-
-    transcript = _format_history_for_context(history)
-    if not transcript:
-        return message, False
-
-    system_prompt = (
-        "You are a conversation-context resolver for an EPC database assistant. "
-        "Rewrite ONLY the CURRENT MESSAGE into one standalone user message using "
-        "the prior conversation when needed. Do not answer the question. Do not "
-        "write SQL. Do not invent a project, vendor, material, activity, value, "
-        "filter, table, or column. Preserve every requested output and filter from "
-        "the current message. Resolve pronouns and omitted subjects such as 'it', "
-        "'that', 'those', 'what about', 'and its', or similar follow-ups from the "
-        "history. If the current message is already self-contained, return it "
-        "essentially unchanged. Preserve user spellings and literal database-value "
-        "wording unless the prior assistant response explicitly supplied the exact "
-        "canonical value. Return ONLY the standalone rewritten message."
-    )
-
-    user_prompt = (
-        "PRIOR CONVERSATION:\n"
-        f"{transcript}\n\n"
-        "CURRENT MESSAGE:\n"
-        f"{message}\n\n"
-        "STANDALONE MESSAGE:"
-    )
-
-    try:
-        generated = get_llm().complete(
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            temperature=0.0,
-            max_tokens=180,
-            retries=0,
-            timeout_seconds=25,
-        )
-    except (LLMConnectionError, RuntimeError, TimeoutError) as error:
-        logger.info(
-            "[Conversation context] resolver fallback | "
-            f"reason={type(error).__name__}: {error}"
-        )
-        return message, False
-    except Exception as error:  # Context failure must never block normal routing.
-        logger.info(
-            "[Conversation context] resolver fallback | "
-            f"reason={type(error).__name__}: {error}"
-        )
-        return message, False
-
-    resolved = _clean_context_resolution(
-        generated_text=generated,
-        fallback_message=message,
-    )
-
-    context_used = resolved.strip() != message.strip()
-
-    logger.info(
-        "[Conversation context] resolved | "
-        f"history_items={min(len(history), _MAX_HISTORY_ITEMS)} | "
-        f"context_used={context_used} | "
-        f"current={message!r} | resolved={resolved!r}"
-    )
-
-    return resolved, context_used
-
-
 @router.post(
     "",
     response_model=ChatResponse,
 )
 def process_chat_message(
     request: ChatRequest,
+    chat_service: ChatService = Depends(get_chat_service),
 ) -> ChatResponse:
     """
     Route the message to general chat, Alpha-SQL, or classification.
@@ -241,59 +74,24 @@ def process_chat_message(
     Alpha-SQL logic continue unchanged.
     """
 
-    message = request.message.strip()
-
-    if not message:
+    try:
+        outcome = chat_service.handle(request.message, request.history)
+    except EmptyMessageError as error:
         raise HTTPException(
             status_code=400,
-            detail="Message cannot be empty.",
-        )
-
-    resolved_message, context_used = _resolve_message_with_history(
-        message=message,
-        history=request.history,
-    )
-
-    if looks_like_epc_database_query(resolved_message):
-        intent = MessageIntent.DATABASE_QUERY
-    else:
-        intent = classify_message(resolved_message)
-
-    if intent == MessageIntent.GENERAL_CHAT:
-        try:
-            # The standalone resolution carries the relevant conversation into
-            # the existing general-chat service without changing that service.
-            reply = generate_general_reply(resolved_message)
-        except RuntimeError as error:
-            raise HTTPException(
-                status_code=503,
-                detail=str(error),
-            ) from error
-
-        return ChatResponse(
-            intent=intent,
-            reply=reply,
-            should_run_mcts=False,
-            should_run_classification=False,
-            resolved_message=resolved_message,
-            context_used=context_used,
-        )
-
-    if intent == MessageIntent.DATABASE_QUERY:
-        return ChatResponse(
-            intent=intent,
-            reply=("This request requires information from the EPC database."),
-            should_run_mcts=True,
-            should_run_classification=False,
-            resolved_message=resolved_message,
-            context_used=context_used,
-        )
+            detail=str(error),
+        ) from error
+    except ChatUnavailableError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error),
+        ) from error
 
     return ChatResponse(
-        intent=MessageIntent.CLASSIFICATION,
-        reply=("This request should be processed by the classification workflow."),
-        should_run_mcts=False,
-        should_run_classification=True,
-        resolved_message=resolved_message,
-        context_used=context_used,
+        intent=outcome.intent,
+        reply=outcome.reply,
+        should_run_mcts=outcome.should_run_mcts,
+        should_run_classification=outcome.should_run_classification,
+        resolved_message=outcome.resolved_message,
+        context_used=outcome.context_used,
     )

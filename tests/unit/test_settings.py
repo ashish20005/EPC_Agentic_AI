@@ -157,7 +157,7 @@ def test_each_setting_is_honoured(monkeypatch, name, prop, default, raw, parsed)
 
 
 def test_service_readers_keep_their_rules(monkeypatch):
-    from app.api.alpha_sql_service import (
+    from app.services.alpha_sql_service import (
         get_float_environment_value,
         get_integer_environment_value,
     )
@@ -178,7 +178,7 @@ def test_service_readers_keep_their_rules(monkeypatch):
 
 
 def test_deprecated_temperatures_warn_once(monkeypatch, caplog):
-    from app.api.alpha_sql_service import get_float_environment_value
+    from app.services.alpha_sql_service import get_float_environment_value
 
     monkeypatch.setattr(settings_module, "_warned", set())
     monkeypatch.setenv("MCTS_EXPANSION_TEMPERATURE", "0.4")

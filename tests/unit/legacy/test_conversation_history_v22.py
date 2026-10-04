@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-import app.api.chat as chat_module
+import app.services.chat_service as chat_module
 from app.api.chat import ChatHistoryItem
 
 pytestmark = pytest.mark.unit

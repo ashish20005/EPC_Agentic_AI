@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.api.alpha_sql_schemas import (
     AlphaSQLSearchRequest,
@@ -8,10 +8,8 @@ from app.api.alpha_sql_schemas import (
     AlphaSQLSelectionRequest,
     AlphaSQLSelectionResponse,
 )
-from app.api.alpha_sql_service import (
-    run_alpha_sql_search,
-    select_alpha_sql_candidate,
-)
+from app.container import get_alpha_sql_service
+from app.services.alpha_sql_service import AlphaSqlService
 
 
 router = APIRouter(
@@ -27,6 +25,7 @@ router = APIRouter(
 )
 def start_alpha_sql_search(
     request: AlphaSQLSearchRequest,
+    service: AlphaSqlService = Depends(get_alpha_sql_service),
 ) -> AlphaSQLSearchResponse:
     """
     Run 12 MCTS rollouts and return the
@@ -34,7 +33,7 @@ def start_alpha_sql_search(
     """
 
     try:
-        return run_alpha_sql_search(
+        return service.search(
             question=request.question,
         )
 
@@ -58,13 +57,14 @@ def start_alpha_sql_search(
 )
 def approve_alpha_sql_candidate(
     request: AlphaSQLSelectionRequest,
+    service: AlphaSqlService = Depends(get_alpha_sql_service),
 ) -> AlphaSQLSelectionResponse:
     """
     Approve one candidate or reject all candidates.
     """
 
     try:
-        return select_alpha_sql_candidate(
+        return service.select(
             search_id=request.search_id,
             candidate_rank=request.candidate_rank,
         )

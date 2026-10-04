@@ -30,7 +30,7 @@ from app.api.alpha_sql_schemas import (
     AlphaSQLSelectionResponse,
     CandidateResponse,
 )
-from app.api.alpha_sql_store import (
+from app.services.search_store import (
     delete_search,
     get_search,
     save_search,
@@ -404,3 +404,24 @@ def select_alpha_sql_candidate(
         # AlphaSQLSelectionResponse or the /alpha-sql/select route.
         message=final_answer,
     )
+
+
+class AlphaSqlService:
+    """
+    Facade (plan step 2.6): the only entry point the HTTP layer uses for
+    Alpha-SQL. It owns nothing itself; search, the single-search lock, the
+    deadline and the pending-search store are the module functions above.
+    """
+
+    def search(self, question: str) -> AlphaSQLSearchResponse:
+        return run_alpha_sql_search(question=question)
+
+    def select(
+        self,
+        search_id: str,
+        candidate_rank: int | None,
+    ) -> AlphaSQLSelectionResponse:
+        return select_alpha_sql_candidate(
+            search_id=search_id,
+            candidate_rank=candidate_rank,
+        )

@@ -52,7 +52,7 @@ def clear_server_state() -> None:
         get_cached_value_retrieval_context,
     )
     from app.alpha_sql.reward import clear_reward_cache
-    from app.api.alpha_sql_store import clear_searches
+    from app.services.search_store import clear_searches
     from app.value_retrieval import retriever
 
     clear_searches()

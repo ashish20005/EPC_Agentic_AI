@@ -26,11 +26,13 @@ from app.alpha_sql.controller import (
 )
 from app.alpha_sql.state import ReasoningState
 from app.api import alpha_sql_routes
+from app.container import get_alpha_sql_service
+from app.services.alpha_sql_service import AlphaSqlService
 from app.api.alpha_sql_schemas import (
     AlphaSQLSearchResponse,
     CandidateResponse,
 )
-from app.api.alpha_sql_store import (
+from app.services.search_store import (
     clear_searches,
     save_search,
 )
@@ -218,7 +220,13 @@ def client(monkeypatch):
 
     test_app.include_router(alpha_sql_routes.router)
 
-    monkeypatch.setattr(alpha_sql_routes, "run_alpha_sql_search", fake_search_service)
+    # Inject a service whose search runs the fake executor (was a monkeypatch
+    # of the route module); select is the real one.
+    class FakeSearchAlphaSqlService(AlphaSqlService):
+        def search(self, question: str) -> AlphaSQLSearchResponse:
+            return fake_search_service(question)
+
+    test_app.dependency_overrides[get_alpha_sql_service] = FakeSearchAlphaSqlService
 
     yield TestClient(test_app)
 

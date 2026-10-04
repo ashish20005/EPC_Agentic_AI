@@ -23,11 +23,8 @@ from app.alpha_sql.question_intent import (
     detect_direct_projection_columns,
 )
 from app.alpha_sql.state import ReasoningState
-from app.api.chat import (
-    ChatRequest,
-    looks_like_epc_database_query,
-    process_chat_message,
-)
+from app.api.chat import ChatRequest, process_chat_message
+from app.services.chat_service import ChatService, looks_like_epc_database_query
 
 pytestmark = pytest.mark.unit
 
@@ -349,7 +346,9 @@ def test_mcts_only_epc_database_requests_route_to_mcts(message, fake_llm):
 
     assert looks_like_epc_database_query(message) is True
 
-    response = process_chat_message(ChatRequest(message=message))
+    response = process_chat_message(
+        ChatRequest(message=message), chat_service=ChatService()
+    )
 
     assert response.should_run_mcts is True
     assert fake_llm.calls == []

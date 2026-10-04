@@ -15,7 +15,7 @@ from app.alpha_sql.controller import (
     run_mcts_search,
 )
 from app.alpha_sql.state import ReasoningState
-from app.api import alpha_sql_service as service
+from app.services import alpha_sql_service as service
 from app.llm import client as llm_client
 
 pytestmark = pytest.mark.unit
