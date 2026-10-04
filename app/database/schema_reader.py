@@ -3,6 +3,9 @@ from __future__ import annotations
 from collections import deque
 from typing import Any
 
+import sqlite3
+
+from app.container import get_database
 from app.database.connection import get_connection
 
 
@@ -15,12 +18,14 @@ def quote_identifier(identifier: str) -> str:
     return f'"{escaped}"'
 
 
-def get_table_names() -> list[str]:
+def get_table_names(connection: sqlite3.Connection | None = None) -> list[str]:
     """
     Return all user-created table names in the SQLite database.
     """
 
-    connection = get_connection()
+    owns_connection = connection is None
+    if owns_connection:
+        connection = get_connection()
 
     try:
         query = """
@@ -36,15 +41,18 @@ def get_table_names() -> list[str]:
         return [row["name"] for row in rows]
 
     finally:
-        connection.close()
+        if owns_connection:
+            connection.close()
 
 
-def get_table_columns(table_name: str) -> list[dict[str, Any]]:
+def get_table_columns(table_name: str, connection: sqlite3.Connection | None = None) -> list[dict[str, Any]]:
     """
     Return column details for a given table.
     """
 
-    connection = get_connection()
+    owns_connection = connection is None
+    if owns_connection:
+        connection = get_connection()
 
     try:
         quoted_table = quote_identifier(table_name)
@@ -68,10 +76,11 @@ def get_table_columns(table_name: str) -> list[dict[str, Any]]:
         return columns
 
     finally:
-        connection.close()
+        if owns_connection:
+            connection.close()
 
 
-def get_foreign_keys(table_name: str) -> list[dict[str, Any]]:
+def get_foreign_keys(table_name: str, connection: sqlite3.Connection | None = None) -> list[dict[str, Any]]:
     """
     Return foreign-key relationships for a given table.
 
@@ -79,7 +88,9 @@ def get_foreign_keys(table_name: str) -> list[dict[str, Any]]:
     TO the referenced parent table/column.
     """
 
-    connection = get_connection()
+    owns_connection = connection is None
+    if owns_connection:
+        connection = get_connection()
 
     try:
         quoted_table = quote_identifier(table_name)
@@ -102,23 +113,35 @@ def get_foreign_keys(table_name: str) -> list[dict[str, Any]]:
         return foreign_keys
 
     finally:
-        connection.close()
+        if owns_connection:
+            connection.close()
 
 
-def read_database_schema() -> dict[str, Any]:
+def read_database_schema_uncached(
+    connection: sqlite3.Connection | None = None,
+) -> dict[str, Any]:
     """
-    Read the complete database schema.
+    Read the complete database schema straight from the database.
     """
 
     schema: dict[str, Any] = {"tables": {}}
 
-    for table_name in get_table_names():
+    for table_name in get_table_names(connection):
         schema["tables"][table_name] = {
-            "columns": get_table_columns(table_name),
-            "foreign_keys": get_foreign_keys(table_name),
+            "columns": get_table_columns(table_name, connection),
+            "foreign_keys": get_foreign_keys(table_name, connection),
         }
 
     return schema
+
+
+def read_database_schema() -> dict[str, Any]:
+    """
+    Read the complete database schema (cached per database, see
+    ``app.adapters.database.sqlite``).
+    """
+
+    return get_database().schema()
 
 
 def get_foreign_key_relationships(

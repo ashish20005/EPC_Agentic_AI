@@ -93,34 +93,34 @@ def pytest_collection_modifyitems(config, items):
 def build_test_database(path: Path) -> None:
     """Create the stand-in schema and seed data at ``path``."""
 
-    from app.database import connection
+    from app import container
+    from app.adapters.database.sqlite import SqliteDatabase
     from scripts.seed_database import seed_database
 
     with sqlite3.connect(path) as db:
         db.execute("PRAGMA foreign_keys = ON")
         db.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
-    original = connection.DATABASE_PATH
-    connection.DATABASE_PATH = path
+    restore = container.override(db=SqliteDatabase(path))
     try:
         seed_database()
     finally:
-        connection.DATABASE_PATH = original
+        restore()
 
 
 @pytest.fixture(scope="session", autouse=True)
 def test_database(tmp_path_factory):
     """Point every DB access at a fresh seeded copy for the whole session."""
 
-    from app.database import connection
+    from app import container
+    from app.adapters.database.sqlite import SqliteDatabase
 
     path = tmp_path_factory.mktemp("db") / "epc_test.db"
     build_test_database(path)
 
-    original = connection.DATABASE_PATH
-    connection.DATABASE_PATH = path
+    restore = container.override(db=SqliteDatabase(path))
     yield path
-    connection.DATABASE_PATH = original
+    restore()
 
 
 @pytest.fixture(scope="session", autouse=True)

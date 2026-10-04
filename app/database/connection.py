@@ -1,6 +1,7 @@
 from pathlib import Path
 import sqlite3
 
+from app.container import get_database
 
 BASE_DIR = (
     Path(__file__).resolve().parents[2]
@@ -10,15 +11,8 @@ DATABASE_PATH = BASE_DIR / "data" / "epc_database.db"
 
 def get_connection() -> sqlite3.Connection:
     """
-    Create and return a connection to the EPC SQLite database.
+    Create and return a connection to the EPC database configured in
+    ``app.container`` (by default the SQLite file at ``DATABASE_PATH``).
     """
 
-    connection = sqlite3.connect(DATABASE_PATH)
-
-    # Return rows that can be accessed using column names.
-    connection.row_factory = sqlite3.Row
-
-    # Enable foreign-key checking in SQLite.
-    connection.execute("PRAGMA foreign_keys = ON")
-
-    return connection
+    return get_database().connect()

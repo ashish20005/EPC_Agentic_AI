@@ -11,7 +11,9 @@ pytestmark = pytest.mark.unit
 def test_database_is_a_private_seeded_copy(test_database):
     from app.database import connection
 
-    assert connection.DATABASE_PATH == test_database
+    from app.container import get_database
+
+    assert get_database().path == test_database
     assert "data" not in test_database.parts[-2:]
     with connection.get_connection() as db:
         assert db.execute("SELECT COUNT(*) FROM projects").fetchone()[0] > 0

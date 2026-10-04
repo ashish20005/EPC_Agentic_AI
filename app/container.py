@@ -13,6 +13,7 @@ import threading
 from dataclasses import dataclass, replace
 from typing import Callable
 
+from app.ports.database import Database
 from app.ports.embeddings import Embedder
 from app.ports.llm import LLMClient
 
@@ -21,9 +22,11 @@ from app.ports.llm import LLMClient
 class Container:
     llm: LLMClient
     embedder: Embedder
+    db: Database
 
 
 def _build_default() -> Container:
+    from app.adapters.database.sqlite import SqliteDatabase
     from app.adapters.embeddings.sentence_transformer import (
         SentenceTransformerEmbedder,
     )
@@ -32,6 +35,7 @@ def _build_default() -> Container:
     return Container(
         llm=WrenchChatClient(),
         embedder=SentenceTransformerEmbedder(),
+        db=SqliteDatabase(_default_database_path()),
     )
 
 
@@ -71,3 +75,13 @@ def get_llm() -> LLMClient:
 
 def get_embedder() -> Embedder:
     return get_container().embedder
+
+
+def get_database() -> Database:
+    return get_container().db
+
+
+def _default_database_path():
+    from app.config import DATABASE_PATH
+
+    return DATABASE_PATH
