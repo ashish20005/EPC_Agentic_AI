@@ -106,7 +106,7 @@ Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at
 | 4.7 | 28 | `retriever.py` → `value_retrieval/*` | ✅ | Pass 1: `value_retrieval/{phrases,scoring,candidates,fusion}.py`; `retriever.py` 1,329 → 508 lines (index-reading code stays with the `global`). Commit `aedb50b` |
 | 4.8 | 29 | `client.py` → adapter modules | ✅ | Pass 1: `app/llm/{transport,deadline}.py`. Commit `a40eb05` |
 | 4.9 | 30 | Remove re-export shims | ✅ | All imports point at defining modules; 7 facades deleted; stale patches now fail loudly. Commit `6b182d2` |
-| 4.10 | — | Pass 2: decompose the giant functions (Pipeline / Strategy / Rule Object) | 🟡 | 6 functions in progress: `build_question_intent`, `_execute_action_impl`, `build_query_plan`, `QuestionIntent.to_prompt`, `run_mcts_search`, `validate_sql_semantics` + `calculate_semantic_quality` |
+| 4.10 | — | Pass 2: decompose the giant functions (Pipeline / Strategy / Rule Object) | 🟡 | Wave 1 ✅ (7 functions; commits `34d93d8`…`10af7e9`; untested paths pinned and proven equal on old/new code in `2f2a0cb`). Wave 2 (functions > 150 lines, `reward.py` split) next |
 | 4.11 | — | Replace inline table/column literals with `app/domain` references (deferred from 3.5) | ⬜ | |
 | 4.G | — | **Gate** (+ import-linter, no new cycles) | ⬜ | |
 
@@ -212,4 +212,12 @@ Things noticed during refactoring that would change behaviour. Record them here;
 | 2026-10-03 | action_executor.py | The "explicit entity not grounded" A6 skip only fires when that error comes first; otherwise A6 makes LLM calls anyway. | No |
 | 2026-10-03 | prompts / action_executor.py | A2 prompt contains the "QUESTION DECOMPOSITION:" section twice. | Yes (prompt wording) |
 | 2026-10-03 | pyproject.toml | `pandas` and `Faker` are dependencies but nothing imports them. | n/a (dependency hygiene) |
+| 2026-10-04 | intent pipeline | `detect_direct_projection_columns(question)` runs up to 4 times per `build_question_intent` call; some detectors get the raw question, others the normalised one (raw-text detectors skip the UI-artifact strip and typo repair). | No (performance / consistency) |
+| 2026-10-04 | intent pipeline | Aggregate ranking adds `project_status = Active` for "active"/"ongoing" even without a project topic; a project+expense+vendor match with no full-row/output request sets `bundle_*` values but no bundle flag. | No |
+| 2026-10-04 | validation/quality.py | The ORDER-BY-by-filter penalty is documented as "every returned row has the same value" but only checks whether the filter column name is a substring of the ORDER BY clause, stopping at the first match. | No |
+| 2026-10-04 | validation | `build_question_intent` is recomputed ~22 times per validation (plan §5.4 "compute once" not applied: would change rule signatures). | No (performance) |
+| 2026-10-04 | action_handlers (A6) | The A6 retry path skips the full-row wildcard step that A5 and the first A6 repair apply; the clean-SQL skip clears `execution_error` but keeps the old `execution_result` message. | No |
+| 2026-10-04 | search/engine.py | Log lines hard-code `max_recovery_attempts=3`, "R1-R6=0.25 | R7-R12=0.55" and "all 12 normal rollouts" instead of reading the constants; `confidence_stop_reason` is set before the pre-recovery deadline check. | No |
+| 2026-10-04 | intent/render.py | Aggregate-ranking text prefixes "Count rows from …" whenever the metric is `*`, whatever the function; order-by text defaults to ASC while aggregate ranking defaults to DESC. | Yes (prompt wording) |
+| 2026-10-04 | tests | `test_v15_filter_predicates_are_not_entity_lookups` patches `detect_referenced_tables`, but the code returns before calling it, so the patch has no effect (test debt). | n/a |
 | 2026-10-03 | scripts/ | Baseline overstated coverage: about 9 scripts never ran their checks (no `main()`/`__main__`) and ~13 only printed results. Ports now assert the baseline values; 4 genuine failures in `test_all_details_projection` are `xfail(strict=True)`. | n/a (test debt) |
