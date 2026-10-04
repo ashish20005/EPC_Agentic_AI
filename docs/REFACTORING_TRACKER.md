@@ -13,8 +13,8 @@ Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at
 | Phase | Name | Status | Gate | Lead sign-off |
 |---|---|---|---|---|
 | — | Baseline (CLAUDE.md "First session") | ✅ | Baseline recorded below | |
-| 0 | Safety net | ✅ | Golden suite passes 3× under different `PYTHONHASHSEED` | |
-| 1 | Hygiene | 🟡 (1.1 done early, as plan PR #1) | Golden + replay unchanged; app starts; `/health`, `/docs` load | |
+| 0 | Safety net | ✅ | Golden suite passes 3× under different `PYTHONHASHSEED` | 2026-10-03 ("run phase 1") |
+| 1 | Hygiene | ✅ | Golden + replay unchanged; app starts; `/health`, `/docs` load | |
 | 2 | Boundaries: ports, adapters, context | ⬜ | Golden + replay unchanged; API tests pass with `FakeLLMClient` | |
 | 3 | Domain isolation | ⬜ | Golden + replay unchanged; contract test green | |
 | 4 | Decompose god modules | ⬜ | After **each** split: golden + replay unchanged, no new import cycles | |
@@ -54,15 +54,15 @@ Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at
 | Step | PR | What | Status | Notes |
 |---|---|---|---|---|
 | 1.1 | 1 | Remove org endpoint from `client.py`, add `.env.example`, warn if `WRENCH_CHAT_URL` unset | ✅ | Done 2026-10-03, before Phase 0 as plan §7 PR #1 orders |
-| 1.2 | 7 | Delete the `[AlphaSQL patch]` banners | ⬜ | |
-| 1.3 | 7 | `print` → `logging` (keep message text and prefixes) | ⬜ | |
-| 1.4 | 9 | Remove import-time side effects (`action_trace` dirs, httpx client lazy) | ⬜ | |
-| 1.5 | 8 | One `Settings` object; drop unused config; deprecate overridden vars | ⬜ | |
-| 1.6 | 9 | Rename look-alike helpers by purpose; shared SQL helpers → `common/sql_text.py` | ⬜ | |
-| 1.7 | 10 | Move script-only code to `research/` | ⬜ | |
-| 1.8 | 11 | `requirements.txt` → UTF-8; `pyproject.toml` + uv; pins; dev deps; Python ≥ 3.12 | ⬜ | |
-| 1.9 | 12 | `ruff format` alone in its own commit | ⬜ | |
-| 1.G | — | **Gate** | ⬜ | |
+| 1.2 | 7 | Delete the `[AlphaSQL patch]` banners | ✅ | 51 banners removed (incl. `[Conversation patch]`). Commit `7da06e1` |
+| 1.3 | 7 | `print` → `logging` (keep message text and prefixes) | ✅ | 68 `print` → `logger.info/warning`, same text; `app/common/logging_config.py` configured from `main.py` (stdout, message-only). Commit `7da06e1` |
+| 1.4 | 9 | Remove import-time side effects (`action_trace` dirs, httpx client lazy) | ✅ | Trace dir/files created on first write; httpx client created on first use. Commit `ca38e48` |
+| 1.5 | 8 | One `Settings` object; drop unused config; deprecate overridden vars | ✅ | `app/settings.py` is the only env reader; `tests/unit/test_settings.py` freezes names/defaults/parsing; 6 unused vars removed; deprecated temps warn. Commit `ca38e48` |
+| 1.6 | 9 | Rename look-alike helpers by purpose; shared SQL helpers → `common/sql_text.py` | ✅ | `normalize_text` ×3, `normalize_message` ×2, `_normalize` ×2 renamed by purpose; `remove_sql_comments` merged into `app/common/sql_text.py`; `quote_identifier` pair left (not identical). Commit `ca38e48` |
+| 1.7 | 10 | Move script-only code to `research/` | ✅ | ~1,720 lines moved to `research/` (paper reward, canonical SQL, rollout budget, controller fallbacks, human_selection). Commit `f43b2d4` |
+| 1.8 | 11 | `requirements.txt` → UTF-8; `pyproject.toml` + uv; pins; dev deps; Python ≥ 3.12 | ✅ | `pyproject.toml` + `uv.lock` (transitive pins constrained to original), `requirements.txt` UTF-8, pytest config in pyproject. Commit `75ae7a6` |
+| 1.9 | 12 | `ruff format` alone in its own commit | ✅ | 95 files reformatted, formatting-only commit `0c7c09f` (listed in `.git-blame-ignore-revs`) |
+| 1.G | — | **Gate** | ✅ | 2026-10-04: lint clean; 336 passed / 8 skipped / 4 xfailed under default, 1, 2, 3; real backend starts, `/health` `/docs` `/openapi.json` 200 |
 
 ### Phase 2 — Boundaries
 
@@ -158,7 +158,8 @@ Run 2026-10-03, Windows 11, Python 3.12, offline (`WRENCH_CHAT_URL` pointed at a
 | Date | Phase / steps | Outcome | Golden identical? | Notes |
 |---|---|---|---|---|
 | 2026-10-03 | 1.1, tracker created | 1.1 done | n/a (no golden suite yet) | |
-| 2026-10-03 | Baseline + Phase 0 (0.1–0.8) | Phase 0 gate green | Created (311 tests, 4 seeds) | Awaiting lead sign-off before Phase 1 |
+| 2026-10-03 | Baseline + Phase 0 (0.1–0.8) | Phase 0 gate green | Created (311 tests, 4 seeds) | Signed off; committed on branch `refactor/phase-0-1` |
+| 2026-10-03 | Phase 1 (1.2–1.9) | Phase 1 gate green | Yes — no snapshot changed | Awaiting lead sign-off before Phase 2 |
 
 ---
 
@@ -191,4 +192,5 @@ Things noticed during refactoring that would change behaviour. Record them here;
 | 2026-10-03 | action_executor.py | `extract_retrieved_value_map` regex `['"]([^'"]+)['"]` can never ground values containing apostrophes (e.g. O'Brien). | No |
 | 2026-10-03 | action_executor.py | The "explicit entity not grounded" A6 skip only fires when that error comes first; otherwise A6 makes LLM calls anyway. | No |
 | 2026-10-03 | prompts / action_executor.py | A2 prompt contains the "QUESTION DECOMPOSITION:" section twice. | Yes (prompt wording) |
+| 2026-10-03 | pyproject.toml | `pandas` and `Faker` are dependencies but nothing imports them. | n/a (dependency hygiene) |
 | 2026-10-03 | scripts/ | Baseline overstated coverage: about 9 scripts never ran their checks (no `main()`/`__main__`) and ~13 only printed results. Ports now assert the baseline values; 4 genuine failures in `test_all_details_projection` are `xfail(strict=True)`. | n/a (test debt) |
