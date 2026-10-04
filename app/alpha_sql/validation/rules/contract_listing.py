@@ -31,7 +31,7 @@ def _validate_database_table_listing(
     A successful SQL statement is not enough here: selecting project_name from
     projects, or returning sqlite_sequence, does not answer "show the database
     table names".  These checks turn that intent mismatch into a hard semantic
-    failure so reward.py assigns the candidate zero semantic quality.
+    failure so scoring assigns the candidate zero semantic quality.
     """
 
     if not intent.require_database_table_listing:

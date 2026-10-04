@@ -1,6 +1,6 @@
 """validate_sql_semantics: runs the ordered semantic rules and builds the result.
 
-Defines SQLSemanticValidationResult. Used by reward.py, action_executor.py and
+Defines SQLSemanticValidationResult. Used by scoring/terminal_reward.py, action_handlers/ and
 research/ (via the semantic_validator facade).
 """
 
@@ -62,7 +62,7 @@ class SQLSemanticValidationResult:
         otherwise correct query, but they lower reward.
 
     quality_score:
-        Value from 0.0 to 1.0 used by reward.py.
+        Value from 0.0 to 1.0 used by scoring/terminal_reward.py.
     """
 
     is_valid: bool

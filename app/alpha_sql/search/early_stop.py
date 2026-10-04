@@ -539,7 +539,7 @@ def _high_quality_result_fingerprint(
     """
     Return the executed-answer fingerprint plus semantic quality.
 
-    Reuse reward.py's execution-result normalization so controller
+    Reuse scoring.execution_results' normalization so controller
     convergence and reward consistency agree on what counts as the same
     answer.
 

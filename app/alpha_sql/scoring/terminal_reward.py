@@ -35,7 +35,7 @@ def calculate_semantic_quality_score(
     """
     Return the single semantic quality score used by the runtime.
 
-    Correctness is decided by semantic_validator.py.  reward.py no longer
+    Correctness is decided by semantic_validator.py.  This scoring module no longer
     maintains a second, drifting set of semantic rules.
     """
 

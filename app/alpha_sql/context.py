@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 class SearchContext:
     deadline_monotonic: float | None = None
 
-    # reward.py: terminal reward per node key
+    # scoring/reward_cache.py: terminal reward per node key
     reward_cache: dict[str, float] = field(default_factory=dict)
     reward_sample_details: dict = field(default_factory=dict)
 
