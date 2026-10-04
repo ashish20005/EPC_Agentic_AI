@@ -2,7 +2,9 @@ from pathlib import Path
 import sqlite3
 
 
-BASE_DIR = Path(__file__).resolve().parents[2]  #stores the path to your project’s main folder
+BASE_DIR = (
+    Path(__file__).resolve().parents[2]
+)  # stores the path to your project’s main folder
 DATABASE_PATH = BASE_DIR / "data" / "epc_database.db"
 
 

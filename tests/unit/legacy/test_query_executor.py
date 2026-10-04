@@ -48,7 +48,10 @@ def test_invalid_query():
     result = execute_safe_query(sql)
 
     assert result["success"] is False
-    assert result["message"] == "Only read-only SELECT queries or WITH queries are allowed."
+    assert (
+        result["message"]
+        == "Only read-only SELECT queries or WITH queries are allowed."
+    )
     assert result["rows"] == []
     assert result["row_count"] == 0
 

@@ -89,7 +89,9 @@ def execution(
         "semantic_errors": [] if semantic_success else ["forced semantic failure"],
         "semantic_warnings": [],
         "value_grounding_success": grounding_success,
-        "value_grounding_errors": [] if grounding_success else ["forced grounding failure"],
+        "value_grounding_errors": []
+        if grounding_success
+        else ["forced grounding failure"],
     }
     if quality is not None:
         result["semantic_quality_score"] = quality
@@ -100,7 +102,9 @@ class NodeSet:
     """A root node plus labelled terminal nodes built under it."""
 
     def __init__(self, question: str) -> None:
-        self.root = MCTSNode(state=ReasoningState(question=question, database_schema=""))
+        self.root = MCTSNode(
+            state=ReasoningState(question=question, database_schema="")
+        )
         self.labels: dict[int, str] = {id(self.root): "root"}
         self.nodes: list[MCTSNode] = []
 
@@ -149,7 +153,9 @@ class NodeSet:
         return node
 
 
-def describe_candidates(node_set: NodeSet, candidates: list[Any]) -> list[dict[str, Any]]:
+def describe_candidates(
+    node_set: NodeSet, candidates: list[Any]
+) -> list[dict[str, Any]]:
     """RankedCandidate objects hold whole trees; keep only stable fields."""
 
     return [
@@ -177,7 +183,10 @@ RANK_QUESTION = (
     "Which project has the highest total expenses, and how much of its approved "
     "budget has already been spent as a percentage?"
 )
-VENDOR_ROWS = [{"vendor_name": "AquaPure Systems"}, {"vendor_name": "BuildSteel Industries"}]
+VENDOR_ROWS = [
+    {"vendor_name": "AquaPure Systems"},
+    {"vendor_name": "BuildSteel Industries"},
+]
 VENDOR_ROWS_REVERSED = list(reversed(VENDOR_ROWS))
 
 
@@ -197,7 +206,7 @@ def scenario_legacy_list_results() -> NodeSet:
     )
     s.add(
         "double_quotes",
-        'SELECT project_name, approved_budget FROM projects '
+        "SELECT project_name, approved_budget FROM projects "
         'WHERE project_status = "Active" ORDER BY approved_budget DESC;',
         deepcopy(correct),
     )
@@ -219,7 +228,11 @@ def scenario_unordered_vendors() -> NodeSet:
     """scripts/test_equivalent_result_early_stop.py: unordered agreement."""
 
     s = NodeSet(VENDORS_QUESTION)
-    s.add("direct", "SELECT vendor_name FROM vendors", execution(VENDOR_ROWS, ["vendor_name"]))
+    s.add(
+        "direct",
+        "SELECT vendor_name FROM vendors",
+        execution(VENDOR_ROWS, ["vendor_name"]),
+    )
     s.add(
         "alias",
         "SELECT v.vendor_name FROM vendors AS v",
@@ -248,7 +261,11 @@ def scenario_cosmetic_variants() -> NodeSet:
     """Three cosmetic variants of one SQL are not independent evidence."""
 
     s = NodeSet(VENDORS_QUESTION)
-    s.add("plain", "SELECT vendor_name FROM vendors", execution(VENDOR_ROWS, ["vendor_name"]))
+    s.add(
+        "plain",
+        "SELECT vendor_name FROM vendors",
+        execution(VENDOR_ROWS, ["vendor_name"]),
+    )
     s.add(
         "alias",
         "SELECT v.vendor_name FROM vendors AS v",
@@ -311,8 +328,12 @@ def scenario_sql_support_tiebreak() -> NodeSet:
     rows = [["Project Delta", 130250000, 74.43]]
     columns = ["project_name", "total_expenses", "percentage_spent"]
     for label, table in [
-        ("a1", "answer_a"), ("a2", "answer_a"), ("a3", "answer_a"),
-        ("b1", "answer_b"), ("b2", "answer_b"), ("c1", "answer_c"),
+        ("a1", "answer_a"),
+        ("a2", "answer_a"),
+        ("a3", "answer_a"),
+        ("b1", "answer_b"),
+        ("b2", "answer_b"),
+        ("c1", "answer_c"),
     ]:
         s.add(
             label,
@@ -396,7 +417,9 @@ def scenario_real_semantic_validation() -> NodeSet:
     s.add(
         "missing_filter",
         "SELECT project_name FROM projects;",
-        execution(rows + [{"project_name": "Project Gamma"}], ["project_name"], quality=None),
+        execution(
+            rows + [{"project_name": "Project Gamma"}], ["project_name"], quality=None
+        ),
     )
     s.add(
         "wrong_table",
@@ -433,8 +456,15 @@ def scenario_recovery_same_sql_four() -> NodeSet:
 def scenario_mixed_scope() -> NodeSet:
     """UNION answers carrying a ``result_scope`` column (scope-aware grouping)."""
 
-    s = NodeSet("Show the target activity and compare its progress with other activities.")
-    columns = ["result_scope", "activity_name", "completion_percentage", "contractor_name"]
+    s = NodeSet(
+        "Show the target activity and compare its progress with other activities."
+    )
+    columns = [
+        "result_scope",
+        "activity_name",
+        "completion_percentage",
+        "contractor_name",
+    ]
     base_rows = [
         ["target_entity_details", "Foundation Work", 40, None],
         ["peer_comparison", "Steel Erection", 75, None],
@@ -445,14 +475,26 @@ def scenario_mixed_scope() -> NodeSet:
         ["peer comparison", "Piping", 60, "PipeCo"],
         ["peer comparison", "Steel Erection", 75, "SteelCo"],
     ]
-    s.add("narrow", "SELECT 'target_entity_details' AS result_scope ... UNION ALL ...",
-          execution(deepcopy(base_rows), columns))
-    s.add("wider", "SELECT 'target' AS result_scope, contractor_name ... UNION ALL ...",
-          execution(deepcopy(wider_rows), columns))
-    s.add("narrow_again", "WITH t AS (...) SELECT 'target_entity_details' AS result_scope",
-          execution(deepcopy(base_rows), columns))
-    s.add("other_cardinality", "SELECT 'target' AS result_scope ... LIMIT 1",
-          execution(deepcopy(base_rows[:2]), columns))
+    s.add(
+        "narrow",
+        "SELECT 'target_entity_details' AS result_scope ... UNION ALL ...",
+        execution(deepcopy(base_rows), columns),
+    )
+    s.add(
+        "wider",
+        "SELECT 'target' AS result_scope, contractor_name ... UNION ALL ...",
+        execution(deepcopy(wider_rows), columns),
+    )
+    s.add(
+        "narrow_again",
+        "WITH t AS (...) SELECT 'target_entity_details' AS result_scope",
+        execution(deepcopy(base_rows), columns),
+    )
+    s.add(
+        "other_cardinality",
+        "SELECT 'target' AS result_scope ... LIMIT 1",
+        execution(deepcopy(base_rows[:2]), columns),
+    )
     return s
 
 
@@ -501,7 +543,9 @@ def test_sql_text_helpers_over_corpus():
                 controller.get_single_table_reference, sql
             ),
             "controller.is_select_query": run(controller.is_select_query, sql),
-            "controller.remove_final_semicolon": run(controller.remove_final_semicolon, sql),
+            "controller.remove_final_semicolon": run(
+                controller.remove_final_semicolon, sql
+            ),
         }
     assert_golden("scoring__sql_text_helpers", snapshot)
 
@@ -528,7 +572,9 @@ def test_select_item_helpers_over_corpus():
         items = controller_fallbacks.split_top_level_select_items(clause)
         snapshot[clause] = {
             "items": items,
-            "simple_column_names": [run(controller_fallbacks.simple_column_name, item) for item in items],
+            "simple_column_names": [
+                run(controller_fallbacks.simple_column_name, item) for item in items
+            ],
         }
     assert_golden("scoring__select_item_helpers", snapshot)
 
@@ -548,9 +594,15 @@ def test_question_helpers_over_corpus():
             "question_requires_order_sensitive_result": run(
                 reward.question_requires_order_sensitive_result, question
             ),
-            "question_requires_grouped_total": run(reward.question_requires_grouped_total, question),
-            "question_requires_ranked_total": run(reward.question_requires_ranked_total, question),
-            "question_has_numeric_comparison": run(reward.question_has_numeric_comparison, question),
+            "question_requires_grouped_total": run(
+                reward.question_requires_grouped_total, question
+            ),
+            "question_requires_ranked_total": run(
+                reward.question_requires_ranked_total, question
+            ),
+            "question_has_numeric_comparison": run(
+                reward.question_has_numeric_comparison, question
+            ),
         }
     assert_golden("scoring__question_helpers", snapshot)
 
@@ -558,7 +610,7 @@ def test_question_helpers_over_corpus():
 def test_sql_contains_quoted_phrase():
     cases = [
         ("SELECT * FROM projects WHERE project_status = 'Active'", "Active"),
-        ("SELECT * FROM projects WHERE project_status = \"Active\"", "active"),
+        ('SELECT * FROM projects WHERE project_status = "Active"', "active"),
         ("SELECT * FROM projects WHERE project_status = 'Active'", " Active "),
         ("SELECT * FROM projects WHERE project_status = 'Inactive'", "Active"),
         ("SELECT * FROM projects WHERE name = 'Kochi, Kerala'", "Kochi, Kerala"),
@@ -568,7 +620,11 @@ def test_sql_contains_quoted_phrase():
         ("SELECT * FROM t", ""),
     ]
     snapshot = [
-        {"sql": sql, "phrase": phrase, "result": run(reward.sql_contains_quoted_phrase, sql, phrase)}
+        {
+            "sql": sql,
+            "phrase": phrase,
+            "result": run(reward.sql_contains_quoted_phrase, sql, phrase),
+        }
         for sql, phrase in cases
     ]
     assert_golden("scoring__sql_contains_quoted_phrase", snapshot)
@@ -641,7 +697,9 @@ def per_node_scores(s: NodeSet) -> dict[str, Any]:
             "path": [action.value for action in node.get_path_actions()],
             "is_valid_terminal_node": controller.is_valid_terminal_node(node),
             "get_result_fingerprint": run(reward.get_result_fingerprint, node),
-            "get_sql_candidate_fingerprint": run(reward.get_sql_candidate_fingerprint, node),
+            "get_sql_candidate_fingerprint": run(
+                reward.get_sql_candidate_fingerprint, node
+            ),
             "calculate_semantic_quality_score": run(
                 reward.calculate_semantic_quality_score, node.state
             ),
@@ -654,7 +712,9 @@ def per_node_scores(s: NodeSet) -> dict[str, Any]:
             "calculate_provisional_rollout_reward(peers)": run(
                 reward.calculate_provisional_rollout_reward, node, s.nodes
             ),
-            "calculate_terminal_reward(alone)": run(reward.calculate_terminal_reward, node),
+            "calculate_terminal_reward(alone)": run(
+                reward.calculate_terminal_reward, node
+            ),
             "calculate_terminal_reward(peers)": run(
                 reward.calculate_terminal_reward, node, s.nodes
             ),
@@ -722,11 +782,15 @@ def test_ranking_and_confidence_for_node_sets(scenario):
         controller.should_stop_recovery_search_early, s.nodes, recovery_nodes=s.nodes
     )
     snapshot["should_stop_recovery_search_early(recovery=last)"] = run(
-        controller.should_stop_recovery_search_early, s.nodes, recovery_nodes=s.nodes[-1:]
+        controller.should_stop_recovery_search_early,
+        s.nodes,
+        recovery_nodes=s.nodes[-1:],
     )
     snapshot["is_validated_confidence_healthy"] = {
         str(completed): run(
-            controller.is_validated_confidence_healthy, s.nodes, completed_rollouts=completed
+            controller.is_validated_confidence_healthy,
+            s.nodes,
+            completed_rollouts=completed,
         )
         for completed in [None, 1, 3, 6, 12]
     }
@@ -740,27 +804,40 @@ def test_reward_cache_and_errors():
     target, peer = s.nodes[0], s.nodes[1]
     snapshot = {
         "first_alone": reward.calculate_terminal_reward(target),
-        "with_peer": reward.calculate_terminal_reward(target, terminal_nodes=[target, peer]),
+        "with_peer": reward.calculate_terminal_reward(
+            target, terminal_nodes=[target, peer]
+        ),
         "alone_after_peer_call(cached)": reward.calculate_terminal_reward(target),
-        "alone_forced": reward.calculate_terminal_reward(target, force_recalculate=True),
+        "alone_forced": reward.calculate_terminal_reward(
+            target, force_recalculate=True
+        ),
         "cached_details": reward.get_cached_reward_details(target),
     }
 
     non_terminal = NodeSet(VENDORS_QUESTION).add(
-        "non_terminal", "SELECT vendor_name FROM vendors", execution([["A"]]), terminal=False
+        "non_terminal",
+        "SELECT vendor_name FROM vendors",
+        execution([["A"]]),
+        terminal=False,
     )
     snapshot["non_terminal"] = {
-        "calculate_terminal_reward": run(reward.calculate_terminal_reward, non_terminal),
+        "calculate_terminal_reward": run(
+            reward.calculate_terminal_reward, non_terminal
+        ),
         "calculate_provisional_rollout_reward": run(
             reward.calculate_provisional_rollout_reward, non_terminal
         ),
         "get_result_fingerprint": run(reward.get_result_fingerprint, non_terminal),
-        "get_sql_candidate_fingerprint": run(reward.get_sql_candidate_fingerprint, non_terminal),
+        "get_sql_candidate_fingerprint": run(
+            reward.get_sql_candidate_fingerprint, non_terminal
+        ),
     }
     snapshot["choose_representative_node(empty)"] = run(
         controller.choose_representative_node, [], []
     )
-    snapshot["rank_valid_distinct_candidates(empty)"] = controller.rank_valid_distinct_candidates([])
+    snapshot["rank_valid_distinct_candidates(empty)"] = (
+        controller.rank_valid_distinct_candidates([])
+    )
     snapshot["rank_full_budget_hitl_candidates(empty)"] = (
         controller.rank_full_budget_hitl_candidates([])
     )
@@ -773,7 +850,9 @@ def test_combine_runtime_reward_grid():
         for consistency in [-1.0, 0.0, 0.5, 1.0, 2.0]:
             for support in [0.0, 0.5, 1.0, 3.0]:
                 key = f"semantic={semantic},consistency={consistency},support={support}"
-                snapshot[key] = reward.combine_runtime_reward(semantic, consistency, support)
+                snapshot[key] = reward.combine_runtime_reward(
+                    semantic, consistency, support
+                )
     snapshot["default_support"] = reward.combine_runtime_reward(0.8, 0.5)
     snapshot["weights"] = [
         reward.RUNTIME_SEMANTIC_BASE_WEIGHT,
@@ -809,14 +888,16 @@ def test_controller_policy_helpers():
 
     temperatures = {}
     for rollout_number in range(0, 16):
-        temperatures[str(rollout_number)] = controller.get_rollout_generation_temperatures(
-            rollout_number=rollout_number,
-            requested_rollouts=12,
-            expansion_temperature=0.8,
-            simulation_temperature=0.9,
-            current_temperature=0.4,
-            terminal_nodes=[],
-            completed_rollouts=rollout_number,
+        temperatures[str(rollout_number)] = (
+            controller.get_rollout_generation_temperatures(
+                rollout_number=rollout_number,
+                requested_rollouts=12,
+                expansion_temperature=0.8,
+                simulation_temperature=0.9,
+                current_temperature=0.4,
+                terminal_nodes=[],
+                completed_rollouts=rollout_number,
+            )
         )
     snapshot["get_rollout_generation_temperatures"] = temperatures
 
@@ -824,8 +905,10 @@ def test_controller_policy_helpers():
     for configured in [-1, 0, 1, 3]:
         for rollouts in [6, 12]:
             expansion_samples[f"configured={configured},rollouts={rollouts}"] = run(
-                controller.get_runtime_expansion_samples, "Which projects are active?",
-                configured, rollouts,
+                controller.get_runtime_expansion_samples,
+                "Which projects are active?",
+                configured,
+                rollouts,
             )
     for question in questions:
         expansion_samples[f"rollouts=8 | {question}"] = run(
@@ -852,19 +935,25 @@ def test_expansion_helpers():
     snapshot["get_samples_for_action"] = samples
 
     texts = [None, "", "   ", "  SELECT  A\n FROM\tB ; ", "Mixed CASE text", "a b"]
-    snapshot["normalize_text"] = [[text, expansion.normalize_state_output(text)] for text in texts]
+    snapshot["normalize_text"] = [
+        [text, expansion.normalize_state_output(text)] for text in texts
+    ]
 
     states = {}
     empty = ReasoningState(question="Q", database_schema="")
     states["empty"] = empty
 
     with_step = deepcopy(empty)
-    with_step.add_reasoning_step(ActionType.SCHEMA_SELECTION, "Schema Selection", "  Projects(A, B) ")
+    with_step.add_reasoning_step(
+        ActionType.SCHEMA_SELECTION, "Schema Selection", "  Projects(A, B) "
+    )
     states["one_step"] = with_step
 
     with_sql = deepcopy(with_step)
     with_sql.generated_sql = "SELECT  a FROM  projects"
-    with_sql.add_reasoning_step(ActionType.SQL_GENERATION, "SQL Generation", "SELECT a FROM projects")
+    with_sql.add_reasoning_step(
+        ActionType.SQL_GENERATION, "SQL Generation", "SELECT a FROM projects"
+    )
     states["generated_sql"] = with_sql
 
     revised = deepcopy(with_sql)
@@ -877,7 +966,8 @@ def test_expansion_helpers():
     states["terminal"] = terminal
 
     snapshot["create_state_fingerprint"] = {
-        name: expansion.create_state_fingerprint(state) for name, state in states.items()
+        name: expansion.create_state_fingerprint(state)
+        for name, state in states.items()
     }
 
     root = MCTSNode(state=empty)
@@ -912,7 +1002,9 @@ def build_selection_tree() -> tuple[MCTSNode, dict[int, str]]:
     }
     for action, (visits, total) in stats.items():
         state = deepcopy(root.state)
-        state.add_reasoning_step(action, ACTION_NAMES[action], f"output for {action.value}")
+        state.add_reasoning_step(
+            action, ACTION_NAMES[action], f"output for {action.value}"
+        )
         child = root.add_child(state=state, action=action)
         child.visits = visits
         child.total_reward = total
@@ -930,20 +1022,28 @@ def test_selection_uct():
             for child in root.children
         }
 
-    unvisited = root.add_child(state=deepcopy(root.state), action=ActionType.SQL_GENERATION)
+    unvisited = root.add_child(
+        state=deepcopy(root.state), action=ActionType.SQL_GENERATION
+    )
     labels[id(unvisited)] = "A5_unvisited"
     snapshot["uct_unvisited_child"] = selection.calculate_uct_score(root, unvisited)
     root.children.remove(unvisited)
 
     fresh_parent = MCTSNode(state=root.state)
-    snapshot["uct_unvisited_parent"] = selection.calculate_uct_score(fresh_parent, root.children[0])
+    snapshot["uct_unvisited_parent"] = selection.calculate_uct_score(
+        fresh_parent, root.children[0]
+    )
 
     # Ties are broken with the global ``random`` module (seeded per test).
     snapshot["select_best_child(c=0)x5"] = [
         labels[id(selection.select_best_child(root, 0.0))] for _ in range(5)
     ]
-    snapshot["select_best_child(default)"] = labels[id(selection.select_best_child(root))]
-    snapshot["select_best_child(no_children)"] = run(selection.select_best_child, fresh_parent)
+    snapshot["select_best_child(default)"] = labels[
+        id(selection.select_best_child(root))
+    ]
+    snapshot["select_best_child(no_children)"] = run(
+        selection.select_best_child, fresh_parent
+    )
 
     snapshot["select_node_for_expansion(samples=1)"] = labels.get(
         id(selection.select_node_for_expansion(root, samples_per_action=1)), "other"

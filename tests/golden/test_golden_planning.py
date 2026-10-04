@@ -77,16 +77,12 @@ def describe_decomposition(question: str):
 
 
 def test_build_query_plan():
-    results = {
-        question: describe_plan(question)
-        for question in load_questions()
-    }
+    results = {question: describe_plan(question) for question in load_questions()}
     assert_golden("planning__query_plan", results)
 
 
 def test_decompose_question():
     results = {
-        question: describe_decomposition(question)
-        for question in load_questions()
+        question: describe_decomposition(question) for question in load_questions()
     }
     assert_golden("planning__decomposition", results)

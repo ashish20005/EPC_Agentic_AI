@@ -21,7 +21,7 @@ def _features(text: str) -> list[str]:
     features = [f"w:{word}" for word in words]
     for word in words:
         padded = f"#{word}#"
-        features.extend(f"c:{padded[i:i + 3]}" for i in range(len(padded) - 2))
+        features.extend(f"c:{padded[i : i + 3]}" for i in range(len(padded) - 2))
     return features
 
 

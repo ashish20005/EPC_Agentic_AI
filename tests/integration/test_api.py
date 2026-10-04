@@ -127,7 +127,9 @@ def exchange(client, method: str, path: str, body=None) -> dict:
 
 
 def llm_labels(fake_llm) -> dict:
-    return dict(sorted(Counter(label or "<unlabelled>" for label, _ in fake_llm.calls).items()))
+    return dict(
+        sorted(Counter(label or "<unlabelled>" for label, _ in fake_llm.calls).items())
+    )
 
 
 def run_search(client, question: str) -> tuple[dict, str]:
@@ -137,7 +139,11 @@ def run_search(client, question: str) -> tuple[dict, str]:
     response = client.post("/alpha-sql/search", json={"question": question})
     search_id = response.json().get("search_id", "")
     record = {
-        "request": {"method": "POST", "path": "/alpha-sql/search", "body": {"question": question}},
+        "request": {
+            "method": "POST",
+            "path": "/alpha-sql/search",
+            "body": {"question": question},
+        },
         "status_code": response.status_code,
         "response": scrub(response.json()),
     }
@@ -167,7 +173,9 @@ def test_health_endpoints(client, fake_llm):
 
 def test_chat_endpoint(client, scripted_llm):
     snapshot = {
-        "greeting_instant_reply": exchange(client, "POST", "/chat", {"message": "hello"}),
+        "greeting_instant_reply": exchange(
+            client, "POST", "/chat", {"message": "hello"}
+        ),
         "general_chat_llm": exchange(
             client, "POST", "/chat", {"message": "Can you explain what EPC stands for?"}
         ),
@@ -221,11 +229,17 @@ def test_search_then_approve(client, scripted_llm):
     search_calls = llm_labels(scripted_llm)
 
     approve = exchange(
-        client, "POST", "/alpha-sql/select", {"search_id": search_id, "candidate_rank": 1}
+        client,
+        "POST",
+        "/alpha-sql/select",
+        {"search_id": search_id, "candidate_rank": 1},
     )
     # A completed search is removed from the store: a second select is a 404.
     approve_again = exchange(
-        client, "POST", "/alpha-sql/select", {"search_id": search_id, "candidate_rank": 1}
+        client,
+        "POST",
+        "/alpha-sql/select",
+        {"search_id": search_id, "candidate_rank": 1},
     )
 
     snapshot = {
@@ -242,10 +256,16 @@ def test_search_then_reject(client, scripted_llm):
     search_calls = llm_labels(scripted_llm)
 
     unavailable_rank = exchange(
-        client, "POST", "/alpha-sql/select", {"search_id": search_id, "candidate_rank": 3}
+        client,
+        "POST",
+        "/alpha-sql/select",
+        {"search_id": search_id, "candidate_rank": 3},
     )
     reject = exchange(
-        client, "POST", "/alpha-sql/select", {"search_id": search_id, "candidate_rank": 0}
+        client,
+        "POST",
+        "/alpha-sql/select",
+        {"search_id": search_id, "candidate_rank": 0},
     )
 
     snapshot = {
@@ -269,7 +289,9 @@ def test_search_with_offline_llm(client, fake_llm):
 
 def test_alpha_sql_error_cases(client, scripted_llm):
     snapshot = {
-        "search_empty_question": exchange(client, "POST", "/alpha-sql/search", {"question": ""}),
+        "search_empty_question": exchange(
+            client, "POST", "/alpha-sql/search", {"question": ""}
+        ),
         "search_whitespace_question": exchange(
             client, "POST", "/alpha-sql/search", {"question": "   "}
         ),
@@ -281,7 +303,10 @@ def test_alpha_sql_error_cases(client, scripted_llm):
             {"search_id": "does-not-exist", "candidate_rank": 1},
         ),
         "select_whitespace_search_id": exchange(
-            client, "POST", "/alpha-sql/select", {"search_id": "   ", "candidate_rank": 1}
+            client,
+            "POST",
+            "/alpha-sql/select",
+            {"search_id": "   ", "candidate_rank": 1},
         ),
         "select_rank_out_of_range": exchange(
             client,
@@ -300,7 +325,9 @@ def test_execute_sql_and_baseline_query(client, scripted_llm):
             client,
             "POST",
             "/execute-sql",
-            {"sql": "SELECT project_name, project_status FROM projects ORDER BY project_id"},
+            {
+                "sql": "SELECT project_name, project_status FROM projects ORDER BY project_id"
+            },
         ),
         "execute_non_select": exchange(
             client, "POST", "/execute-sql", {"sql": "DELETE FROM projects"}
@@ -309,7 +336,10 @@ def test_execute_sql_and_baseline_query(client, scripted_llm):
             client, "POST", "/execute-sql", {"sql": "SELECT * FROM warranty_claims"}
         ),
         "baseline_query_scripted_llm": exchange(
-            client, "POST", "/baseline-query", {"question": llm_scripts.SIMPLE_LOOKUP_QUESTION}
+            client,
+            "POST",
+            "/baseline-query",
+            {"question": llm_scripts.SIMPLE_LOOKUP_QUESTION},
         ),
     }
     assert_golden("api__execute_sql_and_baseline", snapshot)

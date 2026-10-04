@@ -41,9 +41,7 @@ def test_follow_up_is_resolved_with_history(monkeypatch) -> None:
         ],
     )
 
-    assert resolved == (
-        "show me the unit price for the material Gate Valve"
-    )
+    assert resolved == ("show me the unit price for the material Gate Valve")
     assert used is True
 
 

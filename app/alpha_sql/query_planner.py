@@ -67,27 +67,16 @@ class QueryClause:
         ]
 
         if self.roles:
-            parts.append(
-                "roles=" + ", ".join(self.roles)
-            )
+            parts.append("roles=" + ", ".join(self.roles))
 
         if self.requested_outputs:
-            parts.append(
-                "outputs="
-                + ", ".join(self.requested_outputs)
-            )
+            parts.append("outputs=" + ", ".join(self.requested_outputs))
 
         if self.required_tables:
-            parts.append(
-                "tables="
-                + ", ".join(self.required_tables)
-            )
+            parts.append("tables=" + ", ".join(self.required_tables))
 
         if self.sql_operations:
-            parts.append(
-                "SQL="
-                + "; ".join(self.sql_operations)
-            )
+            parts.append("SQL=" + "; ".join(self.sql_operations))
 
         return " | ".join(parts)
 
@@ -146,33 +135,21 @@ class QueryPlan:
             f"Plan kind: {self.kind}.",
             f"Complexity: {self.complexity}.",
             "QUESTION DECOMPOSITION:",
-            build_question_decomposition_prompt(
-                self.question
-            ),
+            build_question_decomposition_prompt(self.question),
         ]
 
         if self.allowed_tables:
             lines.append(
-                "Allowed/needed tables: "
-                + ", ".join(sorted(self.allowed_tables))
-                + "."
+                "Allowed/needed tables: " + ", ".join(sorted(self.allowed_tables)) + "."
             )
 
         if self.result_grain:
-            lines.append(
-                "AUTHORITATIVE RESULT GRAIN: "
-                + self.result_grain
-                + "."
-            )
+            lines.append("AUTHORITATIVE RESULT GRAIN: " + self.result_grain + ".")
 
         if self.column_bindings:
-            lines.append(
-                "AUTHORITATIVE COLUMN OWNERSHIP / DERIVATIONS:"
-            )
+            lines.append("AUTHORITATIVE COLUMN OWNERSHIP / DERIVATIONS:")
             for binding in self.column_bindings:
-                lines.append(
-                    "  - " + binding.to_prompt()
-                )
+                lines.append("  - " + binding.to_prompt())
             lines.append(
                 "Do not move a bound column to another table/alias. "
                 "Do not replace a required aggregate/derived expression "
@@ -227,40 +204,44 @@ class QueryPlan:
             for index, stage in enumerate(self.stages, start=1):
                 lines.append(f"  {index}. {stage.name}: {stage.objective}")
                 if stage.tables:
-                    lines.append(
-                        "     tables: " + ", ".join(stage.tables)
-                    )
+                    lines.append("     tables: " + ", ".join(stage.tables))
                 if stage.filters:
-                    lines.append(
-                        "     filters: " + "; ".join(stage.filters)
-                    )
+                    lines.append("     filters: " + "; ".join(stage.filters))
                 if stage.operations:
-                    lines.append(
-                        "     operations: " + "; ".join(stage.operations)
-                    )
+                    lines.append("     operations: " + "; ".join(stage.operations))
                 if stage.outputs:
-                    lines.append(
-                        "     outputs: " + ", ".join(stage.outputs)
-                    )
+                    lines.append("     outputs: " + ", ".join(stage.outputs))
                 for note in stage.notes:
                     lines.append(f"     note: {note}")
 
         for note in self.notes:
             lines.append(f"Planner note: {note}")
 
-        return "\n".join(f"- {line}" if not line.startswith("  ") else line for line in lines)
+        return "\n".join(
+            f"- {line}" if not line.startswith("  ") else line for line in lines
+        )
 
 
 # Canonical EPC relationship graph.  These are schema facts, not model guesses.
 PROJECT_PO = JoinEdge("projects", "project_id", "purchase_orders", "project_id")
 PO_VENDOR = JoinEdge("purchase_orders", "vendor_id", "vendors", "vendor_id")
 PO_ITEM = JoinEdge("purchase_orders", "po_id", "purchase_order_items", "po_id")
-ITEM_MATERIAL = JoinEdge("purchase_order_items", "material_id", "materials", "material_id")
+ITEM_MATERIAL = JoinEdge(
+    "purchase_order_items", "material_id", "materials", "material_id"
+)
 PROJECT_EXPENSE = JoinEdge("projects", "project_id", "project_expenses", "project_id")
-PROJECT_ACTIVITY = JoinEdge("projects", "project_id", "construction_activities", "project_id")
-ACTIVITY_CONTRACTOR = JoinEdge("construction_activities", "contractor_id", "contractors", "contractor_id")
-PROJECT_MILESTONE = JoinEdge("projects", "project_id", "project_milestones", "project_id")
-ITEM_DELIVERY = JoinEdge("purchase_order_items", "po_item_id", "material_deliveries", "po_item_id")
+PROJECT_ACTIVITY = JoinEdge(
+    "projects", "project_id", "construction_activities", "project_id"
+)
+ACTIVITY_CONTRACTOR = JoinEdge(
+    "construction_activities", "contractor_id", "contractors", "contractor_id"
+)
+PROJECT_MILESTONE = JoinEdge(
+    "projects", "project_id", "project_milestones", "project_id"
+)
+ITEM_DELIVERY = JoinEdge(
+    "purchase_order_items", "po_item_id", "material_deliveries", "po_item_id"
+)
 
 
 def _normalize_question_text(question: str) -> str:
@@ -275,7 +256,10 @@ def _asks_po_vendor_project_details(q: str) -> bool:
     return bool(
         _has(q, r"\bpurchase\s+orders?\b")
         and _has(q, r"\bprojects?\b")
-        and _has(q, r"\b(vendor|vendors|supplier|suppliers|contractor\s*/\s*vendor|contractor/vendor)\b")
+        and _has(
+            q,
+            r"\b(vendor|vendors|supplier|suppliers|contractor\s*/\s*vendor|contractor/vendor)\b",
+        )
         and _has(q, r"\b(show|list|display|give|along\s+with|details?)\b")
     )
 
@@ -339,8 +323,7 @@ def _asks_project_budget_utilisation_report(q: str) -> bool:
         and _has(q, r"\bapproved\s+budget\b")
         and _has(q, r"\b(expense|expenses|spent|spending)\b")
         and (
-            _has(q, r"\bremaining\s+budget\b")
-            or _has(q, r"\b(percent|percentage|%)\b")
+            _has(q, r"\bremaining\s+budget\b") or _has(q, r"\b(percent|percentage|%)\b")
         )
     )
 
@@ -350,7 +333,9 @@ def _asks_material_delivery_balance(q: str) -> bool:
 
     return bool(
         _has(q, r"\bmaterials?\b")
-        and _has(q, r"\b(deliver(?:y|ies|ed)|ordered\s+quantity|remaining\s+quantity)\b")
+        and _has(
+            q, r"\b(deliver(?:y|ies|ed)|ordered\s+quantity|remaining\s+quantity)\b"
+        )
         and _has(
             q,
             r"\b(not\s+(?:been\s+)?fully\s+delivered|not\s+fully\s+delivered|"
@@ -443,9 +428,7 @@ def _split_question_into_instruction_units(
     such as "and show", "then order", or "and return".
     """
 
-    text = " ".join(
-        str(question or "").strip().split()
-    )
+    text = " ".join(str(question or "").strip().split())
     if not text:
         return []
 
@@ -468,11 +451,7 @@ def _split_question_into_instruction_units(
             units[0],
             flags=re.IGNORECASE,
         )
-        directive_parts = [
-            item.strip()
-            for item in directive_parts
-            if item.strip()
-        ]
+        directive_parts = [item.strip() for item in directive_parts if item.strip()]
         if len(directive_parts) > 1:
             units = directive_parts
 
@@ -502,15 +481,11 @@ def _extract_clause_outputs(
             continue
 
         if output_name not in outputs:
-            outputs.append(
-                output_name
-            )
+            outputs.append(output_name)
 
         for table_name in owner_tables:
             if table_name not in tables:
-                tables.append(
-                    table_name
-                )
+                tables.append(table_name)
 
     return (
         tuple(outputs),
@@ -526,12 +501,9 @@ def _clause_roles(
 
     roles: list[str] = []
 
-    if (
-        outputs
-        and _has(
-            clause_text,
-            r"\b(show|list|display|return|include|give|which|what|find)\b",
-        )
+    if outputs and _has(
+        clause_text,
+        r"\b(show|list|display|return|include|give|which|what|find)\b",
     ):
         roles.append("output/selection")
 
@@ -554,12 +526,9 @@ def _clause_roles(
         or "remaining_quantity" in outputs
     )
 
-    if (
-        delivery_balance_logic
-        or _has(
-            clause_text,
-            r"\b(total|sum|count|average|avg|most|fewest|remaining\s+quantity)\b",
-        )
+    if delivery_balance_logic or _has(
+        clause_text,
+        r"\b(total|sum|count|average|avg|most|fewest|remaining\s+quantity)\b",
     ):
         roles.append("aggregation")
 
@@ -592,9 +561,7 @@ def _clause_sql_operations(
     operations: list[str] = []
 
     if outputs:
-        operations.append(
-            "SELECT " + ", ".join(outputs)
-        )
+        operations.append("SELECT " + ", ".join(outputs))
 
     delivery_aggregate_required = bool(
         _has(
@@ -669,31 +636,21 @@ def _clause_sql_operations(
             )
             else "as requested"
         )
-        operations.append(
-            f"ORDER BY requested field {direction}"
-        )
+        operations.append(f"ORDER BY requested field {direction}")
 
     if _has(
         clause_text,
         r"\b(highest|largest|greatest|most)\b",
     ):
-        operations.append(
-            "ORDER BY ranking metric DESC"
-        )
-        operations.append(
-            "LIMIT 1 when the question asks for one winner"
-        )
+        operations.append("ORDER BY ranking metric DESC")
+        operations.append("LIMIT 1 when the question asks for one winner")
 
     if _has(
         clause_text,
         r"\b(lowest|least|smallest|fewest)\b",
     ):
-        operations.append(
-            "ORDER BY ranking metric ASC"
-        )
-        operations.append(
-            "LIMIT 1 when the question asks for one winner"
-        )
+        operations.append("ORDER BY ranking metric ASC")
+        operations.append("LIMIT 1 when the question asks for one winner")
 
     if (
         len(set(tables)) > 1
@@ -704,11 +661,7 @@ def _clause_sql_operations(
             "JOIN required tables only through schema-declared relationships"
         )
 
-    return tuple(
-        dict.fromkeys(
-            operations
-        )
-    )
+    return tuple(dict.fromkeys(operations))
 
 
 def decompose_question(
@@ -722,9 +675,7 @@ def decompose_question(
     aggregation logic stated in the first sentence.
     """
 
-    units = _split_question_into_instruction_units(
-        question
-    )
+    units = _split_question_into_instruction_units(question)
 
     clauses: list[QueryClause] = []
 
@@ -732,16 +683,12 @@ def decompose_question(
         units,
         start=1,
     ):
-        normalized = _normalize_question_text(
-            unit
-        )
+        normalized = _normalize_question_text(unit)
 
         (
             outputs,
             tables,
-        ) = _extract_clause_outputs(
-            normalized
-        )
+        ) = _extract_clause_outputs(normalized)
 
         roles = _clause_roles(
             normalized,
@@ -754,9 +701,7 @@ def decompose_question(
             tables,
         )
 
-        dependency_tables = list(
-            tables
-        )
+        dependency_tables = list(tables)
 
         delivery_dependency = bool(
             _has(
@@ -773,13 +718,9 @@ def decompose_question(
                 "material_deliveries",
             ):
                 if dependency not in dependency_tables:
-                    dependency_tables.append(
-                        dependency
-                    )
+                    dependency_tables.append(dependency)
 
-        tables = tuple(
-            dependency_tables
-        )
+        tables = tuple(dependency_tables)
 
         clauses.append(
             QueryClause(
@@ -806,9 +747,7 @@ def build_question_decomposition_prompt(
     joins, aggregates and filters.
     """
 
-    clauses = decompose_question(
-        question
-    )
+    clauses = decompose_question(question)
 
     if not clauses:
         return (
@@ -823,13 +762,9 @@ def build_question_decomposition_prompt(
     ]
 
     for clause in clauses:
-        lines.append(
-            clause.to_prompt()
-        )
+        lines.append(clause.to_prompt())
 
-    return "\n".join(
-        lines
-    )
+    return "\n".join(lines)
 
 
 def build_query_plan(question: str) -> QueryPlan:
@@ -842,7 +777,9 @@ def build_query_plan(question: str) -> QueryPlan:
     # Compound: highest percentage of budget + top-N expense categories.
     # ------------------------------------------------------------------
     if _asks_highest_budget_percentage_with_categories(q):
-        top_n_match = re.search(r"\b(\d+)\s+(?:largest|highest|top)\s+expense\s+categor", q)
+        top_n_match = re.search(
+            r"\b(\d+)\s+(?:largest|highest|top)\s+expense\s+categor", q
+        )
         top_n = int(top_n_match.group(1)) if top_n_match else 3
         return QueryPlan(
             question=question,
@@ -864,7 +801,13 @@ def build_query_plan(question: str) -> QueryPlan:
                         "COALESCE missing totals to 0",
                         "percentage_spent = total_expenses * 100.0 / approved_budget",
                     ),
-                    outputs=("project_id", "project_name", "approved_budget", "total_expenses", "percentage_spent"),
+                    outputs=(
+                        "project_id",
+                        "project_name",
+                        "approved_budget",
+                        "total_expenses",
+                        "percentage_spent",
+                    ),
                 ),
                 QueryStage(
                     name="top_project",
@@ -875,7 +818,10 @@ def build_query_plan(question: str) -> QueryPlan:
                     name="category_spending",
                     objective="For the selected project only, aggregate spending by expense_category.",
                     tables=("project_expenses",),
-                    operations=("GROUP BY expense_category", "SUM(amount) AS category_expense"),
+                    operations=(
+                        "GROUP BY expense_category",
+                        "SUM(amount) AS category_expense",
+                    ),
                     outputs=("expense_category", "category_expense"),
                 ),
                 QueryStage(
@@ -926,7 +872,12 @@ def build_query_plan(question: str) -> QueryPlan:
                 QueryStage(
                     name="associated_records",
                     objective="Fetch that selected vendor's purchase orders, their project information, PO items, and materials.",
-                    tables=("purchase_orders", "projects", "purchase_order_items", "materials"),
+                    tables=(
+                        "purchase_orders",
+                        "projects",
+                        "purchase_order_items",
+                        "materials",
+                    ),
                     outputs=(
                         "vendor_name",
                         "performance_rating",
@@ -1007,7 +958,12 @@ def build_query_plan(question: str) -> QueryPlan:
                         "ORDER BY difference DESC",
                         "LIMIT 1",
                     ),
-                    outputs=("project_name", "total_po_amount", "total_expenses", "difference"),
+                    outputs=(
+                        "project_name",
+                        "total_po_amount",
+                        "total_expenses",
+                        "difference",
+                    ),
                 ),
             ],
             notes=[
@@ -1189,7 +1145,9 @@ def build_query_plan(question: str) -> QueryPlan:
                             name="latest_status",
                             objective="Obtain one latest delivery_status for each purchase-order item when a delivery event exists.",
                             tables=("material_deliveries",),
-                            operations=("rank delivery events by actual_delivery_date and delivery_id DESC",),
+                            operations=(
+                                "rank delivery events by actual_delivery_date and delivery_id DESC",
+                            ),
                             outputs=("po_item_id", "delivery_status"),
                         )
                     ]
@@ -1308,7 +1266,9 @@ def build_query_plan(question: str) -> QueryPlan:
                 QueryStage(
                     name="threshold",
                     objective="Apply the percentage-of-budget threshold to the aggregated project total.",
-                    operations=("HAVING SUM(amount) compared with approved_budget * requested ratio",),
+                    operations=(
+                        "HAVING SUM(amount) compared with approved_budget * requested ratio",
+                    ),
                 ),
             ],
             notes=[
@@ -1390,16 +1350,12 @@ def build_query_plan_hard_constraints_prompt(
     lines: list[str] = []
 
     if plan.result_grain:
-        lines.append(
-            "RESULT GRAIN: " + plan.result_grain
-        )
+        lines.append("RESULT GRAIN: " + plan.result_grain)
 
     if plan.column_bindings:
         lines.append("COLUMN OWNERSHIP / DERIVATIONS:")
         for binding in plan.column_bindings:
-            lines.append(
-                "- " + binding.to_prompt()
-            )
+            lines.append("- " + binding.to_prompt())
 
     if plan.require_separate_preaggregation:
         lines.append(
@@ -1417,5 +1373,3 @@ def build_query_plan_hard_constraints_prompt(
         return "No additional hard planner constraints."
 
     return "\n".join(lines)
-
-

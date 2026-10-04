@@ -78,7 +78,9 @@ def _sorted_lsh_query(monkeypatch):
 
     lsh = retriever.get_value_index().lsh
     original_query = lsh.query
-    monkeypatch.setattr(lsh, "query", lambda signature: sorted(original_query(signature)))
+    monkeypatch.setattr(
+        lsh, "query", lambda signature: sorted(original_query(signature))
+    )
 
 
 @pytest.fixture(autouse=True)
@@ -121,7 +123,10 @@ def captured_calls(calls) -> list[dict]:
         {
             "label": label,
             "messages": [
-                {"role": message["role"], "content_lines": text_lines(message["content"])}
+                {
+                    "role": message["role"],
+                    "content_lines": text_lines(message["content"]),
+                }
                 for message in messages
             ],
         }
@@ -144,7 +149,11 @@ def summarize_state(state: ReasoningState, schema: str) -> dict:
         "execution_result": state.execution_result,
         "execution_error": state.execution_error,
         "reasoning_history": [
-            {"action": step.action.value, "action_name": step.action_name, "output": step.output}
+            {
+                "action": step.action.value,
+                "action_name": step.action_name,
+                "output": step.output,
+            }
             for step in state.reasoning_history
         ],
         "used_actions": sorted(action.value for action in state.used_actions),
@@ -681,7 +690,12 @@ def test_shared_support_plan_llm_reply(fake_llm):
 
     # A malformed (untagged) PLAN reply: shared plan fails, per-action calls run.
     clear_intermediate_action_cache()
-    fake_llm.script = scripted({"PLAN": "<A1>only one block</A1>", "A1": "REPHRASED_QUESTION:\nx\nCONDITIONS:\n- None"})
+    fake_llm.script = scripted(
+        {
+            "PLAN": "<A1>only one block</A1>",
+            "A1": "REPHRASED_QUESTION:\nx\nCONDITIONS:\n- None",
+        }
+    )
     fallback_steps = run_actions(
         fake_llm,
         ReasoningState(question=question, database_schema=schema),
@@ -692,15 +706,23 @@ def test_shared_support_plan_llm_reply(fake_llm):
 
     assert_golden(
         "actions__shared_support_plan_llm",
-        {"question": question, "tagged_plan_reply": steps, "malformed_plan_reply": fallback_steps},
+        {
+            "question": question,
+            "tagged_plan_reply": steps,
+            "malformed_plan_reply": fallback_steps,
+        },
     )
 
 
 def failing_state(question: str, sql: str, schema: str, **fields) -> ReasoningState:
     """A state whose A5 SQL was executed for real, like the legacy A6 scripts."""
 
-    state = ReasoningState(question=question, database_schema=schema, generated_sql=sql, **fields)
-    state.add_reasoning_step(ActionType.SQL_GENERATION, ACTION_NAMES[ActionType.SQL_GENERATION], sql)
+    state = ReasoningState(
+        question=question, database_schema=schema, generated_sql=sql, **fields
+    )
+    state.add_reasoning_step(
+        ActionType.SQL_GENERATION, ACTION_NAMES[ActionType.SQL_GENERATION], sql
+    )
     execute_sql_and_update_state(state=state, sql=sql)
     return state
 
@@ -827,23 +849,45 @@ def test_prompt_builders_direct():
     empty_state = ReasoningState(question=question, database_schema=schema)
 
     history_state = ReasoningState(question=question, database_schema=schema)
-    history_state.add_reasoning_step(ActionType.QUESTION_REPHRASING, "Question Rephrasing", "REPHRASED_QUESTION:\nx\n\nCONDITIONS:\n- None")
-    history_state.add_reasoning_step(ActionType.SCHEMA_SELECTION, "Schema Selection", "TABLES:\n- projects")
-    history_state.reasoning_history.append(
-        ReasoningStep(ActionType.QUESTION_REPHRASING, "A5 candidate diversity requirement", "  Use another projection.  ")
+    history_state.add_reasoning_step(
+        ActionType.QUESTION_REPHRASING,
+        "Question Rephrasing",
+        "REPHRASED_QUESTION:\nx\n\nCONDITIONS:\n- None",
+    )
+    history_state.add_reasoning_step(
+        ActionType.SCHEMA_SELECTION, "Schema Selection", "TABLES:\n- projects"
     )
     history_state.reasoning_history.append(
-        ReasoningStep(ActionType.QUESTION_REPHRASING, "Grounded recovery guidance", "RECOVERY MODE. Be exact.")
+        ReasoningStep(
+            ActionType.QUESTION_REPHRASING,
+            "A5 candidate diversity requirement",
+            "  Use another projection.  ",
+        )
     )
     history_state.reasoning_history.append(
-        ReasoningStep(ActionType.QUESTION_REPHRASING, "A5 candidate diversity requirement", "   ")
+        ReasoningStep(
+            ActionType.QUESTION_REPHRASING,
+            "Grounded recovery guidance",
+            "RECOVERY MODE. Be exact.",
+        )
+    )
+    history_state.reasoning_history.append(
+        ReasoningStep(
+            ActionType.QUESTION_REPHRASING, "A5 candidate diversity requirement", "   "
+        )
     )
 
     warning_state = ReasoningState(
         question=question,
         database_schema=schema,
         generated_sql="SELECT p.project_name FROM projects p ORDER BY p.project_name",
-        execution_result={"success": True, "semantic_warnings": ["Unrequested ORDER BY lowers SQL quality.", "Second warning."]},
+        execution_result={
+            "success": True,
+            "semantic_warnings": [
+                "Unrequested ORDER BY lowers SQL quality.",
+                "Second warning.",
+            ],
+        },
     )
     clean_state = ReasoningState(
         question=question,
@@ -862,7 +906,9 @@ def test_prompt_builders_direct():
     snapshot = {
         "SYSTEM_PROMPT": text_lines(SYSTEM_PROMPT),
         "SQL_REVISION_SYSTEM_PROMPT": text_lines(SQL_REVISION_SYSTEM_PROMPT),
-        "get_action_prompt": {action.value: text_lines(get_action_prompt(action)) for action in ActionType},
+        "get_action_prompt": {
+            action.value: text_lines(get_action_prompt(action)) for action in ActionType
+        },
         "build_reasoning_history": {
             "empty": build_reasoning_history(empty_state),
             "with_steps": text_lines(build_reasoning_history(history_state)),
@@ -876,13 +922,21 @@ def test_prompt_builders_direct():
         ),
         "build_sql_revision_prompt": {
             "no_sql_no_feedback": text_lines(build_sql_revision_prompt(empty_state)),
-            "semantic_warnings_only": text_lines(build_sql_revision_prompt(warning_state)),
+            "semantic_warnings_only": text_lines(
+                build_sql_revision_prompt(warning_state)
+            ),
             "clean_no_warnings": text_lines(build_sql_revision_prompt(clean_state)),
-            "no_such_column_owner_hint": text_lines(build_sql_revision_prompt(owner_state)),
+            "no_such_column_owner_hint": text_lines(
+                build_sql_revision_prompt(owner_state)
+            ),
         },
         "build_sql_revision_retry_prompt": {
             "rejected_none": text_lines(
-                build_sql_revision_retry_prompt(empty_state, rejected_sql=None, rejection_reason="A6 first repair could not be parsed as SQL.")
+                build_sql_revision_retry_prompt(
+                    empty_state,
+                    rejected_sql=None,
+                    rejection_reason="A6 first repair could not be parsed as SQL.",
+                )
             ),
             "rejected_owner_error": text_lines(
                 build_sql_revision_retry_prompt(
@@ -940,7 +994,9 @@ def test_action_prompt_hashes_corpus(fake_llm):
         fake_llm.calls.clear()
         plan_ready = prepare_shared_support_plan(state)
         for label, messages in fake_llm.calls:
-            prompts[f"{label}_request"] = json.dumps(messages, ensure_ascii=False, sort_keys=True)
+            prompts[f"{label}_request"] = json.dumps(
+                messages, ensure_ascii=False, sort_keys=True
+            )
 
         snapshot[question] = {
             "shared_plan_ready": plan_ready,
@@ -951,4 +1007,3 @@ def test_action_prompt_hashes_corpus(fake_llm):
         }
 
     assert_golden("actions__prompt_hashes_corpus", snapshot)
-

@@ -21,8 +21,6 @@ router = APIRouter(
 )
 
 
-
-
 # Routing guard only. This does NOT generate SQL or answer a database question.
 # It prevents obvious EPC database requests from being mistaken for general chat.
 # After this guard returns DATABASE_QUERY, the normal Alpha-SQL MCTS search runs.
@@ -139,10 +137,7 @@ def _clean_context_resolution(
     resolved = generated_text.strip().strip("`").strip()
     resolved = _CONTEXT_PREFIX_PATTERN.sub("", resolved).strip()
 
-    if (
-        not resolved
-        or len(resolved) > _MAX_RESOLVED_MESSAGE_CHARS
-    ):
+    if not resolved or len(resolved) > _MAX_RESOLVED_MESSAGE_CHARS:
         return fallback_message
 
     # The resolver is asked for one standalone message only. Collapse accidental
@@ -286,10 +281,7 @@ def process_chat_message(
     if intent == MessageIntent.DATABASE_QUERY:
         return ChatResponse(
             intent=intent,
-            reply=(
-                "This request requires information "
-                "from the EPC database."
-            ),
+            reply=("This request requires information from the EPC database."),
             should_run_mcts=True,
             should_run_classification=False,
             resolved_message=resolved_message,
@@ -298,10 +290,7 @@ def process_chat_message(
 
     return ChatResponse(
         intent=MessageIntent.CLASSIFICATION,
-        reply=(
-            "This request should be processed by "
-            "the classification workflow."
-        ),
+        reply=("This request should be processed by the classification workflow."),
         should_run_mcts=False,
         should_run_classification=True,
         resolved_message=resolved_message,

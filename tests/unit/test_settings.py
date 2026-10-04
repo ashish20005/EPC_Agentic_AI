@@ -21,42 +21,103 @@ pytestmark = pytest.mark.unit
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 EXPECTED_NAMES = {
-    "WRENCH_CHAT_URL", "WRENCH_CHAT_MODEL", "WRENCH_CHAT_API_KEY",
-    "WRENCH_CHAT_SEND_OPTIONAL_PARAMS", "LLM_TIMEOUT_SECONDS",
-    "MCTS_PARALLEL_WORKERS", "MCTS_RECOVERY_PARALLEL_WORKERS",
-    "MCTS_SIMPLE_ROLLOUTS", "MCTS_COMPLEX_ROLLOUTS", "MCTS_EXPANSION_SAMPLES",
-    "MCTS_EXPANSION_TEMPERATURE", "MCTS_SIMULATION_TEMPERATURE",
-    "MCTS_MAX_SIMULATION_STEPS", "MCTS_RUNTIME_EXPANSION_SAMPLES",
-    "MCTS_COMPLEX_EARLY_STOP_ENABLED", "MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS",
-    "MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING", "MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO",
+    "WRENCH_CHAT_URL",
+    "WRENCH_CHAT_MODEL",
+    "WRENCH_CHAT_API_KEY",
+    "WRENCH_CHAT_SEND_OPTIONAL_PARAMS",
+    "LLM_TIMEOUT_SECONDS",
+    "MCTS_PARALLEL_WORKERS",
+    "MCTS_RECOVERY_PARALLEL_WORKERS",
+    "MCTS_SIMPLE_ROLLOUTS",
+    "MCTS_COMPLEX_ROLLOUTS",
+    "MCTS_EXPANSION_SAMPLES",
+    "MCTS_EXPANSION_TEMPERATURE",
+    "MCTS_SIMULATION_TEMPERATURE",
+    "MCTS_MAX_SIMULATION_STEPS",
+    "MCTS_RUNTIME_EXPANSION_SAMPLES",
+    "MCTS_COMPLEX_EARLY_STOP_ENABLED",
+    "MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS",
+    "MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING",
+    "MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO",
     "MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY",
-    "ALPHA_SQL_BACKEND_TIMEOUT_SECONDS", "FINAL_ANSWER_USE_LLM",
-    "ALPHASQL_ACTION_TRACE", "ALPHASQL_ACTION_TRACE_DIR",
-    "ALPHASQL_ACTION_TRACE_MAX_CHARS", "ALPHASQL_ACTION_TRACE_SESSION_RESET",
+    "ALPHA_SQL_BACKEND_TIMEOUT_SECONDS",
+    "FINAL_ANSWER_USE_LLM",
+    "ALPHASQL_ACTION_TRACE",
+    "ALPHASQL_ACTION_TRACE_DIR",
+    "ALPHASQL_ACTION_TRACE_MAX_CHARS",
+    "ALPHASQL_ACTION_TRACE_SESSION_RESET",
 }
 
 # (env var, Settings property, default, raw value to set, parsed value)
 PROPERTY_CASES = [
-    ("WRENCH_CHAT_URL", "wrench_chat_url", "https://llm-endpoint.invalid/chat", "  http://x/chat ", "http://x/chat"),
+    (
+        "WRENCH_CHAT_URL",
+        "wrench_chat_url",
+        "https://llm-endpoint.invalid/chat",
+        "  http://x/chat ",
+        "http://x/chat",
+    ),
     ("WRENCH_CHAT_MODEL", "wrench_chat_model", "gpt-5.2-chat", " m1 ", "m1"),
     ("WRENCH_CHAT_API_KEY", "wrench_chat_api_key", "", " k ", "k"),
-    ("WRENCH_CHAT_SEND_OPTIONAL_PARAMS", "wrench_chat_send_optional_params", False, "Yes", True),
+    (
+        "WRENCH_CHAT_SEND_OPTIONAL_PARAMS",
+        "wrench_chat_send_optional_params",
+        False,
+        "Yes",
+        True,
+    ),
     ("LLM_TIMEOUT_SECONDS", "llm_timeout_seconds", 120.0, "30.5", 30.5),
     ("MCTS_PARALLEL_WORKERS", "mcts_parallel_workers", 3, "7", 7),
     ("MCTS_RECOVERY_PARALLEL_WORKERS", "mcts_recovery_parallel_workers", 3, "2", 2),
     ("MCTS_SIMPLE_ROLLOUTS", "mcts_simple_rollouts", 6, "4", 4),
     ("MCTS_COMPLEX_ROLLOUTS", "mcts_complex_rollouts", 12, "9", 9),
     ("MCTS_RUNTIME_EXPANSION_SAMPLES", "mcts_runtime_expansion_samples", 1, "2", 2),
-    ("MCTS_COMPLEX_EARLY_STOP_ENABLED", "mcts_complex_early_stop_enabled", True, "off", False),
-    ("MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS", "mcts_complex_early_stop_min_rollouts", 5, "6", 6),
-    ("MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING", "mcts_complex_early_stop_min_matching", 3, "4", 4),
-    ("MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO", "mcts_complex_early_stop_min_match_ratio", 0.60, "0.7", 0.7),
-    ("MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY", "mcts_complex_early_stop_min_semantic_quality", 0.95, "0.9", 0.9),
+    (
+        "MCTS_COMPLEX_EARLY_STOP_ENABLED",
+        "mcts_complex_early_stop_enabled",
+        True,
+        "off",
+        False,
+    ),
+    (
+        "MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS",
+        "mcts_complex_early_stop_min_rollouts",
+        5,
+        "6",
+        6,
+    ),
+    (
+        "MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING",
+        "mcts_complex_early_stop_min_matching",
+        3,
+        "4",
+        4,
+    ),
+    (
+        "MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO",
+        "mcts_complex_early_stop_min_match_ratio",
+        0.60,
+        "0.7",
+        0.7,
+    ),
+    (
+        "MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY",
+        "mcts_complex_early_stop_min_semantic_quality",
+        0.95,
+        "0.9",
+        0.9,
+    ),
     ("FINAL_ANSWER_USE_LLM", "final_answer_use_llm", False, "TRUE", True),
     ("ALPHASQL_ACTION_TRACE", "action_trace_enabled", True, "disabled", False),
     ("ALPHASQL_ACTION_TRACE_MAX_CHARS", "action_trace_max_chars", 8000, "500", 500),
     ("ALPHASQL_ACTION_TRACE_DIR", "action_trace_dir", None, "", ""),
-    ("ALPHASQL_ACTION_TRACE_SESSION_RESET", "action_trace_session_reset", False, "anything", True),
+    (
+        "ALPHASQL_ACTION_TRACE_SESSION_RESET",
+        "action_trace_session_reset",
+        False,
+        "anything",
+        True,
+    ),
 ]
 
 
@@ -68,13 +129,21 @@ def test_env_var_names_are_unchanged():
 def test_env_example_documents_every_name():
     text = (REPO_ROOT / ".env.example").read_text(encoding="utf-8")
     documented = set(re.findall(r"^#?\s*([A-Z][A-Z0-9_]+)=", text, flags=re.M))
-    missing = EXPECTED_NAMES - documented - {
-        # read per request by the service; documented in app/settings.py
-        "MCTS_EXPANSION_SAMPLES", "MCTS_MAX_SIMULATION_STEPS",
-        "MCTS_EXPANSION_TEMPERATURE", "MCTS_SIMULATION_TEMPERATURE",
-        "MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS", "MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING",
-        "MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO", "MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY",
-    }
+    missing = (
+        EXPECTED_NAMES
+        - documented
+        - {
+            # read per request by the service; documented in app/settings.py
+            "MCTS_EXPANSION_SAMPLES",
+            "MCTS_MAX_SIMULATION_STEPS",
+            "MCTS_EXPANSION_TEMPERATURE",
+            "MCTS_SIMULATION_TEMPERATURE",
+            "MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS",
+            "MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING",
+            "MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO",
+            "MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY",
+        }
+    )
     assert not missing
 
 
@@ -116,7 +185,13 @@ def test_deprecated_temperatures_warn_once(monkeypatch, caplog):
     with caplog.at_level(logging.WARNING, logger="app.settings"):
         assert get_float_environment_value("MCTS_EXPANSION_TEMPERATURE", 0.25) == 0.4
         assert get_float_environment_value("MCTS_EXPANSION_TEMPERATURE", 0.25) == 0.4
-    assert sum("MCTS_EXPANSION_TEMPERATURE is deprecated" in r.message for r in caplog.records) == 1
+    assert (
+        sum(
+            "MCTS_EXPANSION_TEMPERATURE is deprecated" in r.message
+            for r in caplog.records
+        )
+        == 1
+    )
 
 
 def test_no_environment_reads_outside_settings():

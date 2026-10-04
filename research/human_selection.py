@@ -78,9 +78,7 @@ def format_execution_result(
             execution_result,
             start=1,
         ):
-            formatted_rows.append(
-                f"Row {row_number}: {row}"
-            )
+            formatted_rows.append(f"Row {row_number}: {row}")
 
         return "\n".join(formatted_rows)
 
@@ -96,22 +94,14 @@ def display_candidate(
     """
 
     output_function("\n" + "=" * 70)
-    output_function(
-        f"CANDIDATE {candidate.rank}"
-    )
+    output_function(f"CANDIDATE {candidate.rank}")
     output_function("=" * 70)
 
-    output_function(
-        f"Reward: {candidate.reward:.3f}"
-    )
+    output_function(f"Reward: {candidate.reward:.3f}")
 
-    output_function(
-        f"Occurrences: {candidate.occurrence_count}"
-    )
+    output_function(f"Occurrences: {candidate.occurrence_count}")
 
-    output_function(
-        f"Reasoning path: {' → '.join(candidate.path)}"
-    )
+    output_function(f"Reasoning path: {' → '.join(candidate.path)}")
 
     output_function("\nSQL:")
     output_function(candidate.sql)
@@ -125,11 +115,7 @@ def display_candidate(
 
     output_function("\nExecution result:")
 
-    output_function(
-        format_execution_result(
-            candidate.execution_result
-        )
-    )
+    output_function(format_execution_result(candidate.execution_result))
 
 
 def display_top_candidates(
@@ -144,31 +130,20 @@ def display_top_candidates(
     """
 
     if maximum_candidates <= 0:
-        raise ValueError(
-            "maximum_candidates must be greater than zero."
-        )
+        raise ValueError("maximum_candidates must be greater than zero.")
 
-    displayed_candidates = ranked_candidates[
-        :maximum_candidates
-    ]
+    displayed_candidates = ranked_candidates[:maximum_candidates]
 
     if not displayed_candidates:
-        output_function(
-            "No SQL candidates are available for approval."
-        )
+        output_function("No SQL candidates are available for approval.")
 
         return []
 
     output_function("\n" + "#" * 70)
-    output_function(
-        "HUMAN-IN-THE-LOOP SQL APPROVAL"
-    )
+    output_function("HUMAN-IN-THE-LOOP SQL APPROVAL")
     output_function("#" * 70)
 
-    output_function(
-        "\nReview the SQL candidates generated "
-        "after all MCTS rollouts."
-    )
+    output_function("\nReview the SQL candidates generated after all MCTS rollouts.")
 
     for candidate in displayed_candidates:
         display_candidate(
@@ -197,10 +172,7 @@ def request_candidate_selection(
             approved=False,
             selected_candidate=None,
             selected_rank=None,
-            message=(
-                "No candidates were available "
-                "for human approval."
-            ),
+            message=("No candidates were available for human approval."),
         )
 
     valid_candidate_numbers = {
@@ -214,27 +186,18 @@ def request_candidate_selection(
     while True:
         output_function("\n" + "-" * 70)
 
-        output_function(
-            "Select a candidate by entering its number."
-        )
+        output_function("Select a candidate by entering its number.")
 
-        output_function(
-            "Enter 0 to reject all candidates."
-        )
+        output_function("Enter 0 to reject all candidates.")
 
-        choice = input_function(
-            "Your selection: "
-        ).strip()
+        choice = input_function("Your selection: ").strip()
 
         if choice == "0":
             return HumanSelectionResult(
                 approved=False,
                 selected_candidate=None,
                 selected_rank=None,
-                message=(
-                    "The human reviewer rejected "
-                    "all SQL candidates."
-                ),
+                message=("The human reviewer rejected all SQL candidates."),
             )
 
         if choice not in valid_candidate_numbers:
@@ -249,28 +212,20 @@ def request_candidate_selection(
 
         candidate_index = int(choice) - 1
 
-        selected_candidate = displayed_candidates[
-            candidate_index
-        ]
+        selected_candidate = displayed_candidates[candidate_index]
 
         if selected_candidate.execution_error:
-            output_function(
-                "\nWarning: This candidate has "
-                "an execution error."
-            )
+            output_function("\nWarning: This candidate has an execution error.")
 
-            confirmation = input_function(
-                "Approve it anyway? (yes/no): "
-            ).strip().lower()
+            confirmation = (
+                input_function("Approve it anyway? (yes/no): ").strip().lower()
+            )
 
             if confirmation not in {
                 "yes",
                 "y",
             }:
-                output_function(
-                    "Candidate was not approved. "
-                    "Choose another candidate."
-                )
+                output_function("Candidate was not approved. Choose another candidate.")
 
                 continue
 
@@ -278,11 +233,7 @@ def request_candidate_selection(
             approved=True,
             selected_candidate=selected_candidate,
             selected_rank=selected_candidate.rank,
-            message=(
-                "Candidate "
-                f"{selected_candidate.rank} "
-                "was approved."
-            ),
+            message=(f"Candidate {selected_candidate.rank} was approved."),
         )
 
 
@@ -317,16 +268,10 @@ def perform_human_selection(
 
     if selection_result.approved:
         output_function("\nApproved SQL:")
-        output_function(
-            selection_result.final_sql or ""
-        )
+        output_function(selection_result.final_sql or "")
 
         output_function("\nApproved execution result:")
 
-        output_function(
-            format_execution_result(
-                selection_result.execution_result
-            )
-        )
+        output_function(format_execution_result(selection_result.execution_result))
 
     return selection_result

@@ -23,7 +23,11 @@ from app.alpha_sql.question_intent import (
     detect_direct_projection_columns,
 )
 from app.alpha_sql.state import ReasoningState
-from app.api.chat import ChatRequest, looks_like_epc_database_query, process_chat_message
+from app.api.chat import (
+    ChatRequest,
+    looks_like_epc_database_query,
+    process_chat_message,
+)
 
 pytestmark = pytest.mark.unit
 
@@ -31,7 +35,9 @@ LOCATION_QUESTION = (
     "show me activity name , completion percentage and delay reason "
     "for location kochi , kerala"
 )
-TYPO_SELECTIVE_QUESTION = "give me order data , delivy date and po status of orded quantit is 20"
+TYPO_SELECTIVE_QUESTION = (
+    "give me order data , delivy date and po status of orded quantit is 20"
+)
 
 
 def _filters(intent) -> set[tuple[str, str, str]]:
@@ -52,14 +58,20 @@ def test_v15_location_filter_is_not_an_output_column():
         "show me activity name , completion percentage and delay reason"
     )
     assert detect_direct_projection_columns(LOCATION_QUESTION) == [
-        "activity_name", "completion_percentage", "delay_reason"
+        "activity_name",
+        "completion_percentage",
+        "delay_reason",
     ]
     assert intent.require_exact_direct_projection is True
     assert intent.exact_direct_output_columns == [
-        "activity_name", "completion_percentage", "delay_reason"
+        "activity_name",
+        "completion_percentage",
+        "delay_reason",
     ]
     assert intent.required_output_columns == {
-        "activity_name", "completion_percentage", "delay_reason"
+        "activity_name",
+        "completion_percentage",
+        "delay_reason",
     }
     assert {"construction_activities", "projects"} <= intent.required_tables
 
@@ -70,7 +82,9 @@ def test_v15_typo_selective_projection_still_works():
     intent = build_question_intent(TYPO_SELECTIVE_QUESTION)
 
     assert intent.exact_direct_output_columns == [
-        "order_date", "expected_delivery_date", "po_status"
+        "order_date",
+        "expected_delivery_date",
+        "po_status",
     ]
     assert any(
         item.column == "ordered_quantity" and item.value == "20"
@@ -117,7 +131,9 @@ def test_v15_a6_skips_llm_for_ungrounded_explicit_entity(fake_llm):
     state = ReasoningState(question="show vendor id of Electrk sys", database_schema="")
     state.generated_sql = sql
     state.execution_result = {"success": False, "message": "x"}
-    state.execution_error = "Explicit entity lookup could not be grounded: vendor_name='Electrk sys'."
+    state.execution_error = (
+        "Explicit entity lookup could not be grounded: vendor_name='Electrk sys'."
+    )
 
     result = ae.execute_action(state, ActionType.SQL_REVISION)
 
@@ -152,7 +168,9 @@ def test_v17_typoed_contractor_contact_email():
 def test_v17_contact_email_follows_vendor_owner():
     """From test_intent_owner_v17: ambiguous contact_email follows the co-mentioned owner."""
 
-    intent = build_question_intent("give me vendor name and contact email for performance rating 4.5")
+    intent = build_question_intent(
+        "give me vendor name and contact email for performance rating 4.5"
+    )
     assert intent.required_tables == {"vendors"}
     assert intent.exact_direct_output_columns == ["vendor_name", "contact_email"]
     assert ("performance_rating", "=", "4.5") in _filters(intent)
@@ -161,7 +179,9 @@ def test_v17_contact_email_follows_vendor_owner():
 def test_v17_contact_email_follows_contractor_owner():
     """From test_intent_owner_v17: 'contrackot name' makes contractors the owner."""
 
-    intent = build_question_intent("give me contact email for contrackot name VoltPro Contractors")
+    intent = build_question_intent(
+        "give me contact email for contrackot name VoltPro Contractors"
+    )
     assert "contractors" in intent.required_tables
     assert "vendors" not in intent.required_tables
 
@@ -170,7 +190,11 @@ def test_v17_typo_selective_projection_tables():
     """From test_intent_owner_v17: V10 typo selective projection keeps its tables and filter."""
 
     intent = build_question_intent(TYPO_SELECTIVE_QUESTION)
-    assert intent.exact_direct_output_columns == ["order_date", "expected_delivery_date", "po_status"]
+    assert intent.exact_direct_output_columns == [
+        "order_date",
+        "expected_delivery_date",
+        "po_status",
+    ]
     assert intent.required_tables == {"purchase_orders", "purchase_order_items"}
     assert ("ordered_quantity", "=", "20") in _filters(intent)
 
@@ -179,7 +203,11 @@ def test_v17_location_filter_boundary():
     """From test_intent_owner_v17: V15 location filter boundary and delay_reason output."""
 
     intent = build_question_intent(LOCATION_QUESTION)
-    assert intent.exact_direct_output_columns == ["activity_name", "completion_percentage", "delay_reason"]
+    assert intent.exact_direct_output_columns == [
+        "activity_name",
+        "completion_percentage",
+        "delay_reason",
+    ]
     assert intent.required_tables == {"construction_activities", "projects"}
 
 
@@ -211,9 +239,15 @@ def _record_recovery_workers(monkeypatch):
         )
         return None
 
-    monkeypatch.setattr(controller, "build_recovery_terminal_node", fake_build_recovery_terminal_node)
-    monkeypatch.setattr(controller, "set_search_deadline", lambda d: deadline_events.append(("set", d)))
-    monkeypatch.setattr(controller, "clear_search_deadline", lambda: deadline_events.append(("clear",)))
+    monkeypatch.setattr(
+        controller, "build_recovery_terminal_node", fake_build_recovery_terminal_node
+    )
+    monkeypatch.setattr(
+        controller, "set_search_deadline", lambda d: deadline_events.append(("set", d))
+    )
+    monkeypatch.setattr(
+        controller, "clear_search_deadline", lambda: deadline_events.append(("clear",))
+    )
     return calls, deadline_events
 
 
@@ -231,7 +265,9 @@ def test_v14_recovery_runs_all_attempts_as_one_parallel_batch(monkeypatch):
         stop_checks.append(len(calls))
         return False, "test"
 
-    monkeypatch.setattr(controller, "should_stop_recovery_search_early", fake_should_stop)
+    monkeypatch.setattr(
+        controller, "should_stop_recovery_search_early", fake_should_stop
+    )
 
     stopped, temperature, attempts = controller.run_recovery_until_confident(
         initial_state=None,
@@ -254,7 +290,9 @@ def test_v14_recovery_workers_propagate_search_deadline(monkeypatch):
     """From test_parallel_mcts_v14: each worker sets and clears the request deadline."""
 
     _, deadline_events = _record_recovery_workers(monkeypatch)
-    monkeypatch.setattr(controller, "should_stop_recovery_search_early", lambda *a, **k: (False, "test"))
+    monkeypatch.setattr(
+        controller, "should_stop_recovery_search_early", lambda *a, **k: (False, "test")
+    )
 
     far_future = 10**12
     controller.run_recovery_until_confident(

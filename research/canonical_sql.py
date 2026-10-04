@@ -117,9 +117,7 @@ def build_canonical_sql_candidates(question: str) -> list[str]:
             "    FROM project_expenses\n"
             "    GROUP BY project_id\n"
             ")\n"
-            "SELECT\n"
-            + ",\n".join(cte_select)
-            + "\nFROM projects p\n"
+            "SELECT\n" + ",\n".join(cte_select) + "\nFROM projects p\n"
             "LEFT JOIN expense_totals et ON p.project_id = et.project_id"
             + order_clause
             + limit_clause
@@ -127,9 +125,7 @@ def build_canonical_sql_candidates(question: str) -> list[str]:
         )
 
         candidate_2 = (
-            "SELECT\n"
-            + ",\n".join(grouped_select)
-            + "\nFROM projects p\n"
+            "SELECT\n" + ",\n".join(grouped_select) + "\nFROM projects p\n"
             "LEFT JOIN project_expenses pe ON p.project_id = pe.project_id\n"
             "GROUP BY p.project_id, p.project_name, p.approved_budget"
             + order_clause
@@ -720,7 +716,9 @@ WHERE expense_rank = 1;""",
 
     if plan.kind == "budget_utilisation_threshold":
         percentage_match = re.search(r"(\d+(?:\.\d+)?)\s*%", q)
-        threshold = float(percentage_match.group(1)) / 100.0 if percentage_match else 0.8
+        threshold = (
+            float(percentage_match.group(1)) / 100.0 if percentage_match else 0.8
+        )
         comparator = ">"
         if _has(q, r"\b(at\s+least)\b"):
             comparator = ">="
@@ -769,7 +767,9 @@ HAVING (SUM(pe.amount) / NULLIF(p.approved_budget, 0)) {comparator} {t};""",
 
     # Simple high-confidence fallback so the fixed HITL requirement can still
     # show three meaningful candidates when all 12 rollouts converge.
-    if _has(q, r"\b(show|list|display|give)\b.*\bprojects?\b") and not _has(q, r"\b(expense|purchase\s+order|milestone|activity|vendor|material)\b"):
+    if _has(q, r"\b(show|list|display|give)\b.*\bprojects?\b") and not _has(
+        q, r"\b(expense|purchase\s+order|milestone|activity|vendor|material)\b"
+    ):
         return _sql_candidates_all_projects(q)
 
     return []

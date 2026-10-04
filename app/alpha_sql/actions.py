@@ -21,12 +21,8 @@ START_STATE = "START"
 ACTION_NAMES = {
     ActionType.QUESTION_REPHRASING: "Question Rephrasing",
     ActionType.SCHEMA_SELECTION: "Schema Selection",
-    ActionType.COLUMN_VALUE_IDENTIFICATION: (
-        "Column Value Identification"
-    ),
-    ActionType.COLUMN_FUNCTION_IDENTIFICATION: (
-        "Column Function Identification"
-    ),
+    ActionType.COLUMN_VALUE_IDENTIFICATION: ("Column Value Identification"),
+    ActionType.COLUMN_FUNCTION_IDENTIFICATION: ("Column Function Identification"),
     ActionType.SQL_GENERATION: "SQL Generation",
     ActionType.SQL_REVISION: "SQL Revision",
     ActionType.TERMINATION: "Termination",
@@ -87,8 +83,4 @@ def get_valid_next_actions(
         [],
     )
 
-    return [
-        action
-        for action in possible_actions
-        if action not in used_actions
-    ]
+    return [action for action in possible_actions if action not in used_actions]

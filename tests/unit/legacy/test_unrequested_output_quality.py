@@ -15,7 +15,9 @@ from app.alpha_sql.semantic_validator import validate_sql_semantics
 
 pytestmark = pytest.mark.unit
 
-BUDGET_QUESTION = "Show each project with its approved budget, total expenses, and remaining budget."
+BUDGET_QUESTION = (
+    "Show each project with its approved budget, total expenses, and remaining budget."
+)
 
 
 def validate(question: str, sql: str):
@@ -28,7 +30,9 @@ def validate(question: str, sql: str):
 
 
 def test_clean_vendor_output_has_no_penalty():
-    result = validate("What are the names of all vendors?", "SELECT vendor_name FROM vendors")
+    result = validate(
+        "What are the names of all vendors?", "SELECT vendor_name FROM vendors"
+    )
     assert result.is_valid, result.errors
     assert result.quality_score == 1.0
 
@@ -108,6 +112,5 @@ GROUP BY p.project_id, p.project_name, p.approved_budget
 
     assert result.is_valid, result.errors
     assert not any(
-        "unrequested derived output" in warning.lower()
-        for warning in result.warnings
+        "unrequested derived output" in warning.lower() for warning in result.warnings
     )

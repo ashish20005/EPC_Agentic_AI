@@ -145,36 +145,26 @@ def _run_alpha_sql_search_unlocked(
     clear_intermediate_action_cache()
 
     if not cleaned_question:
-        raise ValueError(
-            "The database question cannot be empty."
-        )
+        raise ValueError("The database question cannot be empty.")
 
-    expansion_samples = (
-        get_integer_environment_value(
-            name="MCTS_EXPANSION_SAMPLES",
-            default=3,
-        )
+    expansion_samples = get_integer_environment_value(
+        name="MCTS_EXPANSION_SAMPLES",
+        default=3,
     )
 
-    expansion_temperature = (
-        get_float_environment_value(
-            name="MCTS_EXPANSION_TEMPERATURE",
-            default=0.85,
-        )
+    expansion_temperature = get_float_environment_value(
+        name="MCTS_EXPANSION_TEMPERATURE",
+        default=0.85,
     )
 
-    simulation_temperature = (
-        get_float_environment_value(
-            name="MCTS_SIMULATION_TEMPERATURE",
-            default=0.85,
-        )
+    simulation_temperature = get_float_environment_value(
+        name="MCTS_SIMULATION_TEMPERATURE",
+        default=0.85,
     )
 
-    max_simulation_steps = (
-        get_integer_environment_value(
-            name="MCTS_MAX_SIMULATION_STEPS",
-            default=10,
-        )
+    max_simulation_steps = get_integer_environment_value(
+        name="MCTS_MAX_SIMULATION_STEPS",
+        default=10,
     )
 
     database_schema = format_schema_for_llm()
@@ -212,10 +202,7 @@ def _run_alpha_sql_search_unlocked(
     number_of_rollouts = MCTS_MAX_ROLLOUTS
 
     raw_classifier_response = (
-        complexity_result.raw_response
-        .replace("\r", " ")
-        .replace("\n", " | ")
-        .strip()
+        complexity_result.raw_response.replace("\r", " ").replace("\n", " | ").strip()
     )
 
     logger.info(
@@ -228,10 +215,7 @@ def _run_alpha_sql_search_unlocked(
     )
 
     if raw_classifier_response:
-        logger.info(
-            "[AlphaSQL complexity raw] "
-            f"{raw_classifier_response}"
-        )
+        logger.info(f"[AlphaSQL complexity raw] {raw_classifier_response}")
 
     initial_state = ReasoningState(
         question=cleaned_question,
@@ -243,19 +227,11 @@ def _run_alpha_sql_search_unlocked(
         action_executor=execute_action,
         number_of_rollouts=number_of_rollouts,
         expansion_samples=expansion_samples,
-        expansion_temperature=(
-            expansion_temperature
-        ),
-        simulation_temperature=(
-            simulation_temperature
-        ),
-        max_simulation_steps=(
-            max_simulation_steps
-        ),
+        expansion_temperature=(expansion_temperature),
+        simulation_temperature=(simulation_temperature),
+        max_simulation_steps=(max_simulation_steps),
         deadline_monotonic=deadline_monotonic,
-        initial_checkpoint_rollouts=(
-            initial_checkpoint_rollouts
-        ),
+        initial_checkpoint_rollouts=(initial_checkpoint_rollouts),
     )
 
     search_id = str(uuid4())
@@ -266,16 +242,12 @@ def _run_alpha_sql_search_unlocked(
         result=result,
     )
 
-    top_candidates = (
-        result.ranked_candidates[:3]
-    )
+    top_candidates = result.ranked_candidates[:3]
 
     return AlphaSQLSearchResponse(
         search_id=search_id,
         question=cleaned_question,
-        rollouts_completed=len(
-            result.rollout_results
-        ),
+        rollouts_completed=len(result.rollout_results),
         candidates=[
             convert_candidate_to_response(
                 candidate,
@@ -306,13 +278,9 @@ def run_alpha_sql_search(
     )
 
     if timeout_seconds <= 0:
-        raise ValueError(
-            "ALPHA_SQL_BACKEND_TIMEOUT_SECONDS must be greater than zero."
-        )
+        raise ValueError("ALPHA_SQL_BACKEND_TIMEOUT_SECONDS must be greater than zero.")
 
-    acquired = _ALPHA_SQL_SEARCH_LOCK.acquire(
-        blocking=False
-    )
+    acquired = _ALPHA_SQL_SEARCH_LOCK.acquire(blocking=False)
 
     if not acquired:
         raise ValueError(
@@ -321,17 +289,12 @@ def run_alpha_sql_search(
         )
 
     started_at = time.perf_counter()
-    deadline_monotonic = (
-        started_at
-        + timeout_seconds
-    )
+    deadline_monotonic = started_at + timeout_seconds
 
     # This deadline is consumed by every llama.cpp request made on this
     # Alpha-SQL request thread, including complexity classification, PLAN,
     # A5 and A6.  The controller also checks it between MCTS phases.
-    set_search_deadline(
-        deadline_monotonic
-    )
+    set_search_deadline(deadline_monotonic)
 
     try:
         return _run_alpha_sql_search_unlocked(
@@ -343,10 +306,7 @@ def run_alpha_sql_search(
         MCTSSearchDeadlineExceeded,
         LLMDeadlineExceeded,
     ) as error:
-        elapsed = (
-            time.perf_counter()
-            - started_at
-        )
+        elapsed = time.perf_counter() - started_at
 
         logger.info(
             "[AlphaSQL performance] "
@@ -379,24 +339,17 @@ def select_alpha_sql_candidate(
     cleaned_search_id = search_id.strip()
 
     if not cleaned_search_id:
-        raise ValueError(
-            "The search ID cannot be empty."
-        )
+        raise ValueError("The search ID cannot be empty.")
 
-    stored_search = get_search(
-        cleaned_search_id
-    )
+    stored_search = get_search(cleaned_search_id)
 
     if stored_search is None:
         raise LookupError(
-            "The Alpha-SQL search was not found "
-            "or has already been completed."
+            "The Alpha-SQL search was not found or has already been completed."
         )
 
     if candidate_rank == 0:
-        delete_search(
-            cleaned_search_id
-        )
+        delete_search(cleaned_search_id)
 
         return AlphaSQLSelectionResponse(
             approved=False,
@@ -405,52 +358,31 @@ def select_alpha_sql_candidate(
             final_sql=None,
             execution_result=None,
             execution_error=None,
-            message=(
-                "The human reviewer rejected "
-                "all SQL candidates."
-            ),
+            message=("The human reviewer rejected all SQL candidates."),
         )
 
-    top_candidates = (
-        stored_search
-        .result
-        .ranked_candidates[:3]
-    )
+    top_candidates = stored_search.result.ranked_candidates[:3]
 
     matching_candidate = next(
-        (
-            candidate
-            for candidate in top_candidates
-            if candidate.rank == candidate_rank
-        ),
+        (candidate for candidate in top_candidates if candidate.rank == candidate_rank),
         None,
     )
 
     if matching_candidate is None:
         raise ValueError(
-            "The selected candidate rank is not "
-            "available for this search."
+            "The selected candidate rank is not available for this search."
         )
 
     # Build the user-facing answer from the ORIGINAL question and the
     # already-executed approved candidate. No SQL is executed again here.
-    original_question = (
-        matching_candidate
-        .terminal_node
-        .state
-        .question
-    )
+    original_question = matching_candidate.terminal_node.state.question
 
     try:
         final_answer = generate_final_answer(
             question=original_question,
             approved_sql=matching_candidate.sql,
-            execution_result=(
-                matching_candidate.execution_result
-            ),
-            execution_error=(
-                matching_candidate.execution_error
-            ),
+            execution_result=(matching_candidate.execution_result),
+            execution_error=(matching_candidate.execution_error),
         )
     except Exception:
         # Final-answer formatting must never make HITL approval fail.
@@ -459,21 +391,15 @@ def select_alpha_sql_candidate(
             "The database result is shown below."
         )
 
-    delete_search(
-        cleaned_search_id
-    )
+    delete_search(cleaned_search_id)
 
     return AlphaSQLSelectionResponse(
         approved=True,
         search_id=cleaned_search_id,
         selected_rank=matching_candidate.rank,
         final_sql=matching_candidate.sql,
-        execution_result=(
-            matching_candidate.execution_result
-        ),
-        execution_error=(
-            matching_candidate.execution_error
-        ),
+        execution_result=(matching_candidate.execution_result),
+        execution_error=(matching_candidate.execution_error),
         # Reuse the existing response-model field. This avoids changing
         # AlphaSQLSelectionResponse or the /alpha-sql/select route.
         message=final_answer,

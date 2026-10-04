@@ -111,10 +111,7 @@ def contains_phrase(
     Check whether any complete phrase occurs in the message.
     """
 
-    return any(
-        phrase in message
-        for phrase in phrases
-    )
+    return any(phrase in message for phrase in phrases)
 
 
 def is_classification_request(
@@ -183,9 +180,7 @@ def is_database_query(
         "what materials",
     )
 
-    return normalized.startswith(
-        database_question_starts
-    )
+    return normalized.startswith(database_question_starts)
 
 
 def classify_message(

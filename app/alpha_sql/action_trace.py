@@ -131,8 +131,7 @@ def _execution_summary(state: Any) -> str:
     error = getattr(state, "execution_error", None)
     if not isinstance(execution, dict):
         return (
-            "execution_result=<none-or-non-dict>\n"
-            f"execution_error={_clip(error, 1800)}"
+            f"execution_result=<none-or-non-dict>\nexecution_error={_clip(error, 1800)}"
         )
 
     columns = execution.get("columns")
@@ -199,13 +198,7 @@ def _write_block(title: str, lines: Iterable[str]) -> None:
     separator = "=" * 96
     body = "\n".join(str(line) for line in lines)
     timestamp = datetime.now().astimezone().isoformat(timespec="milliseconds")
-    block = (
-        f"\n{separator}\n"
-        f"timestamp={timestamp}\n"
-        f"{title}\n"
-        f"{body}\n"
-        f"{separator}\n"
-    )
+    block = f"\n{separator}\ntimestamp={timestamp}\n{title}\n{body}\n{separator}\n"
     with _FILE_LOCK:
         _ensure_trace_files()
         _append_text(LATEST_TRACE_FILE, block)
@@ -243,7 +236,10 @@ def trace_action_start(state: Any, action: Any, temperature: float) -> None:
     action_value = getattr(action, "value", str(action))
     action_name = getattr(action, "name", action_value)
     question = getattr(state, "question", "")
-    used_actions = [getattr(item, "value", str(item)) for item in getattr(state, "used_actions", set())]
+    used_actions = [
+        getattr(item, "value", str(item))
+        for item in getattr(state, "used_actions", set())
+    ]
     current_sql = getattr(state, "current_sql", None)
     current_sql_value = current_sql() if callable(current_sql) else None
     _write_block(
@@ -252,7 +248,8 @@ def trace_action_start(state: Any, action: Any, temperature: float) -> None:
             f"question_id={_question_id(question)}",
             "QUESTION:\n" + _clip(question, 3000),
             f"temperature={temperature:.2f}",
-            "used_actions_before=" + (" -> ".join(sorted(used_actions)) if used_actions else "START"),
+            "used_actions_before="
+            + (" -> ".join(sorted(used_actions)) if used_actions else "START"),
             "current_sql_before:\n" + _clip(current_sql_value, 5000),
         ],
     )
@@ -286,7 +283,11 @@ def trace_action_result(
         "A6": "REVISED SQL",
         "A7": "TERMINAL SQL",
     }
-    details.append(labels.get(action_value, "ACTION OUTPUT") + ":\n" + _action_state_output(after_state, action_value))
+    details.append(
+        labels.get(action_value, "ACTION OUTPUT")
+        + ":\n"
+        + _action_state_output(after_state, action_value)
+    )
 
     if action_value == "A6":
         before_sql = getattr(before_state, "current_sql", None)
@@ -302,7 +303,9 @@ def trace_action_result(
     )
 
 
-def trace_action_error(state: Any, action: Any, temperature: float, error: BaseException) -> None:
+def trace_action_error(
+    state: Any, action: Any, temperature: float, error: BaseException
+) -> None:
     if not TRACE_ENABLED:
         return
     action_value = getattr(action, "value", str(action))
@@ -384,7 +387,11 @@ def trace_rollout_summary(
         f"[AlphaSQL TRACE][{phase}:{label}][PATH SUMMARY]",
         [
             "PATH=" + (" -> ".join(path_values) if path_values else "<none>"),
-            (f"provisional_reward={reward:.3f}" if reward is not None else "reward=n/a"),
+            (
+                f"provisional_reward={reward:.3f}"
+                if reward is not None
+                else "reward=n/a"
+            ),
             "FINAL SQL:\n" + _clip(sql, 6000),
             "FINAL EXECUTION / VALIDATION:\n" + _execution_summary(temp_state),
         ],

@@ -23,16 +23,10 @@ def calculate_uct_score(
     if parent.visits == 0:
         return float("inf")
 
-    exploitation = (
-        child.total_reward / child.visits
-    )
+    exploitation = child.total_reward / child.visits
 
-    exploration = (
-        exploration_constant
-        * math.sqrt(
-            math.log(parent.visits)
-            / child.visits
-        )
+    exploration = exploration_constant * math.sqrt(
+        math.log(parent.visits) / child.visits
     )
 
     return exploitation + exploration
@@ -47,9 +41,7 @@ def select_best_child(
     """
 
     if not node.children:
-        raise ValueError(
-            "Cannot select from a node with no children."
-        )
+        raise ValueError("Cannot select from a node with no children.")
 
     scored_children = [
         (
@@ -57,23 +49,16 @@ def select_best_child(
             calculate_uct_score(
                 parent=node,
                 child=child,
-                exploration_constant=(
-                    exploration_constant
-                ),
+                exploration_constant=(exploration_constant),
             ),
         )
         for child in node.children
     ]
 
-    highest_score = max(
-        score
-        for _, score in scored_children
-    )
+    highest_score = max(score for _, score in scored_children)
 
     best_children = [
-        child
-        for child, score in scored_children
-        if score == highest_score
+        child for child, score in scored_children if score == highest_score
     ]
 
     return random.choice(best_children)
@@ -100,10 +85,8 @@ def select_node_for_expansion(
         if current_node.is_terminal:
             return current_node
 
-        actions_needing_samples = (
-            current_node.get_actions_needing_samples(
-                samples_per_action
-            )
+        actions_needing_samples = current_node.get_actions_needing_samples(
+            samples_per_action
         )
 
         if actions_needing_samples:
@@ -114,7 +97,5 @@ def select_node_for_expansion(
 
         current_node = select_best_child(
             node=current_node,
-            exploration_constant=(
-                exploration_constant
-            ),
+            exploration_constant=(exploration_constant),
         )

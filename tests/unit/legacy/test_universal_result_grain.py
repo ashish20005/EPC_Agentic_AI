@@ -16,8 +16,7 @@ pytestmark = pytest.mark.unit
 
 def test_contractor_outputs_recognized_without_promoting_filter():
     contractor_q = (
-        "give me contractor name and specilisation "
-        "for completion percent is 100"
+        "give me contractor name and specilisation for completion percent is 100"
     )
     contract = ae.build_universal_result_grain_contract(contractor_q)
 
@@ -35,7 +34,10 @@ def test_a5_universal_rules_protect_answer_grain():
 
 def test_a6_universal_rules_protect_answer_grain():
     assert "Preserve the requested answer/result grain" in ae.SQL_REVISION_SYSTEM_PROMPT
-    assert "Do not collapse legitimate detail-level multiplicity" in ae.SQL_REVISION_SYSTEM_PROMPT
+    assert (
+        "Do not collapse legitimate detail-level multiplicity"
+        in ae.SQL_REVISION_SYSTEM_PROMPT
+    )
 
 
 def test_detail_level_questions_protected_from_blind_distinct():

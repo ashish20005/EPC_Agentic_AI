@@ -51,10 +51,7 @@ def normalize(value: object) -> str:
 
 def candidate_values(candidates) -> list[str]:
     """Extract readable database values from LSH candidates."""
-    return [
-        str(candidate.value)
-        for candidate in candidates
-    ]
+    return [str(candidate.value) for candidate in candidates]
 
 
 def contains_expected(
@@ -65,9 +62,7 @@ def contains_expected(
     expected_normalized = normalize(expected_value)
 
     return any(
-        normalize(candidate.value)
-        == expected_normalized
-        for candidate in candidates
+        normalize(candidate.value) == expected_normalized for candidate in candidates
     )
 
 

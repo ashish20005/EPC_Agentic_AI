@@ -11,8 +11,7 @@ class AlphaSQLSearchRequest(BaseModel):
     question: str = Field(
         min_length=1,
         description=(
-            "Natural-language question that should be answered "
-            "from the EPC database."
+            "Natural-language question that should be answered from the EPC database."
         ),
     )
 
@@ -24,9 +23,7 @@ class CandidateResponse(BaseModel):
     sql: str
     reward: float
     occurrence_count: int
-    reasoning_path: list[str] = Field(
-        default_factory=list
-    )
+    reasoning_path: list[str] = Field(default_factory=list)
     execution_result: Any = None
     execution_error: str | None = None
 
@@ -42,23 +39,17 @@ class AlphaSQLSearchResponse(BaseModel):
     search_id: str
     question: str
     rollouts_completed: int
-    candidates: list[CandidateResponse] = Field(
-        default_factory=list
-    )
+    candidates: list[CandidateResponse] = Field(default_factory=list)
 
 
 class AlphaSQLSelectionRequest(BaseModel):
     """Human approval/rejection request for an Alpha-SQL search."""
 
-    search_id: str = Field(
-        min_length=1
-    )
+    search_id: str = Field(min_length=1)
     candidate_rank: int = Field(
         ge=0,
         le=3,
-        description=(
-            "1-3 approves that candidate; 0 rejects all candidates."
-        ),
+        description=("1-3 approves that candidate; 0 rejects all candidates."),
     )
 
 

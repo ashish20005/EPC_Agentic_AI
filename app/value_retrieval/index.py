@@ -75,10 +75,8 @@ def create_character_ngrams(
         return {padded}
 
     return {
-        padded[index:index + ngram_size]
-        for index in range(
-            len(padded) - ngram_size + 1
-        )
+        padded[index : index + ngram_size]
+        for index in range(len(padded) - ngram_size + 1)
     }
 
 
@@ -120,10 +118,7 @@ def create_lsh_features(text: str) -> set[str]:
     # evidence plus an exact-token feature.  This protects against the previous
     # ``solar`` -> unrelated Solar* entity failure mode.
     if len(tokens) < 2:
-        features.update(
-            f"token:{token}"
-            for token in tokens
-        )
+        features.update(f"token:{token}" for token in tokens)
         return features
 
     for token_index, token in enumerate(tokens):
@@ -133,18 +128,14 @@ def create_lsh_features(text: str) -> set[str]:
         # Short leading stems make common abbreviations stable:
         # reinforcement -> reinf, FlowLine -> flowl, Solutions -> solut.
         stem = token[: min(TOKEN_STEM_LENGTH, len(token))]
-        features.add(
-            f"stem:{token_index}:{stem}"
-        )
+        features.add(f"stem:{token_index}:{stem}")
 
         # Add 2-grams from only the leading stem rather than the whole token.
         # This improves recall without flooding the signature with unrelated
         # suffix characters from long database values.
         if len(stem) >= 2:
             for start in range(len(stem) - 1):
-                features.add(
-                    f"stem2:{token_index}:{stem[start:start + 2]}"
-                )
+                features.add(f"stem2:{token_index}:{stem[start : start + 2]}")
 
         # Prefix ladders are the main abbreviation signal.  Multiple namespace
         # copies intentionally give this evidence more MinHash weight while the
@@ -161,9 +152,7 @@ def create_lsh_features(text: str) -> set[str]:
             prefix = token[:prefix_length]
 
             for copy_number in range(TOKEN_PREFIX_WEIGHT):
-                features.add(
-                    f"prefix{copy_number}:{token_index}:{prefix}"
-                )
+                features.add(f"prefix{copy_number}:{token_index}:{prefix}")
 
     return features
 
@@ -171,9 +160,7 @@ def create_lsh_features(text: str) -> set[str]:
 def create_minhash(text: str) -> MinHash:
     """Generate a MinHash signature from the improved LSH features."""
 
-    minhash = MinHash(
-        num_perm=MINHASH_PERMUTATIONS
-    )
+    minhash = MinHash(num_perm=MINHASH_PERMUTATIONS)
 
     features = create_lsh_features(text)
 
@@ -183,9 +170,7 @@ def create_minhash(text: str) -> MinHash:
             features = {f"token:{normalized}"}
 
     for feature in sorted(features):
-        minhash.update(
-            feature.encode("utf-8")
-        )
+        minhash.update(feature.encode("utf-8"))
 
     return minhash
 
@@ -208,13 +193,9 @@ def is_searchable_column(
     natural-language filtering values.
     """
 
-    column_name = str(
-        column["column_name"]
-    ).lower()
+    column_name = str(column["column_name"]).lower()
 
-    data_type = str(
-        column.get("data_type") or ""
-    ).upper()
+    data_type = str(column.get("data_type") or "").upper()
 
     if column_name.endswith("_id"):
         return False
@@ -227,12 +208,8 @@ def is_searchable_column(
         "DATETIME",
     )
 
-    return (
-        not data_type
-        or any(
-            type_name in data_type
-            for type_name in searchable_types
-        )
+    return not data_type or any(
+        type_name in data_type for type_name in searchable_types
     )
 
 
@@ -266,10 +243,7 @@ def read_distinct_values(
             (limit,),
         ).fetchall()
 
-        return [
-            row["retrieved_value"]
-            for row in rows
-        ]
+        return [row["retrieved_value"] for row in rows]
 
     finally:
         connection.close()
@@ -292,9 +266,7 @@ def load_database_values() -> list[DatabaseValue]:
             if not is_searchable_column(column):
                 continue
 
-            column_name = str(
-                column["column_name"]
-            )
+            column_name = str(column["column_name"])
 
             values = read_distinct_values(
                 table_name=table_name,
@@ -302,9 +274,7 @@ def load_database_values() -> list[DatabaseValue]:
             )
 
             for value in values:
-                normalized_value = normalize_value_text(
-                    str(value)
-                )
+                normalized_value = normalize_value_text(str(value))
 
                 if not normalized_value:
                     continue
@@ -332,9 +302,7 @@ class ValueLSHIndex:
 
     lsh: MinHashLSH
     values_by_id: dict[str, DatabaseValue]
-    signatures_by_id: dict[str, MinHash] = field(
-        default_factory=dict
-    )
+    signatures_by_id: dict[str, MinHash] = field(default_factory=dict)
 
     def query(
         self,
@@ -350,13 +318,9 @@ class ValueLSHIndex:
         if not normalized_phrase:
             return []
 
-        query_signature = create_minhash(
-            normalized_phrase
-        )
+        query_signature = create_minhash(normalized_phrase)
 
-        candidate_ids = self.lsh.query(
-            query_signature
-        )
+        candidate_ids = self.lsh.query(query_signature)
 
         return [
             self.values_by_id[candidate_id]
@@ -385,22 +349,16 @@ def build_value_lsh_index() -> ValueLSHIndex:
     database_values = load_database_values()
 
     for database_value in database_values:
-        signature = create_minhash(
-            database_value.normalized_value
-        )
+        signature = create_minhash(database_value.normalized_value)
 
         lsh.insert(
             database_value.value_id,
             signature,
         )
 
-        values_by_id[
-            database_value.value_id
-        ] = database_value
+        values_by_id[database_value.value_id] = database_value
 
-        signatures_by_id[
-            database_value.value_id
-        ] = signature
+        signatures_by_id[database_value.value_id] = signature
 
     return ValueLSHIndex(
         lsh=lsh,

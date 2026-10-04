@@ -54,7 +54,9 @@ def test_low_quality_is_explained():
         node("SELECT 1;", 0.76),
         node("SELECT value FROM demo;", 0.72),
     ]
-    stop, reason = should_stop_recovery_search_early(low_quality, recovery_nodes=low_quality)
+    stop, reason = should_stop_recovery_search_early(
+        low_quality, recovery_nodes=low_quality
+    )
     assert not stop, reason
     assert "no-high-quality-recovery-evidence" in reason
     assert "max_quality=0.760" in reason
@@ -76,5 +78,7 @@ def test_high_quality_agreement_can_stop():
 
 def test_four_matching_same_sql_occurrences_can_stop():
     same_sql_four = [node("SELECT 1 AS value;", 0.99) for _ in range(4)]
-    stop, reason = should_stop_recovery_search_early(same_sql_four, recovery_nodes=same_sql_four)
+    stop, reason = should_stop_recovery_search_early(
+        same_sql_four, recovery_nodes=same_sql_four
+    )
     assert stop, reason

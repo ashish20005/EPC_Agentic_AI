@@ -75,4 +75,6 @@ if __name__ == "__main__":
         encoding="utf-8",
         newline="\n",
     )
-    print(f"{len(corpus['questions'])} questions, {len(corpus['sql'])} SQL strings -> {OUTPUT}")
+    print(
+        f"{len(corpus['questions'])} questions, {len(corpus['sql'])} SQL strings -> {OUTPUT}"
+    )

@@ -66,7 +66,9 @@ WHERE md.actual_delivery_date > po.expected_delivery_date;
 
 def _assert_contains(actual, expected: set[str]) -> None:
     missing = expected - set(actual)
-    assert not missing, f"missing output columns: {sorted(missing)} | actual={sorted(set(actual))}"
+    assert not missing, (
+        f"missing output columns: {sorted(missing)} | actual={sorted(set(actual))}"
+    )
 
 
 def test_bare_entity_projection_words():
@@ -102,7 +104,9 @@ def test_trailing_including_projection_is_detected():
 
 
 def test_late_delivery_sql_is_high_quality():
-    quality, warnings = calculate_semantic_quality(LATE_DELIVERY_SQL, LATE_DELIVERY_QUESTION)
+    quality, warnings = calculate_semantic_quality(
+        LATE_DELIVERY_SQL, LATE_DELIVERY_QUESTION
+    )
     assert quality >= 0.95, (quality, warnings)
 
 

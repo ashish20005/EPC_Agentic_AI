@@ -17,8 +17,7 @@ from research.canonical_sql import build_canonical_sql_candidates
 pytestmark = pytest.mark.unit
 
 UNSORTED = (
-    "Show each project with its approved budget, total expenses, "
-    "and remaining budget."
+    "Show each project with its approved budget, total expenses, and remaining budget."
 )
 
 SORTED_PERCENTAGE = (

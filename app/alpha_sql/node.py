@@ -1,4 +1,4 @@
-from __future__ import annotations              #Represents an MCTS node.
+from __future__ import annotations  # Represents an MCTS node.
 
 from dataclasses import dataclass, field
 from typing import Optional
@@ -35,9 +35,7 @@ class MCTSNode:
 
     action: Optional[ActionType] = None
 
-    node_id: str = field(
-        default_factory=lambda: str(uuid4())
-    )
+    node_id: str = field(default_factory=lambda: str(uuid4()))
 
     children: list["MCTSNode"] = field(
         default_factory=list,
@@ -131,42 +129,24 @@ class MCTSNode:
 
         # If A5 generated SQL but execution failed,
         # force the trajectory to use A6.
-        if (
-            previous_action
-            == ActionType.SQL_GENERATION
-            and self.state.execution_error
-        ):
-            if (
-                ActionType.SQL_REVISION
-                in valid_actions
-            ):
-                return [
-                    ActionType.SQL_REVISION
-                ]
+        if previous_action == ActionType.SQL_GENERATION and self.state.execution_error:
+            if ActionType.SQL_REVISION in valid_actions:
+                return [ActionType.SQL_REVISION]
 
             return []
 
         # If A5 executed successfully, Alpha-SQL
         # may either revise the SQL or terminate.
         if (
-            previous_action
-            == ActionType.SQL_GENERATION
+            previous_action == ActionType.SQL_GENERATION
             and not self.state.execution_error
         ):
             return valid_actions
 
         # A6 must be followed by A7.
-        if (
-            previous_action
-            == ActionType.SQL_REVISION
-        ):
-            if (
-                ActionType.TERMINATION
-                in valid_actions
-            ):
-                return [
-                    ActionType.TERMINATION
-                ]
+        if previous_action == ActionType.SQL_REVISION:
+            if ActionType.TERMINATION in valid_actions:
+                return [ActionType.TERMINATION]
 
             return []
 
@@ -180,11 +160,7 @@ class MCTSNode:
         by at least one child node.
         """
 
-        return {
-            child.action
-            for child in self.children
-            if child.action is not None
-        }
+        return {child.action for child in self.children if child.action is not None}
 
     def count_children_for_action(
         self,
@@ -195,11 +171,7 @@ class MCTSNode:
         using a specific action.
         """
 
-        return sum(
-            1
-            for child in self.children
-            if child.action == action
-        )
+        return sum(1 for child in self.children if child.action == action)
 
     def get_actions_needing_samples(
         self,
@@ -211,10 +183,7 @@ class MCTSNode:
         """
 
         if samples_per_action <= 0:
-            raise ValueError(
-                "samples_per_action must be "
-                "greater than zero."
-            )
+            raise ValueError("samples_per_action must be greater than zero.")
 
         if self.is_terminal:
             return []
@@ -222,8 +191,7 @@ class MCTSNode:
         return [
             action
             for action in self.get_valid_actions()
-            if self.count_children_for_action(action)
-            < samples_per_action
+            if self.count_children_for_action(action) < samples_per_action
         ]
 
     def is_expanded_for_sample_target(
@@ -235,14 +203,7 @@ class MCTSNode:
         the required number of child samples.
         """
 
-        return (
-            len(
-                self.get_actions_needing_samples(
-                    samples_per_action
-                )
-            )
-            == 0
-        )
+        return len(self.get_actions_needing_samples(samples_per_action)) == 0
 
     def get_unexpanded_actions(
         self,
@@ -252,9 +213,7 @@ class MCTSNode:
         any child node.
         """
 
-        expanded_actions = (
-            self.get_expanded_actions()
-        )
+        expanded_actions = self.get_expanded_actions()
 
         return [
             action
@@ -273,12 +232,7 @@ class MCTSNode:
         if self.is_terminal:
             return True
 
-        return (
-            len(
-                self.get_unexpanded_actions()
-            )
-            == 0
-        )
+        return len(self.get_unexpanded_actions()) == 0
 
     def add_child(
         self,
@@ -324,9 +278,7 @@ class MCTSNode:
 
         while current_node is not None:
             if current_node.action is not None:
-                actions.append(
-                    current_node.action
-                )
+                actions.append(current_node.action)
 
             current_node = current_node.parent
 

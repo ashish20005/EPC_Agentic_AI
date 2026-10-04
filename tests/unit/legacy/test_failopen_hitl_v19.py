@@ -142,35 +142,48 @@ def make_executor(sqls: list[str], *, valid: bool):
 @pytest.mark.unit
 def test_trailing_ui_role_marker_is_not_filter_data() -> None:
     # Exact failing query from runtime: trailing UI role marker must not become data.
-    q = 'show me activity id and delay reason for expense catogry is labour U'
+    q = "show me activity id and delay reason for expense catogry is labour U"
     intent = build_question_intent(q)
-    assert intent.question.endswith('labour'), intent.question
-    assert intent.exact_direct_output_columns == ['activity_id', 'delay_reason'], intent.exact_direct_output_columns
-    assert {'construction_activities', 'project_expenses', 'projects'} <= intent.required_tables
+    assert intent.question.endswith("labour"), intent.question
+    assert intent.exact_direct_output_columns == ["activity_id", "delay_reason"], (
+        intent.exact_direct_output_columns
+    )
+    assert {
+        "construction_activities",
+        "project_expenses",
+        "projects",
+    } <= intent.required_tables
     assert any(
-        f.column == 'expense_category'
-        and f.operator == '='
-        and f.value.casefold() == 'labour'
+        f.column == "expense_category"
+        and f.operator == "="
+        and f.value.casefold() == "labour"
         for f in intent.required_filters
     ), [(f.column, f.operator, f.value) for f in intent.required_filters]
-    assert not any(f.value.casefold() == 'labour u' for f in intent.required_filters)
+    assert not any(f.value.casefold() == "labour u" for f in intent.required_filters)
 
 
 @pytest.mark.unit
 def test_v17_typo_contractor_regression() -> None:
-    q2 = 'give me contrackot name and cpntack email for completion percentag 72 inside database'
+    q2 = "give me contrackot name and cpntack email for completion percentag 72 inside database"
     i2 = build_question_intent(q2)
-    assert i2.exact_direct_output_columns == ['contractor_name', 'contact_email']
-    assert i2.required_tables == {'contractors', 'construction_activities'}
-    assert any(f.column == 'completion_percentage' and f.value == '72' for f in i2.required_filters)
+    assert i2.exact_direct_output_columns == ["contractor_name", "contact_email"]
+    assert i2.required_tables == {"contractors", "construction_activities"}
+    assert any(
+        f.column == "completion_percentage" and f.value == "72"
+        for f in i2.required_filters
+    )
 
 
 @pytest.mark.unit
 def test_v15_v18_location_regression() -> None:
-    q3 = 'show me activity name , completion percentage and delay reason for location kochi , kerala'
+    q3 = "show me activity name , completion percentage and delay reason for location kochi , kerala"
     i3 = build_question_intent(q3)
-    assert i3.exact_direct_output_columns == ['activity_name', 'completion_percentage', 'delay_reason']
-    assert {'construction_activities', 'projects'} <= i3.required_tables
+    assert i3.exact_direct_output_columns == [
+        "activity_name",
+        "completion_percentage",
+        "delay_reason",
+    ]
+    assert {"construction_activities", "projects"} <= i3.required_tables
 
 
 # --- rank_full_budget_hitl_candidates (replaces source-text checks) ------------
@@ -210,8 +223,12 @@ def test_full_budget_ranking_marks_valid_attempts_as_not_bypassed() -> None:
 
     controller.rank_full_budget_hitl_candidates([valid_node, invalid_node])
 
-    assert valid_node.state.execution_result["hitl_fallback_validation_bypassed"] is False
-    assert invalid_node.state.execution_result["hitl_fallback_validation_bypassed"] is True
+    assert (
+        valid_node.state.execution_result["hitl_fallback_validation_bypassed"] is False
+    )
+    assert (
+        invalid_node.state.execution_result["hitl_fallback_validation_bypassed"] is True
+    )
 
 
 @pytest.mark.unit
@@ -273,7 +290,9 @@ def test_full_budget_ranking_guarantees_three_real_attempt_cards() -> None:
     # Only two distinct SQL strings: the third card repeats a real attempt;
     # no SQL is invented.
     assert len(ranked) == 3
-    assert sorted(candidate.sql for candidate in ranked) == sorted([SQL_A, SQL_A, SQL_B])
+    assert sorted(candidate.sql for candidate in ranked) == sorted(
+        [SQL_A, SQL_A, SQL_B]
+    )
     assert {id(candidate.terminal_node) for candidate in ranked} == {
         id(node) for node in terminals
     }
@@ -382,7 +401,9 @@ def test_full_fifteen_attempt_budget_fails_open_to_hitl() -> None:
     # Validation rejected everything, yet three cards reach the reviewer.
     assert [candidate.rank for candidate in result.ranked_candidates] == [1, 2, 3]
     assert {candidate.sql for candidate in result.ranked_candidates} == {
-        SQL_A, SQL_B, SQL_C,
+        SQL_A,
+        SQL_B,
+        SQL_C,
     }
     for candidate in result.ranked_candidates:
         execution = candidate.terminal_node.state.execution_result

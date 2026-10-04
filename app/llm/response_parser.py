@@ -10,8 +10,6 @@ class SQLParsingError(ValueError):
     """
 
 
-
-
 # A complete fenced block anywhere in the response, e.g. prose + ```sql ... ```.
 _FENCED_BLOCK_PATTERN = re.compile(
     r"```(?:sql|sqlite)?[ \t]*\r?\n?(.*?)```",
@@ -80,7 +78,7 @@ def strip_leading_explanation(
     if match is None:
         return text.strip()
 
-    return text[match.start():].strip()
+    return text[match.start() :].strip()
 
 
 def truncate_after_first_statement(
@@ -98,39 +96,21 @@ def truncate_after_first_statement(
     while index < len(sql):
         character = sql[index]
 
-        if (
-            character == "'"
-            and not in_double_quote
-        ):
-            if (
-                in_single_quote
-                and index + 1 < len(sql)
-                and sql[index + 1] == "'"
-            ):
+        if character == "'" and not in_double_quote:
+            if in_single_quote and index + 1 < len(sql) and sql[index + 1] == "'":
                 index += 2
                 continue
 
             in_single_quote = not in_single_quote
 
-        elif (
-            character == '"'
-            and not in_single_quote
-        ):
-            if (
-                in_double_quote
-                and index + 1 < len(sql)
-                and sql[index + 1] == '"'
-            ):
+        elif character == '"' and not in_single_quote:
+            if in_double_quote and index + 1 < len(sql) and sql[index + 1] == '"':
                 index += 2
                 continue
 
             in_double_quote = not in_double_quote
 
-        elif (
-            character == ";"
-            and not in_single_quote
-            and not in_double_quote
-        ):
+        elif character == ";" and not in_single_quote and not in_double_quote:
             return sql[: index + 1].strip()
 
         index += 1
@@ -165,16 +145,11 @@ def remove_trailing_explanation(
     for line in lines:
         stripped = line.strip()
 
-        if (
-            cleaned_lines
-            and (
-                stripped.lower().startswith(
-                    explanation_prefixes
-                )
-                # A stray closing fence ends the SQL; anything after it
-                # is commentary.
-                or stripped.startswith("```")
-            )
+        if cleaned_lines and (
+            stripped.lower().startswith(explanation_prefixes)
+            # A stray closing fence ends the SQL; anything after it
+            # is commentary.
+            or stripped.startswith("```")
         ):
             break
 
@@ -192,10 +167,7 @@ def is_read_only_sql(
 
     normalized = sql.lstrip().upper()
 
-    return (
-        normalized.startswith("SELECT")
-        or normalized.startswith("WITH")
-    )
+    return normalized.startswith("SELECT") or normalized.startswith("WITH")
 
 
 def extract_sql_from_response(
@@ -209,50 +181,31 @@ def extract_sql_from_response(
     """
 
     if not isinstance(response, str):
-        raise SQLParsingError(
-            "LLM response must be a string."
-        )
+        raise SQLParsingError("LLM response must be a string.")
 
     cleaned = response.strip()
 
     if not cleaned:
-        raise SQLParsingError(
-            "LLM response is empty."
-        )
+        raise SQLParsingError("LLM response is empty.")
 
     # Prefer a complete fenced SQL block when the model wraps the query in
     # prose; otherwise fall back to stripping fences at the ends.
-    fenced_sql = extract_fenced_sql_block(
-        cleaned
-    )
+    fenced_sql = extract_fenced_sql_block(cleaned)
 
     cleaned = remove_markdown_code_fences(
-        fenced_sql
-        if fenced_sql is not None
-        else cleaned
+        fenced_sql if fenced_sql is not None else cleaned
     )
 
-    cleaned = strip_leading_explanation(
-        cleaned
-    )
+    cleaned = strip_leading_explanation(cleaned)
 
-    sql = truncate_after_first_statement(
-        cleaned
-    )
+    sql = truncate_after_first_statement(cleaned)
 
-    sql = remove_trailing_explanation(
-        sql
-    ).strip()
+    sql = remove_trailing_explanation(sql).strip()
 
     if not sql:
-        raise SQLParsingError(
-            "No SQL query was found in the LLM response."
-        )
+        raise SQLParsingError("No SQL query was found in the LLM response.")
 
     if not is_read_only_sql(sql):
-        raise SQLParsingError(
-            "No SELECT or WITH query was found "
-            "in the LLM response."
-        )
+        raise SQLParsingError("No SELECT or WITH query was found in the LLM response.")
 
     return sql

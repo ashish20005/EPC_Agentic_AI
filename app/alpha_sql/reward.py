@@ -83,28 +83,16 @@ def normalize_value(
     """
 
     if isinstance(value, dict):
-        return {
-            str(key): normalize_value(item)
-            for key, item in value.items()
-        }
+        return {str(key): normalize_value(item) for key, item in value.items()}
 
     if isinstance(value, list):
-        return [
-            normalize_value(item)
-            for item in value
-        ]
+        return [normalize_value(item) for item in value]
 
     if isinstance(value, tuple):
-        return [
-            normalize_value(item)
-            for item in value
-        ]
+        return [normalize_value(item) for item in value]
 
     if isinstance(value, set):
-        normalized_items = [
-            normalize_value(item)
-            for item in value
-        ]
+        normalized_items = [normalize_value(item) for item in value]
 
         return sorted(
             normalized_items,
@@ -139,10 +127,7 @@ def execution_result_is_valid(
         return False
 
     if isinstance(execution_result, dict):
-        if (
-            execution_result.get("success")
-            is not True
-        ):
+        if execution_result.get("success") is not True:
             return False
 
         if (
@@ -231,10 +216,7 @@ def result_rows_as_values(
     canonical_columns: list[Any] | None = None
 
     if isinstance(columns, (list, tuple)) and columns:
-        normalized_column_names = [
-            str(column).strip().lower()
-            for column in columns
-        ]
+        normalized_column_names = [str(column).strip().lower() for column in columns]
 
         if len(set(normalized_column_names)) == len(normalized_column_names):
             canonical_indices = sorted(
@@ -244,10 +226,7 @@ def result_rows_as_values(
                     index,
                 ),
             )
-            canonical_columns = [
-                columns[index]
-                for index in canonical_indices
-            ]
+            canonical_columns = [columns[index] for index in canonical_indices]
 
     normalized_rows: list[Any] = []
 
@@ -255,59 +234,30 @@ def result_rows_as_values(
         if isinstance(row, dict):
             if canonical_columns is not None:
                 normalized_rows.append(
-                    [
-                        normalize_value(
-                            row.get(column)
-                        )
-                        for column in canonical_columns
-                    ]
+                    [normalize_value(row.get(column)) for column in canonical_columns]
                 )
             elif columns:
                 normalized_rows.append(
-                    [
-                        normalize_value(
-                            row.get(column)
-                        )
-                        for column in columns
-                    ]
+                    [normalize_value(row.get(column)) for column in columns]
                 )
             else:
                 normalized_rows.append(
-                    [
-                        normalize_value(value)
-                        for value
-                        in row.values()
-                    ]
+                    [normalize_value(value) for value in row.values()]
                 )
 
         elif isinstance(
             row,
             (list, tuple),
         ):
-            if (
-                canonical_indices is not None
-                and len(row) == len(columns)
-            ):
+            if canonical_indices is not None and len(row) == len(columns):
                 normalized_rows.append(
-                    [
-                        normalize_value(
-                            row[index]
-                        )
-                        for index in canonical_indices
-                    ]
+                    [normalize_value(row[index]) for index in canonical_indices]
                 )
             else:
-                normalized_rows.append(
-                    [
-                        normalize_value(value)
-                        for value in row
-                    ]
-                )
+                normalized_rows.append([normalize_value(value) for value in row])
 
         else:
-            normalized_rows.append(
-                normalize_value(row)
-            )
+            normalized_rows.append(normalize_value(row))
 
     return normalized_rows
 
@@ -319,22 +269,16 @@ def extract_execution_answer(
     Extract the comparable database answer.
     """
 
-    if not execution_result_is_valid(
-        execution_result
-    ):
+    if not execution_result_is_valid(execution_result):
         return None
 
     if isinstance(
         execution_result,
         dict,
     ):
-        return result_rows_as_values(
-            execution_result
-        )
+        return result_rows_as_values(execution_result)
 
-    return normalize_value(
-        execution_result
-    )
+    return normalize_value(execution_result)
 
 
 def question_requires_order_sensitive_result(
@@ -377,17 +321,12 @@ def normalize_execution_result(
     happens to return them in a different physical order.
     """
 
-    answer = extract_execution_answer(
-        execution_result
-    )
+    answer = extract_execution_answer(execution_result)
 
     if answer is None:
         return None
 
-    if (
-        not preserve_row_order
-        and isinstance(answer, list)
-    ):
+    if not preserve_row_order and isinstance(answer, list):
         answer = sorted(
             answer,
             key=lambda row: json.dumps(
@@ -426,11 +365,7 @@ def get_result_fingerprint(
 
     return normalize_execution_result(
         state.execution_result,
-        preserve_row_order=(
-            question_requires_order_sensitive_result(
-                state.question
-            )
-        ),
+        preserve_row_order=(question_requires_order_sensitive_result(state.question)),
     )
 
 
@@ -463,9 +398,7 @@ def find_sql_producing_node(
     this returns the A6 node.
     """
 
-    current: MCTSNode | None = (
-        terminal_node
-    )
+    current: MCTSNode | None = terminal_node
 
     while current is not None:
         action = getattr(
@@ -491,10 +424,13 @@ def find_sql_producing_node(
 
 def get_reward_sampling_source(
     terminal_node: MCTSNode,
-) -> tuple[
-    ReasoningState,
-    ActionType,
-] | None:
+) -> (
+    tuple[
+        ReasoningState,
+        ActionType,
+    ]
+    | None
+):
     """
     Return:
 
@@ -506,11 +442,7 @@ def get_reward_sampling_source(
     than issuing unrelated generic Text-to-SQL prompts.
     """
 
-    producing_node = (
-        find_sql_producing_node(
-            terminal_node
-        )
-    )
+    producing_node = find_sql_producing_node(terminal_node)
 
     if producing_node is None:
         return None
@@ -551,6 +483,7 @@ def get_reward_sampling_source(
 # Deterministic semantic-quality layer
 # ============================================================
 
+
 def normalize_sql_text(
     sql: str,
 ) -> str:
@@ -588,13 +521,9 @@ def sql_contains_quoted_phrase(
     Return True when a phrase appears as a quoted SQL literal.
     """
 
-    escaped = re.escape(
-        phrase.strip()
-    )
+    escaped = re.escape(phrase.strip())
 
-    pattern = (
-        rf"(?:'{escaped}'|\"{escaped}\")"
-    )
+    pattern = rf"(?:'{escaped}'|\"{escaped}\")"
 
     return (
         re.search(
@@ -613,9 +542,7 @@ def question_has_numeric_comparison(
     Detect natural-language numeric comparison intent.
     """
 
-    q = " ".join(
-        question.lower().split()
-    )
+    q = " ".join(question.lower().split())
 
     return bool(
         re.search(
@@ -659,9 +586,7 @@ def question_requires_grouped_total(
       - total expenses for every project
     """
 
-    q = " ".join(
-        question.lower().split()
-    )
+    q = " ".join(question.lower().split())
 
     has_group_scope = bool(
         re.search(
@@ -677,10 +602,7 @@ def question_requires_grouped_total(
         )
     )
 
-    return (
-        has_group_scope
-        and has_total
-    )
+    return has_group_scope and has_total
 
 
 def question_requires_ranked_total(
@@ -691,9 +613,7 @@ def question_requires_ranked_total(
     amount, e.g. "Which project has spent the most money?"
     """
 
-    q = " ".join(
-        question.lower().split()
-    )
+    q = " ".join(question.lower().split())
 
     has_rank_word = bool(
         re.search(
@@ -709,10 +629,7 @@ def question_requires_ranked_total(
         )
     )
 
-    return (
-        has_rank_word
-        and has_spending_word
-    )
+    return has_rank_word and has_spending_word
 
 
 def calculate_semantic_quality_score(
@@ -784,23 +701,11 @@ def get_node_cache_key(
 
     state = node.state
 
-    final_sql = (
-        state.current_sql()
-        or ""
-    ).strip()
+    final_sql = (state.current_sql() or "").strip()
 
-    execution_fingerprint = (
-        normalize_execution_result(
-            state.execution_result
-        )
-        or ""
-    )
+    execution_fingerprint = normalize_execution_result(state.execution_result) or ""
 
-    sampling_source = (
-        get_reward_sampling_source(
-            node
-        )
-    )
+    sampling_source = get_reward_sampling_source(node)
 
     if sampling_source is None:
         node_id = getattr(
@@ -810,19 +715,11 @@ def get_node_cache_key(
         )
 
         if node_id is not None:
-            return (
-                "node:"
-                + str(node_id)
-            )
+            return "node:" + str(node_id)
 
-        return (
-            "object:"
-            + str(id(node))
-        )
+        return "object:" + str(id(node))
 
-    source_state, sql_action = (
-        sampling_source
-    )
+    source_state, sql_action = sampling_source
 
     # Reward sampling ultimately measures whether alternative SQL
     # executions agree with the terminal answer. If multiple distinct
@@ -846,6 +743,7 @@ def get_node_cache_key(
         default=str,
     )
 
+
 def get_cached_reward(
     node: MCTSNode,
 ) -> float | None:
@@ -853,9 +751,7 @@ def get_cached_reward(
     Return a previously computed paper reward.
     """
 
-    return _REWARD_CACHE.get(
-        get_node_cache_key(node)
-    )
+    return _REWARD_CACHE.get(get_node_cache_key(node))
 
 
 def get_cached_reward_details(
@@ -882,17 +778,11 @@ def cache_reward(
     Cache reward and reward-sample details.
     """
 
-    cache_key = (
-        get_node_cache_key(node)
-    )
+    cache_key = get_node_cache_key(node)
 
-    _REWARD_CACHE[
-        cache_key
-    ] = reward
+    _REWARD_CACHE[cache_key] = reward
 
-    _REWARD_SAMPLE_DETAILS[
-        cache_key
-    ] = list(details)
+    _REWARD_SAMPLE_DETAILS[cache_key] = list(details)
 
 
 def clear_reward_cache() -> None:
@@ -924,25 +814,17 @@ def calculate_legacy_test_reward(
     fallback.
     """
 
-    target_fingerprint = (
-        normalize_execution_result(
-            node.state.execution_result
-        )
-    )
+    target_fingerprint = normalize_execution_result(node.state.execution_result)
 
     if target_fingerprint is None:
         return 0.0
 
     successful_fingerprints = [
         fingerprint
-        for terminal_node
-        in terminal_nodes
+        for terminal_node in terminal_nodes
         if (
-            fingerprint
-            := normalize_execution_result(
-                terminal_node
-                .state
-                .execution_result
+            fingerprint := normalize_execution_result(
+                terminal_node.state.execution_result
             )
         )
         is not None
@@ -953,15 +835,12 @@ def calculate_legacy_test_reward(
 
     matching_count = sum(
         1
-        for fingerprint
-        in successful_fingerprints
-        if fingerprint
-        == target_fingerprint
+        for fingerprint in successful_fingerprints
+        if fingerprint == target_fingerprint
     )
 
     return round(
-        matching_count
-        / len(successful_fingerprints),
+        matching_count / len(successful_fingerprints),
         6,
     )
 
@@ -1019,9 +898,7 @@ def calculate_provisional_rollout_reward(
     """
 
     if not node.is_terminal:
-        raise ValueError(
-            "Reward can only be calculated for a terminal MCTS node."
-        )
+        raise ValueError("Reward can only be calculated for a terminal MCTS node.")
 
     state = node.state
 
@@ -1100,10 +977,7 @@ def calculate_terminal_reward(
     # consistency is calculated across those peers. Reusing a cached reward
     # from an earlier/smaller peer set can therefore be stale. Cache reuse is
     # safe only for the single-node form where no external peer context exists.
-    if (
-        not force_recalculate
-        and terminal_nodes is None
-    ):
+    if not force_recalculate and terminal_nodes is None:
         cached_reward = get_cached_reward(node)
         if cached_reward is not None:
             return cached_reward
@@ -1199,12 +1073,8 @@ def calculate_terminal_reward(
 
 def score_terminal_nodes(
     terminal_nodes: list[MCTSNode],
-    action_executor: ActionExecutor = (
-        execute_action
-    ),
-) -> list[
-    tuple[MCTSNode, float]
-]:
+    action_executor: ActionExecutor = (execute_action),
+) -> list[tuple[MCTSNode, float]]:
     """
     Score terminal nodes and sort strongest first.
 
@@ -1217,12 +1087,8 @@ def score_terminal_nodes(
             node,
             calculate_terminal_reward(
                 node=node,
-                terminal_nodes=(
-                    terminal_nodes
-                ),
-                action_executor=(
-                    action_executor
-                ),
+                terminal_nodes=(terminal_nodes),
+                action_executor=(action_executor),
             ),
         )
         for node in terminal_nodes

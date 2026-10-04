@@ -178,13 +178,8 @@ def _extract_json_object(text: str) -> dict[str, Any] | None:
     first_brace = cleaned.find("{")
     last_brace = cleaned.rfind("}")
 
-    if (
-        first_brace >= 0
-        and last_brace > first_brace
-    ):
-        candidates.append(
-            cleaned[first_brace:last_brace + 1]
-        )
+    if first_brace >= 0 and last_brace > first_brace:
+        candidates.append(cleaned[first_brace : last_brace + 1])
 
     for candidate in candidates:
         try:
@@ -212,10 +207,7 @@ def _fallback_complexity_match(cleaned: str) -> QueryComplexity | None:
         flags=re.IGNORECASE,
     )
 
-    normalized_tokens = {
-        token.lower()
-        for token in tokens
-    }
+    normalized_tokens = {token.lower() for token in tokens}
 
     if normalized_tokens == {"simple"}:
         return QueryComplexity.SIMPLE
@@ -247,32 +239,18 @@ def parse_complexity_response(
     payload = _extract_json_object(cleaned)
     if payload is not None:
         lower_payload = {
-            str(key).strip().lower(): value
-            for key, value in payload.items()
+            str(key).strip().lower(): value for key, value in payload.items()
         }
 
-        complexity = _normalize_complexity(
-            str(lower_payload.get("complexity", ""))
-        )
-        confidence = _parse_confidence_value(
-            lower_payload.get("confidence")
-        )
-        reason = str(
-            lower_payload.get("reason", "")
-        ).strip()
+        complexity = _normalize_complexity(str(lower_payload.get("complexity", "")))
+        confidence = _parse_confidence_value(lower_payload.get("confidence"))
+        reason = str(lower_payload.get("reason", "")).strip()
 
         if complexity is not None:
             return QueryComplexityResult(
                 complexity=complexity,
-                confidence=(
-                    confidence
-                    if confidence is not None
-                    else 0.0
-                ),
-                reason=(
-                    reason
-                    or "Classifier returned no reason."
-                ),
+                confidence=(confidence if confidence is not None else 0.0),
+                reason=(reason or "Classifier returned no reason."),
                 raw_response=response,
             )
 
@@ -283,13 +261,9 @@ def parse_complexity_response(
     )
 
     if complexity_match:
-        complexity = _normalize_complexity(
-            complexity_match.group(1)
-        )
+        complexity = _normalize_complexity(complexity_match.group(1))
     else:
-        complexity = _fallback_complexity_match(
-            cleaned
-        )
+        complexity = _fallback_complexity_match(cleaned)
 
     confidence_match = re.search(
         (
@@ -301,11 +275,7 @@ def parse_complexity_response(
     )
 
     confidence = (
-        _parse_confidence_value(
-            confidence_match.group(1)
-        )
-        if confidence_match
-        else None
+        _parse_confidence_value(confidence_match.group(1)) if confidence_match else None
     )
 
     reason_match = re.search(
@@ -314,19 +284,14 @@ def parse_complexity_response(
         flags=re.IGNORECASE | re.MULTILINE,
     )
 
-    reason = (
-        reason_match.group(1).strip()
-        if reason_match
-        else ""
-    )
+    reason = reason_match.group(1).strip() if reason_match else ""
 
     if complexity is None:
         return QueryComplexityResult(
             complexity=QueryComplexity.COMPLEX,
             confidence=0.0,
             reason=(
-                "Classifier response could not be parsed; "
-                "using the full MCTS budget."
+                "Classifier response could not be parsed; using the full MCTS budget."
             ),
             raw_response=response,
         )
@@ -349,10 +314,7 @@ def parse_complexity_response(
     return QueryComplexityResult(
         complexity=complexity,
         confidence=confidence,
-        reason=(
-            reason
-            or "Classifier returned no reason."
-        ),
+        reason=(reason or "Classifier returned no reason."),
         raw_response=response,
     )
 
@@ -385,21 +347,14 @@ def _question_has_known_complex_reasoning_shape(
         " ",
         q,
     )
-    if (
-        re.search(
-            r"\b(percent(?:age)?|ratio|utili[sz]ation)\b",
-            q_for_derived_percentage,
-        )
-        and re.search(rank_words, q_for_derived_percentage)
-    ):
+    if re.search(
+        r"\b(percent(?:age)?|ratio|utili[sz]ation)\b",
+        q_for_derived_percentage,
+    ) and re.search(rank_words, q_for_derived_percentage):
         return "derived percentage/ratio combined with ranking"
 
     # Compare two independently aggregated totals and derive a difference.
-    if (
-        "compare" in q
-        and "total" in q
-        and re.search(r"\bdifference\b", q)
-    ):
+    if "compare" in q and "total" in q and re.search(r"\bdifference\b", q):
         return "comparison of independently aggregated totals plus a difference"
 
     # Ordered-vs-delivered balance requires relationship joins plus a derived
@@ -443,10 +398,7 @@ def _reason_explicitly_describes_complexity(
         r"\bmultiple derived metrics\b",
     )
 
-    return any(
-        re.search(pattern, r) is not None
-        for pattern in strong_patterns
-    )
+    return any(re.search(pattern, r) is not None for pattern in strong_patterns)
 
 
 def _apply_complexity_safety_guard(
@@ -462,13 +414,9 @@ def _apply_complexity_safety_guard(
     if classification.complexity != QueryComplexity.SIMPLE:
         return classification
 
-    question_guard = _question_has_known_complex_reasoning_shape(
-        question
-    )
+    question_guard = _question_has_known_complex_reasoning_shape(question)
 
-    reason_guard = _reason_explicitly_describes_complexity(
-        classification.reason
-    )
+    reason_guard = _reason_explicitly_describes_complexity(classification.reason)
 
     if question_guard is None and not reason_guard:
         return classification
@@ -559,5 +507,3 @@ Do not generate SQL and do not answer the database question.
         cleaned_question,
         parsed,
     )
-
-

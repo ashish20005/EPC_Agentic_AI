@@ -45,12 +45,8 @@ def test_expired_controller_deadline_stops_before_mcts_work() -> None:
 
 
 def test_llm_request_timeout_is_clamped_by_search_deadline() -> None:
-    llm_client.set_search_deadline(
-        time.perf_counter() + 2.0
-    )
-    effective = llm_client._effective_llm_timeout_seconds(
-        120.0
-    )
+    llm_client.set_search_deadline(time.perf_counter() + 2.0)
+    effective = llm_client._effective_llm_timeout_seconds(120.0)
     assert 0.0 < effective <= 2.0
 
 
@@ -58,9 +54,7 @@ def test_service_timeout_releases_single_search_lock(monkeypatch) -> None:
     original_timeout_env = service.get_float_environment_value
 
     def fake_timeout(*args, **kwargs):
-        raise MCTSSearchDeadlineExceeded(
-            "test timeout"
-        )
+        raise MCTSSearchDeadlineExceeded("test timeout")
 
     def fake_env(name: str, default):
         if name == "ALPHA_SQL_BACKEND_TIMEOUT_SECONDS":
@@ -72,13 +66,9 @@ def test_service_timeout_releases_single_search_lock(monkeypatch) -> None:
 
     # Service must expose a clean timeout error.
     with pytest.raises(service.AlphaSQLSearchTimeoutError):
-        service.run_alpha_sql_search(
-            "test question"
-        )
+        service.run_alpha_sql_search("test question")
 
     # If the timeout path leaked the lock, this acquire would fail.
-    acquired = service._ALPHA_SQL_SEARCH_LOCK.acquire(
-        blocking=False
-    )
+    acquired = service._ALPHA_SQL_SEARCH_LOCK.acquire(blocking=False)
     assert acquired, "Search lock was not released after timeout."
     service._ALPHA_SQL_SEARCH_LOCK.release()

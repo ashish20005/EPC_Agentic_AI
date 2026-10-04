@@ -216,7 +216,9 @@ def _plan_reply(question: str | None) -> str:
         }
     else:
         plan = scenario["plan"]
-    return "\n\n".join(f"<{tag}>\n{plan[tag]}\n</{tag}>" for tag in ("A1", "A2", "A3", "A4"))
+    return "\n\n".join(
+        f"<{tag}>\n{plan[tag]}\n</{tag}>" for tag in ("A1", "A2", "A3", "A4")
+    )
 
 
 def _sql_reply(label: str, question: str | None, messages: list[dict[str, str]]) -> str:
@@ -234,7 +236,9 @@ def _unlabelled_reply(messages: list[dict[str, str]]) -> str:
     if "query-complexity classifier" in system:
         return _complexity_reply(_find_question(messages))
     if "conversation-context resolver" in system:
-        match = re.search(r"CURRENT MESSAGE:\s*\n(.*?)\n\nSTANDALONE MESSAGE:", user, re.DOTALL)
+        match = re.search(
+            r"CURRENT MESSAGE:\s*\n(.*?)\n\nSTANDALONE MESSAGE:", user, re.DOTALL
+        )
         current = match.group(1).strip() if match else user
         return FOLLOW_UP_REWRITES.get(current, current)
     if "health-check" in system:

@@ -86,9 +86,7 @@ Return only SQL.
             max_tokens=800,
         )
 
-        generated_sql = extract_sql_from_response(
-            raw_response
-        )
+        generated_sql = extract_sql_from_response(raw_response)
 
         execution_result = execute_safe_query(
             generated_sql,

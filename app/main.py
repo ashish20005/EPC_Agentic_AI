@@ -85,8 +85,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title="EPC Agentic AI",
     description=(
-        "Agentic AI Chat Interface for EPC Project "
-        "Monitoring and Decision Support"
+        "Agentic AI Chat Interface for EPC Project Monitoring and Decision Support"
     ),
     version="1.0.0",
     lifespan=lifespan,
@@ -133,9 +132,7 @@ class EPCQuestionRequest(BaseModel):
 
     question: str = Field(
         min_length=1,
-        description=(
-            "Natural-language EPC database question"
-        ),
+        description=("Natural-language EPC database question"),
     )
 
 
@@ -146,9 +143,7 @@ def home() -> dict[str, str]:
     """
 
     return {
-        "message": (
-            "EPC Agentic AI backend is running"
-        ),
+        "message": ("EPC Agentic AI backend is running"),
         "status": "success",
     }
 

@@ -62,9 +62,7 @@ class FakeLLMClient:
         if mode == "replay":
             if recordings_path is None or not recordings_path.exists():
                 raise FileNotFoundError(f"No recordings at {recordings_path}")
-            self.recordings = json.loads(
-                recordings_path.read_text(encoding="utf-8")
-            )
+            self.recordings = json.loads(recordings_path.read_text(encoding="utf-8"))
 
     # Same signature as app.llm.client.generate_chat_completion.
     def generate_chat_completion(
@@ -138,7 +136,9 @@ def install_fake_llm(fake: FakeLLMClient) -> Callable[[], None]:
     patched: list[tuple[object, str]] = []
 
     for module_name, module in list(sys.modules.items()):
-        if module is None or not module_name.startswith(("app", "scripts", "research", "tests")):
+        if module is None or not module_name.startswith(
+            ("app", "scripts", "research", "tests")
+        ):
             continue
         for attr, value in list(vars(module).items()):
             if value is original:

@@ -90,8 +90,7 @@ def test_duplicate_contractor_rows_are_rejected() -> None:
     )
     assert not result.is_valid
     assert any(
-        "contractor-level" in error.lower()
-        or "each contractor once" in error.lower()
+        "contractor-level" in error.lower() or "each contractor once" in error.lower()
         for error in result.errors
     ), result.errors
 
@@ -103,8 +102,7 @@ def test_filter_column_is_not_forced_into_output() -> None:
     )
     assert not result.is_valid
     assert any(
-        "filter condition" in error.lower()
-        and "completion_percentage" in error.lower()
+        "filter condition" in error.lower() and "completion_percentage" in error.lower()
         for error in result.errors
     ), result.errors
 

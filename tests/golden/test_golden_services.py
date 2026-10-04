@@ -96,17 +96,29 @@ def test_response_parser():
     snapshot = {}
     for reply in LLM_REPLIES:
         snapshot[reply] = {
-            "extract_sql_from_response": run(response_parser.extract_sql_from_response, reply),
-            "extract_fenced_sql_block": run(response_parser.extract_fenced_sql_block, reply),
-            "remove_markdown_code_fences": run(response_parser.remove_markdown_code_fences, reply),
-            "strip_leading_explanation": run(response_parser.strip_leading_explanation, reply),
+            "extract_sql_from_response": run(
+                response_parser.extract_sql_from_response, reply
+            ),
+            "extract_fenced_sql_block": run(
+                response_parser.extract_fenced_sql_block, reply
+            ),
+            "remove_markdown_code_fences": run(
+                response_parser.remove_markdown_code_fences, reply
+            ),
+            "strip_leading_explanation": run(
+                response_parser.strip_leading_explanation, reply
+            ),
             "truncate_after_first_statement": run(
                 response_parser.truncate_after_first_statement, reply
             ),
-            "remove_trailing_explanation": run(response_parser.remove_trailing_explanation, reply),
+            "remove_trailing_explanation": run(
+                response_parser.remove_trailing_explanation, reply
+            ),
             "is_read_only_sql": run(response_parser.is_read_only_sql, reply),
         }
-    snapshot["<non-string: None>"] = run(response_parser.extract_sql_from_response, None)
+    snapshot["<non-string: None>"] = run(
+        response_parser.extract_sql_from_response, None
+    )
     snapshot["<non-string: 42>"] = run(response_parser.extract_sql_from_response, 42)
     assert_golden("services__response_parser", snapshot)
 
@@ -131,17 +143,52 @@ def test_response_parser_over_corpus_sql():
 # ----------------------------------------------------------------------
 
 CHAT_MESSAGES = [
-    "Hi", "hi", "Hello!", "hey", "heyy", "hii", "Good morning", "good evening.",
-    "How's your day going?", "How are you?", "how are you doing", "hows your day",
-    "Are you a chatbot?", "What can you do?", "what can you do", "How can you help me?",
-    "What do you do", "Thanks", "Thank you!", "Bye", "Who are you?", "What's your name?",
-    "what is your name", "Tell me your name", "How old are you?", "What is your age",
-    "Who created you?", "who made you", "Who developed you?", "Tell me about it",
-    "Show all active projects", "Which vendors missed delivery dates?",
-    "Calculate the total project expenses", "Classify these projects by risk level",
-    "categorise the incidents", "What is in the database?", "list the tables",
-    "how many projects are there", "what materials do we have", "which project is late",
-    "Show me the stored records", "Give me all vendors", "", "   ", "!!!", "SELECT * FROM projects",
+    "Hi",
+    "hi",
+    "Hello!",
+    "hey",
+    "heyy",
+    "hii",
+    "Good morning",
+    "good evening.",
+    "How's your day going?",
+    "How are you?",
+    "how are you doing",
+    "hows your day",
+    "Are you a chatbot?",
+    "What can you do?",
+    "what can you do",
+    "How can you help me?",
+    "What do you do",
+    "Thanks",
+    "Thank you!",
+    "Bye",
+    "Who are you?",
+    "What's your name?",
+    "what is your name",
+    "Tell me your name",
+    "How old are you?",
+    "What is your age",
+    "Who created you?",
+    "who made you",
+    "Who developed you?",
+    "Tell me about it",
+    "Show all active projects",
+    "Which vendors missed delivery dates?",
+    "Calculate the total project expenses",
+    "Classify these projects by risk level",
+    "categorise the incidents",
+    "What is in the database?",
+    "list the tables",
+    "how many projects are there",
+    "what materials do we have",
+    "which project is late",
+    "Show me the stored records",
+    "Give me all vendors",
+    "",
+    "   ",
+    "!!!",
+    "SELECT * FROM projects",
 ]
 
 
@@ -159,7 +206,9 @@ def test_intent_router():
         snapshot[message] = {
             "classify_message": run(intent_router.classify_message, message),
             "is_database_query": run(intent_router.is_database_query, message),
-            "is_classification_request": run(intent_router.is_classification_request, message),
+            "is_classification_request": run(
+                intent_router.is_classification_request, message
+            ),
             "normalize_message": run(intent_router.normalize_routing_message, message),
             "chat.looks_like_epc_database_query": run(
                 chat_api.looks_like_epc_database_query, message
@@ -221,7 +270,8 @@ def test_generate_general_reply_with_fake_llm(fake_llm):
     messages = ["Hi", "Tell me a joke", "   ", "What can you do?"]
 
     snapshot["llm_unreachable"] = {
-        message: run(general_chat.generate_general_reply, message) for message in messages
+        message: run(general_chat.generate_general_reply, message)
+        for message in messages
     }
 
     replies = {
@@ -276,7 +326,9 @@ def test_sql_validator():
     for sql in load_corpus()["sql"] + UNSAFE_SQL:
         snapshot[sql] = {
             "validate_sql": run(sql_validator.validate_sql, sql),
-            "contains_multiple_statements": run(sql_validator.contains_multiple_statements, sql),
+            "contains_multiple_statements": run(
+                sql_validator.contains_multiple_statements, sql
+            ),
             "remove_sql_comments": run(sql_validator.remove_sql_comments, sql),
         }
     assert_golden("services__sql_validator", snapshot)
@@ -299,7 +351,7 @@ COMPLEXITY_REPLIES = [
     '{"Complexity": "COMPLEX", "Confidence": "85%"}',
     'Answer: {"complexity": "simple", "confidence": true, "reason": "bool confidence"} thanks',
     '{"complexity": "medium", "confidence": 0.5}',
-    "```json\n{\"complexity\": \"complex\", \"confidence\": 0.6, \"reason\": \"fenced\"}\n```",
+    '```json\n{"complexity": "complex", "confidence": 0.6, "reason": "fenced"}\n```',
     "```\nCOMPLEXITY: SIMPLE\nCONFIDENCE: 0.88\nREASON: fenced text\n```",
     "This is a SIMPLE question.",
     "This is a COMPLEX question.",
@@ -338,7 +390,9 @@ def classify_all(questions: list[str]) -> dict[str, Any]:
     return results
 
 
-def user_prompts_by_question(calls: list[tuple[str, list[dict[str, str]]]]) -> dict[str, Any]:
+def user_prompts_by_question(
+    calls: list[tuple[str, list[dict[str, str]]]],
+) -> dict[str, Any]:
     """Map each classifier call to (label, user prompt); system prompt is stored once."""
 
     prompts = {}
@@ -373,7 +427,9 @@ def test_classify_query_complexity(fake_llm):
     )
     snapshot["scripted_contradictory"] = classify_all(questions[:5])
 
-    snapshot["empty_schema"] = run(query_complexity.classify_query_complexity, "Q?", "  ")
+    snapshot["empty_schema"] = run(
+        query_complexity.classify_query_complexity, "Q?", "  "
+    )
 
     snapshot["system_prompts"] = sorted(
         {messages[0]["content"] for _, messages in fake_llm.calls}
@@ -393,21 +449,33 @@ def test_choose_rollout_count():
         "simple_0.79": result(simple, 0.79, "r"),
         "complex_1.0": result(complex_, 1.0, "r"),
     }
-    snapshot = {name: rollout_budget.choose_rollout_count(value) for name, value in cases.items()}
+    snapshot = {
+        name: rollout_budget.choose_rollout_count(value)
+        for name, value in cases.items()
+    }
     snapshot["custom_budget"] = rollout_budget.choose_rollout_count(
-        cases["simple_0.79"], simple_rollouts=2, complex_rollouts=4,
+        cases["simple_0.79"],
+        simple_rollouts=2,
+        complex_rollouts=4,
         simple_confidence_threshold=0.5,
     )
-    snapshot["bad_simple"] = run(rollout_budget.choose_rollout_count, cases["simple_0.95"],
-                                 simple_rollouts=0)
-    snapshot["bad_complex"] = run(rollout_budget.choose_rollout_count, cases["simple_0.95"],
-                                  complex_rollouts=0)
-    snapshot["complex_less_than_simple"] = run(
-        rollout_budget.choose_rollout_count, cases["simple_0.95"],
-        simple_rollouts=8, complex_rollouts=4,
+    snapshot["bad_simple"] = run(
+        rollout_budget.choose_rollout_count, cases["simple_0.95"], simple_rollouts=0
     )
-    snapshot["bad_threshold"] = run(rollout_budget.choose_rollout_count, cases["simple_0.95"],
-                                    simple_confidence_threshold=1.5)
+    snapshot["bad_complex"] = run(
+        rollout_budget.choose_rollout_count, cases["simple_0.95"], complex_rollouts=0
+    )
+    snapshot["complex_less_than_simple"] = run(
+        rollout_budget.choose_rollout_count,
+        cases["simple_0.95"],
+        simple_rollouts=8,
+        complex_rollouts=4,
+    )
+    snapshot["bad_threshold"] = run(
+        rollout_budget.choose_rollout_count,
+        cases["simple_0.95"],
+        simple_confidence_threshold=1.5,
+    )
     assert_golden("services__choose_rollout_count", snapshot)
 
 
@@ -423,7 +491,10 @@ RESPONSE_SHAPES: dict[str, Any] = {
         "choices": [{"message": {"content": ""}, "text": "from text"}]
     },
     "openai_completion_text": {"choices": [{"text": "completion text"}]},
-    "openai_empty_choices_then_content": {"choices": [], "content": "top-level content"},
+    "openai_empty_choices_then_content": {
+        "choices": [],
+        "content": "top-level content",
+    },
     "openai_choice_not_dict": {"choices": ["raw"], "reply": "reply field"},
     "message_object": {"message": {"content": "message content"}},
     "message_string": {"message": "a plain message string"},

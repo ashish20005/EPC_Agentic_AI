@@ -22,32 +22,23 @@ def choose_rollout_count(
     *,
     simple_rollouts: int = DEFAULT_SIMPLE_ROLLOUTS,
     complex_rollouts: int = DEFAULT_COMPLEX_ROLLOUTS,
-    simple_confidence_threshold: float = (
-        DEFAULT_SIMPLE_CONFIDENCE_THRESHOLD
-    ),
+    simple_confidence_threshold: float = (DEFAULT_SIMPLE_CONFIDENCE_THRESHOLD),
 ) -> int:
     """Convert the Qwen classification into either 6 or 12 rollouts."""
 
     if simple_rollouts <= 0:
-        raise ValueError(
-            "simple_rollouts must be greater than zero."
-        )
+        raise ValueError("simple_rollouts must be greater than zero.")
 
     if complex_rollouts <= 0:
-        raise ValueError(
-            "complex_rollouts must be greater than zero."
-        )
+        raise ValueError("complex_rollouts must be greater than zero.")
 
     if complex_rollouts < simple_rollouts:
         raise ValueError(
-            "complex_rollouts must be greater than or equal to "
-            "simple_rollouts."
+            "complex_rollouts must be greater than or equal to simple_rollouts."
         )
 
     if not 0.0 <= simple_confidence_threshold <= 1.0:
-        raise ValueError(
-            "simple_confidence_threshold must be between 0 and 1."
-        )
+        raise ValueError("simple_confidence_threshold must be between 0 and 1.")
 
     if (
         classification.complexity == QueryComplexity.SIMPLE

@@ -65,7 +65,9 @@ CASES = [
 ]
 
 
-@pytest.mark.parametrize("sql, is_valid, message", CASES, ids=[f"test{i}" for i in range(1, 8)])
+@pytest.mark.parametrize(
+    "sql, is_valid, message", CASES, ids=[f"test{i}" for i in range(1, 8)]
+)
 def test_validator(sql, is_valid, message):
     result = validate_sql(sql)
     assert result.is_valid is is_valid

@@ -45,9 +45,7 @@ def get_samples_for_action(
     """
 
     if configured_samples <= 0:
-        raise ValueError(
-            "configured_samples must be greater than zero."
-        )
+        raise ValueError("configured_samples must be greater than zero.")
 
     if action == ActionType.SQL_GENERATION:
         return configured_samples
@@ -65,9 +63,7 @@ def normalize_state_output(
     if not value:
         return ""
 
-    return " ".join(
-        value.strip().lower().split()
-    )
+    return " ".join(value.strip().lower().split())
 
 
 def create_state_fingerprint(
@@ -82,21 +78,15 @@ def create_state_fingerprint(
     latest_output = ""
 
     if state.reasoning_history:
-        latest_output = normalize_state_output(
-            state.reasoning_history[-1].output
-        )
+        latest_output = normalize_state_output(state.reasoning_history[-1].output)
 
-    current_sql = normalize_state_output(
-        state.current_sql()
-    )
+    current_sql = normalize_state_output(state.current_sql())
 
     return (
         latest_output,
         current_sql,
         state.is_terminal,
-        normalize_state_output(
-            state.execution_error
-        ),
+        normalize_state_output(state.execution_error),
     )
 
 
@@ -110,24 +100,15 @@ def child_fingerprint_exists(
     for the same action.
     """
 
-    new_fingerprint = create_state_fingerprint(
-        state
-    )
+    new_fingerprint = create_state_fingerprint(state)
 
     for child in node.children:
         if child.action != action:
             continue
 
-        existing_fingerprint = (
-            create_state_fingerprint(
-                child.state
-            )
-        )
+        existing_fingerprint = create_state_fingerprint(child.state)
 
-        if (
-            existing_fingerprint
-            == new_fingerprint
-        ):
+        if existing_fingerprint == new_fingerprint:
             return True
 
     return False
@@ -172,9 +153,7 @@ def get_action_attempt_count(
     performed for an action from one node.
     """
 
-    attempts = get_expansion_attempts(
-        node
-    )
+    attempts = get_expansion_attempts(node)
 
     return attempts.get(
         action,
@@ -190,13 +169,9 @@ def record_action_attempt(
     Record one action-executor attempt.
     """
 
-    attempts = get_expansion_attempts(
-        node
-    )
+    attempts = get_expansion_attempts(node)
 
-    attempts[action] = (
-        attempts.get(action, 0) + 1
-    )
+    attempts[action] = attempts.get(action, 0) + 1
 
 
 def action_needs_more_attempts(
@@ -216,7 +191,6 @@ def action_needs_more_attempts(
         )
         < required_samples
     )
-
 
 
 def get_existing_a5_sql(
@@ -240,15 +214,9 @@ def get_existing_a5_sql(
         if child.action != ActionType.SQL_GENERATION:
             continue
 
-        sql = (
-            child.state.current_sql()
-            or ""
-        ).strip()
+        sql = (child.state.current_sql() or "").strip()
 
-        if (
-            sql
-            and sql not in sql_queries
-        ):
+        if sql and sql not in sql_queries:
             sql_queries.append(sql)
 
     return sql_queries
@@ -278,9 +246,7 @@ def build_a5_diversity_state(
     if not existing_sql:
         return node.state
 
-    diversity_state = deepcopy(
-        node.state
-    )
+    diversity_state = deepcopy(node.state)
 
     strategies = (
         (
@@ -295,14 +261,9 @@ def build_a5_diversity_state(
         ),
     )
 
-    strategy = strategies[
-        max(sample_number - 2, 0)
-        % len(strategies)
-    ]
+    strategy = strategies[max(sample_number - 2, 0) % len(strategies)]
 
-    existing_text = "\n\n".join(
-        existing_sql[-3:]
-    )
+    existing_text = "\n\n".join(existing_sql[-3:])
 
     guidance = (
         "A5 CANDIDATE DIVERSITY REQUIREMENT:\n"
@@ -322,14 +283,13 @@ def build_a5_diversity_state(
     diversity_state.reasoning_history.append(
         ReasoningStep(
             action=ActionType.QUESTION_REPHRASING,
-            action_name=(
-                "A5 candidate diversity requirement"
-            ),
+            action_name=("A5 candidate diversity requirement"),
             output=guidance,
         )
     )
 
     return diversity_state
+
 
 def expand_action(
     node: MCTSNode,
@@ -353,15 +313,10 @@ def expand_action(
     valid_actions = node.get_valid_actions()
 
     if action not in valid_actions:
-        raise ValueError(
-            f"Action {action.value} is not valid "
-            "from the selected node."
-        )
+        raise ValueError(f"Action {action.value} is not valid from the selected node.")
 
     if samples <= 0:
-        raise ValueError(
-            "Expansion samples must be greater than zero."
-        )
+        raise ValueError("Expansion samples must be greater than zero.")
 
     attempted_samples = get_action_attempt_count(
         node=node,
@@ -375,9 +330,7 @@ def expand_action(
 
     created_children: list[MCTSNode] = []
 
-    for _ in range(
-        remaining_attempts
-    ):
+    for _ in range(remaining_attempts):
         sample_number = (
             get_action_attempt_count(
                 node=node,
@@ -425,9 +378,7 @@ def expand_action(
             logger.info(error_message)
 
             if expansion_errors is not None:
-                expansion_errors.append(
-                    error_message
-                )
+                expansion_errors.append(error_message)
 
             continue
 
@@ -449,9 +400,7 @@ def expand_action(
             action=action,
         )
 
-        created_children.append(
-            child_node
-        )
+        created_children.append(child_node)
 
     return created_children
 
@@ -483,24 +432,16 @@ def expand_node(
         return []
 
     if samples_per_action <= 0:
-        raise ValueError(
-            "samples_per_action must be greater than zero."
-        )
+        raise ValueError("samples_per_action must be greater than zero.")
 
     valid_actions = node.get_valid_actions()
 
-    actions_to_expand: list[
-        tuple[ActionType, int]
-    ] = []
+    actions_to_expand: list[tuple[ActionType, int]] = []
 
     for action in valid_actions:
-        required_samples = (
-            get_samples_for_action(
-                action=action,
-                configured_samples=(
-                    samples_per_action
-                ),
-            )
+        required_samples = get_samples_for_action(
+            action=action,
+            configured_samples=(samples_per_action),
         )
 
         if action_needs_more_attempts(
@@ -531,9 +472,7 @@ def expand_node(
             expansion_errors=expansion_errors,
         )
 
-        all_created_children.extend(
-            children
-        )
+        all_created_children.extend(children)
 
     if all_created_children:
         return all_created_children
@@ -544,9 +483,7 @@ def expand_node(
         return []
 
     if expansion_errors:
-        joined_errors = "\n".join(
-            expansion_errors
-        )
+        joined_errors = "\n".join(expansion_errors)
 
         raise RuntimeError(
             "MCTS expansion could not create "

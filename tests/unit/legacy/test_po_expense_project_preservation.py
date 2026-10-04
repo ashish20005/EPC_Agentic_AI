@@ -103,10 +103,14 @@ def test_correct_left_join_has_no_errors():
 
 def test_inner_join_is_rejected():
     inner_errors = validate_case(WRONG_INNER_JOIN)
-    assert any("preserve every project" in error for error in inner_errors), inner_errors
+    assert any("preserve every project" in error for error in inner_errors), (
+        inner_errors
+    )
     assert any("coalesce" in error.lower() for error in inner_errors), inner_errors
 
 
 def test_left_join_without_zero_fill_is_rejected():
     zero_fill_errors = validate_case(WRONG_LEFT_JOIN_WITHOUT_ZERO_FILL)
-    assert any("coalesce" in error.lower() for error in zero_fill_errors), zero_fill_errors
+    assert any("coalesce" in error.lower() for error in zero_fill_errors), (
+        zero_fill_errors
+    )

@@ -65,7 +65,11 @@ def test_uct_selection():
         for child in root.children
     }
     assert scores == {"A1": 1.560, "A2": 2.039, "A3": 2.017}
-    assert [round(child.average_reward, 3) for child in root.children] == [0.6, 0.8, 0.5]
+    assert [round(child.average_reward, 3) for child in root.children] == [
+        0.6,
+        0.8,
+        0.5,
+    ]
 
     selected_child = select_best_child(root)
     assert selected_child.action is ActionType.SCHEMA_SELECTION
@@ -80,4 +84,6 @@ def test_uct_selection():
     expansion_node = select_node_for_expansion(root)
     assert expansion_node.depth == 0
     assert [action.value for action in expansion_node.get_path_actions()] == []
-    assert [action.value for action in expansion_node.get_unexpanded_actions()] == ["A5"]
+    assert [action.value for action in expansion_node.get_unexpanded_actions()] == [
+        "A5"
+    ]

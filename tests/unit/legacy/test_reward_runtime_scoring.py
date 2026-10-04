@@ -22,7 +22,9 @@ from app.alpha_sql.reward import (
 pytestmark = pytest.mark.unit
 
 Q_UNORDERED = "What are the names of all vendors?"
-Q_ORDERED = "Show project names and approved budgets ordered from highest to lowest budget."
+Q_ORDERED = (
+    "Show project names and approved budgets ordered from highest to lowest budget."
+)
 Q_RANK = (
     "Which project has the highest total expenses, and how much of its approved "
     "budget has already been spent as a percentage?"
@@ -56,7 +58,9 @@ class FakeNode:
     parent: Any = None
 
 
-def result(rows, *, semantic_score: float = 1.0, semantic_success: bool = True) -> dict[str, Any]:
+def result(
+    rows, *, semantic_score: float = 1.0, semantic_success: bool = True
+) -> dict[str, Any]:
     return {
         "success": True,
         "semantic_success": semantic_success,
@@ -84,8 +88,18 @@ def test_reward_weights():
 
 
 def test_unordered_question_ignores_row_order():
-    a = FakeNode("a", FakeState(Q_UNORDERED, "SELECT vendor_name FROM vendors", result([["A"], ["B"]])))
-    b = FakeNode("b", FakeState(Q_UNORDERED, "SELECT vendor_name FROM vendors", result([["B"], ["A"]])))
+    a = FakeNode(
+        "a",
+        FakeState(
+            Q_UNORDERED, "SELECT vendor_name FROM vendors", result([["A"], ["B"]])
+        ),
+    )
+    b = FakeNode(
+        "b",
+        FakeState(
+            Q_UNORDERED, "SELECT vendor_name FROM vendors", result([["B"], ["A"]])
+        ),
+    )
     assert get_result_fingerprint(a) == get_result_fingerprint(b)
 
 
@@ -97,7 +111,10 @@ def test_ordered_question_keeps_row_order():
 
 
 def _target() -> FakeNode:
-    return FakeNode("target", FakeState(Q_UNORDERED, "SELECT vendor_name FROM vendors", result([["A"]])))
+    return FakeNode(
+        "target",
+        FakeState(Q_UNORDERED, "SELECT vendor_name FROM vendors", result([["A"]])),
+    )
 
 
 def test_reward_is_recomputed_when_peer_set_changes():
@@ -105,7 +122,11 @@ def test_reward_is_recomputed_when_peer_set_changes():
     target = _target()
     peer = FakeNode(
         "peer",
-        FakeState(Q_UNORDERED, "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'", result([["B"]])),
+        FakeState(
+            Q_UNORDERED,
+            "SELECT vendor_name FROM vendors WHERE vendor_name = 'B'",
+            result([["B"]]),
+        ),
     )
 
     first = calculate_terminal_reward(target, terminal_nodes=[target])
@@ -148,10 +169,15 @@ def test_sql_support_breaks_ties():
 
 def test_semantic_quality_dominates_sql_support():
     low_quality_nodes = [
-        FakeNode(f"low-{i}", FakeState(Q_RANK, SQL_B, result(SHARED_ROWS, semantic_score=0.90)))
+        FakeNode(
+            f"low-{i}",
+            FakeState(Q_RANK, SQL_B, result(SHARED_ROWS, semantic_score=0.90)),
+        )
         for i in range(5)
     ]
-    clean = FakeNode("clean", FakeState(Q_RANK, SQL_C, result(SHARED_ROWS, semantic_score=1.0)))
+    clean = FakeNode(
+        "clean", FakeState(Q_RANK, SQL_C, result(SHARED_ROWS, semantic_score=1.0))
+    )
     peer_set = low_quality_nodes + [clean]
 
     low_score = calculate_terminal_reward(low_quality_nodes[0], terminal_nodes=peer_set)

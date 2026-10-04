@@ -132,9 +132,7 @@ def _environment_flag(
 
 
 def _normalize_question(question: str) -> str:
-    return " ".join(
-        question.strip().lower().split()
-    )
+    return " ".join(question.strip().lower().split())
 
 
 def _extract_rows(
@@ -272,8 +270,8 @@ def _singular_entity_from_column(column: str) -> str:
         "po_number": "purchase order",
         "material_name": "material",
         "contractor_id": "contractor ID",
-    "contractor_name": "contractor",
-    "activity_id": "activity ID",
+        "contractor_name": "contractor",
+        "activity_id": "activity ID",
         "activity_name": "activity",
         "milestone_name": "milestone",
         "expense_category": "expense category",
@@ -286,9 +284,7 @@ def _singular_entity_from_column(column: str) -> str:
 
 
 def _plural_entity_from_column(column: str) -> str:
-    singular = _singular_entity_from_column(
-        column
-    )
+    singular = _singular_entity_from_column(column)
 
     irregular = {
         "expense category": "expense categories",
@@ -334,10 +330,7 @@ def _question_identity_priority(
 
     positioned.sort(key=lambda item: item[0])
 
-    ordered = [
-        column
-        for _, column in positioned
-    ]
+    ordered = [column for _, column in positioned]
 
     for column in IDENTITY_COLUMNS:
         if column not in ordered:
@@ -380,21 +373,14 @@ def _preferred_columns_for_row(
     selected: list[str] = []
 
     for column in PREFERRED_DETAIL_COLUMNS:
-        if (
-            column in row
-            and column != identity_column
-            and column not in selected
-        ):
+        if column in row and column != identity_column and column not in selected:
             selected.append(column)
 
         if len(selected) >= maximum:
             return selected
 
     for column in row.keys():
-        if (
-            column != identity_column
-            and column not in selected
-        ):
+        if column != identity_column and column not in selected:
             selected.append(column)
 
         if len(selected) >= maximum:
@@ -434,13 +420,9 @@ def _build_empty_answer(
     entity = _entity_word(question)
 
     if entity == "records":
-        return (
-            "No database records matched the requested condition."
-        )
+        return "No database records matched the requested condition."
 
-    return (
-        f"No {entity} matched the requested condition."
-    )
+    return f"No {entity} matched the requested condition."
 
 
 def _build_single_row_answer(
@@ -469,16 +451,12 @@ def _build_single_row_answer(
             column,
             row[column],
         )
-        entity = _singular_entity_from_column(
-            column
-        )
+        entity = _singular_entity_from_column(column)
 
         if entity != "result":
             return f"The matching {entity} is {value}."
 
-        return (
-            f"The result is {value}."
-        )
+        return f"The result is {value}."
 
     identity_column = _find_identity_column(
         row,
@@ -490,12 +468,8 @@ def _build_single_row_answer(
             identity_column,
             row[identity_column],
         )
-        entity = _singular_entity_from_column(
-            identity_column
-        )
-        intro = (
-            f"The matching {entity} is {identity_value}."
-        )
+        entity = _singular_entity_from_column(identity_column)
+        intro = f"The matching {entity} is {identity_value}."
     else:
         intro = "The approved query returned one matching record."
 
@@ -548,10 +522,7 @@ def _row_summary(
         return prefix
 
     details = ", ".join(
-        (
-            f"{_humanize_column(column)}: "
-            f"{_format_value(column, row[column])}"
-        )
+        (f"{_humanize_column(column)}: {_format_value(column, row[column])}")
         for column in detail_columns
     )
 
@@ -743,23 +714,15 @@ def _scoped_identity_column(
 
     if "material" in scope_lower:
         for candidate in row:
-            if (
-                row.get(candidate) is not None
-                and (
-                    candidate == "material_name"
-                    or candidate.endswith("_material_name")
-                )
+            if row.get(candidate) is not None and (
+                candidate == "material_name" or candidate.endswith("_material_name")
             ):
                 return candidate
 
     if "purchase" in scope_lower or re.search(r"\bpo\b", scope_lower):
         for candidate in row:
-            if (
-                row.get(candidate) is not None
-                and (
-                    candidate == "po_number"
-                    or candidate.endswith("_po_number")
-                )
+            if row.get(candidate) is not None and (
+                candidate == "po_number" or candidate.endswith("_po_number")
             ):
                 return candidate
 
@@ -796,11 +759,9 @@ def _scoped_row_summary(
 
     # _preferred_columns_for_row may choose a scoped identity alias as a detail
     # if it is not part of the legacy preferred list. Avoid repeating it.
-    detail_columns = [
-        column
-        for column in detail_columns
-        if column != identity_column
-    ][:maximum_details]
+    detail_columns = [column for column in detail_columns if column != identity_column][
+        :maximum_details
+    ]
 
     if not detail_columns:
         return prefix
@@ -866,8 +827,7 @@ def _build_scoped_multi_row_answer(
 
     answer = (
         f"I found {len(rows)} database rows across {len(ordered_scopes)} "
-        "result scope(s). "
-        + " ".join(sections)
+        "result scope(s). " + " ".join(sections)
     )
 
     # Broader parent-scope fallback is useful context, but it must be explicit
@@ -930,24 +890,14 @@ def _build_multi_row_answer(
             for row in rows
         ]
 
-        plural = _plural_entity_from_column(
-            identity_column
-        )
+        plural = _plural_entity_from_column(identity_column)
 
         if len(values) == 2:
-            joined_values = (
-                f"{values[0]} and {values[1]}"
-            )
+            joined_values = f"{values[0]} and {values[1]}"
         else:
-            joined_values = (
-                ", ".join(values[:-1])
-                + f", and {values[-1]}"
-            )
+            joined_values = ", ".join(values[:-1]) + f", and {values[-1]}"
 
-        return (
-            f"I found {len(rows)} matching {plural}: "
-            f"{joined_values}."
-        )
+        return f"I found {len(rows)} matching {plural}: {joined_values}."
 
     # Multi-row joins can repeat the primary matched entity. For example, one
     # contractor can own several construction activities. The old formatter
@@ -980,7 +930,8 @@ def _build_multi_row_answer(
                 rows,
                 row_entity_column,
             )
-        ) == len(rows)
+        )
+        == len(rows)
     )
 
     shown_rows = rows[:DEFAULT_MAX_SUMMARY_ROWS]
@@ -1023,11 +974,7 @@ def _build_multi_row_answer(
             f"{_humanize_column(column)}: {_format_value(column, row[column])}"
             for column in detail_columns
         )
-        summaries.append(
-            f"{prefix} ({details})"
-            if details
-            else prefix
-        )
+        summaries.append(f"{prefix} ({details})" if details else prefix)
 
     if (
         identity_column is not None
@@ -1035,9 +982,7 @@ def _build_multi_row_answer(
         and len(primary_values) < len(rows)
     ):
         primary_count = len(primary_values)
-        primary_singular = _singular_entity_from_column(
-            identity_column
-        )
+        primary_singular = _singular_entity_from_column(identity_column)
         primary_label = (
             primary_singular
             if primary_count == 1
@@ -1045,9 +990,7 @@ def _build_multi_row_answer(
         )
 
         if row_entity_column is not None and row_entity_is_unique:
-            row_label = _plural_entity_from_column(
-                row_entity_column
-            )
+            row_label = _plural_entity_from_column(row_entity_column)
             answer = (
                 f"I found {len(rows)} {row_label} across "
                 f"{primary_count} matching {primary_label}. "
@@ -1077,10 +1020,7 @@ def _build_multi_row_answer(
     remaining = len(rows) - len(shown_rows)
 
     if remaining > 0:
-        answer += (
-            f" The complete result table contains {remaining} "
-            "additional row(s)."
-        )
+        answer += f" The complete result table contains {remaining} additional row(s)."
 
     return answer
 
@@ -1115,10 +1055,7 @@ def _should_use_llm(
 
     # Only spend another model call when the result is genuinely wide or
     # complex. Simple lists and small aggregates are deterministic.
-    return (
-        len(rows) > 6
-        or len(first_row) > 4
-    )
+    return len(rows) > 6 or len(first_row) > 4
 
 
 def _generate_llm_summary(
@@ -1197,7 +1134,6 @@ Write the final user-facing answer now.
     return cleaned
 
 
-
 def _build_empty_candidate_preview(
     question: str,
 ) -> str:
@@ -1234,14 +1170,10 @@ def _build_empty_candidate_preview(
 
     if entity == "records":
         return (
-            "This candidate found no database records matching "
-            "the requested condition."
+            "This candidate found no database records matching the requested condition."
         )
 
-    return (
-        f"This candidate found no {entity} matching "
-        "the requested condition."
-    )
+    return f"This candidate found no {entity} matching the requested condition."
 
 
 def _candidateize_deterministic_answer(
@@ -1265,21 +1197,12 @@ def _candidateize_deterministic_answer(
         )
 
     if cleaned.startswith("I found "):
-        return (
-            "This candidate returned "
-            + cleaned[len("I found "):]
-        )
+        return "This candidate returned " + cleaned[len("I found ") :]
 
     if row_count == 1:
-        return (
-            "This candidate returned one database row. "
-            + cleaned
-        )
+        return "This candidate returned one database row. " + cleaned
 
-    return (
-        f"This candidate returned {row_count} database rows. "
-        + cleaned
-    )
+    return f"This candidate returned {row_count} database rows. " + cleaned
 
 
 def generate_candidate_preview(
@@ -1322,9 +1245,7 @@ def generate_candidate_preview(
                     f"{message.strip()}"
                 )
 
-            return (
-                "This candidate could not produce a database answer."
-            )
+            return "This candidate could not produce a database answer."
 
     rows = _extract_rows(execution_result)
 
@@ -1347,6 +1268,7 @@ def generate_candidate_preview(
         row_count=len(rows),
     )
 
+
 def generate_final_answer(
     *,
     question: str,
@@ -1368,14 +1290,10 @@ def generate_final_answer(
         )
 
     if isinstance(execution_result, Mapping):
-        success = execution_result.get(
-            "success"
-        )
+        success = execution_result.get("success")
 
         if success is False:
-            message = execution_result.get(
-                "message"
-            )
+            message = execution_result.get("message")
 
             if isinstance(message, str) and message.strip():
                 return (
@@ -1383,18 +1301,12 @@ def generate_final_answer(
                     f"{message.strip()}"
                 )
 
-            return (
-                "The approved SQL could not return a database answer."
-            )
+            return "The approved SQL could not return a database answer."
 
-    rows = _extract_rows(
-        execution_result
-    )
+    rows = _extract_rows(execution_result)
 
     if not rows:
-        return _build_empty_answer(
-            question
-        )
+        return _build_empty_answer(question)
 
     if len(rows) == 1:
         return _build_single_row_answer(

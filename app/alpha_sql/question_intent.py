@@ -220,9 +220,7 @@ class QuestionIntent:
 
         if self.required_tables:
             lines.append(
-                "Required tables: "
-                + ", ".join(sorted(self.required_tables))
-                + "."
+                "Required tables: " + ", ".join(sorted(self.required_tables)) + "."
             )
 
         if self.allowed_tables is not None:
@@ -262,9 +260,8 @@ class QuestionIntent:
             )
 
         if self.require_exact_direct_projection:
-            ordered_outputs = (
-                self.exact_direct_output_columns
-                or sorted(self.required_output_columns)
+            ordered_outputs = self.exact_direct_output_columns or sorted(
+                self.required_output_columns
             )
             lines.append(
                 "EXACT SELECTIVE PROJECTION: the user explicitly requested only "
@@ -358,9 +355,8 @@ class QuestionIntent:
             )
 
         if self.require_project_expense_vendor_projection:
-            ordered_outputs = (
-                self.requested_output_order
-                or sorted(self.required_output_columns)
+            ordered_outputs = self.requested_output_order or sorted(
+                self.required_output_columns
             )
             lines.append(
                 "SELECTIVE PROJECT/EXPENSE/VENDOR FILTER CONTRACT: project_id, "
@@ -383,9 +379,7 @@ class QuestionIntent:
 
             if len(full_row_tables) > 1:
                 ordered_tables = sorted(full_row_tables)
-                wildcard_list = ", ".join(
-                    f"{table}.*" for table in ordered_tables
-                )
+                wildcard_list = ", ".join(f"{table}.*" for table in ordered_tables)
                 lines.append(
                     "STRICT MULTI-TABLE FULL-ROW WILDCARD: the user requested "
                     "all values / all details from multiple explicitly named "
@@ -438,9 +432,7 @@ class QuestionIntent:
             )
 
         if self.require_group_by_project:
-            lines.append(
-                "Aggregate project spending separately by project."
-            )
+            lines.append("Aggregate project spending separately by project.")
 
         if self.require_left_join_project_expenses:
             lines.append(
@@ -473,7 +465,10 @@ class QuestionIntent:
                 "equivalent post-aggregation filter, never a row-level expense comparison."
             )
 
-        if self.require_budget_percentage_output or self.require_correct_budget_percentage_direction:
+        if (
+            self.require_budget_percentage_output
+            or self.require_correct_budget_percentage_direction
+        ):
             lines.append(
                 "Budget percentage direction is mandatory: percentage_spent = total_expenses * 100.0 / approved_budget. Never calculate approved_budget / total_expenses."
             )
@@ -484,14 +479,10 @@ class QuestionIntent:
             )
 
         if self.require_distinct_projects:
-            lines.append(
-                "Return each matching project once."
-            )
+            lines.append("Return each matching project once.")
 
         if self.forbid_unrequested_entity_name_filters:
-            lines.append(
-                "Do not invent project/vendor/material/activity name filters."
-            )
+            lines.append("Do not invent project/vendor/material/activity name filters.")
 
         if self.require_top_expense_categories is not None:
             lines.append(
@@ -876,8 +867,6 @@ def _detect_simple_budget_order(q: str) -> tuple[str, str] | None:
     return "approved_budget", "DESC"
 
 
-
-
 def _detect_completion_percentage_order(q: str) -> tuple[str, str] | None:
     """Detect direct ranking over construction_activities.completion_percentage.
 
@@ -1046,7 +1035,9 @@ def _is_material_delivery_balance_question(q: str) -> bool:
     """Return True for quantity-based outstanding material delivery questions."""
 
     material_topic = _has(q, r"\bmaterials?\b")
-    delivery_topic = _has(q, r"\b(deliver(?:y|ies|ed)|remaining\s+quantity|ordered\s+quantity)\b")
+    delivery_topic = _has(
+        q, r"\b(deliver(?:y|ies|ed)|remaining\s+quantity|ordered\s+quantity)\b"
+    )
     incomplete_phrase = _has(
         q,
         r"\b(not\s+(?:been\s+)?fully\s+delivered|not\s+fully\s+delivered|"
@@ -1155,7 +1146,10 @@ def _detect_generic_aggregate_ranking(q: str) -> dict[str, str] | None:
     # Monetary PO total: SUM(purchase_orders.total_amount) per entity.
     po_value_metric = bool(
         po_context
-        and _has(q, r"\b(total\s+value|total\s+amount|purchase\s+order\s+value|po\s+value|value|amount)\b")
+        and _has(
+            q,
+            r"\b(total\s+value|total\s+amount|purchase\s+order\s+value|po\s+value|value|amount)\b",
+        )
         and entity in {"vendor", "project"}
     )
     if po_value_metric:
@@ -1224,7 +1218,6 @@ def _detect_generic_aggregate_ranking(q: str) -> dict[str, str] | None:
         }
 
     return None
-
 
 
 def _is_full_row_wildcard_request(q: str) -> bool:
@@ -1370,8 +1363,6 @@ def _detect_full_row_table(q: str) -> str | None:
     return None
 
 
-
-
 def _direct_output_scope(question: str) -> str:
     """Return the direct answer-field portion of a SHOW/LIST style question.
 
@@ -1390,7 +1381,7 @@ def _direct_output_scope(question: str) -> str:
     if request_match is None:
         return normalized
 
-    scope = normalized[request_match.start():]
+    scope = normalized[request_match.start() :]
 
     boundary_patterns = (
         r"\bfrom\s+(?:the\s+)?(?:table|tables)\s+whose\b",
@@ -1412,7 +1403,7 @@ def _direct_output_scope(question: str) -> str:
     # phrases; ordinary predicates such as "where status is Active" remain
     # hard output-scope boundaries.
     for match in re.finditer(r"\bwhere\b", scope, flags=re.IGNORECASE):
-        where_tail = scope[match.start():]
+        where_tail = scope[match.start() :]
         relative_reference = bool(
             re.match(
                 r"where\s+(?:"
@@ -1452,10 +1443,8 @@ def _direct_output_scope(question: str) -> str:
     )
 
     for match in re.finditer(r"\b(?:for|of)\b", scope, flags=re.IGNORECASE):
-        relation_tail = scope[match.start():]
-        named_filter_target = bool(
-            prepositional_filter_target.match(relation_tail)
-        )
+        relation_tail = scope[match.start() :]
+        named_filter_target = bool(prepositional_filter_target.match(relation_tail))
         # V17: use the same controlled schema typo matcher as direct
         # projection detection. This catches filter boundaries such as
         # ``for completion percentag 72`` without globally spell-correcting
@@ -1483,7 +1472,7 @@ def _direct_output_scope(question: str) -> str:
     # This keeps B visible in "show A, B with B = 10" while preventing a
     # filter-only B from leaking into SELECT in "show A with B = 10".
     for match in re.finditer(r"\bwith\b", scope, flags=re.IGNORECASE):
-        relation_tail = scope[match.start():]
+        relation_tail = scope[match.start() :]
         if _with_starts_filter_clause(relation_tail):
             boundary_positions.append(match.start())
             break
@@ -1525,7 +1514,7 @@ def _direct_output_scopes(question: str) -> list[str]:
         normalized,
         flags=re.IGNORECASE,
     ):
-        trailing = normalized[match.start():].strip()
+        trailing = normalized[match.start() :].strip()
         if trailing and trailing not in scopes:
             scopes.append(trailing)
 
@@ -1533,10 +1522,27 @@ def _direct_output_scopes(question: str) -> list[str]:
 
 
 _DIRECT_PROJECTION_ALIASES: tuple[tuple[tuple[str, ...], str], ...] = (
-    (("expense category", "expense catogery", "expence category", "expence catogery"), "expense_category"),
+    (
+        (
+            "expense category",
+            "expense catogery",
+            "expence category",
+            "expence catogery",
+        ),
+        "expense_category",
+    ),
     (("expense date", "expence date"), "expense_date"),
     (("location",), "location"),
-    (("expense amount", "expence amount", "expense amont", "expence amont", "amount"), "amount"),
+    (
+        (
+            "expense amount",
+            "expence amount",
+            "expense amont",
+            "expence amont",
+            "amount",
+        ),
+        "amount",
+    ),
     (("description",), "description"),
     (("project id", "project ids"), "project_id"),
     (("expense id", "expense ids"), "expense_id"),
@@ -1560,7 +1566,10 @@ _DIRECT_PROJECTION_ALIASES: tuple[tuple[tuple[str, ...], str], ...] = (
     (("standard cost",), "standard_cost"),
     (("contractor id", "contractor ids"), "contractor_id"),
     (("contractor name", "contractor", "contractors"), "contractor_name"),
-    (("specialisation", "specialization", "specilisation", "specilization"), "specialisation"),
+    (
+        ("specialisation", "specialization", "specilisation", "specilization"),
+        "specialisation",
+    ),
     (("activity id", "activity ids"), "activity_id"),
     (("activity status",), "activity_status"),
     (("delay reason", "delay reasons"), "delay_reason"),
@@ -1570,11 +1579,25 @@ _DIRECT_PROJECTION_ALIASES: tuple[tuple[tuple[str, ...], str], ...] = (
     (("milestone planned date",), "planned_date"),
     (("milestone actual date",), "actual_date"),
     (("milestone status",), "milestone_status"),
-    (("po item id", "po item ids", "purchase order item id", "purchase order item ids"), "po_item_id"),
+    (
+        (
+            "po item id",
+            "po item ids",
+            "purchase order item id",
+            "purchase order item ids",
+        ),
+        "po_item_id",
+    ),
     (("po id", "po ids", "purchase order id", "purchase order ids"), "po_id"),
-    (("po number", "po numbers", "purchase order number", "purchase order numbers"), "po_number"),
+    (
+        ("po number", "po numbers", "purchase order number", "purchase order numbers"),
+        "po_number",
+    ),
     (("po status", "purchase order status"), "po_status"),
-    (("total amount", "po total amount", "purchase order total amount"), "total_amount"),
+    (
+        ("total amount", "po total amount", "purchase order total amount"),
+        "total_amount",
+    ),
     (("affected purchase order",), "po_number"),
     (("ordered quantity",), "ordered_quantity"),
     (("unit price", "price per unit"), "unit_price"),
@@ -1584,7 +1607,10 @@ _DIRECT_PROJECTION_ALIASES: tuple[tuple[tuple[str, ...], str], ...] = (
     (("delivery id", "delivery ids"), "delivery_id"),
     (("delivery status",), "delivery_status"),
     (("inspection status",), "inspection_status"),
-    (("average completion percentage", "avg completion percentage"), "average_completion_percentage"),
+    (
+        ("average completion percentage", "avg completion percentage"),
+        "average_completion_percentage",
+    ),
     (("completion percentage", "completion percent"), "completion_percentage"),
 )
 
@@ -1668,10 +1694,7 @@ def _schema_token_is_close(user_token: str, canonical_token: str) -> bool:
     # Levenshtein counts a swap as two edits, which previously caused
     # schema words such as ``statsu`` -> ``status`` to miss the projection
     # vocabulary even though the intent is unambiguous.
-    if (
-        len(user_token) == len(canonical_token)
-        and len(user_token) >= 4
-    ):
+    if len(user_token) == len(canonical_token) and len(user_token) >= 4:
         differences = [
             index
             for index, (left, right) in enumerate(
@@ -1679,10 +1702,7 @@ def _schema_token_is_close(user_token: str, canonical_token: str) -> bool:
             )
             if left != right
         ]
-        if (
-            len(differences) == 2
-            and differences[1] == differences[0] + 1
-        ):
+        if len(differences) == 2 and differences[1] == differences[0] + 1:
             first, second = differences
             if (
                 user_token[first] == canonical_token[second]
@@ -1720,17 +1740,21 @@ def _fuzzy_phrase_match(
 
     best: tuple[int, int, int] | None = None
     for start_index in range(0, len(word_matches) - width + 1):
-        window = word_matches[start_index:start_index + width]
+        window = word_matches[start_index : start_index + width]
         window_tokens = [item.group(0) for item in window]
         if not all(
             _schema_token_is_close(user_token, target_token)
-            for user_token, target_token in zip(window_tokens, target_tokens, strict=True)
+            for user_token, target_token in zip(
+                window_tokens, target_tokens, strict=True
+            )
         ):
             continue
 
         total_distance = sum(
             Levenshtein.distance(user_token, target_token)
-            for user_token, target_token in zip(window_tokens, target_tokens, strict=True)
+            for user_token, target_token in zip(
+                window_tokens, target_tokens, strict=True
+            )
         )
         candidate = (total_distance, window[0].start(), window[-1].end())
         if best is None or candidate < best:
@@ -1779,18 +1803,38 @@ def _leading_schema_column_match(
 
     normalized = text.lstrip()
     filterable_columns = {
-        "location", "project_name", "project_status",
-        "vendor_name", "vendor_category", "contractor_name",
-        "material_name", "activity_name", "activity_status",
-        "milestone_name", "po_number", "po_status",
-        "completion_percentage", "delay_reason",
-        "ordered_quantity", "delivered_quantity",
-        "performance_rating", "approved_budget", "amount",
-        "expense_date", "expense_category", "order_date",
-        "expected_delivery_date", "actual_delivery_date",
-        "inspection_status", "delivery_status", "unit_price",
-        "total_amount", "client_name", "contact_email",
-        "specialisation", "standard_cost",
+        "location",
+        "project_name",
+        "project_status",
+        "vendor_name",
+        "vendor_category",
+        "contractor_name",
+        "material_name",
+        "activity_name",
+        "activity_status",
+        "milestone_name",
+        "po_number",
+        "po_status",
+        "completion_percentage",
+        "delay_reason",
+        "ordered_quantity",
+        "delivered_quantity",
+        "performance_rating",
+        "approved_budget",
+        "amount",
+        "expense_date",
+        "expense_category",
+        "order_date",
+        "expected_delivery_date",
+        "actual_delivery_date",
+        "inspection_status",
+        "delivery_status",
+        "unit_price",
+        "total_amount",
+        "client_name",
+        "contact_email",
+        "specialisation",
+        "standard_cost",
     }
 
     candidates: list[tuple[int, str]] = []
@@ -1888,7 +1932,9 @@ def _with_starts_filter_clause(relation_tail: str) -> bool:
 
     # A literal/value immediately after the field is natural shorthand for a
     # predicate: "with status Active", "with quantity 80", "with reason 'x'".
-    if re.match(r"^(?:[-+]?\d|['\"]|null\b|true\b|false\b)", remainder, flags=re.IGNORECASE):
+    if re.match(
+        r"^(?:[-+]?\d|['\"]|null\b|true\b|false\b)", remainder, flags=re.IGNORECASE
+    ):
         return True
 
     # If the next words begin another known schema field, treat WITH as an
@@ -1928,15 +1974,30 @@ def _prepositional_schema_filter_target_match(relation_tail: str) -> bool:
         return False
 
     filterable_columns = {
-        "location", "project_name", "project_status",
-        "vendor_name", "vendor_category", "contractor_name",
-        "material_name", "activity_name", "activity_status",
-        "milestone_name", "po_number", "po_status",
-        "completion_percentage", "delay_reason",
-        "ordered_quantity", "delivered_quantity",
-        "performance_rating", "approved_budget", "amount",
-        "expense_date", "expense_category", "order_date",
-        "expected_delivery_date", "actual_delivery_date",
+        "location",
+        "project_name",
+        "project_status",
+        "vendor_name",
+        "vendor_category",
+        "contractor_name",
+        "material_name",
+        "activity_name",
+        "activity_status",
+        "milestone_name",
+        "po_number",
+        "po_status",
+        "completion_percentage",
+        "delay_reason",
+        "ordered_quantity",
+        "delivered_quantity",
+        "performance_rating",
+        "approved_budget",
+        "amount",
+        "expense_date",
+        "expense_category",
+        "order_date",
+        "expected_delivery_date",
+        "actual_delivery_date",
     }
 
     for aliases, column_name in _DIRECT_PROJECTION_ALIASES:
@@ -2027,14 +2088,25 @@ def _detect_numeric_schema_filters(
     # candidates. Text/status/name fields remain grounded through the normal
     # value-retrieval path instead of this helper.
     numeric_filter_columns = {
-        "project_id", "vendor_id", "material_id", "contractor_id",
-        "activity_id", "milestone_id", "po_item_id", "po_id",
-        "approved_budget", "amount", "performance_rating", "standard_cost",
-        "ordered_quantity", "delivered_quantity", "completion_percentage",
+        "project_id",
+        "vendor_id",
+        "material_id",
+        "contractor_id",
+        "activity_id",
+        "milestone_id",
+        "po_item_id",
+        "po_id",
+        "approved_budget",
+        "amount",
+        "performance_rating",
+        "standard_cost",
+        "ordered_quantity",
+        "delivered_quantity",
+        "completion_percentage",
     }
 
     for comparison in comparator_pattern.finditer(normalized):
-        left_text = normalized[:comparison.start()].rstrip()
+        left_text = normalized[: comparison.start()].rstrip()
         candidates: list[tuple[int, int, str]] = []
 
         for aliases, column_name in _DIRECT_PROJECTION_ALIASES:
@@ -2101,7 +2173,6 @@ def _detect_numeric_schema_filters(
     return results
 
 
-
 def _detect_text_schema_filters(
     question: str,
 ) -> list[tuple[str, str, str]]:
@@ -2121,12 +2192,25 @@ def _detect_text_schema_filters(
     # Restrict this deterministic parser to text-valued schema concepts.  Name
     # values are still verified against Value Retrieval before SQL is accepted.
     text_filter_columns = {
-        "project_name", "project_status", "client_name", "location",
-        "vendor_name", "vendor_category", "contact_email",
-        "material_name", "contractor_name", "specialisation",
-        "activity_name", "activity_status", "delay_reason",
-        "milestone_name", "po_number", "po_status",
-        "delivery_status", "inspection_status", "expense_category",
+        "project_name",
+        "project_status",
+        "client_name",
+        "location",
+        "vendor_name",
+        "vendor_category",
+        "contact_email",
+        "material_name",
+        "contractor_name",
+        "specialisation",
+        "activity_name",
+        "activity_status",
+        "delay_reason",
+        "milestone_name",
+        "po_number",
+        "po_status",
+        "delivery_status",
+        "inspection_status",
+        "expense_category",
         "description",
     }
 
@@ -2198,10 +2282,8 @@ def _explicit_only_projection_scope(question: str) -> str | None:
     if request_match is None:
         return None
 
-    request_scope = normalized[request_match.start():]
-    only_matches = list(
-        re.finditer(r"\bonly\b", request_scope, flags=re.IGNORECASE)
-    )
+    request_scope = normalized[request_match.start() :]
+    only_matches = list(re.finditer(r"\bonly\b", request_scope, flags=re.IGNORECASE))
     if not only_matches:
         return None
 
@@ -2216,7 +2298,7 @@ def _explicit_only_projection_scope(question: str) -> str | None:
     # context, not another requested output.  This is the most reliable form
     # because at least one recognized output must occur before ONLY.
     for only_match in only_matches:
-        before_only = request_scope[:only_match.start()].strip()
+        before_only = request_scope[: only_match.start()].strip()
         if contains_projection_alias(before_only):
             return before_only
 
@@ -2225,7 +2307,7 @@ def _explicit_only_projection_scope(question: str) -> str | None:
     # boundaries.  ORDER/SORT/GROUP/RANK clauses are especially important:
     # their columns control result presentation but are not answer columns.
     only_match = only_matches[0]
-    after_only = request_scope[only_match.end():].strip()
+    after_only = request_scope[only_match.end() :].strip()
     if not after_only:
         return None
 
@@ -2244,9 +2326,9 @@ def _explicit_only_projection_scope(question: str) -> str | None:
         if match is not None:
             positions.append(match.start())
 
-    candidate = (
-        after_only[:min(positions)] if positions else after_only
-    ).strip(" ,.;:-")
+    candidate = (after_only[: min(positions)] if positions else after_only).strip(
+        " ,.;:-"
+    )
 
     if candidate and contains_projection_alias(candidate):
         return candidate
@@ -2324,7 +2406,7 @@ def _explicit_requested_projection_scope(question: str) -> str | None:
         if match is not None:
             positions.append(match.start())
 
-    candidate = tail[:min(positions)] if positions else tail
+    candidate = tail[: min(positions)] if positions else tail
     candidate = candidate.strip(" ,.;:-")
     return candidate or None
 
@@ -2393,17 +2475,17 @@ def detect_filter_role_columns(question: str) -> set[str]:
         if introducer_name == "with":
             # V27: WITH can join requested outputs. Only label its leading
             # schema field as FILTER when predicate/value evidence exists.
-            relation_tail = normalized[match.start():]
+            relation_tail = normalized[match.start() :]
             if not _with_starts_filter_clause(relation_tail):
                 continue
 
-        tail = normalized[match.end():]
+        tail = normalized[match.end() :]
         # The filter field must occur close to the clause introducer.  Limiting
         # the window prevents unrelated later answer words from being promoted.
         words = list(re.finditer(r"[a-z0-9]+", tail.lower()))[:6]
         if not words:
             continue
-        leading = tail[:words[-1].end()]
+        leading = tail[: words[-1].end()]
 
         candidates: list[tuple[int, int, str]] = []
         for aliases, column_name in _DIRECT_PROJECTION_ALIASES:
@@ -2440,10 +2522,9 @@ def detect_direct_projection_columns(question: str) -> list[str]:
     phrase in another domain from being silently treated as a delivery field.
     """
 
-    only_scope = (
-        _explicit_requested_projection_scope(question)
-        or _explicit_only_projection_scope(question)
-    )
+    only_scope = _explicit_requested_projection_scope(
+        question
+    ) or _explicit_only_projection_scope(question)
     scopes = [only_scope] if only_scope else _direct_output_scopes(question)
     if not scopes:
         return []
@@ -2482,13 +2563,19 @@ def detect_direct_projection_columns(question: str) -> list[str]:
                 # e.g. "give planned and actual dates for project Gamma".  Do
                 # not let a target entity leak into the SELECT projection.
                 if alias in {
-                    "project", "projects",
-                    "contractor", "contractors",
-                    "activity", "activities",
-                    "milestone", "milestones",
+                    "project",
+                    "projects",
+                    "contractor",
+                    "contractors",
+                    "activity",
+                    "activities",
+                    "milestone",
+                    "milestones",
                 }:
                     before = scope[:match_start]
-                    if re.search(r"\b(?:for|of)\s+(?:the\s+)?$", before, flags=re.IGNORECASE):
+                    if re.search(
+                        r"\b(?:for|of)\s+(?:the\s+)?$", before, flags=re.IGNORECASE
+                    ):
                         continue
                     # Do not treat the bare entity token nested inside a more
                     # specific field phrase as a second output.  For example,
@@ -2587,16 +2674,64 @@ def detect_direct_projection_columns(question: str) -> list[str]:
                     or project_pair.group("actual_qual")
                 )
                 if explicit_project_end:
-                    matches.append((project_pair.start(), -len(project_pair.group(0)), "planned_end_date"))
-                    matches.append((project_pair.start() + 1, -len(project_pair.group(0)), "actual_end_date"))
+                    matches.append(
+                        (
+                            project_pair.start(),
+                            -len(project_pair.group(0)),
+                            "planned_end_date",
+                        )
+                    )
+                    matches.append(
+                        (
+                            project_pair.start() + 1,
+                            -len(project_pair.group(0)),
+                            "actual_end_date",
+                        )
+                    )
                 else:
-                    matches.append((project_pair.start(), -len(project_pair.group(0)), "milestone_name"))
-                    matches.append((project_pair.start() + 1, -len(project_pair.group(0)), "planned_date"))
-                    matches.append((project_pair.start() + 2, -len(project_pair.group(0)), "actual_date"))
+                    matches.append(
+                        (
+                            project_pair.start(),
+                            -len(project_pair.group(0)),
+                            "milestone_name",
+                        )
+                    )
+                    matches.append(
+                        (
+                            project_pair.start() + 1,
+                            -len(project_pair.group(0)),
+                            "planned_date",
+                        )
+                    )
+                    matches.append(
+                        (
+                            project_pair.start() + 2,
+                            -len(project_pair.group(0)),
+                            "actual_date",
+                        )
+                    )
             elif repeated_pair is not None:
-                matches.append((repeated_pair.start(), -len(repeated_pair.group(0)), "milestone_name"))
-                matches.append((repeated_pair.start() + 1, -len(repeated_pair.group(0)), "planned_date"))
-                matches.append((repeated_pair.start() + 2, -len(repeated_pair.group(0)), "actual_date"))
+                matches.append(
+                    (
+                        repeated_pair.start(),
+                        -len(repeated_pair.group(0)),
+                        "milestone_name",
+                    )
+                )
+                matches.append(
+                    (
+                        repeated_pair.start() + 1,
+                        -len(repeated_pair.group(0)),
+                        "planned_date",
+                    )
+                )
+                matches.append(
+                    (
+                        repeated_pair.start() + 2,
+                        -len(repeated_pair.group(0)),
+                        "actual_date",
+                    )
+                )
 
         if delivery_context:
             delivery_pair = re.search(
@@ -2606,8 +2741,20 @@ def detect_direct_projection_columns(question: str) -> list[str]:
                 flags=re.IGNORECASE,
             )
             if delivery_pair is not None:
-                matches.append((delivery_pair.start(), -len(delivery_pair.group(0)), "expected_delivery_date"))
-                matches.append((delivery_pair.start() + 1, -len(delivery_pair.group(0)), "actual_delivery_date"))
+                matches.append(
+                    (
+                        delivery_pair.start(),
+                        -len(delivery_pair.group(0)),
+                        "expected_delivery_date",
+                    )
+                )
+                matches.append(
+                    (
+                        delivery_pair.start() + 1,
+                        -len(delivery_pair.group(0)),
+                        "actual_delivery_date",
+                    )
+                )
 
         # Contextual short forms used naturally in delivery questions.
         if delivery_context:
@@ -2650,8 +2797,12 @@ def detect_direct_projection_columns(question: str) -> list[str]:
         )
         if po_header_context:
             bare_delivery_match = _find_projection_alias(scope, "delivery date")
-            actual_delivery_match = _find_projection_alias(scope, "actual delivery date")
-            expected_delivery_match = _find_projection_alias(scope, "expected delivery date")
+            actual_delivery_match = _find_projection_alias(
+                scope, "actual delivery date"
+            )
+            expected_delivery_match = _find_projection_alias(
+                scope, "expected delivery date"
+            )
             if (
                 bare_delivery_match is not None
                 and actual_delivery_match is None
@@ -2728,6 +2879,7 @@ def _detect_project_expense_vendor_bundle(
         vendor_match.group("value"),
     )
 
+
 def _detect_schema_wide_column_lookup(
     question: str,
 ) -> tuple[str, str, str, bool] | None:
@@ -2785,15 +2937,15 @@ def _detect_schema_wide_column_lookup(
         or re.fullmatch(r"-?\d+(?:\.\d+)?", raw_value) is None
     )
 
-    if (
-        (raw_value.startswith("'") and raw_value.endswith("'"))
-        or (raw_value.startswith('"') and raw_value.endswith('"'))
+    if (raw_value.startswith("'") and raw_value.endswith("'")) or (
+        raw_value.startswith('"') and raw_value.endswith('"')
     ):
         value = raw_value[1:-1]
     else:
         value = raw_value
 
     return column, operator, value, value_is_text
+
 
 def _detect_project_date_scope(question: str) -> str | None:
     """Resolve project date wording to project-end vs milestone schedule scope.
@@ -2816,7 +2968,9 @@ def _detect_project_date_scope(question: str) -> str | None:
         flags=re.IGNORECASE,
     )
     if explicit_end_pair is not None:
-        if explicit_end_pair.group("planned_qual") or explicit_end_pair.group("actual_qual"):
+        if explicit_end_pair.group("planned_qual") or explicit_end_pair.group(
+            "actual_qual"
+        ):
             return "project_end"
         return "milestone"
 
@@ -2828,14 +2982,12 @@ def _detect_project_date_scope(question: str) -> str | None:
         return "milestone"
 
     # Fully spelled explicit project end-date pairs should remain project-level.
-    if (
-        re.search(r"\bplanned\s+(?:end|completion)\s+date\b", q)
-        and re.search(r"\bactual\s+(?:end|completion)\s+date\b", q)
+    if re.search(r"\bplanned\s+(?:end|completion)\s+date\b", q) and re.search(
+        r"\bactual\s+(?:end|completion)\s+date\b", q
     ):
         return "project_end"
 
     return None
-
 
 
 def _requests_scoped_relationship_integrity(question: str) -> bool:
@@ -2949,9 +3101,7 @@ def _finalize_column_role_contract(intent: QuestionIntent) -> QuestionIntent:
             if column not in excluded
         ]
         intent.requested_output_order = [
-            column
-            for column in intent.requested_output_order
-            if column not in excluded
+            column for column in intent.requested_output_order if column not in excluded
         ]
 
     roles: dict[str, set[str]] = {}
@@ -3028,11 +3178,7 @@ def build_question_intent(question: str) -> QuestionIntent:
         and not intent.require_scoped_anchor_full_details
     )
     full_row_tables = _detect_full_row_tables(q)
-    full_row_table = (
-        next(iter(full_row_tables))
-        if len(full_row_tables) == 1
-        else None
-    )
+    full_row_table = next(iter(full_row_tables)) if len(full_row_tables) == 1 else None
 
     # ------------------------------------------------------------------
     # SQLite metadata: list the user-created database table names.
@@ -3040,9 +3186,7 @@ def build_question_intent(question: str) -> QuestionIntent:
     if database_table_listing:
         intent.require_database_table_listing = True
         intent.required_output_columns.add("name")
-        intent.required_filters.append(
-            FilterRequirement("type", "=", "table")
-        )
+        intent.required_filters.append(FilterRequirement("type", "=", "table"))
         intent.notes.append(
             "Exclude SQLite internal metadata tables such as sqlite_sequence by filtering names that start with sqlite_."
         )
@@ -3268,8 +3412,7 @@ def build_question_intent(question: str) -> QuestionIntent:
     )
 
     if explicit_delivery_event_topic or (
-        generic_delivery_topic
-        and not expected_delivery_date_requested
+        generic_delivery_topic and not expected_delivery_date_requested
     ):
         intent.required_tables.add("material_deliveries")
 
@@ -3311,7 +3454,10 @@ def build_question_intent(question: str) -> QuestionIntent:
             "projects.actual_end_date; do not substitute milestone schedule dates."
         )
 
-    if _has(q, r"\b(construction\s+activities|construction\s+activity|activities|activity)\b"):
+    if _has(
+        q,
+        r"\b(construction\s+activities|construction\s+activity|activities|activity)\b",
+    ):
         intent.required_tables.add("construction_activities")
 
     if expense_topic:
@@ -3327,13 +3473,13 @@ def build_question_intent(question: str) -> QuestionIntent:
 
         output_owner_tables = {
             "material_id": "materials",
-    "material_name": "materials",
-    "material_category": "materials",
-    "unit": "materials",
+            "material_name": "materials",
+            "material_category": "materials",
+            "unit": "materials",
             "contractor_id": "contractors",
-    "contractor_name": "contractors",
+            "contractor_name": "contractors",
             "po_id": "purchase_orders",
-    "po_number": "purchase_orders",
+            "po_number": "purchase_orders",
             "completion_percentage": "construction_activities",
             "activity_name": "construction_activities",
         }
@@ -3422,8 +3568,7 @@ def build_question_intent(question: str) -> QuestionIntent:
         project_topic
         and _has(q, r"\b(which|show|list|display|give|what|find)\b")
         and (
-            not direct_projection_columns
-            or "project_name" in direct_projection_columns
+            not direct_projection_columns or "project_name" in direct_projection_columns
         )
     ):
         intent.required_output_columns.add("project_name")
@@ -3451,8 +3596,7 @@ def build_question_intent(question: str) -> QuestionIntent:
         intent.required_output_columns.add("performance_rating")
 
     explicit_material_id_without_name = bool(
-        _has(q, r"\bmaterial[_\s]+ids?\b")
-        and not _has(q, r"\bmaterial\s+names?\b")
+        _has(q, r"\bmaterial[_\s]+ids?\b") and not _has(q, r"\bmaterial\s+names?\b")
     )
 
     if (
@@ -3468,7 +3612,10 @@ def build_question_intent(question: str) -> QuestionIntent:
         and (
             _has(q, r"\b(show|list|display|give)\b[\s\S]*\bpurchase\s+orders?\b")
             or _has(q, r"\bwhat\s+purchase\s+orders?\b")
-            or _has(q, r"\bpurchase\s+orders?\b[\s\S]*\b(associated|details?|along\s+with)\b")
+            or _has(
+                q,
+                r"\bpurchase\s+orders?\b[\s\S]*\b(associated|details?|along\s+with)\b",
+            )
         )
     )
     if po_row_output_requested:
@@ -3527,7 +3674,9 @@ def build_question_intent(question: str) -> QuestionIntent:
     # ------------------------------------------------------------------
     # Active project mapping.
     # ------------------------------------------------------------------
-    active_project_phrase = _has(q, r"\bactive\s+projects?\b|\bcurrently\s+active\s+projects?\b")
+    active_project_phrase = _has(
+        q, r"\bactive\s+projects?\b|\bcurrently\s+active\s+projects?\b"
+    )
     active_projects_simple = bool(
         project_topic
         and _has(q, r"\b(active|currently\s+active|ongoing)\b")
@@ -3548,7 +3697,9 @@ def build_question_intent(question: str) -> QuestionIntent:
     if active_projects_simple:
         intent.required_tables.add("projects")
         intent.required_output_columns.add("project_name")
-        intent.required_filters.append(FilterRequirement("project_status", "=", "Active"))
+        intent.required_filters.append(
+            FilterRequirement("project_status", "=", "Active")
+        )
         intent.allowed_tables = {"projects"}
 
     # "Active projects" remains a required filter even when the question is
@@ -3574,10 +3725,14 @@ def build_question_intent(question: str) -> QuestionIntent:
     # ------------------------------------------------------------------
     # Behind schedule mapping.
     # ------------------------------------------------------------------
-    if project_topic and _has(q, r"\b(behind\s+schedule|delayed\s+projects?|projects?\s+delayed)\b"):
+    if project_topic and _has(
+        q, r"\b(behind\s+schedule|delayed\s+projects?|projects?\s+delayed)\b"
+    ):
         intent.required_tables.update({"projects", "construction_activities"})
         intent.required_output_columns.add("project_name")
-        intent.required_filters.append(FilterRequirement("activity_status", "=", "Delayed"))
+        intent.required_filters.append(
+            FilterRequirement("activity_status", "=", "Delayed")
+        )
         intent.allowed_tables = {"projects", "construction_activities"}
         intent.require_distinct_projects = True
 
@@ -3592,7 +3747,9 @@ def build_question_intent(question: str) -> QuestionIntent:
         and not intent.require_aggregate_ranking
     ):
         intent.required_tables.update({"purchase_orders", "vendors", "projects"})
-        intent.required_output_columns.update({"po_number", "vendor_name", "project_name"})
+        intent.required_output_columns.update(
+            {"po_number", "vendor_name", "project_name"}
+        )
         intent.allowed_tables = {"purchase_orders", "vendors", "projects"}
         intent.po_context_vendor_alias = True
         intent.forbid_unrequested_entity_name_filters = not _has(
@@ -3691,11 +3848,23 @@ def build_question_intent(question: str) -> QuestionIntent:
 
     if lowest_vendor_active_materials:
         intent.required_tables.update(
-            {"vendors", "purchase_orders", "projects", "purchase_order_items", "materials"}
+            {
+                "vendors",
+                "purchase_orders",
+                "projects",
+                "purchase_order_items",
+                "materials",
+            }
         )
         intent.allowed_tables = set(intent.required_tables)
         intent.required_output_columns.update(
-            {"vendor_name", "performance_rating", "po_number", "project_name", "material_name"}
+            {
+                "vendor_name",
+                "performance_rating",
+                "po_number",
+                "project_name",
+                "material_name",
+            }
         )
         intent.require_lowest_vendor_active_project_stage = True
         intent.order_by = "performance_rating"
@@ -3775,13 +3944,17 @@ def build_question_intent(question: str) -> QuestionIntent:
     )
 
     if (
-        per_project_total
-        or total_expense_requested
-        or ranked_highest_expense
-        or ranked_lowest_expense
-        or percentage_threshold is not None
-        or budget_percentage_phrase
-    ) and project_topic and expense_topic:
+        (
+            per_project_total
+            or total_expense_requested
+            or ranked_highest_expense
+            or ranked_lowest_expense
+            or percentage_threshold is not None
+            or budget_percentage_phrase
+        )
+        and project_topic
+        and expense_topic
+    ):
         intent.required_tables.update({"projects", "project_expenses"})
         intent.require_sum_expenses = True
         intent.require_group_by_project = True
@@ -3793,10 +3966,7 @@ def build_question_intent(question: str) -> QuestionIntent:
         intent.require_left_join_project_expenses = True
         intent.require_zero_for_missing_expenses = True
 
-    if (
-        per_project_total
-        and _has(q, r"\bapproved\s+budget\b")
-    ):
+    if per_project_total and _has(q, r"\bapproved\s+budget\b"):
         intent.required_output_columns.add("approved_budget")
 
     if per_project_total and _has(q, r"\bremaining\s+budget\b"):
@@ -3915,7 +4085,9 @@ def build_question_intent(question: str) -> QuestionIntent:
         intent.aggregate_rank_source_table = None
         intent.aggregate_rank_direction = None
 
-        intent.required_tables.update({"projects", "purchase_orders", "project_expenses"})
+        intent.required_tables.update(
+            {"projects", "purchase_orders", "project_expenses"}
+        )
         intent.allowed_tables = {"projects", "purchase_orders", "project_expenses"}
         # The aggregate totals are mandatory calculation inputs, but they are
         # not mandatory display columns for a "which project has the largest
@@ -3928,9 +4100,7 @@ def build_question_intent(question: str) -> QuestionIntent:
         # internal calculation operand, not a mandatory display column.
         intent.required_output_columns.discard("total_expenses")
         intent.required_output_columns.discard("total_po_amount")
-        intent.required_output_columns.update(
-            {"project_name", "difference"}
-        )
+        intent.required_output_columns.update({"project_name", "difference"})
         intent.require_separate_po_expense_preaggregation = True
         intent.require_absolute_difference = True
         # These totals are aggregated in separate CTEs/subqueries, so the old
@@ -3942,7 +4112,6 @@ def build_question_intent(question: str) -> QuestionIntent:
         intent.order_by = "difference"
         intent.order_direction = "DESC"
         intent.limit = 1
-
 
     # ------------------------------------------------------------------
     # Direct construction-activity completion ranking.

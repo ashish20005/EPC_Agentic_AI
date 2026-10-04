@@ -17,13 +17,8 @@ pytestmark = pytest.mark.unit
 
 TEST_QUESTIONS = [
     "Show all active projects ordered by approved budget.",
-    (
-        "Which materials were delivered late for "
-        "Project Alpha Refinery Expansion?"
-    ),
-    (
-        "Which vendor has the highest performance rating?"
-    ),
+    ("Which materials were delivered late for Project Alpha Refinery Expansion?"),
+    ("Which vendor has the highest performance rating?"),
 ]
 
 UNREACHABLE_MESSAGE = "Could not connect to the chat API (test)."

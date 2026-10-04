@@ -39,27 +39,20 @@ def execution_result_is_successful(
         execution_result,
         dict,
     ):
-        if (
-            execution_result.get("success")
-            is not True
-        ):
+        if execution_result.get("success") is not True:
             return False
 
-        semantic_success = (
-            execution_result.get(
-                "semantic_success",
-                True,
-            )
+        semantic_success = execution_result.get(
+            "semantic_success",
+            True,
         )
 
         if semantic_success is not True:
             return False
 
-        semantic_errors = (
-            execution_result.get(
-                "semantic_errors",
-                [],
-            )
+        semantic_errors = execution_result.get(
+            "semantic_errors",
+            [],
         )
 
         if semantic_errors:
@@ -92,9 +85,7 @@ def state_has_valid_sql(
     if state.execution_error is not None:
         return False
 
-    return execution_result_is_successful(
-        state.execution_result
-    )
+    return execution_result_is_successful(state.execution_result)
 
 
 def choose_simulation_action(
@@ -115,57 +106,32 @@ def choose_simulation_action(
     A5 has already produced valid SQL.
     """
 
-    valid_actions = (
-        node.get_valid_actions()
-    )
+    valid_actions = node.get_valid_actions()
 
     if not valid_actions:
         raise ValueError(
-            "Simulation cannot continue because "
-            "the node has no valid actions."
+            "Simulation cannot continue because the node has no valid actions."
         )
 
     previous_action = node.action
 
-    if (
-        previous_action
-        == ActionType.SQL_GENERATION
-    ):
-        if state_has_valid_sql(
-            node.state
-        ):
-            if (
-                ActionType.TERMINATION
-                in valid_actions
-            ):
-                return (
-                    ActionType.TERMINATION
-                )
+    if previous_action == ActionType.SQL_GENERATION:
+        if state_has_valid_sql(node.state):
+            if ActionType.TERMINATION in valid_actions:
+                return ActionType.TERMINATION
 
-        if (
-            ActionType.SQL_REVISION
-            in valid_actions
-        ):
-            return (
-                ActionType.SQL_REVISION
-            )
+        if ActionType.SQL_REVISION in valid_actions:
+            return ActionType.SQL_REVISION
 
     if (
-        previous_action
-        == ActionType.SQL_REVISION
-        and ActionType.TERMINATION
-        in valid_actions
+        previous_action == ActionType.SQL_REVISION
+        and ActionType.TERMINATION in valid_actions
     ):
         return ActionType.TERMINATION
 
-    generator = (
-        random_generator
-        or random
-    )
+    generator = random_generator or random
 
-    return generator.choice(
-        valid_actions
-    )
+    return generator.choice(valid_actions)
 
 
 def simulate_from_node(
@@ -182,29 +148,22 @@ def simulate_from_node(
     """
 
     if max_steps <= 0:
-        raise ValueError(
-            "max_steps must be greater than zero."
-        )
+        raise ValueError("max_steps must be greater than zero.")
 
     current_node = start_node
 
     if current_node.is_terminal:
         return current_node
 
-    for _ in range(
-        max_steps
-    ):
+    for _ in range(max_steps):
         if current_node.is_terminal:
             return current_node
 
-        valid_actions = (
-            current_node.get_valid_actions()
-        )
+        valid_actions = current_node.get_valid_actions()
 
         if not valid_actions:
             raise RuntimeError(
-                "Simulation reached a non-terminal node "
-                "with no valid actions."
+                "Simulation reached a non-terminal node with no valid actions."
             )
 
         action = choose_simulation_action(
@@ -231,8 +190,7 @@ def simulate_from_node(
 
         except Exception as error:
             raise RuntimeError(
-                f"Simulation action "
-                f"{action.value} failed: {error}"
+                f"Simulation action {action.value} failed: {error}"
             ) from error
 
         child_node = current_node.add_child(

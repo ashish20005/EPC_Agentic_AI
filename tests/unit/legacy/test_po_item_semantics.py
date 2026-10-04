@@ -68,7 +68,9 @@ CASES = [
 ]
 
 
-@pytest.mark.parametrize("name, question, expected", CASES, ids=[case[0] for case in CASES])
+@pytest.mark.parametrize(
+    "name, question, expected", CASES, ids=[case[0] for case in CASES]
+)
 def test_topic_tables(name, question, expected):
     assert detect_required_topic_tables(question) == expected
 

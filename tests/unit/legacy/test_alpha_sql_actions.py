@@ -45,9 +45,7 @@ def test_action_transitions() -> None:
     ) == ["A3", "A4", "A5"]
 
     assert valid_next(
-        previous_action=(
-            ActionType.COLUMN_VALUE_IDENTIFICATION
-        ),
+        previous_action=(ActionType.COLUMN_VALUE_IDENTIFICATION),
         used_actions={
             ActionType.SCHEMA_SELECTION,
             ActionType.COLUMN_VALUE_IDENTIFICATION,

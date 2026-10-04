@@ -77,13 +77,14 @@ def normalize(value: object) -> str:
 
 
 def candidate_matches(candidate, expected_column: str, expected_value: str) -> bool:
-    return (
-        candidate.column_name.casefold() == expected_column.casefold()
-        and normalize(candidate.value) == normalize(expected_value)
-    )
+    return candidate.column_name.casefold() == expected_column.casefold() and normalize(
+        candidate.value
+    ) == normalize(expected_value)
 
 
-def raw_candidate_matches(candidate_data, expected_column: str, expected_value: str) -> bool:
+def raw_candidate_matches(
+    candidate_data, expected_column: str, expected_value: str
+) -> bool:
     return candidate_matches(candidate_data[0], expected_column, expected_value)
 
 
@@ -130,7 +131,9 @@ def test_one_case(case):
         ),
         None,
     )
-    assert final_expected_candidate is not None, "final ranking does not contain the expected value"
+    assert final_expected_candidate is not None, (
+        "final ranking does not contain the expected value"
+    )
 
     # 4. Strong entity grounding.
     assert is_strong_entity_grounding_candidate(final_expected_candidate)

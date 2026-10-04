@@ -75,7 +75,9 @@ def _sorted_lsh_query(monkeypatch):
 
     lsh = retriever.get_value_index().lsh
     original_query = lsh.query
-    monkeypatch.setattr(lsh, "query", lambda signature: sorted(original_query(signature)))
+    monkeypatch.setattr(
+        lsh, "query", lambda signature: sorted(original_query(signature))
+    )
 
 
 @pytest.fixture(autouse=True)
@@ -128,7 +130,11 @@ def state_outcome(state: ReasoningState) -> dict:
         "identified_values": state.identified_values,
         "identified_functions": state.identified_functions,
         "reasoning_history": [
-            {"action": step.action.value, "action_name": step.action_name, "output": step.output}
+            {
+                "action": step.action.value,
+                "action_name": step.action_name,
+                "output": step.output,
+            }
             for step in state.reasoning_history
         ],
     }
@@ -164,7 +170,7 @@ GROUNDING_EXTRA_SQL = [
     "SELECT po.po_number FROM purchase_orders po WHERE po.order_date = '2026-03-01'",
     "SELECT po.po_number FROM purchase_orders po WHERE po.expected_delivery_date = '2026'",
     "SELECT po.po_number FROM purchase_orders po WHERE STRFTIME('%Y', po.order_date) = '2026'",
-    "SELECT * FROM projects WHERE client_name = \"Kerala Petrochemicals Ltd\"",
+    'SELECT * FROM projects WHERE client_name = "Kerala Petrochemicals Ltd"',
     "SELECT m.material_name FROM materials m JOIN purchase_order_items poi ON m.material_id = poi.material_id "
     "JOIN purchase_orders po ON poi.po_id = po.po_id JOIN projects p ON po.project_id = p.project_id "
     "WHERE p.project_name = 'Alpha Refinery Expansion'",
@@ -196,22 +202,38 @@ FILTER_EXPRESSIONS = [
 ]
 
 A3_CASES = [
-    ("Show all active projects ordered by approved budget.",
-     "FILTERS:\n- projects.project_status = 'active' ORDER BY approved_budget DESC\n- projects.approved_budget > 1000\n- None"),
-    ("Show purchase orders placed on 2025-02-10.",
-     "FILTERS:\n- purchase_orders.order_date = '2025-02-10'\n- purchase_orders.order_date = '2025-01-10'"),
-    ("Show all purchase orders placed in 2026 with the project name and vendor name.",
-     "FILTERS:\n- purchase_orders.order_date = '2026-01-01'\n- order_date >= 2026"),
-    ("give me contractor name and specialisation for completion percentage = 100",
-     "FILTERS:\n- construction_activities.completion_percentage = 100\n- completion_percentage = 100.0\n- completion_percentage >= 99"),
-    ("Show me all the details of the vendor whose vendor name is ElectroTech Systems",
-     "FILTERS:\n- vendors.vendor_name = \"electrotech systems\"\n- vendor_name != 'ElectroTech Systems'\n- vendor_name > 'ElectroTech Systems'\n- vendor_name = 'all vendors'"),
-    ("Which materials were delivered late?",
-     "FILTERS:\n- material_deliveries.delivery_status = 'Delayed'\n- delivery_status = 'Late'\n- LOWER(delivery_status) = 'delayed'"),
-    ("give me total amount and po statsu for vender nam Electrk sys inside database",
-     "FILTERS:\n- vendors.vendor_name = 'Electrk sys'\n- vendors.vendor_name = 'ElectroTech Systems'"),
-    ("show vendors with performance rating above 3",
-     "FILTERS:\n- vendors.performance_rating > 3\n- vendors.performance_rating > 3.0\n- -3 = -3"),
+    (
+        "Show all active projects ordered by approved budget.",
+        "FILTERS:\n- projects.project_status = 'active' ORDER BY approved_budget DESC\n- projects.approved_budget > 1000\n- None",
+    ),
+    (
+        "Show purchase orders placed on 2025-02-10.",
+        "FILTERS:\n- purchase_orders.order_date = '2025-02-10'\n- purchase_orders.order_date = '2025-01-10'",
+    ),
+    (
+        "Show all purchase orders placed in 2026 with the project name and vendor name.",
+        "FILTERS:\n- purchase_orders.order_date = '2026-01-01'\n- order_date >= 2026",
+    ),
+    (
+        "give me contractor name and specialisation for completion percentage = 100",
+        "FILTERS:\n- construction_activities.completion_percentage = 100\n- completion_percentage = 100.0\n- completion_percentage >= 99",
+    ),
+    (
+        "Show me all the details of the vendor whose vendor name is ElectroTech Systems",
+        "FILTERS:\n- vendors.vendor_name = \"electrotech systems\"\n- vendor_name != 'ElectroTech Systems'\n- vendor_name > 'ElectroTech Systems'\n- vendor_name = 'all vendors'",
+    ),
+    (
+        "Which materials were delivered late?",
+        "FILTERS:\n- material_deliveries.delivery_status = 'Delayed'\n- delivery_status = 'Late'\n- LOWER(delivery_status) = 'delayed'",
+    ),
+    (
+        "give me total amount and po statsu for vender nam Electrk sys inside database",
+        "FILTERS:\n- vendors.vendor_name = 'Electrk sys'\n- vendors.vendor_name = 'ElectroTech Systems'",
+    ),
+    (
+        "show vendors with performance rating above 3",
+        "FILTERS:\n- vendors.performance_rating > 3\n- vendors.performance_rating > 3.0\n- -3 = -3",
+    ),
     ("Which projects are active?", "No filters needed."),
 ]
 
@@ -238,20 +260,32 @@ def test_sanitize_a3_output():
 
     snapshot = {}
     for question, raw in A3_CASES:
-        context = get_value_retrieval_context(ReasoningState(question=question, database_schema=""))
-        snapshot[f"{question} || {raw}"] = sanitize_a3_output(raw, question=question, retrieved_context=context)
+        context = get_value_retrieval_context(
+            ReasoningState(question=question, database_schema="")
+        )
+        snapshot[f"{question} || {raw}"] = sanitize_a3_output(
+            raw, question=question, retrieved_context=context
+        )
 
     fixed_context = (
         "- purchase_orders.order_date = '2025-02-10'\n"
         "- purchase_orders.order_date = '2025-01-10'\n"
         "- purchase_orders.expected_delivery_date = '2025-06-01'\n"
-        "- vendors.vendor_name = \"O'Brien Supplies\""
+        '- vendors.vendor_name = "O\'Brien Supplies"'
     )
     fixed_cases = [
-        ("Show all purchase orders placed in 2026 with the project name and vendor name.",
-         "FILTERS:\n- purchase_orders.order_date = '2025-02-10'\n- purchase_orders.expected_delivery_date = '2025-06-01'"),
-        ("Show purchase orders placed on 2025-02-10.", "FILTERS:\n- purchase_orders.order_date = '2025-02-10'"),
-        ("Show orders from O'Brien Supplies", "FILTERS:\n- vendor_name = \"o'brien supplies\""),
+        (
+            "Show all purchase orders placed in 2026 with the project name and vendor name.",
+            "FILTERS:\n- purchase_orders.order_date = '2025-02-10'\n- purchase_orders.expected_delivery_date = '2025-06-01'",
+        ),
+        (
+            "Show purchase orders placed on 2025-02-10.",
+            "FILTERS:\n- purchase_orders.order_date = '2025-02-10'",
+        ),
+        (
+            "Show orders from O'Brien Supplies",
+            'FILTERS:\n- vendor_name = "o\'brien supplies"',
+        ),
     ]
     for question, raw in fixed_cases:
         snapshot[f"[fixed context] {question} || {raw}"] = sanitize_a3_output(
@@ -267,12 +301,15 @@ def test_sanitize_a4_output_corpus():
     corpus = load_corpus()
     snapshot = {
         "empty_reply_per_question": {
-            question: outcome(sanitize_a4_output, "FUNCTIONS:\n- None", question=question)
+            question: outcome(
+                sanitize_a4_output, "FUNCTIONS:\n- None", question=question
+            )
             for question in corpus["questions"]
         },
         "raw_replies": {
             f"{question} || {raw}": outcome(sanitize_a4_output, raw, question=question)
-            for question in AGGREGATE_QUESTIONS[:3] + ["Show all active projects ordered by approved budget."]
+            for question in AGGREGATE_QUESTIONS[:3]
+            + ["Show all active projects ordered by approved budget."]
             for raw in A4_RAW_OUTPUTS
         },
     }
@@ -324,7 +361,12 @@ def test_normalize_generated_aggregate_filter_shape():
     corpus = load_corpus()
     sql_inputs = corpus["sql"] + LEGACY_AGGREGATE_SQL
     snapshot = {
-        question: {sql: outcome(normalize_generated_aggregate_filter_shape, sql, question=question) for sql in sql_inputs}
+        question: {
+            sql: outcome(
+                normalize_generated_aggregate_filter_shape, sql, question=question
+            )
+            for sql in sql_inputs
+        }
         for question in AGGREGATE_QUESTIONS
     }
     assert_golden("actions__normalize_generated_aggregate_filter_shape", snapshot)
@@ -345,7 +387,9 @@ def test_value_retrieval_context_and_value_map_corpus():
     corpus = load_corpus()
     snapshot = {}
     for question in corpus["questions"]:
-        context = get_value_retrieval_context(ReasoningState(question=question, database_schema=""))
+        context = get_value_retrieval_context(
+            ReasoningState(question=question, database_schema="")
+        )
         snapshot[question] = {
             "context_lines": context.split("\n"),
             "value_map": extract_retrieved_value_map(context),
@@ -353,7 +397,7 @@ def test_value_retrieval_context_and_value_map_corpus():
 
     handwritten = (
         "- material_deliveries.delivery_status = 'Delayed'\n  [edit_rank=1]\n"
-        "  - vendor_name = \"ElectroTech Systems\"\n"
+        '  - vendor_name = "ElectroTech Systems"\n'
         "- projects.project_status='Active'\n"
         "- bad line without value\n"
         "* projects.location = 'Kochi'\n"
@@ -377,7 +421,9 @@ def test_validate_sql_value_grounding_and_entity_filter():
         snapshot[question] = {
             sql: {
                 "value_grounding": outcome(validate_sql_value_grounding, state, sql),
-                "required_entity_filter": outcome(validate_required_retrieved_entity_filter, state, sql),
+                "required_entity_filter": outcome(
+                    validate_required_retrieved_entity_filter, state, sql
+                ),
             }
             for sql in sql_inputs
         }
@@ -386,38 +432,67 @@ def test_validate_sql_value_grounding_and_entity_filter():
 
 # (question, SQL) pairs that mirror the legacy scripts' intent.
 EXECUTION_PAIRS = [
-    ("Show all active projects.", "SELECT project_name FROM projects WHERE project_status = 'Active'"),
-    ("Show all active projects ordered by approved budget.",
-     "SELECT project_name, approved_budget FROM projects WHERE project_status = 'Active' ORDER BY approved_budget DESC;"),
+    (
+        "Show all active projects.",
+        "SELECT project_name FROM projects WHERE project_status = 'Active'",
+    ),
+    (
+        "Show all active projects ordered by approved budget.",
+        "SELECT project_name, approved_budget FROM projects WHERE project_status = 'Active' ORDER BY approved_budget DESC;",
+    ),
     ("Show me all project expenses.", "SELECT * FROM project_expenses"),
     ("Show me all project expenses.", "SELECT amount FROM project_expenses"),
-    ("Show me all project expenses.",
-     "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id WHERE pe.expense_category = 'Project Expenses'"),
-    ("Show me all database table names.", "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"),
-    ("Which projects have spent more than 80% of their approved budget?",
-     "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id "
-     "GROUP BY p.project_id, p.project_name, p.approved_budget HAVING SUM(pe.amount) > p.approved_budget * 0.8"),
-    ("What is the total expense for each project?",
-     "SELECT p.project_name, COALESCE(SUM(pe.amount), 0) AS total_expenses FROM projects p "
-     "LEFT JOIN project_expenses pe ON p.project_id = pe.project_id GROUP BY p.project_id, p.project_name"),
-    ("Which material had the highest total ordered quantity?",
-     "SELECT m.material_name FROM materials m JOIN purchase_order_items poi ON m.material_id = poi.material_id "
-     "JOIN purchase_orders po ON poi.po_id = po.po_id GROUP BY m.material_id ORDER BY SUM(po.ordered_quantity) DESC LIMIT 1"),
-    ("Show purchase orders along with their vendor and project details.",
-     "SELECT po.po_number, p.project_name, vv.vendor_name FROM purchase_orders po "
-     "JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id"),
-    ("Show me all the details of the vendor whose vendor name is ElectroTech Systems",
-     "SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'"),
-    ("give me total amount and po statsu for vender nam Electrk sys inside database",
-     "SELECT po.total_amount, po.po_status FROM purchase_orders po JOIN vendors v ON po.vendor_id = v.vendor_id "
-     "WHERE v.vendor_name = 'ElectroTech Systems'"),
-    ("give me contractor name and specialisation for completion percentage = 100",
-     "SELECT c.contractor_name, c.specialisation FROM contractors c JOIN construction_activities ca "
-     "ON ca.contractor_id = c.contractor_id WHERE ca.completion_percentage = 100;"),
-    ("Show all purchase orders placed in 2026 with the project name and vendor name.",
-     "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p "
-     "ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date LIKE '2026-%'"),
-    ("show me all values of tables column values whose project_id is 1", "SELECT * FROM projects WHERE project_id = 1"),
+    (
+        "Show me all project expenses.",
+        "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id WHERE pe.expense_category = 'Project Expenses'",
+    ),
+    (
+        "Show me all database table names.",
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+    ),
+    (
+        "Which projects have spent more than 80% of their approved budget?",
+        "SELECT p.project_name FROM projects p JOIN project_expenses pe ON p.project_id = pe.project_id "
+        "GROUP BY p.project_id, p.project_name, p.approved_budget HAVING SUM(pe.amount) > p.approved_budget * 0.8",
+    ),
+    (
+        "What is the total expense for each project?",
+        "SELECT p.project_name, COALESCE(SUM(pe.amount), 0) AS total_expenses FROM projects p "
+        "LEFT JOIN project_expenses pe ON p.project_id = pe.project_id GROUP BY p.project_id, p.project_name",
+    ),
+    (
+        "Which material had the highest total ordered quantity?",
+        "SELECT m.material_name FROM materials m JOIN purchase_order_items poi ON m.material_id = poi.material_id "
+        "JOIN purchase_orders po ON poi.po_id = po.po_id GROUP BY m.material_id ORDER BY SUM(po.ordered_quantity) DESC LIMIT 1",
+    ),
+    (
+        "Show purchase orders along with their vendor and project details.",
+        "SELECT po.po_number, p.project_name, vv.vendor_name FROM purchase_orders po "
+        "JOIN projects p ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id",
+    ),
+    (
+        "Show me all the details of the vendor whose vendor name is ElectroTech Systems",
+        "SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'",
+    ),
+    (
+        "give me total amount and po statsu for vender nam Electrk sys inside database",
+        "SELECT po.total_amount, po.po_status FROM purchase_orders po JOIN vendors v ON po.vendor_id = v.vendor_id "
+        "WHERE v.vendor_name = 'ElectroTech Systems'",
+    ),
+    (
+        "give me contractor name and specialisation for completion percentage = 100",
+        "SELECT c.contractor_name, c.specialisation FROM contractors c JOIN construction_activities ca "
+        "ON ca.contractor_id = c.contractor_id WHERE ca.completion_percentage = 100;",
+    ),
+    (
+        "Show all purchase orders placed in 2026 with the project name and vendor name.",
+        "SELECT po.po_number, p.project_name, v.vendor_name FROM purchase_orders po JOIN projects p "
+        "ON po.project_id = p.project_id JOIN vendors v ON po.vendor_id = v.vendor_id WHERE po.order_date LIKE '2026-%'",
+    ),
+    (
+        "show me all values of tables column values whose project_id is 1",
+        "SELECT * FROM projects WHERE project_id = 1",
+    ),
     ("Show all projects", "select * from"),
 ]
 
@@ -428,9 +503,18 @@ def test_execute_sql_and_update_state():
     corpus = load_corpus()
     snapshot = {"pairs": {}, "corpus_sql_for_generic_question": {}}
 
-    schema_wide_question = "show me all values of tables column values whose project_id is 1"
+    schema_wide_question = (
+        "show me all values of tables column values whose project_id is 1"
+    )
     pairs = list(EXECUTION_PAIRS)
-    pairs.append((schema_wide_question, build_schema_wide_column_lookup_sql(question=schema_wide_question, identified_values=None)))
+    pairs.append(
+        (
+            schema_wide_question,
+            build_schema_wide_column_lookup_sql(
+                question=schema_wide_question, identified_values=None
+            ),
+        )
+    )
 
     for question, sql in pairs:
         state = ReasoningState(question=question, database_schema="")
@@ -443,7 +527,10 @@ def test_execute_sql_and_update_state():
     for sql in corpus["sql"]:
         state = ReasoningState(question="Show all projects", database_schema="")
         result = outcome(execute_sql_and_update_state, state, sql)
-        record = {"execution_error": state.execution_error, "execution_result": compact_execution(state.execution_result)}
+        record = {
+            "execution_error": state.execution_error,
+            "execution_result": compact_execution(state.execution_result),
+        }
         if isinstance(result, dict):
             record["raised"] = result["raised"]
         snapshot["corpus_sql_for_generic_question"][sql] = record
@@ -504,7 +591,10 @@ def test_a5_a6_deterministic_bypass_sample(fake_llm):
             database_schema=schema,
             generated_sql="SELECT invalid_column FROM projects;",
             execution_error="no such column: invalid_column",
-            execution_result={"success": False, "message": "no such column: invalid_column"},
+            execution_result={
+                "success": False,
+                "message": "no such column: invalid_column",
+            },
         )
 
         snapshot[question] = {
@@ -526,13 +616,19 @@ def test_termination_action(fake_llm):
         generated_sql="SELECT project_name FROM projects WHERE project_status = 'Active'",
     )
     snapshot = {
-        "no_sql": run_action(ReasoningState(question=question, database_schema=schema), ActionType.TERMINATION, fake_llm),
+        "no_sql": run_action(
+            ReasoningState(question=question, database_schema=schema),
+            ActionType.TERMINATION,
+            fake_llm,
+        ),
         "with_sql": run_action(with_sql, ActionType.TERMINATION, fake_llm),
     }
 
     used = ReasoningState(question=question, database_schema=schema)
     used.add_reasoning_step(ActionType.QUESTION_REPHRASING, "Question Rephrasing", "x")
-    snapshot["action_already_used"] = run_action(used, ActionType.QUESTION_REPHRASING, fake_llm)
+    snapshot["action_already_used"] = run_action(
+        used, ActionType.QUESTION_REPHRASING, fake_llm
+    )
 
     assert_golden("actions__termination_and_reuse", snapshot)
 
@@ -540,7 +636,10 @@ def test_termination_action(fake_llm):
 def test_get_action_generation_settings():
     temperatures = [-1.0, 0.0, 0.25, 0.55, 0.85, 1.0]
     snapshot = {
-        action.value: {str(t): list(get_action_generation_settings(action, t)) for t in temperatures}
+        action.value: {
+            str(t): list(get_action_generation_settings(action, t))
+            for t in temperatures
+        }
         for action in ActionType
     }
     assert_golden("actions__generation_settings", snapshot)
@@ -570,7 +669,9 @@ def test_prepare_shared_support_plan_corpus(fake_llm):
             "second_call": second,
             "llm_labels": [label for label, _ in fake_llm.calls],
             "deterministic_plan": (
-                {action.value: text for action, text in plans[0].items()} if plans else None
+                {action.value: text for action, text in plans[0].items()}
+                if plans
+                else None
             ),
         }
 

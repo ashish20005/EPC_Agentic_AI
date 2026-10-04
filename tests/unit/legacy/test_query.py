@@ -41,7 +41,9 @@ ORDER BY md.actual_delivery_date;
 def test_delayed_materials_query():
     connection = get_connection()
     try:
-        rows = connection.execute(QUERY, ("Project Alpha Refinery Expansion",)).fetchall()
+        rows = connection.execute(
+            QUERY, ("Project Alpha Refinery Expansion",)
+        ).fetchall()
     finally:
         connection.close()
 

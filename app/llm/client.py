@@ -71,9 +71,7 @@ def set_search_deadline(
 ) -> None:
     """Set the absolute monotonic deadline for the current request thread."""
 
-    _search_deadline_local.deadline_monotonic = float(
-        deadline_monotonic
-    )
+    _search_deadline_local.deadline_monotonic = float(deadline_monotonic)
 
 
 def clear_search_deadline() -> None:
@@ -126,9 +124,7 @@ def _effective_llm_timeout_seconds(
         return configured
 
     if remaining <= 0:
-        raise LLMDeadlineExceeded(
-            "Alpha-SQL backend time limit reached."
-        )
+        raise LLMDeadlineExceeded("Alpha-SQL backend time limit reached.")
 
     return min(
         configured,
@@ -148,9 +144,7 @@ def _build_default_headers() -> dict[str, str]:
     }
 
     if WRENCH_CHAT_API_KEY:
-        headers["Authorization"] = (
-            f"Bearer {WRENCH_CHAT_API_KEY}"
-        )
+        headers["Authorization"] = f"Bearer {WRENCH_CHAT_API_KEY}"
 
     return headers
 
@@ -190,9 +184,7 @@ def close_llm_client() -> None:
         pass
 
 
-atexit.register(
-    close_llm_client
-)
+atexit.register(close_llm_client)
 
 
 def get_chat_completion_endpoint() -> str:
@@ -204,9 +196,7 @@ def get_chat_completion_endpoint() -> str:
     """
 
     if not WRENCH_CHAT_URL:
-        raise LLMConnectionError(
-            "WRENCH_CHAT_URL is empty."
-        )
+        raise LLMConnectionError("WRENCH_CHAT_URL is empty.")
 
     return WRENCH_CHAT_URL
 
@@ -251,9 +241,7 @@ def extract_response_content(
     4. A JSON string response.
     """
 
-    direct = _clean_content(
-        response_data
-    )
+    direct = _clean_content(response_data)
     if direct is not None:
         return direct
 
@@ -262,61 +250,45 @@ def extract_response_content(
         dict,
     ):
         raise LLMConnectionError(
-            "The Wrench chat API returned an unexpected "
-            "response format."
+            "The Wrench chat API returned an unexpected response format."
         )
 
     # OpenAI-compatible response.
-    choices = response_data.get(
-        "choices"
-    )
-    if isinstance(
-        choices,
-        list,
-    ) and choices:
+    choices = response_data.get("choices")
+    if (
+        isinstance(
+            choices,
+            list,
+        )
+        and choices
+    ):
         first_choice = choices[0]
 
         if isinstance(
             first_choice,
             dict,
         ):
-            message = first_choice.get(
-                "message"
-            )
+            message = first_choice.get("message")
 
             if isinstance(
                 message,
                 dict,
             ):
-                content = _clean_content(
-                    message.get(
-                        "content"
-                    )
-                )
+                content = _clean_content(message.get("content"))
                 if content is not None:
                     return content
 
-            content = _clean_content(
-                first_choice.get(
-                    "text"
-                )
-            )
+            content = _clean_content(first_choice.get("text"))
             if content is not None:
                 return content
 
     # Common proxy response shapes.
-    message = response_data.get(
-        "message"
-    )
+    message = response_data.get("message")
     if isinstance(
         message,
         dict,
     ):
-        content = _clean_content(
-            message.get(
-                "content"
-            )
-        )
+        content = _clean_content(message.get("content"))
         if content is not None:
             return content
 
@@ -327,19 +299,13 @@ def extract_response_content(
         "text",
         "answer",
     ):
-        content = _clean_content(
-            response_data.get(
-                key
-            )
-        )
+        content = _clean_content(response_data.get(key))
 
         if content is not None:
             return content
 
     # Some proxies nest the real payload under "data".
-    data = response_data.get(
-        "data"
-    )
+    data = response_data.get("data")
     if isinstance(
         data,
         dict,
@@ -351,27 +317,17 @@ def extract_response_content(
             "text",
             "answer",
         ):
-            content = _clean_content(
-                data.get(
-                    key
-                )
-            )
+            content = _clean_content(data.get(key))
 
             if content is not None:
                 return content
 
-        nested_message = data.get(
-            "message"
-        )
+        nested_message = data.get("message")
         if isinstance(
             nested_message,
             dict,
         ):
-            content = _clean_content(
-                nested_message.get(
-                    "content"
-                )
-            )
+            content = _clean_content(nested_message.get("content"))
             if content is not None:
                 return content
 
@@ -395,9 +351,7 @@ def build_timeout(
     )
 
     if read_timeout <= 0:
-        raise ValueError(
-            "timeout_seconds must be greater than zero."
-        )
+        raise ValueError("timeout_seconds must be greater than zero.")
 
     return httpx.Timeout(
         connect=10.0,
@@ -463,19 +417,13 @@ def generate_chat_completion(
     """
 
     if not messages:
-        raise ValueError(
-            "messages cannot be empty."
-        )
+        raise ValueError("messages cannot be empty.")
 
     if max_tokens <= 0:
-        raise ValueError(
-            "max_tokens must be greater than zero."
-        )
+        raise ValueError("max_tokens must be greater than zero.")
 
     if retries < 0:
-        raise ValueError(
-            "retries cannot be negative."
-        )
+        raise ValueError("retries cannot be negative.")
 
     safe_temperature = max(
         0.0,
@@ -491,32 +439,18 @@ def generate_chat_completion(
         max_tokens=max_tokens,
     )
 
-    endpoint = (
-        get_chat_completion_endpoint()
-    )
+    endpoint = get_chat_completion_endpoint()
 
-    effective_timeout_seconds = (
-        _effective_llm_timeout_seconds(
-            timeout_seconds
-        )
-    )
+    effective_timeout_seconds = _effective_llm_timeout_seconds(timeout_seconds)
 
-    request_timeout = build_timeout(
-        effective_timeout_seconds
-    )
+    request_timeout = build_timeout(effective_timeout_seconds)
 
     last_error: Exception | None = None
 
-    error_message = (
-        "The Wrench chat API request failed."
-    )
+    error_message = "The Wrench chat API request failed."
 
-    for attempt in range(
-        retries + 1
-    ):
-        started_at = (
-            time.perf_counter()
-        )
+    for attempt in range(retries + 1):
+        started_at = time.perf_counter()
 
         try:
             response = _get_http_client().post(
@@ -528,15 +462,11 @@ def generate_chat_completion(
             response.raise_for_status()
 
             try:
-                response_data = (
-                    response.json()
-                )
+                response_data = response.json()
 
             except ValueError as error:
                 # If the server returns plain text rather than JSON, accept it.
-                plain_text = _clean_content(
-                    response.text
-                )
+                plain_text = _clean_content(response.text)
 
                 if plain_text is None:
                     raise LLMConnectionError(
@@ -546,14 +476,9 @@ def generate_chat_completion(
 
                 response_data = plain_text
 
-            content = extract_response_content(
-                response_data
-            )
+            content = extract_response_content(response_data)
 
-            elapsed_seconds = (
-                time.perf_counter()
-                - started_at
-            )
+            elapsed_seconds = time.perf_counter() - started_at
 
             usage = (
                 response_data.get("usage")
@@ -571,34 +496,20 @@ def generate_chat_completion(
                 usage,
                 dict,
             ):
-                prompt_tokens = usage.get(
-                    "prompt_tokens"
-                )
-                completion_tokens = usage.get(
-                    "completion_tokens"
-                )
+                prompt_tokens = usage.get("prompt_tokens")
+                completion_tokens = usage.get("completion_tokens")
 
-            label_text = (
-                request_label
-                or "unlabeled"
-            ).strip() or "unlabeled"
+            label_text = (request_label or "unlabeled").strip() or "unlabeled"
 
             token_text = ""
 
-            if (
-                prompt_tokens is not None
-                or completion_tokens is not None
-            ):
+            if prompt_tokens is not None or completion_tokens is not None:
                 token_text = (
                     f" | prompt_tokens={prompt_tokens}"
                     f" | completion_tokens={completion_tokens}"
                 )
 
-            optional_text = (
-                "sent"
-                if WRENCH_CHAT_SEND_OPTIONAL_PARAMS
-                else "not-sent"
-            )
+            optional_text = "sent" if WRENCH_CHAT_SEND_OPTIONAL_PARAMS else "not-sent"
 
             logger.info(
                 f"[LLM:{label_text}] "
@@ -616,37 +527,25 @@ def generate_chat_completion(
         except httpx.ConnectError as error:
             last_error = error
 
-            error_message = (
-                "Could not connect to the Wrench chat API at "
-                f"{endpoint}."
-            )
+            error_message = f"Could not connect to the Wrench chat API at {endpoint}."
 
         except httpx.TimeoutException as error:
             last_error = error
 
-            remaining = (
-                get_search_deadline_remaining_seconds()
-            )
+            remaining = get_search_deadline_remaining_seconds()
 
-            if (
-                remaining is not None
-                and remaining <= 0.05
-            ):
+            if remaining is not None and remaining <= 0.05:
                 raise LLMDeadlineExceeded(
                     "Alpha-SQL backend time limit reached "
                     "during a Wrench chat API request."
                 ) from error
 
-            error_message = (
-                "The Wrench chat API request timed out."
-            )
+            error_message = "The Wrench chat API request timed out."
 
         except httpx.HTTPStatusError as error:
             last_error = error
 
-            response_text = (
-                error.response.text
-            )
+            response_text = error.response.text
 
             error_message = (
                 "The Wrench chat API returned an error: "
@@ -659,22 +558,14 @@ def generate_chat_completion(
             error_message = str(error)
 
         if attempt < retries:
-            remaining = (
-                get_search_deadline_remaining_seconds()
-            )
+            remaining = get_search_deadline_remaining_seconds()
 
-            if (
-                remaining is not None
-                and remaining <= 0.05
-            ):
+            if remaining is not None and remaining <= 0.05:
                 raise LLMDeadlineExceeded(
-                    "Alpha-SQL backend time limit reached "
-                    "before an LLM retry."
+                    "Alpha-SQL backend time limit reached before an LLM retry."
                 ) from last_error
 
-            retry_delay = (
-                0.25 * (attempt + 1)
-            )
+            retry_delay = 0.25 * (attempt + 1)
 
             if remaining is not None:
                 retry_delay = min(
@@ -685,16 +576,10 @@ def generate_chat_completion(
                     ),
                 )
 
-            time.sleep(
-                retry_delay
-            )
+            time.sleep(retry_delay)
 
             continue
 
-        raise LLMConnectionError(
-            error_message
-        ) from last_error
+        raise LLMConnectionError(error_message) from last_error
 
-    raise LLMConnectionError(
-        error_message
-    )
+    raise LLMConnectionError(error_message)

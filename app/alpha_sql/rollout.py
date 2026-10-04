@@ -42,9 +42,7 @@ ActionExecutor = Callable[
 def choose_expanded_child(
     selected_node: MCTSNode,
     created_children: list[MCTSNode],
-    random_generator: Optional[
-        random.Random
-    ] = None,
+    random_generator: Optional[random.Random] = None,
 ) -> MCTSNode:
     """
     Choose the child from which simulation begins.
@@ -59,10 +57,7 @@ def choose_expanded_child(
     logic.
     """
 
-    generator = (
-        random_generator
-        or random
-    )
+    generator = random_generator or random
 
     if created_children:
         # If expansion already spent an LLM call on SQL generation, do not
@@ -77,54 +72,31 @@ def choose_expanded_child(
         ]
 
         if sql_generation_children:
-            chosen = generator.choice(
-                sql_generation_children
-            )
+            chosen = generator.choice(sql_generation_children)
             logger.info(
                 "[AlphaSQL performance] rollout child selection | "
                 "reusing newly generated A5 child"
             )
             return chosen
 
-        return generator.choice(
-            created_children
-        )
+        return generator.choice(created_children)
 
     if selected_node.children:
-        return select_best_child(
-            selected_node
-        )
+        return select_best_child(selected_node)
 
-    raise RuntimeError(
-        "The selected node has no child available "
-        "for simulation."
-    )
+    raise RuntimeError("The selected node has no child available for simulation.")
 
 
 def run_single_rollout(
     root: MCTSNode,
     terminal_nodes: list[MCTSNode],
-    action_executor: ActionExecutor = (
-        execute_action
-    ),
-    expansion_samples: int = (
-        DEFAULT_EXPANSION_SAMPLES
-    ),
-    expansion_temperature: float = (
-        DEFAULT_EXPANSION_TEMPERATURE
-    ),
-    simulation_temperature: float = (
-        DEFAULT_SIMULATION_TEMPERATURE
-    ),
-    exploration_constant: float = (
-        DEFAULT_EXPLORATION_CONSTANT
-    ),
-    max_simulation_steps: int = (
-        DEFAULT_MAX_SIMULATION_STEPS
-    ),
-    random_generator: Optional[
-        random.Random
-    ] = None,
+    action_executor: ActionExecutor = (execute_action),
+    expansion_samples: int = (DEFAULT_EXPANSION_SAMPLES),
+    expansion_temperature: float = (DEFAULT_EXPANSION_TEMPERATURE),
+    simulation_temperature: float = (DEFAULT_SIMULATION_TEMPERATURE),
+    exploration_constant: float = (DEFAULT_EXPLORATION_CONSTANT),
+    max_simulation_steps: int = (DEFAULT_MAX_SIMULATION_STEPS),
+    random_generator: Optional[random.Random] = None,
 ) -> tuple[MCTSNode, float]:
     """
     Execute one complete Alpha-SQL MCTS rollout.
@@ -152,25 +124,16 @@ def run_single_rollout(
     """
 
     if root.is_terminal:
-        raise ValueError(
-            "A rollout cannot start from a "
-            "terminal root node."
-        )
+        raise ValueError("A rollout cannot start from a terminal root node.")
 
     # ========================================================
     # 1. SELECTION
     # ========================================================
 
-    selected_node = (
-        select_node_for_expansion(
-            root=root,
-            exploration_constant=(
-                exploration_constant
-            ),
-            samples_per_action=(
-                expansion_samples
-            ),
-        )
+    selected_node = select_node_for_expansion(
+        root=root,
+        exploration_constant=(exploration_constant),
+        samples_per_action=(expansion_samples),
     )
 
     # ========================================================
@@ -178,71 +141,35 @@ def run_single_rollout(
     # ========================================================
 
     if selected_node.is_terminal:
-        terminal_node = (
-            selected_node
-        )
+        terminal_node = selected_node
 
     else:
         created_children = expand_node(
             node=selected_node,
-            samples_per_action=(
-                expansion_samples
-            ),
-            temperature=(
-                expansion_temperature
-            ),
-            action_executor=(
-                action_executor
-            ),
+            samples_per_action=(expansion_samples),
+            temperature=(expansion_temperature),
+            action_executor=(action_executor),
         )
 
-        simulation_start_node = (
-            choose_expanded_child(
-                selected_node=(
-                    selected_node
-                ),
-                created_children=(
-                    created_children
-                ),
-                random_generator=(
-                    random_generator
-                ),
-            )
+        simulation_start_node = choose_expanded_child(
+            selected_node=(selected_node),
+            created_children=(created_children),
+            random_generator=(random_generator),
         )
 
-        terminal_node = (
-            simulate_from_node(
-                start_node=(
-                    simulation_start_node
-                ),
-                action_executor=(
-                    action_executor
-                ),
-                temperature=(
-                    simulation_temperature
-                ),
-                max_steps=(
-                    max_simulation_steps
-                ),
-                random_generator=(
-                    random_generator
-                ),
-            )
+        terminal_node = simulate_from_node(
+            start_node=(simulation_start_node),
+            action_executor=(action_executor),
+            temperature=(simulation_temperature),
+            max_steps=(max_simulation_steps),
+            random_generator=(random_generator),
         )
 
     if not terminal_node.is_terminal:
-        raise RuntimeError(
-            "The rollout did not produce "
-            "a terminal node."
-        )
+        raise RuntimeError("The rollout did not produce a terminal node.")
 
-    if (
-        terminal_node
-        not in terminal_nodes
-    ):
-        terminal_nodes.append(
-            terminal_node
-        )
+    if terminal_node not in terminal_nodes:
+        terminal_nodes.append(terminal_node)
 
     # ========================================================
     # 4. FAST PROVISIONAL REWARD + BACKPROPAGATION
@@ -255,22 +182,16 @@ def run_single_rollout(
     # - production provisional reward does not launch extra LLM calls.
     # ========================================================
 
-    reward = (
-        calculate_provisional_rollout_reward(
-            node=terminal_node,
-            terminal_nodes=(
-                terminal_nodes
-            ),
-        )
+    reward = calculate_provisional_rollout_reward(
+        node=terminal_node,
+        terminal_nodes=(terminal_nodes),
     )
 
     # Update the Q/N statistics on the complete path.
     #
     # The next rollout starts from the same root and therefore
     # sees the statistics updated here through UCT.
-    terminal_node.backpropagate(
-        reward
-    )
+    terminal_node.backpropagate(reward)
 
     return (
         terminal_node,

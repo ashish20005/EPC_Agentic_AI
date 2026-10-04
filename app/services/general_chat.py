@@ -68,9 +68,7 @@ def get_instant_application_reply(
     describe the application itself.
     """
 
-    normalized = normalize_chat_message(
-        message
-    )
+    normalized = normalize_chat_message(message)
 
     greeting_messages = {
         "hi",
@@ -84,9 +82,7 @@ def get_instant_application_reply(
     }
 
     if normalized in greeting_messages:
-        return (
-            "Hi! How can I help you today?"
-        )
+        return "Hi! How can I help you today?"
 
     name_questions = {
         "what is your name",
@@ -97,9 +93,7 @@ def get_instant_application_reply(
     }
 
     if normalized in name_questions:
-        return (
-            "I’m the EPC Database Assistant."
-        )
+        return "I’m the EPC Database Assistant."
 
     age_questions = {
         "how old are you",
@@ -109,10 +103,7 @@ def get_instant_application_reply(
     }
 
     if normalized in age_questions:
-        return (
-            "I don’t have an age like a person. "
-            "I’m an AI assistant."
-        )
+        return "I don’t have an age like a person. I’m an AI assistant."
 
     wellbeing_questions = {
         "how are you",
@@ -122,10 +113,7 @@ def get_instant_application_reply(
     }
 
     if normalized in wellbeing_questions:
-        return (
-            "I’m doing well, thank you! "
-            "How can I help you?"
-        )
+        return "I’m doing well, thank you! How can I help you?"
 
     creator_questions = {
         "who created you",
@@ -169,25 +157,17 @@ def remove_control_characters(
             "\n",
             "\t",
         }:
-            cleaned_characters.append(
-                character
-            )
+            cleaned_characters.append(character)
             continue
 
-        category = unicodedata.category(
-            character
-        )
+        category = unicodedata.category(character)
 
         if category.startswith("C"):
             continue
 
-        cleaned_characters.append(
-            character
-        )
+        cleaned_characters.append(character)
 
-    return "".join(
-        cleaned_characters
-    )
+    return "".join(cleaned_characters)
 
 
 def clean_model_reply(
@@ -198,18 +178,13 @@ def clean_model_reply(
     whitespace from a model response.
     """
 
-    cleaned = remove_control_characters(
-        text
-    )
+    cleaned = remove_control_characters(text)
 
     cleaned = re.sub(
         r"<think>.*?</think>",
         "",
         cleaned,
-        flags=(
-            re.IGNORECASE
-            | re.DOTALL
-        ),
+        flags=(re.IGNORECASE | re.DOTALL),
     )
 
     cleaned = re.sub(
@@ -259,17 +234,10 @@ def is_corrupted_reply(
         "doonestly",
     }
 
-    if any(
-        fragment in lowered
-        for fragment in suspicious_fragments
-    ):
+    if any(fragment in lowered for fragment in suspicious_fragments):
         return True
 
-    visible_characters = [
-        character
-        for character in text
-        if not character.isspace()
-    ]
+    visible_characters = [character for character in text if not character.isspace()]
 
     if not visible_characters:
         return True
@@ -278,19 +246,11 @@ def is_corrupted_reply(
         1
         for character in visible_characters
         if (
-            character.isascii()
-            and (
-                character.isalnum()
-                or character
-                in ".,!?'-:;()/%"
-            )
+            character.isascii() and (character.isalnum() or character in ".,!?'-:;()/%")
         )
     )
 
-    readable_ratio = (
-        accepted_count
-        / len(visible_characters)
-    )
+    readable_ratio = accepted_count / len(visible_characters)
 
     if readable_ratio < 0.78:
         return True
@@ -298,17 +258,10 @@ def is_corrupted_reply(
     unusual_count = sum(
         1
         for character in visible_characters
-        if (
-            not character.isalnum()
-            and character
-            not in ".,!?'-:;()/%"
-        )
+        if (not character.isalnum() and character not in ".,!?'-:;()/%")
     )
 
-    unusual_ratio = (
-        unusual_count
-        / len(visible_characters)
-    )
+    unusual_ratio = unusual_count / len(visible_characters)
 
     if unusual_ratio > 0.10:
         return True
@@ -332,15 +285,9 @@ def generate_general_reply(
     cleaned_message = message.strip()
 
     if not cleaned_message:
-        raise RuntimeError(
-            "The message cannot be empty."
-        )
+        raise RuntimeError("The message cannot be empty.")
 
-    instant_reply = (
-        get_instant_application_reply(
-            cleaned_message
-        )
-    )
+    instant_reply = get_instant_application_reply(cleaned_message)
 
     if instant_reply is not None:
         return instant_reply
@@ -350,9 +297,7 @@ def generate_general_reply(
             messages=[
                 {
                     "role": "system",
-                    "content": (
-                        GENERAL_CHAT_SYSTEM_PROMPT
-                    ),
+                    "content": (GENERAL_CHAT_SYSTEM_PROMPT),
                 },
                 {
                     "role": "user",
@@ -365,31 +310,15 @@ def generate_general_reply(
         )
 
     except LLMConnectionError as error:
-        logger.info(
-            "[GENERAL_CHAT] LLM error: "
-            f"{error}"
-        )
+        logger.info(f"[GENERAL_CHAT] LLM error: {error}")
 
-        return (
-            "The general-chat model is currently "
-            "unavailable. Please try again."
-        )
+        return "The general-chat model is currently unavailable. Please try again."
 
-    cleaned_response = clean_model_reply(
-        response
-    )
+    cleaned_response = clean_model_reply(response)
 
-    if is_corrupted_reply(
-        cleaned_response
-    ):
-        logger.info(
-            "[GENERAL_CHAT] Corrupted model response "
-            "was blocked."
-        )
+    if is_corrupted_reply(cleaned_response):
+        logger.info("[GENERAL_CHAT] Corrupted model response was blocked.")
 
-        return (
-            "I could not generate a reliable response "
-            "to that question."
-        )
+        return "I could not generate a reliable response to that question."
 
     return cleaned_response

@@ -46,13 +46,8 @@ def start_alpha_sql_search(
 
     except Exception as error:
         raise HTTPException(
-            status_code=(
-                status.HTTP_500_INTERNAL_SERVER_ERROR
-            ),
-            detail=(
-                "Alpha-SQL search failed: "
-                f"{error}"
-            ),
+            status_code=(status.HTTP_500_INTERNAL_SERVER_ERROR),
+            detail=(f"Alpha-SQL search failed: {error}"),
         ) from error
 
 
@@ -88,11 +83,6 @@ def approve_alpha_sql_candidate(
 
     except Exception as error:
         raise HTTPException(
-            status_code=(
-                status.HTTP_500_INTERNAL_SERVER_ERROR
-            ),
-            detail=(
-                "Candidate selection failed: "
-                f"{error}"
-            ),
+            status_code=(status.HTTP_500_INTERNAL_SERVER_ERROR),
+            detail=(f"Candidate selection failed: {error}"),
         ) from error

@@ -52,10 +52,7 @@ def describe_intent(question: str):
 
 
 def test_build_question_intent_prompt_and_fields():
-    results = {
-        question: describe_intent(question)
-        for question in load_questions()
-    }
+    results = {question: describe_intent(question) for question in load_questions()}
     assert_golden("intent__build_question_intent", results)
 
 

@@ -129,14 +129,10 @@ def env_positive_int(name: str, default: int) -> int:
         parsed_value = int(raw_value)
 
     except ValueError as error:
-        raise ValueError(
-            f"{name} must contain an integer."
-        ) from error
+        raise ValueError(f"{name} must contain an integer.") from error
 
     if parsed_value <= 0:
-        raise ValueError(
-            f"{name} must be greater than zero."
-        )
+        raise ValueError(f"{name} must be greater than zero.")
 
     return parsed_value
 
@@ -156,9 +152,7 @@ def env_checked_float(name: str, default: float) -> float:
         return float(raw_value)
 
     except ValueError as error:
-        raise ValueError(
-            f"{name} must contain a number."
-        ) from error
+        raise ValueError(f"{name} must contain a number.") from error
 
 
 _warned: set[str] = set()

@@ -75,9 +75,7 @@ def _intermediate_cache_key(
     state: ReasoningState,
     action: ActionType,
 ) -> tuple[str, ...]:
-    question_key = " ".join(
-        state.question.strip().lower().split()
-    )
+    question_key = " ".join(state.question.strip().lower().split())
 
     if action == ActionType.QUESTION_REPHRASING:
         return (action.value, question_key)
@@ -118,9 +116,7 @@ def _shared_support_plan_key(
 ) -> tuple[str, str, str]:
     """Return a per-question/schema/value key for the shared A1-A4 plan."""
 
-    question_key = " ".join(
-        state.question.strip().lower().split()
-    )
+    question_key = " ".join(state.question.strip().lower().split())
     schema_key = state.database_schema or ""
     retrieved_key = get_value_retrieval_context(state)
     return (
@@ -257,20 +253,14 @@ def _build_deterministic_complex_support_plan(
     """
 
     try:
-        intent = build_question_intent(
-            state.question
-        )
+        intent = build_question_intent(state.question)
     except Exception:
         return None
 
     if intent.require_project_expense_vendor_projection:
-        filters = [
-            requirement.to_sql_hint()
-            for requirement in intent.required_filters
-        ]
-        outputs = (
-            intent.requested_output_order
-            or sorted(intent.required_output_columns)
+        filters = [requirement.to_sql_hint() for requirement in intent.required_filters]
+        outputs = intent.requested_output_order or sorted(
+            intent.required_output_columns
         )
 
         return {
@@ -326,25 +316,16 @@ def _build_deterministic_complex_support_plan(
         }
 
     try:
-        plan = build_query_plan(
-            state.question
-        )
+        plan = build_query_plan(state.question)
     except Exception:
         return None
 
     if not plan.is_complex:
         return None
 
-    filters = [
-        requirement.to_sql_hint()
-        for requirement in intent.required_filters
-    ]
+    filters = [requirement.to_sql_hint() for requirement in intent.required_filters]
 
-    decomposition = (
-        build_question_decomposition_prompt(
-            state.question
-        )
-    )
+    decomposition = build_question_decomposition_prompt(state.question)
 
     a1 = [
         "REPHRASED_QUESTION:",
@@ -353,39 +334,20 @@ def _build_deterministic_complex_support_plan(
         "",
         "CONDITIONS:",
     ]
-    a1.extend(
-        [f"- {item}" for item in filters]
-        if filters
-        else ["- None"]
-    )
+    a1.extend([f"- {item}" for item in filters] if filters else ["- None"])
 
-    tables = sorted(
-        plan.allowed_tables
-        or intent.required_tables
-    )
+    tables = sorted(plan.allowed_tables or intent.required_tables)
     a2 = [
         "TABLES:",
-        *(
-            [f"- {table}" for table in tables]
-            if tables
-            else ["- None"]
-        ),
+        *([f"- {table}" for table in tables] if tables else ["- None"]),
         "",
         "COLUMNS / OWNERSHIP:",
     ]
 
     if getattr(plan, "column_bindings", None):
-        a2.extend(
-            f"- {binding.to_prompt()}"
-            for binding in plan.column_bindings
-        )
+        a2.extend(f"- {binding.to_prompt()}" for binding in plan.column_bindings)
     elif intent.required_output_columns:
-        a2.extend(
-            f"- {column}"
-            for column in sorted(
-                intent.required_output_columns
-            )
-        )
+        a2.extend(f"- {column}" for column in sorted(intent.required_output_columns))
     else:
         a2.append("- None")
 
@@ -396,50 +358,29 @@ def _build_deterministic_complex_support_plan(
         ]
     )
     a2.extend(
-        [
-            f"- {edge.to_prompt()}"
-            for edge in plan.required_join_edges
-        ]
+        [f"- {edge.to_prompt()}" for edge in plan.required_join_edges]
         if plan.required_join_edges
         else ["- None"]
     )
 
     a3 = [
         "FILTERS:",
-        *(
-            [f"- {item}" for item in filters]
-            if filters
-            else ["- None"]
-        ),
+        *([f"- {item}" for item in filters] if filters else ["- None"]),
     ]
 
     operations: list[str] = []
     for stage in plan.stages:
         for operation in stage.operations:
             if operation not in operations:
-                operations.append(
-                    operation
-                )
+                operations.append(operation)
 
     a4 = [
         "FUNCTIONS:",
-        *(
-            [f"- {item}" for item in operations]
-            if operations
-            else ["- None"]
-        ),
+        *([f"- {item}" for item in operations] if operations else ["- None"]),
     ]
 
-    hard_contract = (
-        build_query_plan_hard_constraints_prompt(
-            state.question
-        )
-    )
-    if (
-        hard_contract
-        and hard_contract
-        != "No additional hard planner constraints."
-    ):
+    hard_contract = build_query_plan_hard_constraints_prompt(state.question)
+    if hard_contract and hard_contract != "No additional hard planner constraints.":
         a2.extend(
             [
                 "",
@@ -481,15 +422,9 @@ def prepare_shared_support_plan(
     if cache_key in _SHARED_SUPPORT_PLAN_FAILED_KEYS:
         return False
 
-    deterministic_plan = (
-        _build_deterministic_complex_support_plan(
-            state
-        )
-    )
+    deterministic_plan = _build_deterministic_complex_support_plan(state)
     if deterministic_plan is not None:
-        _SHARED_SUPPORT_PLAN_CACHE[
-            cache_key
-        ] = deterministic_plan
+        _SHARED_SUPPORT_PLAN_CACHE[cache_key] = deterministic_plan
         logger.info(
             "[AlphaSQL performance] shared A1-A4 plan | "
             "source=deterministic-complex-plan | llm_call=false"
@@ -537,18 +472,12 @@ def prepare_shared_support_plan(
     if parsed is None:
         _SHARED_SUPPORT_PLAN_FAILED_KEYS.add(cache_key)
         logger.info(
-            "[AlphaSQL performance] shared A1-A4 plan unavailable | "
-            "parse_failed=true"
+            "[AlphaSQL performance] shared A1-A4 plan unavailable | parse_failed=true"
         )
         return False
 
-    hard_contract = build_query_plan_hard_constraints_prompt(
-        state.question
-    )
-    if (
-        hard_contract
-        and hard_contract != "No additional hard planner constraints."
-    ):
+    hard_contract = build_query_plan_hard_constraints_prompt(state.question)
+    if hard_contract and hard_contract != "No additional hard planner constraints.":
         parsed[ActionType.SCHEMA_SELECTION] = (
             parsed[ActionType.SCHEMA_SELECTION].rstrip()
             + "\n\nPLANNER HARD CONTRACT:\n"
@@ -589,9 +518,7 @@ def _get_shared_support_action_response(
     if not prepare_shared_support_plan(state):
         return None
 
-    return _SHARED_SUPPORT_PLAN_CACHE[
-        _shared_support_plan_key(state)
-    ].get(action)
+    return _SHARED_SUPPORT_PLAN_CACHE[_shared_support_plan_key(state)].get(action)
 
 
 def clear_intermediate_action_cache() -> None:
@@ -678,9 +605,7 @@ def _generate_or_reuse_action_response(
                 state,
                 action,
             )
-            cached = _INTERMEDIATE_ACTION_RESPONSE_CACHE.get(
-                cache_key
-            )
+            cached = _INTERMEDIATE_ACTION_RESPONSE_CACHE.get(cache_key)
             if isinstance(cached, str) and cached.strip():
                 return cached
 
@@ -845,9 +770,7 @@ def remove_sorting_from_conditions(
     for line in lines:
         stripped = line.strip()
 
-        if stripped.upper().startswith(
-            "REPHRASED_QUESTION:"
-        ):
+        if stripped.upper().startswith("REPHRASED_QUESTION:"):
             inside_conditions = False
 
             text_after_heading = stripped.split(
@@ -855,20 +778,14 @@ def remove_sorting_from_conditions(
                 maxsplit=1,
             )[1].strip()
 
-            rephrased_lines.append(
-                "REPHRASED_QUESTION:"
-            )
+            rephrased_lines.append("REPHRASED_QUESTION:")
 
             if text_after_heading:
-                rephrased_lines.append(
-                    text_after_heading
-                )
+                rephrased_lines.append(text_after_heading)
 
             continue
 
-        if stripped.upper().startswith(
-            "CONDITIONS:"
-        ):
+        if stripped.upper().startswith("CONDITIONS:"):
             inside_conditions = True
             continue
 
@@ -894,18 +811,11 @@ def remove_sorting_from_conditions(
             if contains_sorting:
                 continue
 
-            if (
-                condition
-                and condition not in condition_lines
-            ):
-                condition_lines.append(
-                    condition
-                )
+            if condition and condition not in condition_lines:
+                condition_lines.append(condition)
 
         elif stripped:
-            rephrased_lines.append(
-                line.rstrip()
-            )
+            rephrased_lines.append(line.rstrip())
 
     if not rephrased_lines:
         rephrased_lines = [
@@ -913,28 +823,18 @@ def remove_sorting_from_conditions(
             output.strip(),
         ]
 
-    cleaned_lines = list(
-        rephrased_lines
-    )
+    cleaned_lines = list(rephrased_lines)
 
     cleaned_lines.append("")
-    cleaned_lines.append(
-        "CONDITIONS:"
-    )
+    cleaned_lines.append("CONDITIONS:")
 
     if condition_lines:
         for condition in condition_lines:
-            cleaned_lines.append(
-                f"- {condition}"
-            )
+            cleaned_lines.append(f"- {condition}")
     else:
-        cleaned_lines.append(
-            "- None"
-        )
+        cleaned_lines.append("- None")
 
-    return "\n".join(
-        cleaned_lines
-    ).strip()
+    return "\n".join(cleaned_lines).strip()
 
 
 def clean_filter_expression(
@@ -1011,11 +911,7 @@ def sanitize_a3_output(
         flags=re.IGNORECASE,
     )
 
-    retrieved_value_map = (
-        extract_retrieved_value_map(
-            retrieved_context
-        )
-    )
+    retrieved_value_map = extract_retrieved_value_map(retrieved_context)
 
     question_numbers = set(
         re.findall(
@@ -1067,13 +963,9 @@ def sanitize_a3_output(
         if expression.lower() == "none":
             continue
 
-        expression = clean_filter_expression(
-            expression
-        )
+        expression = clean_filter_expression(expression)
 
-        match = filter_pattern.match(
-            expression
-        )
+        match = filter_pattern.match(expression)
 
         if not match:
             continue
@@ -1083,34 +975,23 @@ def sanitize_a3_output(
         raw_value = match.group(3)
 
         normalized_column = column.lower()
-        bare_column = (
-            normalized_column.split(".")[-1]
-        )
+        bare_column = normalized_column.split(".")[-1]
 
         # Quoted values are categorical/text values.
-        if (
-            raw_value.startswith("'")
-            or raw_value.startswith('"')
-        ):
+        if raw_value.startswith("'") or raw_value.startswith('"'):
             value = raw_value[1:-1].strip()
 
             if not value:
                 continue
 
-            if (
-                value.casefold()
-                in forbidden_ungrounded_values
-            ):
+            if value.casefold() in forbidden_ungrounded_values:
                 continue
 
             # Retrieved dates are not automatically user-requested filters.
             # A full date may be used only when the user explicitly supplied
             # that same YYYY-MM-DD value.  Year-level temporal requirements
             # are handled by the deterministic question-intent contract.
-            if (
-                bare_column.endswith("_date")
-                or bare_column == "date"
-            ):
+            if bare_column.endswith("_date") or bare_column == "date":
                 if re.fullmatch(
                     r"\d{4}-\d{2}-\d{2}",
                     value,
@@ -1118,14 +999,9 @@ def sanitize_a3_output(
                     if value not in question:
                         continue
 
-            allowed_values = (
-                retrieved_value_map.get(
-                    normalized_column
-                )
-                or retrieved_value_map.get(
-                    bare_column
-                )
-            )
+            allowed_values = retrieved_value_map.get(
+                normalized_column
+            ) or retrieved_value_map.get(bare_column)
 
             # A3 may not invent string literals.
             if not allowed_values:
@@ -1136,9 +1012,7 @@ def sanitize_a3_output(
                 for allowed_value in allowed_values
             }
 
-            canonical_value = canonical_lookup.get(
-                value.casefold()
-            )
+            canonical_value = canonical_lookup.get(value.casefold())
 
             if canonical_value is None:
                 continue
@@ -1148,17 +1022,12 @@ def sanitize_a3_output(
             if operator not in {"=", "!=", "<>"}:
                 continue
 
-            escaped_value = (
-                canonical_value.replace(
-                    "'",
-                    "''",
-                )
+            escaped_value = canonical_value.replace(
+                "'",
+                "''",
             )
 
-            normalized_expression = (
-                f"{column} {operator} "
-                f"'{escaped_value}'"
-            )
+            normalized_expression = f"{column} {operator} '{escaped_value}'"
 
         # Unquoted values are numeric literals.
         else:
@@ -1169,18 +1038,10 @@ def sanitize_a3_output(
             if numeric_value not in question_numbers:
                 continue
 
-            normalized_expression = (
-                f"{column} {operator} "
-                f"{numeric_value}"
-            )
+            normalized_expression = f"{column} {operator} {numeric_value}"
 
-        if (
-            normalized_expression
-            not in cleaned_filters
-        ):
-            cleaned_filters.append(
-                normalized_expression
-            )
+        if normalized_expression not in cleaned_filters:
+            cleaned_filters.append(normalized_expression)
 
     # Add exact high-confidence filters from the deterministic question
     # contract even if the small model omitted A3 or used a synonym.
@@ -1196,11 +1057,10 @@ def sanitize_a3_output(
     lines = ["FILTERS:"]
 
     for filter_expression in cleaned_filters:
-        lines.append(
-            f"- {filter_expression}"
-        )
+        lines.append(f"- {filter_expression}")
 
     return "\n".join(lines)
+
 
 def sanitize_a4_output(
     output: str,
@@ -1242,8 +1102,7 @@ def sanitize_a4_output(
     def remove_prefix(prefix: str) -> None:
         nonlocal operations
         operations = [
-            item for item in operations
-            if not item.lower().startswith(prefix.lower())
+            item for item in operations if not item.lower().startswith(prefix.lower())
         ]
 
     def add(operation: str) -> None:
@@ -1253,7 +1112,8 @@ def sanitize_a4_output(
     if intent.require_sum_expenses:
         # Remove misleading MAX/MIN of individual expense rows.
         operations = [
-            item for item in operations
+            item
+            for item in operations
             if not re.match(
                 r"^(?:MAX|MIN)\s*\(\s*(?:project_expenses\.)?amount\s*\)",
                 item,
@@ -1277,12 +1137,16 @@ def sanitize_a4_output(
         )
 
     if intent.require_correct_budget_percentage_direction:
-        add("DERIVED percentage_spent = SUM(project_expenses.amount) * 100.0 / projects.approved_budget")
+        add(
+            "DERIVED percentage_spent = SUM(project_expenses.amount) * 100.0 / projects.approved_budget"
+        )
 
     if intent.require_top_expense_categories is not None:
         add("GROUP BY selected project, project_expenses.expense_category")
         add("SUM(project_expenses.amount) AS category_expense")
-        add(f"TOP {intent.require_top_expense_categories} categories by category_expense DESC")
+        add(
+            f"TOP {intent.require_top_expense_categories} categories by category_expense DESC"
+        )
 
     if intent.require_separate_po_expense_preaggregation:
         add("PREAGGREGATE purchase_orders: SUM(total_amount) GROUP BY project_id")
@@ -1291,8 +1155,12 @@ def sanitize_a4_output(
 
     if intent.require_lowest_vendor_active_project_stage:
         add("ELIGIBLE vendors via projects.project_status = 'Active'")
-        add("RANK eligible vendors by vendors.performance_rating ASC and select one vendor")
-        add("THEN fetch selected vendor purchase_orders -> purchase_order_items -> materials")
+        add(
+            "RANK eligible vendors by vendors.performance_rating ASC and select one vendor"
+        )
+        add(
+            "THEN fetch selected vendor purchase_orders -> purchase_order_items -> materials"
+        )
 
     if intent.require_remaining_budget:
         add(
@@ -1347,9 +1215,7 @@ def sanitize_a4_output(
     if not operations:
         return "FUNCTIONS:\n- None"
 
-    return "FUNCTIONS:\n" + "\n".join(
-        f"- {operation}" for operation in operations
-    )
+    return "FUNCTIONS:\n" + "\n".join(f"- {operation}" for operation in operations)
 
 
 def safely_extract_sql(
@@ -1361,9 +1227,7 @@ def safely_extract_sql(
     """
 
     try:
-        sql = extract_sql_from_response(
-            output
-        )
+        sql = extract_sql_from_response(output)
 
     except Exception as error:
         return (
@@ -1378,10 +1242,7 @@ def safely_extract_sql(
     if not sql or not sql.strip():
         return (
             None,
-            (
-                "No SELECT or WITH query was found "
-                "in the LLM response."
-            ),
+            ("No SELECT or WITH query was found in the LLM response."),
         )
 
     return sql.strip(), None
@@ -1406,10 +1267,7 @@ def record_failed_sql_generation(
     previous_sql = state.current_sql()
     previous_execution = state.execution_result
 
-    if (
-        action == ActionType.SQL_REVISION
-        and previous_sql
-    ):
+    if action == ActionType.SQL_REVISION and previous_sql:
         previous_was_valid = bool(
             previous_execution
             and previous_execution.get("success")
@@ -1474,27 +1332,18 @@ def build_reasoning_history(
     """
 
     if not state.reasoning_history:
-        return (
-            "No previous reasoning actions."
-        )
+        return "No previous reasoning actions."
 
     lines: list[str] = []
 
     for step in state.reasoning_history:
-        lines.append(
-            f"{step.action.value} - "
-            f"{step.action_name}:"
-        )
+        lines.append(f"{step.action.value} - {step.action_name}:")
 
-        lines.append(
-            step.output
-        )
+        lines.append(step.output)
 
         lines.append("")
 
-    return "\n".join(
-        lines
-    ).strip()
+    return "\n".join(lines).strip()
 
 
 @lru_cache(maxsize=128)
@@ -1511,18 +1360,12 @@ def get_cached_value_retrieval_context(
     """
 
     try:
-        return (
-            format_retrieved_values_for_prompt(
-                question=question,
-            )
+        return format_retrieved_values_for_prompt(
+            question=question,
         )
 
     except Exception as error:
-        return (
-            "Value retrieval failed. "
-            "Do not invent database values. "
-            f"Error: {error}"
-        )
+        return f"Value retrieval failed. Do not invent database values. Error: {error}"
 
 
 def get_value_retrieval_context(
@@ -1533,13 +1376,9 @@ def get_value_retrieval_context(
     user question.
     """
 
-    normalized_question = " ".join(
-        state.question.strip().split()
-    )
+    normalized_question = " ".join(state.question.strip().split())
 
-    return get_cached_value_retrieval_context(
-        normalized_question
-    )
+    return get_cached_value_retrieval_context(normalized_question)
 
 
 def extract_retrieved_value_map(
@@ -1570,9 +1409,7 @@ def extract_retrieved_value_map(
         flags=re.MULTILINE,
     )
 
-    for match in pattern.finditer(
-        retrieved_context
-    ):
+    for match in pattern.finditer(retrieved_context):
         full_column = match.group(1).lower()
         bare_column = full_column.split(".")[-1]
         value = match.group(2)
@@ -1640,9 +1477,7 @@ def _question_allows_like_filter(
     matching and the LIKE fragment itself came from the user question.
     """
 
-    normalized_question = " ".join(
-        state.question.strip().casefold().split()
-    )
+    normalized_question = " ".join(state.question.strip().casefold().split())
 
     explicitly_fuzzy = bool(
         re.search(
@@ -1663,10 +1498,8 @@ def _question_allows_like_filter(
     if not explicitly_fuzzy:
         return False
 
-    literal_fragment = sql_value.replace("%", " " ).replace("_", " " )
-    literal_fragment = " ".join(
-        literal_fragment.strip().casefold().split()
-    )
+    literal_fragment = sql_value.replace("%", " ").replace("_", " ")
+    literal_fragment = " ".join(literal_fragment.strip().casefold().split())
 
     if not literal_fragment:
         return False
@@ -1761,16 +1594,11 @@ def validate_sql_value_grounding(
         if (
             intent.required_temporal_column is not None
             and intent.required_temporal_year is not None
-            and (
-                bare_column.endswith("_date")
-                or bare_column == "date"
-            )
+            and (bare_column.endswith("_date") or bare_column == "date")
         ):
-            required_date_column = (
-                intent.required_temporal_column
-                .lower()
-                .split(".")[-1]
-            )
+            required_date_column = intent.required_temporal_column.lower().split(".")[
+                -1
+            ]
 
             if bare_column != required_date_column:
                 errors.append(
@@ -1838,11 +1666,44 @@ ENTITY_LOOKUP_COLUMN_PATTERNS: tuple[tuple[str, str], ...] = (
 
 
 _GENERIC_ENTITY_TARGET_WORDS = {
-    "a", "all", "an", "any", "each", "every", "my", "that", "the", "this",
-    "active", "activity", "activities", "completed", "contractor", "contractors",
-    "delayed", "details", "highest", "id", "ids", "least", "lowest", "material",
-    "materials", "milestone", "milestones", "most", "name", "names", "order",
-    "orders", "project", "projects", "purchase", "responsible", "status", "vendor",
+    "a",
+    "all",
+    "an",
+    "any",
+    "each",
+    "every",
+    "my",
+    "that",
+    "the",
+    "this",
+    "active",
+    "activity",
+    "activities",
+    "completed",
+    "contractor",
+    "contractors",
+    "delayed",
+    "details",
+    "highest",
+    "id",
+    "ids",
+    "least",
+    "lowest",
+    "material",
+    "materials",
+    "milestone",
+    "milestones",
+    "most",
+    "name",
+    "names",
+    "order",
+    "orders",
+    "project",
+    "projects",
+    "purchase",
+    "responsible",
+    "status",
+    "vendor",
     "vendors",
 }
 
@@ -1912,8 +1773,7 @@ def _looks_like_filter_predicate(text: str) -> bool:
         return True
 
     tokens = [
-        token.casefold()
-        for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9_-]*", cleaned)
+        token.casefold() for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9_-]*", cleaned)
     ]
     token_set = set(tokens)
     has_field_word = bool(token_set & _FILTER_PREDICATE_FIELD_WORDS)
@@ -1921,9 +1781,7 @@ def _looks_like_filter_predicate(text: str) -> bool:
     has_numeric_value = bool(
         re.search(r"(?<![A-Za-z])[-+]?\d+(?:\.\d+)?%?(?![A-Za-z])", cleaned)
     )
-    has_date_value = bool(
-        re.search(r"\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b", cleaned)
-    )
+    has_date_value = bool(re.search(r"\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b", cleaned))
 
     # Natural text filters often omit ``is``: ``for location Kochi`` or
     # ``for status Active``. If the phrase starts with a known non-name field
@@ -1932,9 +1790,7 @@ def _looks_like_filter_predicate(text: str) -> bool:
     # ``location Kochi`` into an activity_name lookup merely because
     # ``activity name`` appeared earlier in the SELECT list.
     starts_with_field = bool(
-        tokens
-        and tokens[0] in _FILTER_PREDICATE_FIELD_WORDS
-        and len(tokens) >= 2
+        tokens and tokens[0] in _FILTER_PREDICATE_FIELD_WORDS and len(tokens) >= 2
     )
 
     # A comparison word sitting between a left-hand phrase and a value is
@@ -1944,8 +1800,7 @@ def _looks_like_filter_predicate(text: str) -> bool:
     # extractor, which extracts only X, so this does not weaken fail-closed
     # entity grounding.
     has_infix_relation = any(
-        token in _FILTER_PREDICATE_RELATION_WORDS
-        and 0 < index < len(tokens) - 1
+        token in _FILTER_PREDICATE_RELATION_WORDS and 0 < index < len(tokens) - 1
         for index, token in enumerate(tokens)
     )
 
@@ -2124,8 +1979,7 @@ def validate_required_retrieved_entity_filter(
         typed_strong_candidates = [
             candidate
             for candidate in strong_candidates
-            if candidate.column_name.strip().casefold()
-            == expected_lookup_column
+            if candidate.column_name.strip().casefold() == expected_lookup_column
         ]
 
         if not typed_strong_candidates:
@@ -2162,10 +2016,7 @@ def validate_required_retrieved_entity_filter(
     expected_value = str(best.value).strip().casefold()
     normalized_sql = " ".join(sql.casefold().split())
 
-    if (
-        expected_column in normalized_sql
-        and expected_value in normalized_sql
-    ):
+    if expected_column in normalized_sql and expected_value in normalized_sql:
         return []
 
     return [
@@ -2210,17 +2061,13 @@ def build_universal_result_grain_contract(question: str) -> str:
 
     try:
         intent = build_question_intent(question)
-        requested_order = list(
-            getattr(intent, "requested_output_order", None) or []
-        )
+        requested_order = list(getattr(intent, "requested_output_order", None) or [])
         if requested_order:
             requested_outputs = requested_order
         else:
             requested_outputs = sorted(
                 str(item)
-                for item in (
-                    getattr(intent, "required_output_columns", None) or set()
-                )
+                for item in (getattr(intent, "required_output_columns", None) or set())
             )
     except Exception:
         requested_outputs = []
@@ -2463,17 +2310,22 @@ UNIVERSAL RESULT-GRAIN / JOIN-CARDINALITY CONTRACT:
 {build_universal_result_grain_contract(question)}
 
 RELATIONSHIP-SCOPE RUNTIME CONTRACT:
-{build_relationship_scope_contract(
-    question=question,
-    identified_values=state.identified_values,
-    sql=state.current_sql(),
-)}
+{
+        build_relationship_scope_contract(
+            question=question,
+            identified_values=state.identified_values,
+            sql=state.current_sql(),
+        )
+    }
 
 DATABASE SCHEMA:
 {state.database_schema}
 
 A2 SELECTED SCHEMA:
-{state.selected_schema or "No separate A2 selection available; use the database schema above."}
+{
+        state.selected_schema
+        or "No separate A2 selection available; use the database schema above."
+    }
 
 RETRIEVED DATABASE VALUES:
 {retrieved_values}
@@ -2587,11 +2439,24 @@ SQL RULES:
 """.strip()
 
 
-
 _SQL_ALIAS_STOP_WORDS = {
-    "on", "where", "group", "order", "having", "limit", "join",
-    "left", "right", "inner", "outer", "cross", "union", "except",
-    "intersect", "window", "returning",
+    "on",
+    "where",
+    "group",
+    "order",
+    "having",
+    "limit",
+    "join",
+    "left",
+    "right",
+    "inner",
+    "outer",
+    "cross",
+    "union",
+    "except",
+    "intersect",
+    "window",
+    "returning",
 }
 
 
@@ -2660,7 +2525,6 @@ def _column_owner_for_referenced_tables(
     return owner, preferred
 
 
-
 def _schema_column_owners(
     column_name: str,
 ) -> list[str]:
@@ -2688,9 +2552,7 @@ def _schema_column_owners(
     return sorted(set(owners))
 
 
-def _schema_fk_edges() -> list[
-    tuple[str, str, str, str]
-]:
+def _schema_fk_edges() -> list[tuple[str, str, str, str]]:
     """
     Return FK edges as:
     child_table, child_column, parent_table, parent_column.
@@ -2711,21 +2573,11 @@ def _schema_fk_edges() -> list[
             "foreign_keys",
             [],
         ):
-            child_column = str(
-                foreign_key.get("from_column", "")
-            ).lower()
-            parent_table = str(
-                foreign_key.get("referenced_table", "")
-            ).lower()
-            parent_column = str(
-                foreign_key.get("referenced_column", "")
-            ).lower()
+            child_column = str(foreign_key.get("from_column", "")).lower()
+            parent_table = str(foreign_key.get("referenced_table", "")).lower()
+            parent_column = str(foreign_key.get("referenced_column", "")).lower()
 
-            if (
-                child_column
-                and parent_table
-                and parent_column
-            ):
+            if child_column and parent_table and parent_column:
                 edges.append(
                     (
                         child_table.lower(),
@@ -2741,18 +2593,12 @@ def _schema_fk_edges() -> list[
 def _shortest_schema_join_path(
     start_tables: set[str],
     target_table: str,
-) -> list[
-    tuple[str, str, str, str]
-] | None:
+) -> list[tuple[str, str, str, str]] | None:
     """
     Find the shortest FK-connected path from any referenced table to target.
     """
 
-    starts = {
-        table.lower()
-        for table in start_tables
-        if table
-    }
+    starts = {table.lower() for table in start_tables if table}
     target = target_table.lower()
 
     if target in starts:
@@ -2793,9 +2639,7 @@ def _shortest_schema_join_path(
     queue: list[
         tuple[
             str,
-            list[
-                tuple[str, str, str, str]
-            ],
+            list[tuple[str, str, str, str]],
         ]
     ] = [
         (
@@ -2837,9 +2681,7 @@ def _shortest_schema_join_path(
 
 
 def _format_fk_join_path(
-    path: list[
-        tuple[str, str, str, str]
-    ] | None,
+    path: list[tuple[str, str, str, str]] | None,
 ) -> str:
     """Format an FK path as exact equality facts."""
 
@@ -2850,10 +2692,7 @@ def _format_fk_join_path(
         return "The owner table is already present."
 
     return " -> ".join(
-        (
-            f"{child_table}.{child_column} = "
-            f"{parent_table}.{parent_column}"
-        )
+        (f"{child_table}.{child_column} = {parent_table}.{parent_column}")
         for (
             child_table,
             child_column,
@@ -2874,23 +2713,13 @@ def _schema_wide_column_owner_hint(
     if not sql or not column_name:
         return "None."
 
-    owners = _schema_column_owners(
-        column_name
-    )
+    owners = _schema_column_owners(column_name)
 
     if not owners:
-        return (
-            f"No live schema table owns column "
-            f"{column_name}."
-        )
+        return f"No live schema table owns column {column_name}."
 
-    aliases = _extract_base_table_aliases(
-        sql
-    )
-    referenced_tables = {
-        table.lower()
-        for table in aliases.values()
-    }
+    aliases = _extract_base_table_aliases(sql)
+    referenced_tables = {table.lower() for table in aliases.values()}
 
     if len(owners) == 1:
         owner = owners[0]
@@ -2933,14 +2762,10 @@ def _qualified_column_ownership_errors(
         "tables",
         {},
     )
-    aliases = _extract_base_table_aliases(
-        sql
-    )
+    aliases = _extract_base_table_aliases(sql)
 
     errors: list[str] = []
-    seen: set[
-        tuple[str, str]
-    ] = set()
+    seen: set[tuple[str, str]] = set()
 
     for match in re.finditer(
         r"\b([a-z_][a-z0-9_]*)\.([a-z_][a-z0-9_]*)\b",
@@ -2958,15 +2783,11 @@ def _qualified_column_ownership_errors(
             continue
         seen.add(key)
 
-        base_table = aliases.get(
-            qualifier
-        )
+        base_table = aliases.get(qualifier)
         if not base_table:
             continue
 
-        table_info = tables.get(
-            base_table
-        )
+        table_info = tables.get(base_table)
         if not table_info:
             # Likely a CTE or derived table alias.
             continue
@@ -3085,24 +2906,18 @@ def build_sql_revision_prompt(
     failed_sql = state.current_sql()
 
     if not failed_sql:
-        failed_sql = (
-            "No valid SQL was produced by A5."
-        )
+        failed_sql = "No valid SQL was produced by A5."
 
     semantic_warnings: list[str] = []
     if state.execution_result:
-        semantic_warnings = list(
-            state.execution_result.get("semantic_warnings")
-            or []
-        )
+        semantic_warnings = list(state.execution_result.get("semantic_warnings") or [])
 
     if state.execution_error:
         feedback = state.execution_error
     elif semantic_warnings:
         feedback = (
             "The SQL is executable and semantically valid, but it has "
-            "quality warnings that should be repaired: "
-            + "; ".join(semantic_warnings)
+            "quality warnings that should be repaired: " + "; ".join(semantic_warnings)
         )
     else:
         feedback = (
@@ -3111,11 +2926,7 @@ def build_sql_revision_prompt(
             "do not add unnecessary joins, filters, ordering, grouping or columns."
         )
 
-    retrieved_values = (
-        get_value_retrieval_context(
-            state
-        )
-    )
+    retrieved_values = get_value_retrieval_context(state)
 
     return f"""
 ORIGINAL USER QUESTION:
@@ -3128,11 +2939,13 @@ CURRENT QUESTION INTENT CONSTRAINTS:
 
 RUNTIME FULL-ROW WILDCARD CONTRACT:
 
-{build_full_row_wildcard_constraint(
-    question=state.question,
-    identified_values=state.identified_values,
-    sql=failed_sql,
-)}
+{
+        build_full_row_wildcard_constraint(
+            question=state.question,
+            identified_values=state.identified_values,
+            sql=failed_sql,
+        )
+    }
 
 STRUCTURED QUERY PLAN:
 
@@ -3144,11 +2957,13 @@ UNIVERSAL RESULT-GRAIN / JOIN-CARDINALITY CONTRACT:
 
 RELATIONSHIP-SCOPE RUNTIME CONTRACT:
 
-{build_relationship_scope_contract(
-    question=state.question,
-    identified_values=state.identified_values,
-    sql=failed_sql,
-)}
+{
+        build_relationship_scope_contract(
+            question=state.question,
+            identified_values=state.identified_values,
+            sql=failed_sql,
+        )
+    }
 
 DATABASE SCHEMA:
 
@@ -3247,7 +3062,6 @@ REPAIR REQUIREMENTS:
 """.strip()
 
 
-
 def build_sql_revision_retry_prompt(
     state: ReasoningState,
     *,
@@ -3262,14 +3076,9 @@ def build_sql_revision_retry_prompt(
     A6 prompt and explicitly states what was rejected.
     """
 
-    base_prompt = build_sql_revision_prompt(
-        state
-    )
+    base_prompt = build_sql_revision_prompt(state)
 
-    rejected_sql_text = (
-        rejected_sql
-        or "No usable SQL was produced."
-    )
+    rejected_sql_text = rejected_sql or "No usable SQL was produced."
 
     return f"""
 {base_prompt}
@@ -3340,16 +3149,13 @@ def try_sql_revision_once(
 
     raw_output = response.strip()
 
-    sql, extraction_error = safely_extract_sql(
-        raw_output
-    )
+    sql, extraction_error = safely_extract_sql(raw_output)
 
     return (
         sql,
         extraction_error,
         raw_output,
     )
-
 
 
 def _find_top_level_sql_keyword(
@@ -3432,7 +3238,8 @@ def _next_top_level_clause_position(
                 keyword,
                 start=after,
             )
-        ) >= 0
+        )
+        >= 0
     ]
 
     return min(positions) if positions else len(sql)
@@ -3503,10 +3310,8 @@ def normalize_generated_aggregate_filter_shape(
     if not intent.require_group_by_project:
         return sql
 
-    required_group, required_having = (
-        _deterministic_required_aggregate_clauses(
-            question
-        )
+    required_group, required_having = _deterministic_required_aggregate_clauses(
+        question
     )
 
     if required_group is None:
@@ -3541,26 +3346,19 @@ def normalize_generated_aggregate_filter_shape(
             after=top_having + len("having"),
             keywords=("order by", "limit", "union"),
         )
-        having_condition = working[
-            top_having + len("having"):having_end
-        ].strip()
+        having_condition = working[top_having + len("having") : having_end].strip()
 
         # If HAVING itself still contains an aggregate, it belongs to an
         # aggregate outer query. Supply the GROUP BY required by A4.
         if aggregate_pattern.search(having_condition):
             # Remove an invalid aggregate-only outer WHERE when present.
             if 0 <= top_where < top_having:
-                where_condition = working[
-                    top_where + len("where"):top_having
-                ].strip()
+                where_condition = working[top_where + len("where") : top_having].strip()
 
-                if (
-                    aggregate_pattern.search(where_condition)
-                    and not re.search(
-                        r"\b(?:and|or)\b",
-                        where_condition,
-                        flags=re.IGNORECASE,
-                    )
+                if aggregate_pattern.search(where_condition) and not re.search(
+                    r"\b(?:and|or)\b",
+                    where_condition,
+                    flags=re.IGNORECASE,
                 ):
                     working = (
                         working[:top_where].rstrip()
@@ -3588,9 +3386,7 @@ def normalize_generated_aggregate_filter_shape(
         # result with WHERE.
         if top_where < 0:
             working = (
-                working[:top_having]
-                + "WHERE"
-                + working[top_having + len("having"):]
+                working[:top_having] + "WHERE" + working[top_having + len("having") :]
             )
             return working.strip()
 
@@ -3599,27 +3395,18 @@ def normalize_generated_aggregate_filter_shape(
     # no HAVING. If the whole WHERE is the aggregate predicate,
     # replace it with deterministic GROUP BY + HAVING.
     # --------------------------------------------------------
-    if (
-        top_where >= 0
-        and top_having < 0
-        and required_having is not None
-    ):
+    if top_where >= 0 and top_having < 0 and required_having is not None:
         where_end = _next_top_level_clause_position(
             working,
             after=top_where + len("where"),
             keywords=("group by", "order by", "limit", "union"),
         )
-        where_condition = working[
-            top_where + len("where"):where_end
-        ].strip()
+        where_condition = working[top_where + len("where") : where_end].strip()
 
-        if (
-            aggregate_pattern.search(where_condition)
-            and not re.search(
-                r"\b(?:and|or)\b",
-                where_condition,
-                flags=re.IGNORECASE,
-            )
+        if aggregate_pattern.search(where_condition) and not re.search(
+            r"\b(?:and|or)\b",
+            where_condition,
+            flags=re.IGNORECASE,
         ):
             suffix = working[where_end:].lstrip()
 
@@ -3762,10 +3549,7 @@ def execute_sql_and_update_state(
             if not isinstance(table_columns, list):
                 table_columns = []
 
-            table_row_count = int(
-                table_result.get("row_count", len(table_rows))
-                or 0
-            )
+            table_row_count = int(table_result.get("row_count", len(table_rows)) or 0)
 
             result_sets.append(
                 {
@@ -3824,16 +3608,10 @@ def execute_sql_and_update_state(
 
         return
 
-    ownership_errors = (
-        _qualified_column_ownership_errors(
-            sql
-        )
-    )
+    ownership_errors = _qualified_column_ownership_errors(sql)
 
     if ownership_errors:
-        message = "; ".join(
-            ownership_errors
-        )
+        message = "; ".join(ownership_errors)
 
         state.execution_result = {
             "success": False,
@@ -3843,13 +3621,9 @@ def execute_sql_and_update_state(
             "rows": [],
             "row_count": 0,
             "semantic_success": False,
-            "semantic_errors": list(
-                ownership_errors
-            ),
+            "semantic_errors": list(ownership_errors),
             "schema_ownership_success": False,
-            "schema_ownership_errors": list(
-                ownership_errors
-            ),
+            "schema_ownership_errors": list(ownership_errors),
         }
         state.execution_error = message
 
@@ -3876,9 +3650,7 @@ def execute_sql_and_update_state(
     )
 
     if grounding_errors:
-        message = "; ".join(
-            grounding_errors
-        )
+        message = "; ".join(grounding_errors)
 
         state.execution_result = {
             "success": False,
@@ -3888,13 +3660,9 @@ def execute_sql_and_update_state(
             "rows": [],
             "row_count": 0,
             "semantic_success": False,
-            "semantic_errors": list(
-                grounding_errors
-            ),
+            "semantic_errors": list(grounding_errors),
             "value_grounding_success": False,
-            "value_grounding_errors": list(
-                grounding_errors
-            ),
+            "value_grounding_errors": list(grounding_errors),
         }
 
         state.execution_error = message
@@ -3908,56 +3676,34 @@ def execute_sql_and_update_state(
     state.execution_result = execution
 
     if not execution["success"]:
-        state.execution_error = (
-            execution["message"]
-        )
+        state.execution_error = execution["message"]
         return
 
-    execution[
-        "value_grounding_success"
-    ] = True
+    execution["value_grounding_success"] = True
 
-    execution[
-        "value_grounding_errors"
-    ] = []
+    execution["value_grounding_errors"] = []
 
     semantic_result = validate_sql_semantics(
         sql=sql,
         question=state.question,
-        identified_values=(
-            state.identified_values
-        ),
-        identified_functions=(
-            state.identified_functions
-        ),
+        identified_values=(state.identified_values),
+        identified_functions=(state.identified_functions),
     )
 
-    execution["semantic_success"] = (
-        semantic_result.is_valid
-    )
+    execution["semantic_success"] = semantic_result.is_valid
 
-    execution["semantic_errors"] = (
-        semantic_result.errors
-    )
-    execution["semantic_warnings"] = (
-        semantic_result.warnings
-    )
-    execution["semantic_quality_score"] = (
-        semantic_result.quality_score
-    )
+    execution["semantic_errors"] = semantic_result.errors
+    execution["semantic_warnings"] = semantic_result.warnings
+    execution["semantic_quality_score"] = semantic_result.quality_score
 
     if semantic_result.is_valid:
         state.execution_error = None
         return
 
-    formatted_errors = "; ".join(
-        semantic_result.errors
-    )
+    formatted_errors = "; ".join(semantic_result.errors)
 
     state.execution_error = (
-        "SQL executed successfully but failed "
-        "semantic validation: "
-        f"{formatted_errors}"
+        f"SQL executed successfully but failed semantic validation: {formatted_errors}"
     )
 
 
@@ -3983,16 +3729,10 @@ def get_action_generation_settings(
     if action == ActionType.SCHEMA_SELECTION:
         return 0.0, 96
 
-    if (
-        action
-        == ActionType.COLUMN_VALUE_IDENTIFICATION
-    ):
+    if action == ActionType.COLUMN_VALUE_IDENTIFICATION:
         return 0.0, 64
 
-    if (
-        action
-        == ActionType.COLUMN_FUNCTION_IDENTIFICATION
-    ):
+    if action == ActionType.COLUMN_FUNCTION_IDENTIFICATION:
         return 0.0, 80
 
     if action == ActionType.SQL_GENERATION:
@@ -4052,7 +3792,6 @@ def _compact_sql_for_log(
     if len(compact) <= max_length:
         return compact
     return compact[: max_length - 3] + "..."
-
 
 
 def _should_attempt_second_a6_repair(
@@ -4123,14 +3862,9 @@ def _execute_action_impl(
     """
 
     if action in state.used_actions:
-        raise ValueError(
-            f"Action {action.value} "
-            "has already been used."
-        )
+        raise ValueError(f"Action {action.value} has already been used.")
 
-    new_state = deepcopy(
-        state
-    )
+    new_state = deepcopy(state)
 
     # A6 cannot manufacture a database entity that Value Retrieval failed to
     # resolve. Calling the LLM once or twice in this state only produces LIKE,
@@ -4167,17 +3901,12 @@ def _execute_action_impl(
     # A6 is a hard-error repair action. If A5/current SQL already executes and
     # passes grounding + hard semantic validation, do not spend another LLM
     # call merely to remove soft warnings. Ranking can handle those warnings.
-    if (
-        action == ActionType.SQL_REVISION
-        and _current_sql_is_cleanly_valid(state)
-    ):
+    if action == ActionType.SQL_REVISION and _current_sql_is_cleanly_valid(state):
         clean_sql = state.current_sql()
         assert clean_sql is not None
 
         new_state.revised_sql = clean_sql
-        new_state.execution_result = deepcopy(
-            state.execution_result
-        )
+        new_state.execution_result = deepcopy(state.execution_result)
         new_state.execution_error = None
 
         logger.info(
@@ -4234,14 +3963,10 @@ def _execute_action_impl(
     # A7 termination must not crash the entire MCTS
     # search because one rollout produced invalid SQL.
     if action == ActionType.TERMINATION:
-        latest_sql = (
-            new_state.current_sql()
-        )
+        latest_sql = new_state.current_sql()
 
         if not latest_sql:
-            latest_sql = (
-                "-- No SQL candidate was generated."
-            )
+            latest_sql = "-- No SQL candidate was generated."
 
             if not new_state.execution_error:
                 new_state.execution_error = (
@@ -4252,9 +3977,7 @@ def _execute_action_impl(
             if not new_state.execution_result:
                 new_state.execution_result = {
                     "success": False,
-                    "message": (
-                        new_state.execution_error
-                    ),
+                    "message": (new_state.execution_error),
                     "sql": latest_sql,
                     "columns": [],
                     "rows": [],
@@ -4269,9 +3992,7 @@ def _execute_action_impl(
 
         new_state.add_reasoning_step(
             action=action,
-            action_name=(
-                ACTION_NAMES[action]
-            ),
+            action_name=(ACTION_NAMES[action]),
             output=latest_sql,
         )
 
@@ -4303,8 +4024,7 @@ def _execute_action_impl(
 
             logger.info(
                 "[AlphaSQL SQL deterministic] selective project/expense/vendor "
-                "projection | "
-                + _compact_sql_for_log(selective_sql)
+                "projection | " + _compact_sql_for_log(selective_sql)
             )
 
             new_state.add_reasoning_step(
@@ -4363,16 +4083,11 @@ def _execute_action_impl(
         ActionType.SQL_REVISION,
     }:
         try:
-            runtime_plan = build_query_plan(
-                state.question
-            )
+            runtime_plan = build_query_plan(state.question)
         except Exception:
             runtime_plan = None
 
-        if (
-            runtime_plan is not None
-            and runtime_plan.is_complex
-        ):
+        if runtime_plan is not None and runtime_plan.is_complex:
             # Output ceiling only. The backend deadline is unchanged.
             # Runtime evidence showed A5 reaching 200/200 tokens and then
             # failing with "incomplete input".
@@ -4382,26 +4097,16 @@ def _execute_action_impl(
             )
 
     if action == ActionType.SQL_REVISION:
-        system_prompt = (
-            SQL_REVISION_SYSTEM_PROMPT
-        )
+        system_prompt = SQL_REVISION_SYSTEM_PROMPT
 
-        user_prompt = (
-            build_sql_revision_prompt(
-                state
-            )
-        )
+        user_prompt = build_sql_revision_prompt(state)
 
     else:
-        system_prompt = (
-            SYSTEM_PROMPT
-        )
+        system_prompt = SYSTEM_PROMPT
 
-        user_prompt = (
-            build_standard_action_prompt(
-                state=state,
-                action=action,
-            )
+        user_prompt = build_standard_action_prompt(
+            state=state,
+            action=action,
         )
 
     response = _generate_or_reuse_action_response(
@@ -4415,23 +4120,11 @@ def _execute_action_impl(
     output = response.strip()
 
     # Clean intermediate reasoning before storing it.
-    if (
-        action
-        == ActionType.QUESTION_REPHRASING
-    ):
-        output = remove_sorting_from_conditions(
-            output
-        )
+    if action == ActionType.QUESTION_REPHRASING:
+        output = remove_sorting_from_conditions(output)
 
-    elif (
-        action
-        == ActionType.COLUMN_VALUE_IDENTIFICATION
-    ):
-        retrieved_context = (
-            get_value_retrieval_context(
-                new_state
-            )
-        )
+    elif action == ActionType.COLUMN_VALUE_IDENTIFICATION:
+        retrieved_context = get_value_retrieval_context(new_state)
 
         output = sanitize_a3_output(
             output,
@@ -4439,64 +4132,33 @@ def _execute_action_impl(
             retrieved_context=retrieved_context,
         )
 
-    elif (
-        action
-        == ActionType.COLUMN_FUNCTION_IDENTIFICATION
-    ):
+    elif action == ActionType.COLUMN_FUNCTION_IDENTIFICATION:
         output = sanitize_a4_output(
             output,
             question=new_state.question,
         )
 
-    if (
-        action
-        == ActionType.QUESTION_REPHRASING
-    ):
-        new_state.rephrased_question = (
-            output
-        )
+    if action == ActionType.QUESTION_REPHRASING:
+        new_state.rephrased_question = output
 
-    elif (
-        action
-        == ActionType.SCHEMA_SELECTION
-    ):
-        new_state.selected_schema = (
-            output
-        )
+    elif action == ActionType.SCHEMA_SELECTION:
+        new_state.selected_schema = output
 
-    elif (
-        action
-        == ActionType.COLUMN_VALUE_IDENTIFICATION
-    ):
-        new_state.identified_values = (
-            output
-        )
+    elif action == ActionType.COLUMN_VALUE_IDENTIFICATION:
+        new_state.identified_values = output
 
-    elif (
-        action
-        == ActionType.COLUMN_FUNCTION_IDENTIFICATION
-    ):
-        new_state.identified_functions = (
-            output
-        )
+    elif action == ActionType.COLUMN_FUNCTION_IDENTIFICATION:
+        new_state.identified_functions = output
 
-    elif (
-        action
-        == ActionType.SQL_GENERATION
-    ):
-        sql, extraction_error = safely_extract_sql(
-            output
-        )
+    elif action == ActionType.SQL_GENERATION:
+        sql, extraction_error = safely_extract_sql(output)
 
         if extraction_error:
             record_failed_sql_generation(
                 state=new_state,
                 action=action,
                 raw_output=output,
-                error_message=(
-                    "A5 SQL generation failed: "
-                    f"{extraction_error}"
-                ),
+                error_message=(f"A5 SQL generation failed: {extraction_error}"),
             )
 
         else:
@@ -4525,8 +4187,10 @@ def _execute_action_impl(
             if wildcard_sql != sql:
                 logger.info(
                     "[AlphaSQL SQL normalize] A5 strict full-row wildcard | "
-                    "before=" + _compact_sql_for_log(sql)
-                    + " | after=" + _compact_sql_for_log(wildcard_sql)
+                    "before="
+                    + _compact_sql_for_log(sql)
+                    + " | after="
+                    + _compact_sql_for_log(wildcard_sql)
                 )
             sql = wildcard_sql
             new_state.generated_sql = sql
@@ -4536,24 +4200,14 @@ def _execute_action_impl(
                 sql=sql,
             )
 
-    elif (
-        action
-        == ActionType.SQL_REVISION
-    ):
+    elif action == ActionType.SQL_REVISION:
         previous_sql = state.current_sql()
         original_feedback = (
-            state.execution_error
-            or "No hard validation error was recorded."
+            state.execution_error or "No hard validation error was recorded."
         )
 
-        logger.info(
-            "[AlphaSQL A6] input | sql="
-            + _compact_sql_for_log(previous_sql)
-        )
-        logger.info(
-            "[AlphaSQL A6] feedback | "
-            + " ".join(original_feedback.split())
-        )
+        logger.info("[AlphaSQL A6] input | sql=" + _compact_sql_for_log(previous_sql))
+        logger.info("[AlphaSQL A6] feedback | " + " ".join(original_feedback.split()))
 
         repaired_sql, extraction_error = safely_extract_sql(output)
         first_rejection_reason: str | None = None
@@ -4561,12 +4215,10 @@ def _execute_action_impl(
 
         if extraction_error:
             first_rejection_reason = (
-                "A6 first repair could not be parsed as SQL: "
-                f"{extraction_error}"
+                f"A6 first repair could not be parsed as SQL: {extraction_error}"
             )
             logger.info(
-                "[AlphaSQL A6] first repair rejected | "
-                + first_rejection_reason
+                "[AlphaSQL A6] first repair rejected | " + first_rejection_reason
             )
         else:
             assert repaired_sql is not None
@@ -4578,22 +4230,19 @@ def _execute_action_impl(
             if owner_repaired_sql != repaired_sql:
                 logger.info(
                     "[AlphaSQL A6] schema column-owner normalization | "
-                    "before=" + _compact_sql_for_log(repaired_sql)
-                    + " | after=" + _compact_sql_for_log(owner_repaired_sql)
+                    "before="
+                    + _compact_sql_for_log(repaired_sql)
+                    + " | after="
+                    + _compact_sql_for_log(owner_repaired_sql)
                 )
                 repaired_sql = owner_repaired_sql or repaired_sql
 
-            normalized_repaired_sql = (
-                normalize_generated_aggregate_filter_shape(
-                    repaired_sql,
-                    question=new_state.question,
-                )
+            normalized_repaired_sql = normalize_generated_aggregate_filter_shape(
+                repaired_sql,
+                question=new_state.question,
             )
 
-            if (
-                normalized_repaired_sql
-                != repaired_sql.strip().rstrip(";").strip()
-            ):
+            if normalized_repaired_sql != repaired_sql.strip().rstrip(";").strip():
                 logger.info(
                     "[AlphaSQL SQL normalize] A6 aggregate-clause repair | "
                     "before="
@@ -4611,8 +4260,10 @@ def _execute_action_impl(
             if wildcard_repaired_sql != repaired_sql:
                 logger.info(
                     "[AlphaSQL SQL normalize] A6 strict full-row wildcard | "
-                    "before=" + _compact_sql_for_log(repaired_sql)
-                    + " | after=" + _compact_sql_for_log(wildcard_repaired_sql)
+                    "before="
+                    + _compact_sql_for_log(repaired_sql)
+                    + " | after="
+                    + _compact_sql_for_log(wildcard_repaired_sql)
                 )
             repaired_sql = wildcard_repaired_sql
             first_rejected_sql = repaired_sql
@@ -4623,8 +4274,7 @@ def _execute_action_impl(
             )
 
             logger.info(
-                "[AlphaSQL A6] first repair | sql="
-                + _compact_sql_for_log(repaired_sql)
+                "[AlphaSQL A6] first repair | sql=" + _compact_sql_for_log(repaired_sql)
             )
 
             if new_state.execution_error:
@@ -4632,8 +4282,7 @@ def _execute_action_impl(
 
                 if (
                     previous_sql
-                    and repaired_sql.strip().lower()
-                    == previous_sql.strip().lower()
+                    and repaired_sql.strip().lower() == previous_sql.strip().lower()
                 ):
                     first_rejection_reason = (
                         "A6 repeated the same invalid SQL without repairing "
@@ -4646,20 +4295,15 @@ def _execute_action_impl(
                     + " ".join(first_rejection_reason.split())
                 )
             else:
-                logger.info(
-                    "[AlphaSQL A6] first repair accepted"
-                )
+                logger.info("[AlphaSQL A6] first repair accepted")
                 output = repaired_sql
 
         # A bounded second pass is used only when the first A6 repair is
         # unusable or still fails grounding/execution/semantic validation.
         # The helper and retry prompt already existed in this file; this wires
         # them into the actual A6 runtime path.
-        if (
-            first_rejection_reason is not None
-            and _should_attempt_second_a6_repair(
-                first_rejection_reason
-            )
+        if first_rejection_reason is not None and _should_attempt_second_a6_repair(
+            first_rejection_reason
         ):
             retry_prompt = build_sql_revision_retry_prompt(
                 state,
@@ -4667,13 +4311,11 @@ def _execute_action_impl(
                 rejection_reason=first_rejection_reason,
             )
 
-            retry_sql, retry_extraction_error, retry_raw_output = (
-                try_sql_revision_once(
-                    state,
-                    system_prompt=SQL_REVISION_SYSTEM_PROMPT,
-                    user_prompt=retry_prompt,
-                    max_tokens=max_tokens,
-                )
+            retry_sql, retry_extraction_error, retry_raw_output = try_sql_revision_once(
+                state,
+                system_prompt=SQL_REVISION_SYSTEM_PROMPT,
+                user_prompt=retry_prompt,
+                max_tokens=max_tokens,
             )
 
             if retry_extraction_error:
@@ -4705,22 +4347,19 @@ def _execute_action_impl(
                 if owner_repaired_retry_sql != retry_sql:
                     logger.info(
                         "[AlphaSQL A6-retry] schema column-owner normalization | "
-                        "before=" + _compact_sql_for_log(retry_sql)
-                        + " | after=" + _compact_sql_for_log(owner_repaired_retry_sql)
+                        "before="
+                        + _compact_sql_for_log(retry_sql)
+                        + " | after="
+                        + _compact_sql_for_log(owner_repaired_retry_sql)
                     )
                     retry_sql = owner_repaired_retry_sql or retry_sql
 
-                normalized_retry_sql = (
-                    normalize_generated_aggregate_filter_shape(
-                        retry_sql,
-                        question=new_state.question,
-                    )
+                normalized_retry_sql = normalize_generated_aggregate_filter_shape(
+                    retry_sql,
+                    question=new_state.question,
                 )
 
-                if (
-                    normalized_retry_sql
-                    != retry_sql.strip().rstrip(";").strip()
-                ):
+                if normalized_retry_sql != retry_sql.strip().rstrip(";").strip():
                     logger.info(
                         "[AlphaSQL SQL normalize] A6-retry aggregate-clause repair | "
                         "before="
@@ -4751,18 +4390,16 @@ def _execute_action_impl(
                         f"{retry_validation_error}"
                     )
                     if new_state.execution_result:
-                        new_state.execution_result[
-                            "message"
-                        ] = new_state.execution_error
+                        new_state.execution_result["message"] = (
+                            new_state.execution_error
+                        )
 
                     logger.info(
                         "[AlphaSQL A6] retry rejected | "
                         + " ".join(new_state.execution_error.split())
                     )
                 else:
-                    logger.info(
-                        "[AlphaSQL A6] retry accepted"
-                    )
+                    logger.info("[AlphaSQL A6] retry accepted")
 
                 output = retry_sql
 
@@ -4777,16 +4414,12 @@ def _execute_action_impl(
             if new_state.execution_error is None:
                 new_state.execution_error = first_rejection_reason
             if new_state.execution_result:
-                new_state.execution_result["message"] = (
-                    new_state.execution_error
-                )
+                new_state.execution_result["message"] = new_state.execution_error
             output = first_rejected_sql or output
 
     new_state.add_reasoning_step(
         action=action,
-        action_name=(
-            ACTION_NAMES[action]
-        ),
+        action_name=(ACTION_NAMES[action]),
         output=output,
     )
 
@@ -4832,4 +4465,3 @@ def execute_action(
         temperature,
     )
     return result
-

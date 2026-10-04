@@ -45,14 +45,11 @@ _PARSER_KEEPS_TRAILING_TEXT = pytest.mark.xfail(
 
 
 VENDOR_QUESTION = (
-    'Show me all the details of the vendor whose vendor name is '
-    '"ElectroTech Systems".'
+    'Show me all the details of the vendor whose vendor name is "ElectroTech Systems".'
 )
 VENDOR_A3 = "vendor_name = 'ElectroTech Systems'"
 
-CLIENT_QUESTION = (
-    "show me all values of Kerala Petrochemicals Ltd inside the database"
-)
+CLIENT_QUESTION = "show me all values of Kerala Petrochemicals Ltd inside the database"
 CLIENT_A3 = "client_name = 'Kerala Petrochemicals Ltd'"
 
 
@@ -65,8 +62,7 @@ def test_vendor_all_details_requires_strict_wildcard():
 def test_vendor_name_only_is_rejected():
     result = validate_sql_semantics(
         sql=(
-            "SELECT vendor_name FROM vendors "
-            "WHERE vendor_name = 'ElectroTech Systems'"
+            "SELECT vendor_name FROM vendors WHERE vendor_name = 'ElectroTech Systems'"
         ),
         question=VENDOR_QUESTION,
         identified_values=VENDOR_A3,
@@ -92,10 +88,7 @@ def test_vendor_explicit_all_column_list_is_rejected():
 @_PARSER_KEEPS_TRAILING_TEXT
 def test_vendor_select_star_is_accepted():
     result = validate_sql_semantics(
-        sql=(
-            "SELECT * FROM vendors "
-            "WHERE vendor_name = 'ElectroTech Systems'"
-        ),
+        sql=("SELECT * FROM vendors WHERE vendor_name = 'ElectroTech Systems'"),
         question=VENDOR_QUESTION,
         identified_values=VENDOR_A3,
     )
@@ -107,8 +100,7 @@ def test_vendor_select_star_is_accepted():
 def test_vendor_qualified_star_is_accepted():
     result = validate_sql_semantics(
         sql=(
-            "SELECT v.* FROM vendors AS v "
-            "WHERE v.vendor_name = 'ElectroTech Systems'"
+            "SELECT v.* FROM vendors AS v WHERE v.vendor_name = 'ElectroTech Systems'"
         ),
         question=VENDOR_QUESTION,
         identified_values=VENDOR_A3,
@@ -175,10 +167,7 @@ def test_client_partial_project_columns_are_rejected():
 
 def test_client_select_star_is_accepted():
     result = validate_sql_semantics(
-        sql=(
-            "SELECT * FROM projects "
-            "WHERE client_name = 'Kerala Petrochemicals Ltd'"
-        ),
+        sql=("SELECT * FROM projects WHERE client_name = 'Kerala Petrochemicals Ltd'"),
         question=CLIENT_QUESTION,
         identified_values=CLIENT_A3,
     )
@@ -270,8 +259,7 @@ def test_multi_table_single_activity_wildcard_is_rejected():
     )
     assert result.is_valid is False
     assert any(
-        "every requested table" in error.lower()
-        or "multiple tables" in error.lower()
+        "every requested table" in error.lower() or "multiple tables" in error.lower()
         for error in result.errors
     )
 
@@ -361,8 +349,7 @@ def test_multi_table_projection_normalizer_adds_missing_target_wildcard():
 def test_multi_table_self_comparison_without_contractors_is_rejected():
     result = validate_sql_semantics(
         sql=(
-            "SELECT * FROM construction_activities "
-            "WHERE contractor_id = contractor_id"
+            "SELECT * FROM construction_activities WHERE contractor_id = contractor_id"
         ),
         question=MULTI_TABLE_QUESTION,
         identified_values=None,
@@ -405,9 +392,7 @@ SCHEMA_WIDE_PROJECT_ID_QUESTION = (
 
 
 def test_schema_wide_project_id_request_is_detected():
-    intent = build_question_intent(
-        SCHEMA_WIDE_PROJECT_ID_QUESTION
-    )
+    intent = build_question_intent(SCHEMA_WIDE_PROJECT_ID_QUESTION)
     assert intent.require_schema_wide_column_lookup is True
     assert intent.schema_wide_lookup_column == "project_id"
     assert intent.schema_wide_lookup_operator == "="
@@ -417,9 +402,7 @@ def test_schema_wide_project_id_request_is_detected():
 
 
 def test_schema_wide_project_id_discovers_multiple_live_owner_tables():
-    owners = get_schema_wide_lookup_owner_tables(
-        SCHEMA_WIDE_PROJECT_ID_QUESTION
-    )
+    owners = get_schema_wide_lookup_owner_tables(SCHEMA_WIDE_PROJECT_ID_QUESTION)
     assert "projects" in owners
     assert "construction_activities" in owners
     assert "project_expenses" in owners
@@ -429,15 +412,11 @@ def test_schema_wide_project_id_discovers_multiple_live_owner_tables():
 
 
 def test_schema_wide_project_id_builds_select_star_for_every_owner_table():
-    owners = get_schema_wide_lookup_owner_tables(
-        SCHEMA_WIDE_PROJECT_ID_QUESTION
-    )
+    owners = get_schema_wide_lookup_owner_tables(SCHEMA_WIDE_PROJECT_ID_QUESTION)
     statements = build_schema_wide_column_lookup_statements(
         question=SCHEMA_WIDE_PROJECT_ID_QUESTION
     )
-    sql = build_schema_wide_column_lookup_sql(
-        question=SCHEMA_WIDE_PROJECT_ID_QUESTION
-    )
+    sql = build_schema_wide_column_lookup_sql(question=SCHEMA_WIDE_PROJECT_ID_QUESTION)
 
     assert sql is not None
     assert len(statements) == len(owners)
@@ -457,24 +436,16 @@ def test_schema_wide_project_id_builds_select_star_for_every_owner_table():
 
 def test_schema_wide_project_id_rejects_projects_only_candidate():
     result = validate_sql_semantics(
-        sql=(
-            "SELECT * FROM projects "
-            "WHERE project_id = 1"
-        ),
+        sql=("SELECT * FROM projects WHERE project_id = 1"),
         question=SCHEMA_WIDE_PROJECT_ID_QUESTION,
         identified_values="project_id = 1",
     )
     assert result.is_valid is False
-    assert any(
-        "every live table" in error.lower()
-        for error in result.errors
-    )
+    assert any("every live table" in error.lower() for error in result.errors)
 
 
 def test_schema_wide_project_id_accepts_deterministic_live_schema_sql():
-    sql = build_schema_wide_column_lookup_sql(
-        question=SCHEMA_WIDE_PROJECT_ID_QUESTION
-    )
+    sql = build_schema_wide_column_lookup_sql(question=SCHEMA_WIDE_PROJECT_ID_QUESTION)
     assert sql is not None
 
     result = validate_sql_semantics(
@@ -499,7 +470,10 @@ def test_relational_bundle_intent_detects_all_three_filters_and_tables():
     assert intent.bundle_expense_amount == "8700000"
     assert intent.bundle_vendor_id == "6"
     assert intent.required_tables == {
-        "projects", "project_expenses", "purchase_orders", "vendors"
+        "projects",
+        "project_expenses",
+        "purchase_orders",
+        "vendors",
     }
     assert intent.required_full_row_tables == intent.required_tables
     assert intent.require_full_row_wildcard is True
@@ -665,23 +639,17 @@ def test_direct_projection_parser_handles_catogery_typo_and_filter_boundary():
         "location",
     ]
 
-    assert detect_direct_requested_output_columns(
-        SELECTIVE_FILTER_OUTPUT_QUESTION
-    ) == {
+    assert detect_direct_requested_output_columns(SELECTIVE_FILTER_OUTPUT_QUESTION) == {
         "expense_category",
         "expense_date",
         "location",
     }
 
-    assert detect_required_identifier_columns(
-        SELECTIVE_FILTER_OUTPUT_QUESTION
-    ) == set()
+    assert detect_required_identifier_columns(SELECTIVE_FILTER_OUTPUT_QUESTION) == set()
 
 
 def test_selective_filter_bundle_builds_expected_exists_sql():
-    sql = build_project_expense_vendor_projection_sql(
-        SELECTIVE_FILTER_OUTPUT_QUESTION
-    )
+    sql = build_project_expense_vendor_projection_sql(SELECTIVE_FILTER_OUTPUT_QUESTION)
     assert sql is not None
     lowered = " ".join(sql.lower().split())
 
@@ -701,9 +669,7 @@ def test_selective_filter_bundle_builds_expected_exists_sql():
 
 
 def test_selective_filter_bundle_accepts_correct_output_without_amount_or_vendor_name():
-    sql = build_project_expense_vendor_projection_sql(
-        SELECTIVE_FILTER_OUTPUT_QUESTION
-    )
+    sql = build_project_expense_vendor_projection_sql(SELECTIVE_FILTER_OUTPUT_QUESTION)
     assert sql is not None
 
     result = validate_sql_semantics(
@@ -741,6 +707,4 @@ def test_identifier_detection_still_returns_name_for_normal_entity_listing():
     assert "vendor_name" in detect_required_identifier_columns(
         "show vendors with performance rating above 3"
     )
-    assert "project_name" in detect_required_identifier_columns(
-        "show active projects"
-    )
+    assert "project_name" in detect_required_identifier_columns("show active projects")

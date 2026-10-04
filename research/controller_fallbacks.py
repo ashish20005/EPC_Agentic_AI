@@ -107,13 +107,8 @@ def split_top_level_select_items(
                 0,
             )
 
-        if (
-            character == ","
-            and depth == 0
-        ):
-            item = "".join(
-                current
-            ).strip()
+        if character == "," and depth == 0:
+            item = "".join(current).strip()
 
             if item:
                 items.append(item)
@@ -123,9 +118,7 @@ def split_top_level_select_items(
 
         current.append(character)
 
-    final_item = "".join(
-        current
-    ).strip()
+    final_item = "".join(current).strip()
 
     if final_item:
         items.append(final_item)
@@ -153,9 +146,7 @@ def build_projection_fallback_sql(
     The filtering and ordering semantics stay unchanged.
     """
 
-    base = strip_final_semicolon(
-        sql
-    )
+    base = strip_final_semicolon(sql)
 
     if not re.match(
         r"^\s*SELECT\b",
@@ -172,10 +163,7 @@ def build_projection_fallback_sql(
             r"(.*)$"
         ),
         base,
-        flags=(
-            re.IGNORECASE
-            | re.DOTALL
-        ),
+        flags=(re.IGNORECASE | re.DOTALL),
     )
 
     if not match:
@@ -201,18 +189,12 @@ def build_projection_fallback_sql(
     ):
         return []
 
-    selected_items = split_top_level_select_items(
-        select_clause
-    )
+    selected_items = split_top_level_select_items(select_clause)
 
     selected_columns = {
         column
         for item in selected_items
-        if (
-            column
-            := simple_column_name(item)
-        )
-        is not None
+        if (column := simple_column_name(item)) is not None
     }
 
     extra_expressions: list[str] = []
@@ -227,10 +209,7 @@ def build_projection_fallback_sql(
             r"\bLIMIT\b|$)"
         ),
         base,
-        flags=(
-            re.IGNORECASE
-            | re.DOTALL
-        ),
+        flags=(re.IGNORECASE | re.DOTALL),
     )
 
     if where_match:
@@ -250,16 +229,9 @@ def build_projection_fallback_sql(
             expression = column_match.group(1)
             bare = expression.split(".")[-1].lower()
 
-            if (
-                bare not in selected_columns
-                and bare not in seen_extra_columns
-            ):
-                extra_expressions.append(
-                    expression
-                )
-                seen_extra_columns.add(
-                    bare
-                )
+            if bare not in selected_columns and bare not in seen_extra_columns:
+                extra_expressions.append(expression)
+                seen_extra_columns.add(bare)
 
     order_match = re.search(
         (
@@ -268,16 +240,11 @@ def build_projection_fallback_sql(
             r"(?=\bLIMIT\b|$)"
         ),
         base,
-        flags=(
-            re.IGNORECASE
-            | re.DOTALL
-        ),
+        flags=(re.IGNORECASE | re.DOTALL),
     )
 
     if order_match:
-        for order_item in split_top_level_select_items(
-            order_match.group(1)
-        ):
+        for order_item in split_top_level_select_items(order_match.group(1)):
             cleaned_order_item = re.sub(
                 r"\s+(?:ASC|DESC)\b.*$",
                 "",
@@ -285,49 +252,27 @@ def build_projection_fallback_sql(
                 flags=re.IGNORECASE,
             ).strip()
 
-            bare = simple_column_name(
-                cleaned_order_item
-            )
+            bare = simple_column_name(cleaned_order_item)
 
-            if (
-                bare
-                and bare not in selected_columns
-                and bare not in seen_extra_columns
-            ):
-                extra_expressions.append(
-                    cleaned_order_item
-                )
-                seen_extra_columns.add(
-                    bare
-                )
+            if bare and bare not in selected_columns and bare not in seen_extra_columns:
+                extra_expressions.append(cleaned_order_item)
+                seen_extra_columns.add(bare)
 
     if not extra_expressions:
         return []
 
     variants: list[str] = []
 
-    running_items = list(
-        selected_items
-    )
+    running_items = list(selected_items)
 
-    for expression in extra_expressions[
-        :2
-    ]:
-        running_items.append(
-            expression
-        )
+    for expression in extra_expressions[:2]:
+        running_items.append(expression)
 
         variant = (
-            "SELECT "
-            + ", ".join(running_items)
-            + "\nFROM "
-            + from_and_after
-            + ";"
+            "SELECT " + ", ".join(running_items) + "\nFROM " + from_and_after + ";"
         )
 
-        variants.append(
-            variant
-        )
+        variants.append(variant)
 
     return variants
 
@@ -347,17 +292,10 @@ def build_exact_result_structural_sql(
     variant is accepted.
     """
 
-    base = strip_final_semicolon(
-        sql
-    )
+    base = strip_final_semicolon(sql)
 
     return [
-        (
-            "WITH hitl_context AS (\n"
-            "    SELECT 1 AS marker\n"
-            ")\n"
-            f"{base};"
-        ),
+        (f"WITH hitl_context AS (\n    SELECT 1 AS marker\n)\n{base};"),
         (
             "WITH hitl_context AS (\n"
             "    SELECT 1 AS marker\n"
@@ -378,24 +316,15 @@ def execution_payload_matches(
     Compare the actual result table returned by two queries.
     """
 
-    if (
-        not isinstance(left, dict)
-        or not isinstance(right, dict)
-    ):
+    if not isinstance(left, dict) or not isinstance(right, dict):
         return False
 
-    if (
-        left.get("success") is not True
-        or right.get("success") is not True
-    ):
+    if left.get("success") is not True or right.get("success") is not True:
         return False
 
-    return (
-        left.get("columns", [])
-        == right.get("columns", [])
-        and left.get("rows", [])
-        == right.get("rows", [])
-    )
+    return left.get("columns", []) == right.get("columns", []) and left.get(
+        "rows", []
+    ) == right.get("rows", [])
 
 
 def build_fallback_candidate(
@@ -425,40 +354,24 @@ def build_fallback_candidate(
         row_limit=100,
     )
 
-    if execution.get(
-        "success"
-    ) is not True:
+    if execution.get("success") is not True:
         return None
 
-    source_state = (
-        source_candidate
-        .terminal_node
-        .state
-    )
+    source_state = source_candidate.terminal_node.state
 
     if require_semantic_validation:
-        semantic_result = (
-            validate_sql_semantics(
-                sql=cleaned_sql,
-                question=source_state.question,
-                identified_values=(
-                    source_state.identified_values
-                ),
-                identified_functions=(
-                    source_state.identified_functions
-                ),
-            )
+        semantic_result = validate_sql_semantics(
+            sql=cleaned_sql,
+            question=source_state.question,
+            identified_values=(source_state.identified_values),
+            identified_functions=(source_state.identified_functions),
         )
 
         if not semantic_result.is_valid:
             return None
 
-        quality_score = (
-            semantic_result.quality_score
-        )
-        semantic_warnings = list(
-            semantic_result.warnings
-        )
+        quality_score = semantic_result.quality_score
+        semantic_warnings = list(semantic_result.warnings)
 
     else:
         if not execution_payload_matches(
@@ -470,47 +383,27 @@ def build_fallback_candidate(
         quality_score = 1.0
         semantic_warnings = []
 
-    execution[
-        "semantic_success"
-    ] = True
+    execution["semantic_success"] = True
 
-    execution[
-        "semantic_errors"
-    ] = []
+    execution["semantic_errors"] = []
 
-    execution[
-        "semantic_warnings"
-    ] = semantic_warnings
+    execution["semantic_warnings"] = semantic_warnings
 
-    execution[
-        "semantic_quality_score"
-    ] = quality_score
+    execution["semantic_quality_score"] = quality_score
 
-    execution[
-        "value_grounding_success"
-    ] = True
+    execution["value_grounding_success"] = True
 
-    execution[
-        "value_grounding_errors"
-    ] = []
+    execution["value_grounding_errors"] = []
 
-    generated_state = deepcopy(
-        source_state
-    )
+    generated_state = deepcopy(source_state)
 
-    generated_state.generated_sql = (
-        cleaned_sql
-    )
+    generated_state.generated_sql = cleaned_sql
     generated_state.revised_sql = None
-    generated_state.execution_result = (
-        execution
-    )
+    generated_state.execution_result = execution
     generated_state.execution_error = None
     generated_state.is_terminal = False
 
-    root = get_root_node(
-        source_candidate.terminal_node
-    )
+    root = get_root_node(source_candidate.terminal_node)
 
     generated_node = MCTSNode(
         state=generated_state,
@@ -518,9 +411,7 @@ def build_fallback_candidate(
         action=ActionType.SQL_GENERATION,
     )
 
-    terminal_state = deepcopy(
-        generated_state
-    )
+    terminal_state = deepcopy(generated_state)
     terminal_state.is_terminal = True
 
     terminal_node = MCTSNode(

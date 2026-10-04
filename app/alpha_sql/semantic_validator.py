@@ -38,12 +38,8 @@ class SQLSemanticValidationResult:
     """
 
     is_valid: bool
-    errors: list[str] = field(
-        default_factory=list
-    )
-    warnings: list[str] = field(
-        default_factory=list
-    )
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
     quality_score: float = 1.0
 
 
@@ -158,9 +154,7 @@ def strip_table_qualifier(
     Remove a simple table qualifier from a column.
     """
 
-    value = normalize_sql_fragment(
-        expression
-    )
+    value = normalize_sql_fragment(expression)
 
     value = re.sub(
         r"^[a-z_][a-z0-9_]*\.",
@@ -223,18 +217,26 @@ def extract_select_clause(
 
         if depth == 0:
             if lower.startswith("select", index):
-                before_ok = index == 0 or not (lower[index - 1].isalnum() or lower[index - 1] == "_")
+                before_ok = index == 0 or not (
+                    lower[index - 1].isalnum() or lower[index - 1] == "_"
+                )
                 after_pos = index + 6
-                after_ok = after_pos >= len(lower) or not (lower[after_pos].isalnum() or lower[after_pos] == "_")
+                after_ok = after_pos >= len(lower) or not (
+                    lower[after_pos].isalnum() or lower[after_pos] == "_"
+                )
                 if before_ok and after_ok:
                     select_start = after_pos
                     index = after_pos
                     continue
 
             if select_start is not None and lower.startswith("from", index):
-                before_ok = index == 0 or not (lower[index - 1].isalnum() or lower[index - 1] == "_")
+                before_ok = index == 0 or not (
+                    lower[index - 1].isalnum() or lower[index - 1] == "_"
+                )
                 after_pos = index + 4
-                after_ok = after_pos >= len(lower) or not (lower[after_pos].isalnum() or lower[after_pos] == "_")
+                after_ok = after_pos >= len(lower) or not (
+                    lower[after_pos].isalnum() or lower[after_pos] == "_"
+                )
                 if before_ok and after_ok:
                     return text[select_start:index].strip()
 
@@ -259,10 +261,7 @@ def extract_where_clause(
             r"\blimit\b|$)"
         ),
         sql,
-        flags=(
-            re.IGNORECASE
-            | re.DOTALL
-        ),
+        flags=(re.IGNORECASE | re.DOTALL),
     )
 
     if not match:
@@ -281,10 +280,7 @@ def extract_order_by_clause(
     match = re.search(
         r"\border\s+by\b(.*?)(?=\blimit\b|$)",
         sql,
-        flags=(
-            re.IGNORECASE
-            | re.DOTALL
-        ),
+        flags=(re.IGNORECASE | re.DOTALL),
     )
 
     if not match:
@@ -314,34 +310,21 @@ def split_select_expressions(
                 0,
             )
 
-        if (
-            character == ","
-            and parenthesis_depth == 0
-        ):
-            expression = "".join(
-                current
-            ).strip()
+        if character == "," and parenthesis_depth == 0:
+            expression = "".join(current).strip()
 
             if expression:
-                expressions.append(
-                    expression
-                )
+                expressions.append(expression)
 
             current = []
             continue
 
-        current.append(
-            character
-        )
+        current.append(character)
 
-    final_expression = "".join(
-        current
-    ).strip()
+    final_expression = "".join(current).strip()
 
     if final_expression:
-        expressions.append(
-            final_expression
-        )
+        expressions.append(final_expression)
 
     return expressions
 
@@ -354,9 +337,7 @@ def normalize_select_expression(
     detection.
     """
 
-    normalized = normalize_sql_fragment(
-        expression
-    )
+    normalized = normalize_sql_fragment(expression)
 
     normalized = re.sub(
         r"\s+as\s+[a-zA-Z_][a-zA-Z0-9_]*$",
@@ -379,11 +360,7 @@ def extract_simple_selected_columns(
     columns.
     """
 
-    select_clause = (
-        extract_select_clause(
-            sql
-        )
-    )
+    select_clause = extract_select_clause(sql)
 
     if not select_clause:
         return []
@@ -391,15 +368,9 @@ def extract_simple_selected_columns(
     columns: list[str] = []
 
     for expression_index, expression in enumerate(
-        split_select_expressions(
-            select_clause
-        )
+        split_select_expressions(select_clause)
     ):
-        normalized = (
-            normalize_select_expression(
-                expression
-            )
-        )
+        normalized = normalize_select_expression(expression)
 
         # SELECT DISTINCT / SELECT ALL are query-level modifiers, not part of
         # the first projected column name.  Without stripping the modifier, a
@@ -445,22 +416,15 @@ def extract_simple_selected_columns(
             normalized,
         )
 
-        normalized = (
-            strip_table_qualifier(
-                normalized
-            )
-        )
+        normalized = strip_table_qualifier(normalized)
 
         if re.fullmatch(
             r"[a-z_][a-z0-9_]*",
             normalized,
         ):
-            columns.append(
-                normalized
-            )
+            columns.append(normalized)
 
     return columns
-
 
 
 def extract_derived_selected_output_aliases(
@@ -562,11 +526,8 @@ def extract_filter_requirements(
             match.group(1),
             match.group(2),
         )
-        for match in pattern.finditer(
-            identified_values
-        )
+        for match in pattern.finditer(identified_values)
     ]
-
 
 
 def _schema_table_column_map() -> dict[str, set[str]]:
@@ -597,12 +558,10 @@ def _schema_table_column_map() -> dict[str, set[str]]:
         result[table_name] = {
             str(column.get("column_name", "")).strip().lower()
             for column in columns
-            if isinstance(column, dict)
-            and str(column.get("column_name", "")).strip()
+            if isinstance(column, dict) and str(column.get("column_name", "")).strip()
         }
 
     return result
-
 
 
 def _schema_table_columns_ordered() -> dict[str, list[str]]:
@@ -637,9 +596,7 @@ def _schema_table_columns_ordered() -> dict[str, list[str]]:
         for column_info in raw_columns:
             if not isinstance(column_info, dict):
                 continue
-            column_name = str(
-                column_info.get("column_name", "")
-            ).strip()
+            column_name = str(column_info.get("column_name", "")).strip()
             if column_name:
                 columns.append(column_name)
 
@@ -671,9 +628,7 @@ def get_schema_wide_lookup_owner_tables(
     if not intent.require_schema_wide_column_lookup:
         return []
 
-    column_name = (
-        intent.schema_wide_lookup_column or ""
-    ).strip().lower()
+    column_name = (intent.schema_wide_lookup_column or "").strip().lower()
 
     if not column_name:
         return []
@@ -705,22 +660,16 @@ def build_schema_wide_column_lookup_statements(
     if not intent.require_schema_wide_column_lookup:
         return []
 
-    column_name = (
-        intent.schema_wide_lookup_column or ""
-    ).strip()
+    column_name = (intent.schema_wide_lookup_column or "").strip()
 
-    operator = (
-        intent.schema_wide_lookup_operator or "="
-    ).strip()
+    operator = (intent.schema_wide_lookup_operator or "=").strip()
 
     value = intent.schema_wide_lookup_value
 
     if not column_name or value is None or operator != "=":
         return []
 
-    owner_tables = get_schema_wide_lookup_owner_tables(
-        question
-    )
+    owner_tables = get_schema_wide_lookup_owner_tables(question)
 
     if not owner_tables:
         return []
@@ -774,10 +723,8 @@ def build_schema_wide_column_lookup_sql(
     if not statements:
         return None
 
-    return ";\n\n".join(
-        statement
-        for _table_name, statement in statements
-    ) + ";"
+    return ";\n\n".join(statement for _table_name, statement in statements) + ";"
+
 
 def validate_schema_wide_column_lookup(
     sql: str,
@@ -814,9 +761,7 @@ def validate_schema_wide_column_lookup(
     ).lower()
 
     if normalized_actual != normalized_expected:
-        owner_tables = get_schema_wide_lookup_owner_tables(
-            question
-        )
+        owner_tables = get_schema_wide_lookup_owner_tables(question)
 
         return [
             "The user requested all matching rows from EVERY live table that "
@@ -827,6 +772,7 @@ def validate_schema_wide_column_lookup(
         ]
 
     return []
+
 
 def _column_owner_tables(column_name: str) -> set[str]:
     """Return schema tables that own ``column_name``."""
@@ -955,9 +901,7 @@ def infer_full_row_wildcard_tables(
     }
 
     if intent.required_full_row_table is not None:
-        explicit_tables.add(
-            intent.required_full_row_table.strip().lower()
-        )
+        explicit_tables.add(intent.required_full_row_table.strip().lower())
 
     if explicit_tables:
         return explicit_tables
@@ -1023,9 +967,7 @@ def build_full_row_wildcard_constraint(
     ordered_tables = sorted(target_tables)
 
     if len(ordered_tables) > 1:
-        wildcard_example = ", ".join(
-            f"{table}.*" for table in ordered_tables
-        )
+        wildcard_example = ", ".join(f"{table}.*" for table in ordered_tables)
         return (
             "MANDATORY MULTI-TABLE FULL-ROW WILDCARD REQUEST. The user "
             "explicitly requested all values/details from these tables: "
@@ -1072,9 +1014,7 @@ def selects_required_wildcards(
     """
 
     targets = {
-        str(table).strip().lower()
-        for table in table_names
-        if str(table).strip()
+        str(table).strip().lower() for table in table_names if str(table).strip()
     }
     if not targets:
         return False
@@ -1108,10 +1048,7 @@ def selects_required_wildcards(
             if base_table.lower() == target
         )
 
-        return expression in {
-            f"{qualifier}.*"
-            for qualifier in valid_qualifiers
-        }
+        return expression in {f"{qualifier}.*" for qualifier in valid_qualifiers}
 
     # Multi-table all-values requests must project exactly one qualified
     # wildcard per target table.  No unqualified * and no extra expressions.
@@ -1164,10 +1101,7 @@ def _preferred_table_qualifier(
     alias_candidates = sorted(
         qualifier
         for qualifier, base_table in aliases.items()
-        if (
-            base_table.lower() == table_name
-            and qualifier.lower() != table_name
-        )
+        if (base_table.lower() == table_name and qualifier.lower() != table_name)
     )
     if alias_candidates:
         return alias_candidates[0]
@@ -1253,11 +1187,7 @@ def force_full_row_wildcard_projection(
         return stripped
 
     select_start, select_end = match.span("select")
-    rewritten = (
-        stripped[:select_start]
-        + wildcard_expression
-        + stripped[select_end:]
-    )
+    rewritten = stripped[:select_start] + wildcard_expression + stripped[select_end:]
     return rewritten.strip()
 
 
@@ -1296,17 +1226,13 @@ def detect_required_identifier_columns(
     identify the projects being shown.
     """
 
-    normalized_question = normalize_sql_fragment(
-        _direct_output_scope(question)
-    )
+    normalized_question = normalize_sql_fragment(_direct_output_scope(question))
 
     # When the user explicitly names answer fields, those fields are
     # authoritative.  Generic entity words elsewhere in the same clause may
     # merely identify the row being filtered (for example "dates for project
     # Gamma") and must not force an extra *_name output.
-    explicit_projection = set(
-        detect_direct_projection_columns(question)
-    )
+    explicit_projection = set(detect_direct_projection_columns(question))
 
     # Entity identifiers that occur only as filter keys are not answer fields.
     # Example: "vendor id of 6" is a WHERE condition, not a request to display
@@ -1328,10 +1254,7 @@ def detect_required_identifier_columns(
         "find",
     )
 
-    if not any(
-        word in normalized_question
-        for word in request_words
-    ):
+    if not any(word in normalized_question for word in request_words):
         return set()
 
     required: set[str] = set()
@@ -1379,9 +1302,7 @@ def detect_required_identifier_columns(
             )
             for word in entity_words
         ):
-            required.add(
-                identifier_column
-            )
+            required.add(identifier_column)
 
     return required
 
@@ -1397,11 +1318,7 @@ def detect_explicit_output_columns(
     not necessarily in SELECT.
     """
 
-    normalized_question = (
-        normalize_sql_fragment(
-            question
-        )
-    )
+    normalized_question = normalize_sql_fragment(question)
 
     requested: set[str] = set()
 
@@ -1416,15 +1333,9 @@ def detect_explicit_output_columns(
             rf"\b{re.escape(phrase)}\b",
             normalized_question,
         ):
-            requested.add(
-                column_name
-            )
+            requested.add(column_name)
 
-    requested.update(
-        detect_required_identifier_columns(
-            question
-        )
-    )
+    requested.update(detect_required_identifier_columns(question))
 
     return requested
 
@@ -1438,10 +1349,7 @@ def get_filter_columns(
 
     return {
         column_name.lower()
-        for column_name, _
-        in extract_filter_requirements(
-            identified_values
-        )
+        for column_name, _ in extract_filter_requirements(identified_values)
     }
 
 
@@ -1454,34 +1362,17 @@ def validate_select_clause(
 
     errors: list[str] = []
 
-    select_clause = (
-        extract_select_clause(
-            sql
-        )
-    )
+    select_clause = extract_select_clause(sql)
 
     if not select_clause:
-        return [
-            (
-                "The SQL does not contain "
-                "a valid SELECT clause."
-            )
-        ]
+        return [("The SQL does not contain a valid SELECT clause.")]
 
-    expressions = (
-        split_select_expressions(
-            select_clause
-        )
-    )
+    expressions = split_select_expressions(select_clause)
 
     seen_expressions: set[str] = set()
 
     for expression in expressions:
-        normalized_expression = (
-            normalize_sql_fragment(
-                expression
-            )
-        )
+        normalized_expression = normalize_sql_fragment(expression)
 
         if re.search(
             r"\s+(desc|asc)$",
@@ -1496,11 +1387,7 @@ def validate_select_clause(
                 )
             )
 
-        duplicate_key = (
-            normalize_select_expression(
-                expression
-            )
-        )
+        duplicate_key = normalize_select_expression(expression)
 
         # Two different output columns may legitimately use the same literal
         # placeholder in a UNION branch, e.g.
@@ -1512,33 +1399,20 @@ def validate_select_clause(
             normalize_sql_fragment(expression),
             flags=re.IGNORECASE,
         )
-        if (
-            alias_match is not None
-            and (
-                duplicate_key in {"null", "true", "false"}
-                or re.fullmatch(r"-?\d+(?:\.\d+)?", duplicate_key)
-                or re.fullmatch(r"'(?:''|[^'])*'", duplicate_key)
-                or re.fullmatch(r'"(?:""|[^"])*"', duplicate_key)
-            )
+        if alias_match is not None and (
+            duplicate_key in {"null", "true", "false"}
+            or re.fullmatch(r"-?\d+(?:\.\d+)?", duplicate_key)
+            or re.fullmatch(r"'(?:''|[^'])*'", duplicate_key)
+            or re.fullmatch(r'"(?:""|[^"])*"', duplicate_key)
         ):
-            duplicate_key = (
-                duplicate_key
-                + "::alias="
-                + alias_match.group(1).lower()
-            )
+            duplicate_key = duplicate_key + "::alias=" + alias_match.group(1).lower()
 
         if duplicate_key in seen_expressions:
             errors.append(
-                (
-                    "The SELECT list contains a "
-                    "repeated expression: "
-                    f"{expression}."
-                )
+                (f"The SELECT list contains a repeated expression: {expression}.")
             )
 
-        seen_expressions.add(
-            duplicate_key
-        )
+        seen_expressions.add(duplicate_key)
 
     return errors
 
@@ -1553,20 +1427,12 @@ def validate_required_filters(
 
     errors: list[str] = []
 
-    requirements = (
-        extract_filter_requirements(
-            identified_values
-        )
-    )
+    requirements = extract_filter_requirements(identified_values)
 
     if not requirements:
         return errors
 
-    where_clause = normalize_sql_fragment(
-        extract_where_clause(
-            sql
-        )
-    )
+    where_clause = normalize_sql_fragment(extract_where_clause(sql))
 
     if not where_clause:
         return [
@@ -1581,15 +1447,9 @@ def validate_required_filters(
         column_name,
         value,
     ) in requirements:
-        normalized_column = (
-            normalize_sql_fragment(
-                column_name
-            )
-        )
+        normalized_column = normalize_sql_fragment(column_name)
 
-        normalized_value = normalize_sql_fragment(
-            value
-        ).strip("'")
+        normalized_value = normalize_sql_fragment(value).strip("'")
 
         if normalized_column not in where_clause:
             errors.append(
@@ -1602,10 +1462,7 @@ def validate_required_filters(
 
         if normalized_value not in where_clause:
             errors.append(
-                (
-                    "The WHERE clause is missing "
-                    f"the required value {value!r}."
-                )
+                (f"The WHERE clause is missing the required value {value!r}.")
             )
 
     return errors
@@ -1678,15 +1535,10 @@ def validate_requested_ordering(
             )
     elif required_target == "difference":
         if "difference" not in order_by_clause and "abs(" not in order_by_clause:
-            errors.append(
-                "The SQL must rank by the calculated absolute difference."
-            )
+            errors.append("The SQL must rank by the calculated absolute difference.")
     elif required_target not in order_by_clause:
         errors.append(
-            (
-                "The SQL orders by the wrong column. "
-                f"It must order by {required_target}."
-            )
+            (f"The SQL orders by the wrong column. It must order by {required_target}.")
         )
 
     if not re.search(
@@ -1861,9 +1713,7 @@ def detect_direct_requested_output_columns(
     from the old extra-column bug even while the broader intent parser evolves.
     """
 
-    requested = set(
-        detect_direct_projection_columns(question)
-    )
+    requested = set(detect_direct_projection_columns(question))
 
     direct_scope = normalize_sql_fragment(
         _direct_output_scope(question).replace("_", " ")
@@ -1893,7 +1743,6 @@ def detect_direct_requested_output_columns(
             requested.add(column_name)
 
     return requested
-
 
 
 def build_project_expense_vendor_projection_sql(
@@ -1932,9 +1781,8 @@ def build_project_expense_vendor_projection_sql(
         "client_name": "p.client_name",
     }
 
-    output_order = (
-        intent.requested_output_order
-        or sorted(intent.required_output_columns)
+    output_order = intent.requested_output_order or sorted(
+        intent.required_output_columns
     )
 
     if not output_order:
@@ -1946,10 +1794,7 @@ def build_project_expense_vendor_projection_sql(
     if any(column not in projection_map for column in output_order):
         return None
 
-    projection = ", ".join(
-        projection_map[column]
-        for column in output_order
-    )
+    projection = ", ".join(projection_map[column] for column in output_order)
 
     return (
         f"SELECT {projection}\n"
@@ -1990,10 +1835,7 @@ def validate_project_expense_vendor_projection(
         return []
 
     intent = build_question_intent(question)
-    outputs = (
-        intent.requested_output_order
-        or sorted(intent.required_output_columns)
-    )
+    outputs = intent.requested_output_order or sorted(intent.required_output_columns)
 
     return [
         "This question has a selective output contract. project_id, expense "
@@ -2071,10 +1913,7 @@ def selects_complete_table_row(
     valid_qualifiers.add(table_name)
 
     # SELECT vendors.* / SELECT v.*
-    if any(
-        f"{qualifier}.*" in expressions
-        for qualifier in valid_qualifiers
-    ):
+    if any(f"{qualifier}.*" in expressions for qualifier in valid_qualifiers):
         return True
 
     required_columns = _schema_column_names_for_table(table_name)
@@ -2144,14 +1983,10 @@ def validate_required_output_columns(
     intent = build_question_intent(question)
     required_outputs = set(intent.required_output_columns)
 
-    required_outputs.update(
-        detect_direct_requested_output_columns(question)
-    )
+    required_outputs.update(detect_direct_requested_output_columns(question))
 
     if not intent.require_aggregate_ranking:
-        required_outputs.update(
-            detect_required_identifier_columns(question)
-        )
+        required_outputs.update(detect_required_identifier_columns(question))
 
     errors: list[str] = []
     wildcard_satisfied = False
@@ -2186,9 +2021,7 @@ def validate_required_output_columns(
             if not wildcard_satisfied:
                 if len(wildcard_tables) > 1:
                     ordered_tables = sorted(wildcard_tables)
-                    expected = ", ".join(
-                        f"{table}.*" for table in ordered_tables
-                    )
+                    expected = ", ".join(f"{table}.*" for table in ordered_tables)
                     errors.append(
                         "The user requested all values/details from multiple "
                         "tables: "
@@ -2230,12 +2063,9 @@ def validate_required_output_columns(
         return errors
 
     select_clause = normalize_sql_fragment(extract_select_clause(sql))
-    if (
-        intent.require_project_expense_rows
-        and re.fullmatch(
-            r"(?:[a-z_][a-z0-9_]*\.)?\*",
-            select_clause,
-        )
+    if intent.require_project_expense_rows and re.fullmatch(
+        r"(?:[a-z_][a-z0-9_]*\.)?\*",
+        select_clause,
     ):
         return errors
 
@@ -2255,10 +2085,7 @@ def validate_required_output_columns(
         ):
             continue
 
-        errors.append(
-            "The SELECT list is missing a required output: "
-            f"{output_name}."
-        )
+        errors.append(f"The SELECT list is missing a required output: {output_name}.")
 
     return errors
 
@@ -2355,12 +2182,9 @@ def detect_required_topic_tables(
     ):
         required.add("purchase_orders")
 
-    if (
-        re.search(r"\b(project|projects)\b", q)
-        and not re.search(
-            r"\bproject expenses?\b",
-            q,
-        )
+    if re.search(r"\b(project|projects)\b", q) and not re.search(
+        r"\bproject expenses?\b",
+        q,
     ):
         required.add("projects")
 
@@ -2392,31 +2216,20 @@ def validate_question_topic_alignment(
     if intent.require_aggregate_ranking:
         required_tables = set(intent.required_tables)
     else:
-        required_tables = (
-            detect_required_topic_tables(
-                question
-            )
-        )
+        required_tables = detect_required_topic_tables(question)
 
     if not required_tables:
         return []
 
     sql_lower = normalize_sql_fragment(sql)
-    referenced_tables = (
-        extract_referenced_tables(
-            sql
-        )
-    )
+    referenced_tables = extract_referenced_tables(sql)
 
     errors: list[str] = []
 
     for table in sorted(required_tables):
-        if (
-            table not in referenced_tables
-            and not re.search(
-                rf"\b{re.escape(table)}\b",
-                sql_lower,
-            )
+        if table not in referenced_tables and not re.search(
+            rf"\b{re.escape(table)}\b",
+            sql_lower,
         ):
             errors.append(
                 (
@@ -2478,13 +2291,11 @@ def extract_table_aliases(
         "select",
     }
 
-    for match in table_pattern.finditer(
-        normalized_sql
-    ):
+    for match in table_pattern.finditer(normalized_sql):
         table_name = match.group(1).lower()
         aliases[table_name] = table_name
 
-        tail = normalized_sql[match.end():]
+        tail = normalized_sql[match.end() :]
 
         alias_match = re.match(
             r"\s+(?:as\s+)?([a-z_][a-z0-9_]*)\b",
@@ -2560,10 +2371,7 @@ def extract_derived_relation_sources(
 
             if quote is not None:
                 if char == quote:
-                    if (
-                        index + 1 < len(normalized)
-                        and normalized[index + 1] == quote
-                    ):
+                    if index + 1 < len(normalized) and normalized[index + 1] == quote:
                         index += 2
                         continue
                     quote = None
@@ -2588,7 +2396,7 @@ def extract_derived_relation_sources(
         if close_paren < 0:
             break
 
-        after = normalized[close_paren + 1:]
+        after = normalized[close_paren + 1 :]
         alias_match = re.match(
             r"\s*(?:as\s+)?([a-z_][a-z0-9_]*)\b",
             after,
@@ -2597,17 +2405,12 @@ def extract_derived_relation_sources(
 
         if alias_match is not None:
             alias = alias_match.group(1).lower()
-            subquery = normalized[
-                open_paren + 1:close_paren
-            ]
-            results[alias] = extract_referenced_tables(
-                subquery
-            )
+            subquery = normalized[open_paren + 1 : close_paren]
+            results[alias] = extract_referenced_tables(subquery)
 
         search_position = close_paren + 1
 
     return results
-
 
 
 def extract_cte_relation_sources(
@@ -2656,7 +2459,9 @@ def extract_cte_relation_sources(
         position += name_match.end()
 
         # Optional explicit CTE column list: cte(col1, col2) AS (...)
-        if position < len(normalized) and normalized[position:].lstrip().startswith("("):
+        if position < len(normalized) and normalized[position:].lstrip().startswith(
+            "("
+        ):
             ws = len(normalized[position:]) - len(normalized[position:].lstrip())
             candidate_open = position + ws
             # Only treat this as a column list when AS follows its matching ')'.
@@ -2668,7 +2473,10 @@ def extract_cte_relation_sources(
                 ch = normalized[index]
                 if quote is not None:
                     if ch == quote:
-                        if index + 1 < len(normalized) and normalized[index + 1] == quote:
+                        if (
+                            index + 1 < len(normalized)
+                            and normalized[index + 1] == quote
+                        ):
                             index += 2
                             continue
                         quote = None
@@ -2688,7 +2496,7 @@ def extract_cte_relation_sources(
                 index += 1
             if close >= 0 and re.match(
                 r"\s*as\s*\(",
-                normalized[close + 1:],
+                normalized[close + 1 :],
                 flags=re.IGNORECASE,
             ):
                 position = close + 1
@@ -2733,7 +2541,7 @@ def extract_cte_relation_sources(
         if close_paren < 0:
             break
 
-        body = normalized[open_paren + 1:close_paren]
+        body = normalized[open_paren + 1 : close_paren]
         # Keep all FROM/JOIN relation tokens for now; CTE dependencies are
         # expanded below and non-live names are discarded there.
         raw_sources[cte_name] = {
@@ -2753,10 +2561,7 @@ def extract_cte_relation_sources(
 
     try:
         schema = read_database_schema()
-        live_tables = {
-            str(name).lower()
-            for name in schema.get("tables", {})
-        }
+        live_tables = {str(name).lower() for name in schema.get("tables", {})}
     except Exception:
         live_tables = set()
 
@@ -2797,10 +2602,7 @@ def _relation_column_candidates(
 
     qualifier_key = qualifier.lower()
     column_key = column.lower()
-    live_tables = {
-        str(name).lower()
-        for name in schema.get("tables", {})
-    }
+    live_tables = {str(name).lower() for name in schema.get("tables", {})}
 
     result: set[tuple[str, str]] = set()
     base_name = aliases.get(qualifier_key, qualifier_key)
@@ -2856,10 +2658,10 @@ def _candidate_pair_matches_schema(
                 # predicates; they do not prove a cross-table FK join.
                 continue
 
-            if (
-                (left_item, right_item) in allowed_pairs
-                or (right_item, left_item) in allowed_pairs
-            ):
+            if (left_item, right_item) in allowed_pairs or (
+                right_item,
+                left_item,
+            ) in allowed_pairs:
                 return True
 
     return False
@@ -2880,9 +2682,7 @@ def _derived_join_matches_schema(
 ) -> bool:
     """Validate derived_alias.column against any source-table column."""
 
-    sources = derived_sources.get(
-        qualifier.lower()
-    )
+    sources = derived_sources.get(qualifier.lower())
 
     if not sources:
         return False
@@ -2947,9 +2747,7 @@ def extract_qualified_column_equalities(
                 match.group(4).lower(),
             ),
         )
-        for match in pattern.finditer(
-            normalized_sql
-        )
+        for match in pattern.finditer(normalized_sql)
     ]
 
 
@@ -2962,9 +2760,7 @@ def resolve_qualified_column(
     Resolve an SQL alias-qualified column to a base table.
     """
 
-    base_table = aliases.get(
-        qualifier.lower()
-    )
+    base_table = aliases.get(qualifier.lower())
 
     if not base_table:
         return None
@@ -2973,7 +2769,6 @@ def resolve_qualified_column(
         base_table.lower(),
         column.lower(),
     )
-
 
 
 def validate_tautological_column_comparisons(
@@ -3027,8 +2822,20 @@ def _extract_simple_join_on_clauses(
     )
 
     stop_words = {
-        "on", "where", "group", "order", "having", "limit", "join",
-        "left", "right", "inner", "outer", "cross", "union", "except",
+        "on",
+        "where",
+        "group",
+        "order",
+        "having",
+        "limit",
+        "join",
+        "left",
+        "right",
+        "inner",
+        "outer",
+        "cross",
+        "union",
+        "except",
         "intersect",
     }
 
@@ -3057,17 +2864,16 @@ def validate_join_on_clause_coverage(
     except Exception:
         return []
 
-    live_tables = {
-        str(name).lower()
-        for name in schema.get("tables", {})
-    }
+    live_tables = {str(name).lower() for name in schema.get("tables", {})}
     allowed_pairs = get_allowed_join_pairs(schema)
     aliases = extract_table_aliases(sql)
     cte_sources = extract_cte_relation_sources(sql)
     derived_sources = extract_derived_relation_sources(sql)
     errors: list[str] = []
 
-    for joined_table, joined_qualifier, on_clause in _extract_simple_join_on_clauses(sql):
+    for joined_table, joined_qualifier, on_clause in _extract_simple_join_on_clauses(
+        sql
+    ):
         if joined_table not in live_tables:
             # CTE / derived relation. Its internal base-table joins and any
             # live-table joins against it are validated through lineage below.
@@ -3197,10 +3003,7 @@ def validate_join_relationships(
         # Same live table through the exact same qualifier/column is a true
         # tautology. Different aliases are handled as valid self-correlation by
         # _candidate_pair_matches_schema().
-        if (
-            left[0].lower() == right[0].lower()
-            and left[1].lower() == right[1].lower()
-        ):
+        if left[0].lower() == right[0].lower() and left[1].lower() == right[1].lower():
             errors.append(
                 "Tautological self-comparison is not a valid JOIN relationship: "
                 f"{left[0]}.{left[1]} = {right[0]}.{right[1]}."
@@ -3208,12 +3011,10 @@ def validate_join_relationships(
             continue
 
         left_text = ", ".join(
-            f"{table}.{column}"
-            for table, column in sorted(left_candidates)
+            f"{table}.{column}" for table, column in sorted(left_candidates)
         )
         right_text = ", ".join(
-            f"{table}.{column}"
-            for table, column in sorted(right_candidates)
+            f"{table}.{column}" for table, column in sorted(right_candidates)
         )
         errors.append(
             "Invalid JOIN relationship: no schema-declared foreign-key "
@@ -3307,22 +3108,14 @@ def validate_required_aggregation(
     the user question.
     """
 
-    requirement = (
-        detect_required_aggregation(
-            question
-        )
-    )
+    requirement = detect_required_aggregation(question)
 
     if requirement is None:
         return []
 
-    function_name, required_column = (
-        requirement
-    )
+    function_name, required_column = requirement
 
-    normalized_sql = normalize_sql_fragment(
-        sql
-    )
+    normalized_sql = normalize_sql_fragment(sql)
 
     if not re.search(
         rf"\b{re.escape(function_name)}\s*\(",
@@ -3372,9 +3165,7 @@ def detect_project_spending_shape(
         None
     """
 
-    q = normalize_sql_fragment(
-        question
-    )
+    q = normalize_sql_fragment(question)
 
     intent = build_question_intent(question)
     if (
@@ -3400,10 +3191,7 @@ def detect_project_spending_shape(
         )
     )
 
-    if not (
-        project_topic
-        and expense_topic
-    ):
+    if not (project_topic and expense_topic):
         return None
 
     # Per-project reports stay per-project even when the wording contains
@@ -3443,10 +3231,7 @@ def extract_group_by_clause(
             r"(?=\bhaving\b|\border\s+by\b|\blimit\b|$)"
         ),
         sql,
-        flags=(
-            re.IGNORECASE
-            | re.DOTALL
-        ),
+        flags=(re.IGNORECASE | re.DOTALL),
     )
 
     if not match:
@@ -3469,16 +3254,12 @@ def validate_project_spending_aggregation_shape(
       - ORDER BY individual expense for "spent the most".
     """
 
-    shape = detect_project_spending_shape(
-        question
-    )
+    shape = detect_project_spending_shape(question)
 
     if shape is None:
         return []
 
-    normalized_sql = normalize_sql_fragment(
-        sql
-    )
+    normalized_sql = normalize_sql_fragment(sql)
 
     errors: list[str] = []
 
@@ -3502,11 +3283,7 @@ def validate_project_spending_aggregation_shape(
             )
         )
 
-    group_by_clause = normalize_sql_fragment(
-        extract_group_by_clause(
-            sql
-        )
-    )
+    group_by_clause = normalize_sql_fragment(extract_group_by_clause(sql))
 
     if not group_by_clause:
         errors.append(
@@ -3538,11 +3315,7 @@ def validate_project_spending_aggregation_shape(
                 )
             )
 
-    select_clause = normalize_sql_fragment(
-        extract_select_clause(
-            sql
-        )
-    )
+    select_clause = normalize_sql_fragment(extract_select_clause(sql))
 
     identifies_project = bool(
         re.search(
@@ -3570,11 +3343,7 @@ def validate_project_spending_aggregation_shape(
         "highest_total",
         "lowest_total",
     }:
-        order_by_clause = normalize_sql_fragment(
-            extract_order_by_clause(
-                sql
-            )
-        )
+        order_by_clause = normalize_sql_fragment(extract_order_by_clause(sql))
 
         if not order_by_clause:
             errors.append(
@@ -3611,11 +3380,7 @@ def validate_project_spending_aggregation_shape(
                     )
                 )
 
-            required_direction = (
-                "desc"
-                if shape == "highest_total"
-                else "asc"
-            )
+            required_direction = "desc" if shape == "highest_total" else "asc"
 
             if not re.search(
                 rf"\b{required_direction}\b",
@@ -3631,7 +3396,9 @@ def validate_project_spending_aggregation_shape(
 
         if not (
             re.search(r"\blimit\s+1\b", normalized_sql)
-            or re.search(r"\b(?:expense_rank|project_rank|rn)\s*=\s*1\b", normalized_sql)
+            or re.search(
+                r"\b(?:expense_rank|project_rank|rn)\s*=\s*1\b", normalized_sql
+            )
         ):
             errors.append(
                 (
@@ -3641,6 +3408,7 @@ def validate_project_spending_aggregation_shape(
             )
 
     return errors
+
 
 def detect_relative_time_requirement(
     question: str,
@@ -3678,19 +3446,13 @@ def validate_relative_time_filter(
     in project_expenses.
     """
 
-    requirement = (
-        detect_relative_time_requirement(
-            question
-        )
-    )
+    requirement = detect_relative_time_requirement(question)
 
     if requirement is None:
         return []
 
     q = normalize_sql_fragment(question)
-    normalized_sql = normalize_sql_fragment(
-        sql
-    )
+    normalized_sql = normalize_sql_fragment(sql)
 
     date_column: str | None = None
 
@@ -3722,10 +3484,7 @@ def validate_relative_time_filter(
 
     if "where" not in normalized_sql:
         errors.append(
-            (
-                "The SQL is missing a WHERE clause "
-                "for the requested time period."
-            )
+            ("The SQL is missing a WHERE clause for the requested time period.")
         )
 
     if requirement == "last_month":
@@ -3740,14 +3499,10 @@ def validate_relative_time_filter(
         )
 
         has_previous_month_logic = (
-            "-1 month" in normalized_sql
-            or "-1 months" in normalized_sql
+            "-1 month" in normalized_sql or "-1 months" in normalized_sql
         )
 
-        if not (
-            has_dynamic_now
-            and has_previous_month_logic
-        ):
+        if not (has_dynamic_now and has_previous_month_logic):
             errors.append(
                 (
                     "The SQL does not implement "
@@ -3789,9 +3544,7 @@ def validate_forbidden_unrequested_active_filter(
     """
 
     q = normalize_sql_fragment(question)
-    normalized_sql = normalize_sql_fragment(
-        sql
-    )
+    normalized_sql = normalize_sql_fragment(sql)
 
     active_requested = bool(
         re.search(
@@ -3815,10 +3568,7 @@ def validate_forbidden_unrequested_active_filter(
         )
     )
 
-    if (
-        has_active_project_filter
-        and not active_requested
-    ):
+    if has_active_project_filter and not active_requested:
         return [
             (
                 "The SQL adds "
@@ -3860,21 +3610,11 @@ def calculate_semantic_quality(
     score = 1.0
     warnings: list[str] = []
 
-    selected_columns = (
-        extract_simple_selected_columns(
-            sql
-        )
-    )
+    selected_columns = extract_simple_selected_columns(sql)
 
-    selected_column_set = set(
-        selected_columns
-    )
+    selected_column_set = set(selected_columns)
 
-    requested_columns = (
-        detect_explicit_output_columns(
-            question
-        )
-    )
+    requested_columns = detect_explicit_output_columns(question)
     intent = build_question_intent(question)
 
     # Keep the soft-quality output contract aligned with the hard validator.
@@ -3887,19 +3627,13 @@ def calculate_semantic_quality(
     # Without this merge, a genuinely requested raw output such as
     # approved_budget can be misclassified as an unnecessary column and
     # incorrectly receive the standard -0.12 extra-column penalty.
-    requested_columns.update(
-        detect_direct_requested_output_columns(
-            question
-        )
-    )
+    requested_columns.update(detect_direct_requested_output_columns(question))
 
     # The deterministic intent contract may recognize derived/semantic
     # outputs (for example total_expenses, remaining_budget, po_number or
     # delivered_quantity) that the older phrase-to-column mapper does not.
     # Those requested fields must never be penalized as unnecessary.
-    requested_columns.update(
-        intent.required_output_columns
-    )
+    requested_columns.update(intent.required_output_columns)
     if intent.require_exact_direct_projection:
         requested_columns.update(intent.exact_direct_output_columns)
 
@@ -3925,21 +3659,15 @@ def calculate_semantic_quality(
                 sql=sql,
             )
         )
-        for output_name, (_owner_table, parent_table) in (
-            unsafe_scope_outputs.items()
-        ):
-            requested_columns.add(
-                f"{_scope_label(parent_table)}_{output_name}".lower()
-            )
+        for output_name, (_owner_table, parent_table) in unsafe_scope_outputs.items():
+            requested_columns.add(f"{_scope_label(parent_table)}_{output_name}".lower())
 
     if intent.require_scoped_anchor_full_details:
         anchors = _anchor_tables_from_identified_values(identified_values)
         if not anchors:
             anchors = _anchor_tables_from_sql(sql)
         for anchor in anchors:
-            requested_columns.update(
-                _schema_column_names_for_table(anchor)
-            )
+            requested_columns.update(_schema_column_names_for_table(anchor))
 
     # Resolve strict full-row wildcard targets dynamically, including
     # explicitly requested multi-table outputs.
@@ -3950,15 +3678,9 @@ def calculate_semantic_quality(
     )
 
     for full_row_table in full_row_wildcard_tables:
-        requested_columns.update(
-            _schema_column_names_for_table(
-                full_row_table
-            )
-        )
+        requested_columns.update(_schema_column_names_for_table(full_row_table))
 
-    filter_columns = get_filter_columns(
-        identified_values
-    )
+    filter_columns = get_filter_columns(identified_values)
 
     # For exact selective projection, filter columns are allowed inside SQL but
     # are NOT allowed in the final SELECT. For broader/legacy contracts retain
@@ -3966,10 +3688,7 @@ def calculate_semantic_quality(
     if intent.require_exact_direct_projection:
         allowed_columns = set(intent.exact_direct_output_columns)
     else:
-        allowed_columns = (
-            requested_columns
-            | filter_columns
-        )
+        allowed_columns = requested_columns | filter_columns
 
     if "*" in selected_column_set:
         full_row_wildcard_is_exact = bool(
@@ -4009,27 +3728,19 @@ def calculate_semantic_quality(
             score -= 0.20
 
             warnings.append(
-                (
-                    "SELECT * returns more columns than "
-                    "the user explicitly requested."
-                )
+                ("SELECT * returns more columns than the user explicitly requested.")
             )
 
     else:
         extra_columns = [
             column
             for column in selected_columns
-            if (
-                allowed_columns
-                and column
-                not in allowed_columns
-            )
+            if (allowed_columns and column not in allowed_columns)
         ]
 
         if extra_columns:
             penalty = min(
-                0.12
-                * len(extra_columns),
+                0.12 * len(extra_columns),
                 0.36,
             )
 
@@ -4038,11 +3749,7 @@ def calculate_semantic_quality(
             warnings.append(
                 (
                     "The query selects unnecessary "
-                    "column(s): "
-                    + ", ".join(
-                        extra_columns
-                    )
-                    + "."
+                    "column(s): " + ", ".join(extra_columns) + "."
                 )
             )
 
@@ -4058,10 +3765,7 @@ def calculate_semantic_quality(
     extra_derived_outputs = [
         alias
         for alias in derived_output_aliases
-        if (
-            requested_columns
-            and alias not in requested_columns
-        )
+        if (requested_columns and alias not in requested_columns)
     ]
 
     if extra_derived_outputs:
@@ -4101,15 +3805,13 @@ def calculate_semantic_quality(
 
     if has_aggregate_expression and group_expressions:
         normalized_group_expressions = [
-            normalize_select_expression(expression)
-            for expression in group_expressions
+            normalize_select_expression(expression) for expression in group_expressions
         ]
 
         # Duplicate GROUP BY expressions add no information and make two
         # otherwise equivalent candidates unnecessarily verbose.
-        duplicate_group_count = (
-            len(normalized_group_expressions)
-            - len(set(normalized_group_expressions))
+        duplicate_group_count = len(normalized_group_expressions) - len(
+            set(normalized_group_expressions)
         )
         if duplicate_group_count > 0:
             penalty = min(0.02 * duplicate_group_count, 0.06)
@@ -4168,17 +3870,9 @@ def calculate_semantic_quality(
                 "the selected columns is clearer and more portable."
             )
 
-    requested_ordering = (
-        detect_requested_ordering(
-            question
-        )
-    )
+    requested_ordering = detect_requested_ordering(question)
 
-    order_by_clause = normalize_sql_fragment(
-        extract_order_by_clause(
-            sql
-        )
-    )
+    order_by_clause = normalize_sql_fragment(extract_order_by_clause(sql))
 
     if (
         requested_ordering is None
@@ -4189,10 +3883,7 @@ def calculate_semantic_quality(
         score -= 0.12
 
         warnings.append(
-            (
-                "The query adds ORDER BY even though "
-                "the user did not request sorting."
-            )
+            ("The query adds ORDER BY even though the user did not request sorting.")
         )
 
         for filter_column in filter_columns:
@@ -4220,8 +3911,6 @@ def calculate_semantic_quality(
         ),
         warnings,
     )
-
-
 
 
 def _sql_has_required_filter(
@@ -4316,7 +4005,9 @@ def _validate_contract_filters(sql: str, intent: QuestionIntent) -> list[str]:
     return errors
 
 
-def _validate_contract_expense_aggregation(sql: str, intent: QuestionIntent) -> list[str]:
+def _validate_contract_expense_aggregation(
+    sql: str, intent: QuestionIntent
+) -> list[str]:
     errors: list[str] = []
     normalized_sql = normalize_sql_fragment(sql)
 
@@ -4424,7 +4115,6 @@ def _aggregate_rank_entity_group_columns(
     return ()
 
 
-
 def _aggregate_rank_entity_table_and_id(
     entity: str | None,
 ) -> tuple[str, str] | None:
@@ -4460,12 +4150,8 @@ def _aggregate_rank_uses_correlated_subquery(
     GROUP BY is unnecessary in this shape because the outer row already defines
     one vendor and the nested aggregate is correlated to that vendor.
     """
-    entity_info = _aggregate_rank_entity_table_and_id(
-        intent.aggregate_rank_entity
-    )
-    source_table = (
-        intent.aggregate_rank_source_table or ""
-    ).lower()
+    entity_info = _aggregate_rank_entity_table_and_id(intent.aggregate_rank_entity)
+    source_table = (intent.aggregate_rank_source_table or "").lower()
 
     if entity_info is None or not source_table:
         return False
@@ -4479,17 +4165,12 @@ def _aggregate_rank_uses_correlated_subquery(
         return False
 
     aggregate_pattern = _aggregate_expression_pattern(intent)
-    if (
-        aggregate_pattern is None
-        or re.search(aggregate_pattern, normalized) is None
-    ):
+    if aggregate_pattern is None or re.search(aggregate_pattern, normalized) is None:
         return False
 
     # The source relation must be nested rather than raw-joined into the outer
     # entity query. This prevents a GROUP-BY-free raw join from being accepted.
-    outer_sql = normalize_sql_fragment(
-        _top_level_sql_skeleton(sql)
-    )
+    outer_sql = normalize_sql_fragment(_top_level_sql_skeleton(sql))
     if source_table in extract_referenced_tables(outer_sql):
         return False
 
@@ -4541,15 +4222,12 @@ def _aggregate_rank_uses_correlated_subquery(
             # Also accept an unqualified source key inside the nested source
             # query, e.g. WHERE vendor_id = v.vendor_id.
             unqualified_source = rf"(?<!\.)\b{re.escape(entity_id)}\b"
-            if (
-                re.search(
-                    rf"{unqualified_source}\s*=\s*{target_ref}\b",
-                    normalized,
-                )
-                or re.search(
-                    rf"\b{target_ref}\s*=\s*{unqualified_source}",
-                    normalized,
-                )
+            if re.search(
+                rf"{unqualified_source}\s*=\s*{target_ref}\b",
+                normalized,
+            ) or re.search(
+                rf"\b{target_ref}\s*=\s*{unqualified_source}",
+                normalized,
             ):
                 return True
 
@@ -4668,9 +4346,7 @@ def _validate_generic_aggregate_ranking(
     aggregate_pattern = _aggregate_expression_pattern(intent)
 
     if aggregate_pattern is None:
-        return [
-            "The aggregate-ranking intent is incomplete and cannot be validated."
-        ]
+        return ["The aggregate-ranking intent is incomplete and cannot be validated."]
 
     aggregate_match = re.search(
         aggregate_pattern,
@@ -4694,12 +4370,8 @@ def _validate_generic_aggregate_ranking(
 
     # The aggregate must be computed per target entity rather than once over
     # the whole result set.
-    group_clause = normalize_sql_fragment(
-        extract_group_by_clause(sql)
-    )
-    group_columns = _aggregate_rank_entity_group_columns(
-        intent.aggregate_rank_entity
-    )
+    group_clause = normalize_sql_fragment(extract_group_by_clause(sql))
+    group_columns = _aggregate_rank_entity_group_columns(intent.aggregate_rank_entity)
     groups_by_target = bool(
         group_clause
         and any(
@@ -4714,17 +4386,12 @@ def _validate_generic_aggregate_ranking(
     # GROUP BY is one valid way to compute an entity-level aggregate, but it is
     # not the only one. A scalar aggregate subquery correlated to the current
     # outer entity row has the same entity grain without requiring GROUP BY.
-    correlated_entity_aggregate = (
-        _aggregate_rank_uses_correlated_subquery(
-            sql,
-            intent,
-        )
+    correlated_entity_aggregate = _aggregate_rank_uses_correlated_subquery(
+        sql,
+        intent,
     )
 
-    if not (
-        groups_by_target
-        or correlated_entity_aggregate
-    ):
+    if not (groups_by_target or correlated_entity_aggregate):
         errors.append(
             "The aggregate ranking must compute the requested metric at the "
             f"{intent.aggregate_rank_entity or 'entity'} grain. Use GROUP BY "
@@ -4732,9 +4399,7 @@ def _validate_generic_aggregate_ranking(
             "or an equivalent correlated aggregate subquery."
         )
 
-    order_clause = normalize_sql_fragment(
-        extract_order_by_clause(sql)
-    )
+    order_clause = normalize_sql_fragment(extract_order_by_clause(sql))
     aliases = _aggregate_aliases_for_pattern(
         sql,
         aggregate_pattern,
@@ -4759,10 +4424,7 @@ def _validate_generic_aggregate_ranking(
             "(or its SELECT alias), not by an individual row value or identifier."
         )
     else:
-        required_direction = (
-            intent.aggregate_rank_direction
-            or "DESC"
-        ).lower()
+        required_direction = (intent.aggregate_rank_direction or "DESC").lower()
         if not re.search(
             rf"\b{re.escape(required_direction)}\b",
             order_clause,
@@ -4773,9 +4435,7 @@ def _validate_generic_aggregate_ranking(
             )
 
     # Singular highest/lowest ranking requests intentionally select one row.
-    top_level = normalize_sql_fragment(
-        _top_level_sql_skeleton(sql)
-    )
+    top_level = normalize_sql_fragment(_top_level_sql_skeleton(sql))
     if not re.search(r"\blimit\s+1\b", top_level):
         errors.append(
             "The aggregate-ranking question asks for one top entity, so the "
@@ -4784,13 +4444,10 @@ def _validate_generic_aggregate_ranking(
 
     # Guard the observed class of COUNT mistakes generically: an identifier's
     # MAX/MIN is not the maximum/minimum COUNT of grouped rows.
-    if (
-        (intent.aggregate_rank_function or "").lower() == "count"
-        and re.search(
-            r"\b(?:max|min)\s*\(\s*(?:[a-z_][a-z0-9_]*\.)?"
-            r"(?:[a-z_][a-z0-9_]*_id|id)\s*\)",
-            normalized,
-        )
+    if (intent.aggregate_rank_function or "").lower() == "count" and re.search(
+        r"\b(?:max|min)\s*\(\s*(?:[a-z_][a-z0-9_]*\.)?"
+        r"(?:[a-z_][a-z0-9_]*_id|id)\s*\)",
+        normalized,
     ):
         errors.append(
             "Do not use MAX/MIN(identifier) as a substitute for ranking grouped COUNT(...)."
@@ -4821,9 +4478,7 @@ def _validate_contract_budget_ratio(
 
     normalized_sql = normalize_sql_fragment(sql)
     errors: list[str] = []
-    where_clause = normalize_sql_fragment(
-        extract_where_clause(sql)
-    )
+    where_clause = normalize_sql_fragment(extract_where_clause(sql))
 
     # Never compare one raw expense row with approved_budget.
     if (
@@ -4845,11 +4500,7 @@ def _validate_contract_budget_ratio(
         normalized_sql,
         flags=re.IGNORECASE | re.DOTALL,
     )
-    having_clause = (
-        having_match.group(1).strip()
-        if having_match
-        else ""
-    )
+    having_clause = having_match.group(1).strip() if having_match else ""
 
     has_preaggregated_expenses = bool(
         re.search(
@@ -4904,11 +4555,7 @@ def _validate_contract_budget_ratio(
         )
         return errors
 
-    condition = (
-        having_clause
-        if direct_having
-        else where_clause
-    )
+    condition = having_clause if direct_having else where_clause
 
     operator = intent.budget_ratio_operator or ">"
     operator_pattern = re.escape(operator)
@@ -4918,8 +4565,7 @@ def _validate_contract_budget_ratio(
         condition,
     ):
         errors.append(
-            "The budget-utilisation comparison must use "
-            f"operator {operator}."
+            f"The budget-utilisation comparison must use operator {operator}."
         )
 
     decimal = intent.budget_ratio_threshold
@@ -4946,6 +4592,7 @@ def _validate_contract_budget_ratio(
         )
 
     return errors
+
 
 def _validate_contract_percentage_output(sql: str, intent: QuestionIntent) -> list[str]:
     if not intent.require_budget_percentage_output:
@@ -5011,8 +4658,7 @@ def _validate_correct_budget_percentage_direction(
     # present.  The SQL must contain the actual expense/budget ratio somewhere
     # in the query (directly or in a CTE/subquery).
     if (
-        intent.require_budget_percentage_output
-        or intent.rank_by_budget_percentage
+        intent.require_budget_percentage_output or intent.rank_by_budget_percentage
     ) and not sql_has_correct_budget_percentage_expression(sql):
         return [
             "The SQL must calculate percentage_spent as total_expenses / approved_budget * 100."
@@ -5049,7 +4695,11 @@ def _validate_budget_percentage_ranking_stage(
         )
 
     selects_one_project = bool(
-        re.search(r"\border\s+by\s+percentage_spent\s+desc[^;]*\blimit\s+1\b", normalized, flags=re.DOTALL)
+        re.search(
+            r"\border\s+by\s+percentage_spent\s+desc[^;]*\blimit\s+1\b",
+            normalized,
+            flags=re.DOTALL,
+        )
         or re.search(r"\bproject_rank\s*=\s*1\b", normalized)
         or re.search(r"\brn\s*=\s*1\b", normalized)
     )
@@ -5073,7 +4723,9 @@ def _validate_top_expense_categories(
     errors: list[str] = []
 
     if "expense_category" not in normalized:
-        errors.append("The compound query must return expense_category for the selected project.")
+        errors.append(
+            "The compound query must return expense_category for the selected project."
+        )
 
     has_category_sum = bool(
         re.search(
@@ -5092,8 +4744,13 @@ def _validate_top_expense_categories(
 
     top_n_ok = bool(
         re.search(rf"\blimit\s+{top_n}\b", normalized)
-        or re.search(rf"\b(?:category_rank|category_rn|rn)\s*<=\s*{top_n}\b", normalized)
-        or re.search(rf"\b(?:category_rank|category_rn|rn)\s+between\s+1\s+and\s+{top_n}\b", normalized)
+        or re.search(
+            rf"\b(?:category_rank|category_rn|rn)\s*<=\s*{top_n}\b", normalized
+        )
+        or re.search(
+            rf"\b(?:category_rank|category_rn|rn)\s+between\s+1\s+and\s+{top_n}\b",
+            normalized,
+        )
     )
     if not top_n_ok:
         errors.append(
@@ -5101,8 +4758,14 @@ def _validate_top_expense_categories(
         )
 
     orders_categories_desc = bool(
-        re.search(r"order\s+by\s+(?:[a-z_][a-z0-9_]*\.)?(?:category_expense|category_total|category_spending)\s+desc", normalized)
-        or re.search(r"row_number\s*\(\s*\)\s*over\s*\([^)]*order\s+by\s+sum\s*\([^)]*amount[^)]*\)\s+desc", normalized)
+        re.search(
+            r"order\s+by\s+(?:[a-z_][a-z0-9_]*\.)?(?:category_expense|category_total|category_spending)\s+desc",
+            normalized,
+        )
+        or re.search(
+            r"row_number\s*\(\s*\)\s*over\s*\([^)]*order\s+by\s+sum\s*\([^)]*amount[^)]*\)\s+desc",
+            normalized,
+        )
         or re.search(r"order\s+by\s+(?:[a-z_][a-z0-9_]*\.)?category_rank", normalized)
     )
     if not orders_categories_desc:
@@ -5131,9 +4794,7 @@ def _validate_remaining_budget(
             break
 
     if remaining_expression is None:
-        return [
-            "The per-project budget report must return remaining_budget."
-        ]
+        return ["The per-project budget report must return remaining_budget."]
 
     minus_index = remaining_expression.find("-")
     budget_index = remaining_expression.find("approved_budget")
@@ -5148,9 +4809,7 @@ def _validate_remaining_budget(
     expense_index = min(expense_positions) if expense_positions else -1
 
     if not (
-        budget_index >= 0
-        and minus_index > budget_index
-        and expense_index > minus_index
+        budget_index >= 0 and minus_index > budget_index and expense_index > minus_index
     ):
         errors.append(
             "remaining_budget must be calculated as approved_budget - total_expenses, not the reverse."
@@ -5301,15 +4960,17 @@ def _validate_current_delivery_problem(
         r"(?:=\s*'(?:delayed|partially delivered)'|"
         r"in\s*\([^)]*'(?:delayed|partially delivered)'[^)]*\))"
     )
-    if (
-        re.search(rf"{shortage_atom}\s*\)?\s+or\s+\(?\s*(?:{problem_atom})", normalized)
-        or re.search(rf"(?:{problem_atom})\s*\)?\s+or\s+\(?\s*{shortage_atom}", normalized)
+    if re.search(
+        rf"{shortage_atom}\s*\)?\s+or\s+\(?\s*(?:{problem_atom})", normalized
+    ) or re.search(
+        rf"(?:{problem_atom})\s*\)?\s+or\s+\(?\s*{shortage_atom}", normalized
     ):
         errors.append(
             "For a CURRENT delivery-problem query, delivered_quantity < ordered_quantity must be mandatory (AND), not OR-broadened by a status/date condition."
         )
 
     return errors
+
 
 def _validate_material_delivery_balance(
     sql: str,
@@ -5352,9 +5013,7 @@ def _validate_material_delivery_balance(
         )
 
     if "remaining_quantity" not in select_clause:
-        errors.append(
-            "The answer must return remaining_quantity."
-        )
+        errors.append("The answer must return remaining_quantity.")
 
     remaining_ok = bool(
         re.search(
@@ -5378,13 +5037,10 @@ def _validate_material_delivery_balance(
             "Not fully delivered must be filtered after quantity aggregation using delivered_quantity < ordered_quantity."
         )
 
-    if (
-        "delivery_status" in intent.required_output_columns
-        and not re.search(r"\bdelivery_status\b", select_clause)
+    if "delivery_status" in intent.required_output_columns and not re.search(
+        r"\bdelivery_status\b", select_clause
     ):
-        errors.append(
-            "The requested delivery_status must be returned."
-        )
+        errors.append("The requested delivery_status must be returned.")
 
     return errors
 
@@ -5412,10 +5068,7 @@ def _top_level_sql_skeleton(
         if quote is not None:
             if character == quote:
                 # Preserve SQL's doubled-quote escaping.
-                if (
-                    index + 1 < len(sql)
-                    and sql[index + 1] == quote
-                ):
+                if index + 1 < len(sql) and sql[index + 1] == quote:
                     output.extend((" ", " "))
                     index += 2
                     continue
@@ -5467,12 +5120,9 @@ def _po_expense_difference_expression(
     for expression in split_select_expressions(select_clause):
         normalized_expression = normalize_sql_fragment(expression)
 
-        if (
-            re.search(r"\babs\s*\(", normalized_expression)
-            or re.search(
-                r"\bas\s+difference\b",
-                normalized_expression,
-            )
+        if re.search(r"\babs\s*\(", normalized_expression) or re.search(
+            r"\bas\s+difference\b",
+            normalized_expression,
         ):
             return normalized_expression
 
@@ -5496,9 +5146,13 @@ def _validate_po_expense_preaggregation(
         re.search(r"sum\s*\(\s*(?:[a-z_][a-z0-9_]*\.)?amount\s*\)", normalized)
     )
     if not has_po_sum:
-        errors.append("The comparison must aggregate purchase_orders.total_amount per project.")
+        errors.append(
+            "The comparison must aggregate purchase_orders.total_amount per project."
+        )
     if not has_expense_sum:
-        errors.append("The comparison must aggregate project_expenses.amount per project.")
+        errors.append(
+            "The comparison must aggregate project_expenses.amount per project."
+        )
 
     # Raw joining both sibling tables in one FROM graph before aggregation is
     # the exact fan-out failure we want to prevent.  Accept CTE/subquery or
@@ -5513,10 +5167,7 @@ def _validate_po_expense_preaggregation(
             normalized,
         )
     )
-    has_isolation = bool(
-        "with " in normalized
-        or normalized.count("select") >= 3
-    )
+    has_isolation = bool("with " in normalized or normalized.count("select") >= 3)
     if direct_raw_sibling_join and not has_isolation:
         errors.append(
             "Do not raw-join purchase_orders and project_expenses before SUM; pre-aggregate each sibling table separately to avoid fan-out."
@@ -5528,7 +5179,9 @@ def _validate_po_expense_preaggregation(
         )
 
     if not re.search(r"\babs\s*\(", normalized):
-        errors.append("Largest difference must use ABS(total_po_amount - total_expenses).")
+        errors.append(
+            "Largest difference must use ABS(total_po_amount - total_expenses)."
+        )
 
     # ------------------------------------------------------------
     # Project-preservation invariant
@@ -5544,9 +5197,7 @@ def _validate_po_expense_preaggregation(
     #      are brought in with LEFT JOIN;
     #   2. projects is the OUTER driving relation and the two totals are
     #      calculated with correlated scalar subqueries.
-    outer_sql = normalize_sql_fragment(
-        _top_level_sql_skeleton(sql)
-    )
+    outer_sql = normalize_sql_fragment(_top_level_sql_skeleton(sql))
 
     outer_from_projects = bool(
         re.search(
@@ -5573,8 +5224,7 @@ def _validate_po_expense_preaggregation(
     )
 
     uses_project_preserving_left_joins = (
-        outer_from_projects
-        and outer_left_join_count >= 2
+        outer_from_projects and outer_left_join_count >= 2
     )
 
     uses_project_correlated_subqueries = (
@@ -5583,10 +5233,7 @@ def _validate_po_expense_preaggregation(
         and normalized.count("select") >= 3
     )
 
-    if not (
-        uses_project_preserving_left_joins
-        or uses_project_correlated_subqueries
-    ):
+    if not (uses_project_preserving_left_joins or uses_project_correlated_subqueries):
         errors.append(
             "The PO-vs-expense comparison must preserve every project. "
             "Drive the outer query from projects and LEFT JOIN the separately "
@@ -5598,9 +5245,7 @@ def _validate_po_expense_preaggregation(
     # A missing aggregate must mean zero for the arithmetic comparison.
     # Requiring the zero-fill inside the final difference expression prevents
     # NULL from removing a one-sided project from the ranking.
-    difference_expression = (
-        _po_expense_difference_expression(sql)
-    )
+    difference_expression = _po_expense_difference_expression(sql)
 
     coalesce_count = len(
         re.findall(
@@ -5616,11 +5261,15 @@ def _validate_po_expense_preaggregation(
             "ABS difference calculation."
         )
 
-    if not re.search(r"\border\s+by\s+(?:[a-z_][a-z0-9_]*\.)?difference\s+desc\b", normalized):
+    if not re.search(
+        r"\border\s+by\s+(?:[a-z_][a-z0-9_]*\.)?difference\s+desc\b", normalized
+    ):
         errors.append("The query must ORDER BY the calculated difference DESC.")
 
     if not re.search(r"\blimit\s+1\b", normalized):
-        errors.append("The largest-difference query must LIMIT the result to 1 project.")
+        errors.append(
+            "The largest-difference query must LIMIT the result to 1 project."
+        )
 
     return errors
 
@@ -5635,7 +5284,13 @@ def _validate_lowest_vendor_active_stage(
     normalized = normalize_sql_fragment(sql)
     errors: list[str] = []
 
-    for table in ("vendors", "purchase_orders", "projects", "purchase_order_items", "materials"):
+    for table in (
+        "vendors",
+        "purchase_orders",
+        "projects",
+        "purchase_order_items",
+        "materials",
+    ):
         if table not in extract_referenced_tables(sql):
             errors.append(f"The compound vendor query requires table {table}.")
 
@@ -5643,10 +5298,14 @@ def _validate_lowest_vendor_active_stage(
         r"""(?:[a-z_][a-z0-9_]*\.)?project_status\s*=\s*['"]active['"]""",
         normalized,
     ):
-        errors.append("Vendor eligibility must be restricted to projects.project_status = 'Active'.")
+        errors.append(
+            "Vendor eligibility must be restricted to projects.project_status = 'Active'."
+        )
 
     ranks_lowest = bool(
-        re.search(r"order\s+by\s+(?:[a-z_][a-z0-9_]*\.)?performance_rating\s+asc", normalized)
+        re.search(
+            r"order\s+by\s+(?:[a-z_][a-z0-9_]*\.)?performance_rating\s+asc", normalized
+        )
         or re.search(
             r"row_number\s*\(\s*\)\s*over\s*\([^)]*order\s+by\s+(?:[a-z_][a-z0-9_]*\.)?performance_rating\s+asc",
             normalized,
@@ -5656,14 +5315,21 @@ def _validate_lowest_vendor_active_stage(
         errors.append("Eligible vendors must be ranked by performance_rating ASC.")
 
     selects_one_vendor = bool(
-        re.search(r"order\s+by\s+(?:[a-z_][a-z0-9_]*\.)?performance_rating\s+asc[\s\S]*?limit\s+1", normalized)
+        re.search(
+            r"order\s+by\s+(?:[a-z_][a-z0-9_]*\.)?performance_rating\s+asc[\s\S]*?limit\s+1",
+            normalized,
+        )
         or re.search(r"\bvendor_rank\s*=\s*1\b", normalized)
     )
     if not selects_one_vendor:
-        errors.append("The vendor-selection stage must select exactly one lowest-rated eligible vendor.")
+        errors.append(
+            "The vendor-selection stage must select exactly one lowest-rated eligible vendor."
+        )
 
     if "po_number" not in normalized or "material_name" not in normalized:
-        errors.append("After selecting the vendor, return its purchase orders and associated materials.")
+        errors.append(
+            "After selecting the vendor, return its purchase orders and associated materials."
+        )
 
     return errors
 
@@ -5682,7 +5348,9 @@ def _validate_po_contractor_vendor_context(
             "purchase_orders are linked to vendors, not contractors. Remove the contractors join for this PO vendor/project request."
         )
     if "vendors" not in referenced:
-        errors.append("The purchase-order contractor/vendor wording must resolve to the vendors table.")
+        errors.append(
+            "The purchase-order contractor/vendor wording must resolve to the vendors table."
+        )
     return errors
 
 
@@ -5755,23 +5423,14 @@ def _validate_explicit_year_temporal_contract(
 ) -> list[str]:
     """Validate a deterministic calendar-year/date-column contract."""
 
-    if (
-        intent.required_temporal_column is None
-        or intent.required_temporal_year is None
-    ):
+    if intent.required_temporal_column is None or intent.required_temporal_year is None:
         return []
 
-    required_bare_column = (
-        intent.required_temporal_column
-        .lower()
-        .split(".")[-1]
-    )
+    required_bare_column = intent.required_temporal_column.lower().split(".")[-1]
     year = int(intent.required_temporal_year)
     next_year = year + 1
 
-    where_clause = normalize_sql_fragment(
-        extract_where_clause(sql)
-    )
+    where_clause = normalize_sql_fragment(extract_where_clause(sql))
     errors: list[str] = []
 
     if not where_clause:
@@ -5857,10 +5516,7 @@ def _validate_explicit_year_temporal_contract(
             where_clause,
         )
     )
-    range_year = lower_bound and (
-        upper_exclusive
-        or upper_inclusive
-    )
+    range_year = lower_bound and (upper_exclusive or upper_inclusive)
 
     between_year = bool(
         re.search(
@@ -5871,13 +5527,7 @@ def _validate_explicit_year_temporal_contract(
         )
     )
 
-    if not (
-        like_year
-        or strftime_year
-        or substr_year
-        or range_year
-        or between_year
-    ):
+    if not (like_year or strftime_year or substr_year or range_year or between_year):
         errors.append(
             "The SQL does not correctly restrict "
             f"{intent.required_temporal_column} to calendar year {year}. "
@@ -5991,13 +5641,10 @@ def _validate_contractor_completion_projection_grain(
 
     # completion_percentage is a WHERE/HAVING predicate here, not an answer
     # field, unless the user explicitly placed it in the display projection.
-    if (
-        "completion_percentage" not in requested
-        and re.search(
-            r"\b(?:[a-z_][a-z0-9_]*\.)?completion_percentage\b",
-            select_clause,
-            flags=re.IGNORECASE,
-        )
+    if "completion_percentage" not in requested and re.search(
+        r"\b(?:[a-z_][a-z0-9_]*\.)?completion_percentage\b",
+        select_clause,
+        flags=re.IGNORECASE,
     ):
         errors.append(
             "completion_percentage is a filter condition in this question, not a requested output. "
@@ -6055,7 +5702,6 @@ def _validate_contractor_completion_projection_grain(
     return errors
 
 
-
 def _schema_relationship_edges() -> list[tuple[str, str]]:
     """Return directed FK table edges as (child_table, parent_table)."""
 
@@ -6067,9 +5713,7 @@ def _schema_relationship_edges() -> list[tuple[str, str]]:
     edges: list[tuple[str, str]] = []
     for child_table, table_info in schema.get("tables", {}).items():
         for foreign_key in table_info.get("foreign_keys", []):
-            parent_table = str(
-                foreign_key.get("referenced_table", "")
-            ).strip().lower()
+            parent_table = str(foreign_key.get("referenced_table", "")).strip().lower()
             if parent_table:
                 edges.append((child_table.lower(), parent_table))
     return edges
@@ -6173,10 +5817,7 @@ def _anchor_tables_from_sql(sql: str) -> set[str]:
 
         if qualifier:
             table_name = aliases.get(qualifier.lower())
-            if (
-                table_name
-                and column in identifiers.get(table_name.lower(), set())
-            ):
+            if table_name and column in identifiers.get(table_name.lower(), set()):
                 anchors.add(table_name.lower())
             continue
 
@@ -6338,7 +5979,6 @@ def _ordered_schema_columns_for_table(table_name: str) -> list[str]:
     return sorted(_schema_column_names_for_table(table_name))
 
 
-
 def _extract_cte_definitions(
     sql: str,
 ) -> dict[str, tuple[str, list[str]]]:
@@ -6421,12 +6061,12 @@ def _extract_cte_definitions(
 
             if close >= 0 and re.match(
                 r"\s*as\s*\(",
-                text[close + 1:],
+                text[close + 1 :],
                 flags=re.IGNORECASE,
             ):
                 explicit_columns = [
                     item.strip().strip('`"[]').lower()
-                    for item in text[candidate_open + 1:close].split(",")
+                    for item in text[candidate_open + 1 : close].split(",")
                     if item.strip()
                 ]
                 position = close + 1
@@ -6471,7 +6111,7 @@ def _extract_cte_definitions(
         if close_paren < 0:
             break
 
-        body = text[open_paren + 1:close_paren].strip()
+        body = text[open_paren + 1 : close_paren].strip()
         definitions[cte_name] = (body, explicit_columns)
 
         position = close_paren + 1
@@ -6716,8 +6356,7 @@ def validate_scoped_anchor_full_details(
 
     for anchor in sorted(anchors):
         required_columns = {
-            column.lower()
-            for column in _ordered_schema_columns_for_table(anchor)
+            column.lower() for column in _ordered_schema_columns_for_table(anchor)
         }
         if not required_columns:
             continue
@@ -6795,9 +6434,7 @@ def build_relationship_scope_contract(
 
     if safe_outputs:
         lines.append(
-            "Entity/relationship-safe outputs: "
-            + ", ".join(sorted(safe_outputs))
-            + "."
+            "Entity/relationship-safe outputs: " + ", ".join(sorted(safe_outputs)) + "."
         )
 
     grouped: dict[str, list[str]] = {}
@@ -6808,17 +6445,12 @@ def build_relationship_scope_contract(
         label = _scope_label(parent)
         lines.append(
             "Broader-scope fallback required at "
-            f"{parent}: "
-            + ", ".join(sorted(outputs))
-            + "."
+            f"{parent}: " + ", ".join(sorted(outputs)) + "."
         )
         lines.append(
             "Expose those broader-scope result columns with explicit "
             f"{label}_... aliases (for example "
-            + ", ".join(
-                f"{label}_{output}"
-                for output in sorted(outputs)
-            )
+            + ", ".join(f"{label}_{output}" for output in sorted(outputs))
             + ")."
         )
 
@@ -6844,7 +6476,7 @@ def build_relationship_scope_contract(
                 "comparison are both active, do not merge target and peers under "
                 "one result_scope. Use a dedicated target_entity_details branch "
                 "for the anchored row and a separate peer_comparison branch for "
-                "the other rows. The peer branch must exclude the anchored target."
+                "the other rows. The peer branch must exclude the anchored target.",
             ]
         )
 
@@ -7015,8 +6647,7 @@ def validate_target_peer_scope_separation(
 
     intent = build_question_intent(question)
     if not (
-        intent.require_scoped_anchor_full_details
-        and intent.require_peer_comparison
+        intent.require_scoped_anchor_full_details and intent.require_peer_comparison
     ):
         return []
 
@@ -7040,14 +6671,17 @@ def validate_target_peer_scope_separation(
         )
 
     # Separate target + peer branches require at least one UNION boundary.
-    if has_target and has_peer and re.search(r"\bunion(?:\s+all)?\b", sql, re.IGNORECASE) is None:
+    if (
+        has_target
+        and has_peer
+        and re.search(r"\bunion(?:\s+all)?\b", sql, re.IGNORECASE) is None
+    ):
         errors.append(
             "Target/peer scope separation error: target details and peer "
             "comparison must be emitted as separate UNION/UNION ALL branches."
         )
 
     return errors
-
 
 
 def _validate_exact_direct_projection(
@@ -7102,6 +6736,7 @@ def _validate_exact_direct_projection(
         )
 
     return errors
+
 
 def validate_question_intent_contract(sql: str, question: str) -> list[str]:
     """Validate high-confidence semantics extracted directly from the question."""
@@ -7207,18 +6842,12 @@ def validate_sql_semantics(
         )
     )
 
-    errors.extend(
-        validate_select_clause(
-            sql
-        )
-    )
+    errors.extend(validate_select_clause(sql))
 
     errors.extend(
         validate_required_filters(
             sql=sql,
-            identified_values=(
-                identified_values
-            ),
+            identified_values=(identified_values),
         )
     )
 
@@ -7327,9 +6956,7 @@ def validate_sql_semantics(
     ) = calculate_semantic_quality(
         sql=sql,
         question=question,
-        identified_values=(
-            identified_values
-        ),
+        identified_values=(identified_values),
     )
 
     errors = _deduplicate_errors(errors)

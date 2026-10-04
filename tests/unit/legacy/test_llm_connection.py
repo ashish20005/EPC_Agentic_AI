@@ -16,17 +16,11 @@ from app.llm.client import LLMConnectionError
 MESSAGES = [
     {
         "role": "system",
-        "content": (
-            "You are a helpful assistant. "
-            "Answer briefly."
-        ),
+        "content": ("You are a helpful assistant. Answer briefly."),
     },
     {
         "role": "user",
-        "content": (
-            "Reply with exactly: "
-            "llama.cpp Qwen connection successful"
-        ),
+        "content": ("Reply with exactly: llama.cpp Qwen connection successful"),
     },
 ]
 

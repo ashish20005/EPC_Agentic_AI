@@ -31,9 +31,7 @@ def describe(node: MCTSNode) -> dict:
         "average_reward": node.average_reward,
         "path": [action.value for action in node.get_path_actions()],
         "valid": [action.value for action in node.get_valid_actions()],
-        "unexpanded": [
-            action.value for action in node.get_unexpanded_actions()
-        ],
+        "unexpanded": [action.value for action in node.get_unexpanded_actions()],
     }
 
 
@@ -73,10 +71,7 @@ def create_child_state(
 
 def test_mcts_node() -> None:
     root_state = ReasoningState(
-        question=(
-            "Show all active projects ordered "
-            "by approved budget."
-        ),
+        question=("Show all active projects ordered by approved budget."),
         database_schema=format_schema_for_llm(),
     )
 
@@ -84,9 +79,7 @@ def test_mcts_node() -> None:
         state=root_state,
     )
 
-    assert describe(root) == unvisited(
-        0, [], ["A1", "A2", "A3", "A4", "A5"]
-    )
+    assert describe(root) == unvisited(0, [], ["A1", "A2", "A3", "A4", "A5"])
 
     a2_state = create_child_state(
         parent_state=root.state,
@@ -103,20 +96,13 @@ def test_mcts_node() -> None:
 
     a3_state = create_child_state(
         parent_state=a2_node.state,
-        action=(
-            ActionType.COLUMN_VALUE_IDENTIFICATION
-        ),
-        output=(
-            "FILTERS: "
-            "projects.project_status = 'Active'"
-        ),
+        action=(ActionType.COLUMN_VALUE_IDENTIFICATION),
+        output=("FILTERS: projects.project_status = 'Active'"),
     )
 
     a3_node = a2_node.add_child(
         state=a3_state,
-        action=(
-            ActionType.COLUMN_VALUE_IDENTIFICATION
-        ),
+        action=(ActionType.COLUMN_VALUE_IDENTIFICATION),
     )
 
     assert describe(a3_node) == unvisited(2, ["A2", "A3"], ["A4", "A5"])
@@ -141,9 +127,7 @@ def test_mcts_node() -> None:
         action=ActionType.SQL_GENERATION,
     )
 
-    assert describe(a5_node) == unvisited(
-        3, ["A2", "A3", "A5"], ["A6", "A7"]
-    )
+    assert describe(a5_node) == unvisited(3, ["A2", "A3", "A5"], ["A6", "A7"])
 
     terminal_state = deepcopy(a5_node.state)
 
@@ -185,7 +169,5 @@ def test_mcts_node() -> None:
         ("A7", 1, 0.8, 0.8),
     ]
 
-    node_ids = {
-        node.node_id for node in terminal_node.get_path_nodes()
-    }
+    node_ids = {node.node_id for node in terminal_node.get_path_nodes()}
     assert len(node_ids) == 5

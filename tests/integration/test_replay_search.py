@@ -139,7 +139,9 @@ def describe_terminal(node) -> dict:
 
 def describe_llm_calls(calls) -> dict:
     return {
-        "count_per_label": dict(sorted(Counter(label or "<unlabelled>" for label, _ in calls).items())),
+        "count_per_label": dict(
+            sorted(Counter(label or "<unlabelled>" for label, _ in calls).items())
+        ),
         "sequence": [
             [label or "<unlabelled>", llm_scripts.prompt_hash(messages)]
             for label, messages in calls

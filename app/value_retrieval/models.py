@@ -18,10 +18,7 @@ class DatabaseValue:
 
     @property
     def qualified_column(self) -> str:
-        return (
-            f"{self.table_name}."
-            f"{self.column_name}"
-        )
+        return f"{self.table_name}.{self.column_name}"
 
 
 @dataclass

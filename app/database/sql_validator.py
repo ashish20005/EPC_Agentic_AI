@@ -3,7 +3,8 @@ from dataclasses import dataclass
 
 from app.common.sql_text import remove_sql_comments
 
-#checks whether the sql query is safe and the executor runs only when it passes validation
+# checks whether the sql query is safe and the executor runs only when it passes validation
+
 
 @dataclass
 class SQLValidationResult:
@@ -39,9 +40,7 @@ def contains_multiple_statements(sql: str) -> bool:
     """
 
     statements = [
-        statement.strip()
-        for statement in sql.split(";")
-        if statement.strip()
+        statement.strip() for statement in sql.split(";") if statement.strip()
     ]
 
     return len(statements) > 1
@@ -74,16 +73,10 @@ def validate_sql(sql: str) -> SQLValidationResult:
 
     normalized_sql = cleaned_sql.strip().upper()
 
-    if not (
-        normalized_sql.startswith("SELECT")
-        or normalized_sql.startswith("WITH")
-    ):
+    if not (normalized_sql.startswith("SELECT") or normalized_sql.startswith("WITH")):
         return SQLValidationResult(
             is_valid=False,
-            message=(
-                "Only read-only SELECT queries or "
-                "WITH queries are allowed."
-            ),
+            message=("Only read-only SELECT queries or WITH queries are allowed."),
         )
 
     sql_tokens = set(
@@ -93,21 +86,14 @@ def validate_sql(sql: str) -> SQLValidationResult:
         )
     )
 
-    detected_forbidden_keywords = (
-        sql_tokens.intersection(FORBIDDEN_KEYWORDS)
-    )
+    detected_forbidden_keywords = sql_tokens.intersection(FORBIDDEN_KEYWORDS)
 
     if detected_forbidden_keywords:
-        keywords = ", ".join(
-            sorted(detected_forbidden_keywords)
-        )
+        keywords = ", ".join(sorted(detected_forbidden_keywords))
 
         return SQLValidationResult(
             is_valid=False,
-            message=(
-                "Forbidden SQL keyword detected: "
-                f"{keywords}"
-            ),
+            message=(f"Forbidden SQL keyword detected: {keywords}"),
         )
 
     return SQLValidationResult(

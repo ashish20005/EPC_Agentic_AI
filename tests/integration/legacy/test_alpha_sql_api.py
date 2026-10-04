@@ -51,14 +51,10 @@ SQL_OPTIONS = [
     (
         "SELECT project_name, approved_budget "
         "FROM projects "
-        "WHERE project_status = \"Active\" "
+        'WHERE project_status = "Active" '
         "ORDER BY approved_budget DESC;"
     ),
-    (
-        "SELECT project_name "
-        "FROM projects "
-        "WHERE project_status = 'Active';"
-    ),
+    ("SELECT project_name FROM projects WHERE project_status = 'Active';"),
 ]
 
 
@@ -100,43 +96,26 @@ def make_fake_api_executor():
 
         child_state = deepcopy(state)
 
-        output = (
-            f"Simulated {ACTION_NAMES[action]} "
-            f"at temperature {temperature}"
-        )
+        output = f"Simulated {ACTION_NAMES[action]} at temperature {temperature}"
 
         if action == ActionType.QUESTION_REPHRASING:
             child_state.rephrased_question = (
-                "List active projects ordered by "
-                "approved budget descending."
+                "List active projects ordered by approved budget descending."
             )
 
         elif action == ActionType.SCHEMA_SELECTION:
             child_state.selected_schema = (
-                "projects(project_name, "
-                "approved_budget, project_status)"
+                "projects(project_name, approved_budget, project_status)"
             )
 
-        elif (
-            action
-            == ActionType.COLUMN_VALUE_IDENTIFICATION
-        ):
-            child_state.identified_values = (
-                "projects.project_status = 'Active'"
-            )
+        elif action == ActionType.COLUMN_VALUE_IDENTIFICATION:
+            child_state.identified_values = "projects.project_status = 'Active'"
 
-        elif (
-            action
-            == ActionType.COLUMN_FUNCTION_IDENTIFICATION
-        ):
-            child_state.identified_functions = (
-                "ORDER BY approved_budget DESC"
-            )
+        elif action == ActionType.COLUMN_FUNCTION_IDENTIFICATION:
+            child_state.identified_functions = "ORDER BY approved_budget DESC"
 
         elif action == ActionType.SQL_GENERATION:
-            candidate_index = (
-                sql_counter % len(SQL_OPTIONS)
-            )
+            candidate_index = sql_counter % len(SQL_OPTIONS)
 
             sql_counter += 1
 
@@ -147,22 +126,16 @@ def make_fake_api_executor():
             output = sql
 
             if candidate_index in (0, 1):
-                child_state.execution_result = (
-                    CORRECT_RESULT
-                )
+                child_state.execution_result = CORRECT_RESULT
 
             else:
-                child_state.execution_result = (
-                    PARTIAL_RESULT
-                )
+                child_state.execution_result = PARTIAL_RESULT
 
         elif action == ActionType.SQL_REVISION:
             current_sql = child_state.current_sql()
 
             if current_sql is None:
-                raise ValueError(
-                    "No SQL is available for revision."
-                )
+                raise ValueError("No SQL is available for revision.")
 
             child_state.revised_sql = current_sql
             output = current_sql
@@ -171,9 +144,7 @@ def make_fake_api_executor():
             current_sql = child_state.current_sql()
 
             if current_sql is None:
-                raise ValueError(
-                    "No SQL is available for termination."
-                )
+                raise ValueError("No SQL is available for termination.")
 
             child_state.is_terminal = True
             output = current_sql
@@ -223,19 +194,12 @@ def fake_search_service(
             rank=candidate.rank,
             sql=candidate.sql,
             reward=candidate.reward,
-            occurrence_count=(
-                candidate.occurrence_count
-            ),
+            occurrence_count=(candidate.occurrence_count),
             reasoning_path=candidate.path,
-            execution_result=(
-                candidate.execution_result
-            ),
-            execution_error=(
-                candidate.execution_error
-            ),
+            execution_result=(candidate.execution_result),
+            execution_error=(candidate.execution_error),
         )
-        for candidate
-        in result.ranked_candidates[:3]
+        for candidate in result.ranked_candidates[:3]
     ]
 
     return AlphaSQLSearchResponse(
@@ -252,13 +216,9 @@ def client(monkeypatch):
 
     test_app = FastAPI()
 
-    test_app.include_router(
-        alpha_sql_routes.router
-    )
+    test_app.include_router(alpha_sql_routes.router)
 
-    monkeypatch.setattr(
-        alpha_sql_routes, "run_alpha_sql_search", fake_search_service
-    )
+    monkeypatch.setattr(alpha_sql_routes, "run_alpha_sql_search", fake_search_service)
 
     yield TestClient(test_app)
 
@@ -268,12 +228,7 @@ def client(monkeypatch):
 def test_alpha_sql_api(client) -> None:
     search_response = client.post(
         "/alpha-sql/search",
-        json={
-            "question": (
-                "Show all active projects ordered "
-                "by approved budget."
-            )
-        },
+        json={"question": ("Show all active projects ordered by approved budget.")},
     )
 
     assert search_response.status_code == 200, search_response.text
@@ -301,9 +256,7 @@ def test_alpha_sql_api(client) -> None:
         },
     )
 
-    selection_data = (
-        selection_response.json()
-    )
+    selection_data = selection_response.json()
     assert selection_response.status_code == 200, selection_response.text
     assert selection_data["approved"] is True
     assert selection_data["selected_rank"] == 1

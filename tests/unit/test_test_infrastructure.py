@@ -51,7 +51,9 @@ def test_replay_mode_reports_misses(tmp_path):
 
     messages = [{"role": "user", "content": "q"}]
     recordings = tmp_path / "rec.json"
-    recordings.write_text(f'{{"{request_key("A5", messages)}": "SELECT 1"}}', encoding="utf-8")
+    recordings.write_text(
+        f'{{"{request_key("A5", messages)}": "SELECT 1"}}', encoding="utf-8"
+    )
 
     fake = FakeLLMClient(mode="replay", recordings_path=recordings)
     assert fake.generate_chat_completion(messages, request_label="A5") == "SELECT 1"
@@ -64,8 +66,12 @@ def test_hashing_embedder_is_deterministic_and_normalised():
     import numpy as np
 
     embedder = HashingEmbedder()
-    a = embedder.encode(["Solar Park Phase 2", "steel rebar"], normalize_embeddings=True)
-    b = embedder.encode(["Solar Park Phase 2", "steel rebar"], normalize_embeddings=True)
+    a = embedder.encode(
+        ["Solar Park Phase 2", "steel rebar"], normalize_embeddings=True
+    )
+    b = embedder.encode(
+        ["Solar Park Phase 2", "steel rebar"], normalize_embeddings=True
+    )
     assert np.array_equal(a, b)
     assert np.allclose(np.linalg.norm(a, axis=1), 1.0)
     similar = embedder.encode(["solar park"], normalize_embeddings=True)[0]

@@ -34,7 +34,9 @@ import dotenv  # noqa: E402
 
 dotenv.load_dotenv = lambda *args, **kwargs: False
 for _name in list(os.environ):
-    if _name.startswith(("WRENCH_", "MCTS_", "LLM_", "ALPHASQL_", "ALPHA_SQL_", "FINAL_ANSWER_")):
+    if _name.startswith(
+        ("WRENCH_", "MCTS_", "LLM_", "ALPHASQL_", "ALPHA_SQL_", "FINAL_ANSWER_")
+    ):
         del os.environ[_name]
 
 os.environ["WRENCH_CHAT_URL"] = "http://127.0.0.1:9/chat"
@@ -59,12 +61,24 @@ _OPT_IN_MARKERS = {
 
 
 def pytest_addoption(parser):
-    parser.addoption("--update-golden", action="store_true", default=False,
-                     help="Rewrite golden snapshots. Only in an approved snapshot-update change.")
-    parser.addoption("--run-live-llm", action="store_true", default=False,
-                     help="Run tests that call the real LLM endpoint.")
-    parser.addoption("--run-embeddings", action="store_true", default=False,
-                     help="Run tests that need the real SentenceTransformer model.")
+    parser.addoption(
+        "--update-golden",
+        action="store_true",
+        default=False,
+        help="Rewrite golden snapshots. Only in an approved snapshot-update change.",
+    )
+    parser.addoption(
+        "--run-live-llm",
+        action="store_true",
+        default=False,
+        help="Run tests that call the real LLM endpoint.",
+    )
+    parser.addoption(
+        "--run-embeddings",
+        action="store_true",
+        default=False,
+        help="Run tests that need the real SentenceTransformer model.",
+    )
 
 
 def pytest_configure(config):

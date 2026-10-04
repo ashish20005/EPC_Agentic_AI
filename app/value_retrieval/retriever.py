@@ -38,9 +38,7 @@ ENTITY_NAME_COLUMNS = {
     "milestone_name",
 }
 
-EMBEDDING_MODEL_NAME = (
-    "sentence-transformers/all-MiniLM-L6-v2"
-)
+EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 
 # Reciprocal Rank Fusion configuration.
@@ -246,9 +244,7 @@ def get_embedding_model() -> SentenceTransformer:
     global _embedding_model
 
     if _embedding_model is None:
-        _embedding_model = SentenceTransformer(
-            EMBEDDING_MODEL_NAME
-        )
+        _embedding_model = SentenceTransformer(EMBEDDING_MODEL_NAME)
 
     return _embedding_model
 
@@ -265,10 +261,7 @@ def tokenize_text(
     return {
         token
         for token in normalized.split()
-        if (
-            len(token) >= 2
-            and token not in STOP_WORDS
-        )
+        if (len(token) >= 2 and token not in STOP_WORDS)
     }
 
 
@@ -284,10 +277,7 @@ def tokenize_question(
     return [
         token
         for token in normalized.split()
-        if (
-            len(token) >= 2
-            and token not in STOP_WORDS
-        )
+        if (len(token) >= 2 and token not in STOP_WORDS)
     ]
 
 
@@ -300,9 +290,7 @@ def expand_schema_tokens(
 
     expanded = set(tokens)
 
-    for canonical_term, synonyms in (
-        SCHEMA_SYNONYMS.items()
-    ):
+    for canonical_term, synonyms in SCHEMA_SYNONYMS.items():
         if tokens & synonyms:
             expanded.add(canonical_term)
             expanded.update(synonyms)
@@ -376,7 +364,7 @@ def _fuzzy_table_alias_spans(
                 continue
 
             for start_index in range(len(word_matches) - width + 1):
-                window = word_matches[start_index:start_index + width]
+                window = word_matches[start_index : start_index + width]
                 user_tokens = [item.group(0) for item in window]
                 if user_tokens == alias_tokens:
                     continue
@@ -441,11 +429,7 @@ def detect_referenced_tables(
             # Word boundaries prevent short aliases such as ``po`` from
             # matching inside unrelated words.  ``normalize_value_text`` leaves only
             # letters/digits/spaces, so an escaped literal pattern is enough.
-            pattern = (
-                r"(?<![a-z0-9])"
-                + re.escape(normalized_alias)
-                + r"(?![a-z0-9])"
-            )
+            pattern = r"(?<![a-z0-9])" + re.escape(normalized_alias) + r"(?![a-z0-9])"
 
             for match in re.finditer(pattern, normalized_question):
                 matches.append(
@@ -524,14 +508,8 @@ def extract_query_phrases(
         1,
         maximum_size + 1,
     ):
-        for start in range(
-            len(tokens) - phrase_size + 1
-        ):
-            phrase = " ".join(
-                tokens[
-                    start:start + phrase_size
-                ]
-            )
+        for start in range(len(tokens) - phrase_size + 1):
+            phrase = " ".join(tokens[start : start + phrase_size])
 
             phrases.append(phrase)
 
@@ -543,9 +521,7 @@ def extract_query_phrases(
         reverse=True,
     )
 
-    return list(
-        dict.fromkeys(phrases)
-    )
+    return list(dict.fromkeys(phrases))
 
 
 def is_explicit_database_value_mention(
@@ -650,9 +626,7 @@ def retrieve_contextual_entity_candidates(
         return {}
 
     phrases = [
-        phrase
-        for phrase in extract_query_phrases(question)
-        if len(phrase.split()) >= 2
+        phrase for phrase in extract_query_phrases(question) if len(phrase.split()) >= 2
     ]
     if not phrases:
         return {}
@@ -669,11 +643,9 @@ def retrieve_contextual_entity_candidates(
         best_phrase = ""
         best_similarity = 0.0
         for phrase in phrases:
-            _distance, _normalized_distance, similarity = (
-                calculate_edit_metrics(
-                    query_phrase=phrase,
-                    candidate_value=str(database_value.value),
-                )
+            _distance, _normalized_distance, similarity = calculate_edit_metrics(
+                query_phrase=phrase,
+                candidate_value=str(database_value.value),
             )
             if similarity > best_similarity:
                 best_similarity = similarity
@@ -719,16 +691,12 @@ def retrieve_lsh_candidates(
     candidates: dict[
         str,
         tuple[DatabaseValue, str],
-    ] = retrieve_explicit_value_candidates(
-        question
-    )
+    ] = retrieve_explicit_value_candidates(question)
 
     # Add a cheap, table-scoped lexical rescue for typoed/abbreviated entity
     # names. This does not replace LSH; it prevents a near-miss in LSH from
     # deleting an otherwise strong named-entity candidate before ranking.
-    contextual_entity_candidates = retrieve_contextual_entity_candidates(
-        question
-    )
+    contextual_entity_candidates = retrieve_contextual_entity_candidates(question)
     for value_id, candidate_data in contextual_entity_candidates.items():
         current_candidate = candidates.get(value_id)
         if current_candidate is None:
@@ -750,9 +718,7 @@ def retrieve_lsh_candidates(
         matching_values = index.query(phrase)
 
         for database_value in matching_values:
-            current_candidate = candidates.get(
-                database_value.value_id
-            )
+            current_candidate = candidates.get(database_value.value_id)
 
             if current_candidate is None:
                 candidates[database_value.value_id] = (
@@ -772,12 +738,9 @@ def retrieve_lsh_candidates(
                 candidate_value=str(database_value.value),
             )
 
-            if (
-                new_similarity > existing_similarity
-                or (
-                    new_similarity == existing_similarity
-                    and len(phrase) > len(existing_phrase)
-                )
+            if new_similarity > existing_similarity or (
+                new_similarity == existing_similarity
+                and len(phrase) > len(existing_phrase)
             ):
                 candidates[database_value.value_id] = (
                     database_value,
@@ -850,9 +813,7 @@ def filter_candidates_by_table_context(
     The exact activity value must therefore survive this filter.
     """
 
-    referenced_tables = detect_referenced_tables(
-        question
-    )
+    referenced_tables = detect_referenced_tables(question)
 
     if not referenced_tables:
         return candidates
@@ -865,25 +826,15 @@ def filter_candidates_by_table_context(
     for value_id, candidate_data in candidates.items():
         database_value = candidate_data[0]
 
-        belongs_to_referenced_table = (
-            database_value.table_name
-            in referenced_tables
+        belongs_to_referenced_table = database_value.table_name in referenced_tables
+
+        explicitly_named_by_user = is_explicit_database_value_mention(
+            question=question,
+            database_value=database_value,
         )
 
-        explicitly_named_by_user = (
-            is_explicit_database_value_mention(
-                question=question,
-                database_value=database_value,
-            )
-        )
-
-        if (
-            belongs_to_referenced_table
-            or explicitly_named_by_user
-        ):
-            filtered_candidates[value_id] = (
-                candidate_data
-            )
+        if belongs_to_referenced_table or explicitly_named_by_user:
+            filtered_candidates[value_id] = candidate_data
 
     return filtered_candidates
 
@@ -908,13 +859,9 @@ def calculate_token_prefix_similarity(
     This complements Levenshtein distance instead of replacing it.
     """
 
-    query_tokens = normalize_value_text(
-        query_phrase
-    ).split()
+    query_tokens = normalize_value_text(query_phrase).split()
 
-    candidate_tokens = normalize_value_text(
-        candidate_value
-    ).split()
+    candidate_tokens = normalize_value_text(candidate_value).split()
 
     if not query_tokens or not candidate_tokens:
         return 0.0
@@ -932,9 +879,7 @@ def calculate_token_prefix_similarity(
     used_candidate_indexes: set[int] = set()
 
     for query_token in query_tokens:
-        for index, candidate_token in enumerate(
-            candidate_tokens
-        ):
+        for index, candidate_token in enumerate(candidate_tokens):
             if index in used_candidate_indexes:
                 continue
 
@@ -988,9 +933,7 @@ def calculate_token_prefix_similarity(
                     len(candidate_token),
                     1,
                 )
-                token_similarity = 1.0 - (
-                    token_distance / token_max_length
-                )
+                token_similarity = 1.0 - (token_distance / token_max_length)
 
                 prefix_similarity = 0.0
                 min_prefix_length = max(
@@ -1023,10 +966,7 @@ def calculate_token_prefix_similarity(
                 # Preserve the V12 whole-token typo tolerance (>= 0.75),
                 # while requiring the stricter >= 0.80 threshold for the new
                 # typoed-prefix-abbreviation rescue.
-                if (
-                    token_similarity >= 0.75
-                    or prefix_similarity >= 0.80
-                ):
+                if token_similarity >= 0.75 or prefix_similarity >= 0.80:
                     matched += 1
                     used_candidate_indexes.add(index)
                     break
@@ -1045,13 +985,9 @@ def calculate_edit_metrics(
     The stronger lexical signal is used for thresholding/ranking.
     """
 
-    normalized_query = normalize_value_text(
-        query_phrase
-    )
+    normalized_query = normalize_value_text(query_phrase)
 
-    normalized_candidate = normalize_value_text(
-        candidate_value
-    )
+    normalized_candidate = normalize_value_text(candidate_value)
 
     distance = Levenshtein.distance(
         normalized_query,
@@ -1064,19 +1000,13 @@ def calculate_edit_metrics(
         1,
     )
 
-    levenshtein_distance = (
-        distance / maximum_length
-    )
+    levenshtein_distance = distance / maximum_length
 
-    levenshtein_similarity = (
-        1.0 - levenshtein_distance
-    )
+    levenshtein_similarity = 1.0 - levenshtein_distance
 
-    prefix_similarity = (
-        calculate_token_prefix_similarity(
-            query_phrase=query_phrase,
-            candidate_value=candidate_value,
-        )
+    prefix_similarity = calculate_token_prefix_similarity(
+        query_phrase=query_phrase,
+        candidate_value=candidate_value,
     )
 
     similarity = max(
@@ -1084,9 +1014,7 @@ def calculate_edit_metrics(
         prefix_similarity,
     )
 
-    normalized_distance = (
-        1.0 - similarity
-    )
+    normalized_distance = 1.0 - similarity
 
     return (
         distance,
@@ -1119,10 +1047,7 @@ def is_strong_multi_token_lexical_match(
     if len(phrase_tokens) >= 2:
         return True
 
-    return bool(
-        len(phrase_tokens) == 1
-        and matched_phrase == value_text
-    )
+    return bool(len(phrase_tokens) == 1 and matched_phrase == value_text)
 
 
 def is_strong_entity_grounding_candidate(
@@ -1171,10 +1096,7 @@ def calculate_embedding_similarities(
         show_progress_bar=False,
     )
 
-    cosine_matrix = (
-        candidate_embeddings
-        @ phrase_embeddings.T
-    )
+    cosine_matrix = candidate_embeddings @ phrase_embeddings.T
 
     return cosine_matrix.max(axis=1)
 
@@ -1190,16 +1112,11 @@ def calculate_schema_context_score(
     The result is between 0.0 and 1.0.
     """
 
-    referenced_tables = detect_referenced_tables(
-        question
-    )
+    referenced_tables = detect_referenced_tables(question)
 
     # Exact table context is the strongest signal.
     if referenced_tables:
-        if (
-            database_value.table_name
-            in referenced_tables
-        ):
+        if database_value.table_name in referenced_tables:
             exact_table_score = 0.70
         else:
             return 0.0
@@ -1207,46 +1124,22 @@ def calculate_schema_context_score(
     else:
         exact_table_score = 0.0
 
-    question_tokens = expand_schema_tokens(
-        tokenize_text(question)
-    )
+    question_tokens = expand_schema_tokens(tokenize_text(question))
 
-    table_tokens = expand_schema_tokens(
-        tokenize_text(
-            database_value.table_name
-        )
-    )
+    table_tokens = expand_schema_tokens(tokenize_text(database_value.table_name))
 
-    column_tokens = expand_schema_tokens(
-        tokenize_text(
-            database_value.column_name
-        )
-    )
+    column_tokens = expand_schema_tokens(tokenize_text(database_value.column_name))
 
-    value_tokens = expand_schema_tokens(
-        tokenize_text(
-            str(database_value.value)
-        )
-    )
+    value_tokens = expand_schema_tokens(tokenize_text(str(database_value.value)))
 
-    table_overlap = len(
-        question_tokens & table_tokens
-    )
+    table_overlap = len(question_tokens & table_tokens)
 
-    column_overlap = len(
-        question_tokens & column_tokens
-    )
+    column_overlap = len(question_tokens & column_tokens)
 
-    value_overlap = len(
-        question_tokens & value_tokens
-    )
+    value_overlap = len(question_tokens & value_tokens)
 
     token_score = min(
-        (
-            table_overlap * 0.10
-            + column_overlap * 0.08
-            + value_overlap * 0.04
-        ),
+        (table_overlap * 0.10 + column_overlap * 0.08 + value_overlap * 0.04),
         0.30,
     )
 
@@ -1266,31 +1159,19 @@ def assign_ranks(
 
     edit_order = sorted(
         range(len(candidates)),
-        key=lambda index: (
-            candidates[
-                index
-            ].edit_similarity
-        ),
+        key=lambda index: candidates[index].edit_similarity,
         reverse=True,
     )
 
     embedding_order = sorted(
         range(len(candidates)),
-        key=lambda index: (
-            candidates[
-                index
-            ].embedding_similarity
-        ),
+        key=lambda index: candidates[index].embedding_similarity,
         reverse=True,
     )
 
     schema_order = sorted(
         range(len(candidates)),
-        key=lambda index: (
-            candidates[
-                index
-            ].schema_context_score
-        ),
+        key=lambda index: candidates[index].schema_context_score,
         reverse=True,
     )
 
@@ -1298,25 +1179,19 @@ def assign_ranks(
         edit_order,
         start=1,
     ):
-        candidates[
-            candidate_index
-        ].edit_rank = rank
+        candidates[candidate_index].edit_rank = rank
 
     for rank, candidate_index in enumerate(
         embedding_order,
         start=1,
     ):
-        candidates[
-            candidate_index
-        ].embedding_rank = rank
+        candidates[candidate_index].embedding_rank = rank
 
     for rank, candidate_index in enumerate(
         schema_order,
         start=1,
     ):
-        candidates[
-            candidate_index
-        ].schema_rank = rank
+        candidates[candidate_index].schema_rank = rank
 
 
 def reciprocal_rank(
@@ -1326,9 +1201,7 @@ def reciprocal_rank(
     Convert a rank into a Reciprocal Rank Fusion score.
     """
 
-    return 1.0 / (
-        RRF_CONSTANT + rank
-    )
+    return 1.0 / (RRF_CONSTANT + rank)
 
 
 def calculate_rank_fusion(
@@ -1345,20 +1218,9 @@ def calculate_rank_fusion(
 
     for candidate in candidates:
         raw_score = (
-            EDIT_RANK_WEIGHT
-            * reciprocal_rank(
-                candidate.edit_rank
-            )
-            +
-            EMBEDDING_RANK_WEIGHT
-            * reciprocal_rank(
-                candidate.embedding_rank
-            )
-            +
-            SCHEMA_RANK_WEIGHT
-            * reciprocal_rank(
-                candidate.schema_rank
-            )
+            EDIT_RANK_WEIGHT * reciprocal_rank(candidate.edit_rank)
+            + EMBEDDING_RANK_WEIGHT * reciprocal_rank(candidate.embedding_rank)
+            + SCHEMA_RANK_WEIGHT * reciprocal_rank(candidate.schema_rank)
         )
 
         raw_scores.append(raw_score)
@@ -1373,9 +1235,7 @@ def calculate_rank_fusion(
         raw_scores,
         strict=True,
     ):
-        candidate.combined_rank_score = (
-            raw_score / maximum_score
-        )
+        candidate.combined_rank_score = raw_score / maximum_score
 
 
 @lru_cache(maxsize=256)
@@ -1401,62 +1261,40 @@ def retrieve_relevant_values(
     if not cleaned_question:
         return []
 
-    phrases = extract_query_phrases(
-        cleaned_question
-    )
+    phrases = extract_query_phrases(cleaned_question)
 
     if not phrases:
         return []
 
-    lsh_candidates = retrieve_lsh_candidates(
-        cleaned_question
-    )
+    lsh_candidates = retrieve_lsh_candidates(cleaned_question)
 
-    lsh_candidates = (
-        filter_candidates_by_table_context(
-            question=cleaned_question,
-            candidates=lsh_candidates,
-        )
+    lsh_candidates = filter_candidates_by_table_context(
+        question=cleaned_question,
+        candidates=lsh_candidates,
     )
 
     if not lsh_candidates:
         return []
 
-    lsh_candidates = limit_lsh_candidates_for_scoring(
-        lsh_candidates
-    )
+    lsh_candidates = limit_lsh_candidates_for_scoring(lsh_candidates)
 
-    database_values = [
-        database_value
-        for database_value, _
-        in lsh_candidates.values()
-    ]
+    database_values = [database_value for database_value, _ in lsh_candidates.values()]
 
     candidate_strings = [
-        str(database_value.value)
-        for database_value
-        in database_values
+        str(database_value.value) for database_value in database_values
     ]
 
-    embedding_similarities = (
-        calculate_embedding_similarities(
-            phrases=phrases,
-            candidate_values=(
-                candidate_strings
-            ),
-        )
+    embedding_similarities = calculate_embedding_similarities(
+        phrases=phrases,
+        candidate_values=(candidate_strings),
     )
 
-    scored_candidates: list[
-        RetrievedCandidate
-    ] = []
+    scored_candidates: list[RetrievedCandidate] = []
 
     for candidate_index, (
         database_value,
         original_lsh_phrase,
-    ) in enumerate(
-        lsh_candidates.values()
-    ):
+    ) in enumerate(lsh_candidates.values()):
         best_phrase = original_lsh_phrase
 
         # Seed scoring with the phrase that actually admitted this candidate.
@@ -1469,9 +1307,7 @@ def retrieve_relevant_values(
             best_edit_similarity,
         ) = calculate_edit_metrics(
             query_phrase=original_lsh_phrase,
-            candidate_value=str(
-                database_value.value
-            ),
+            candidate_value=str(database_value.value),
         )
 
         for phrase in phrases:
@@ -1481,52 +1317,31 @@ def retrieve_relevant_values(
                 edit_similarity,
             ) = calculate_edit_metrics(
                 query_phrase=phrase,
-                candidate_value=str(
-                    database_value.value
-                ),
+                candidate_value=str(database_value.value),
             )
 
-            if (
-                normalized_distance
-                < best_normalized_distance
-            ):
+            if normalized_distance < best_normalized_distance:
                 best_phrase = phrase
                 best_distance = distance
-                best_normalized_distance = (
-                    normalized_distance
-                )
-                best_edit_similarity = (
-                    edit_similarity
-                )
+                best_normalized_distance = normalized_distance
+                best_edit_similarity = edit_similarity
 
-        embedding_similarity = float(
-            embedding_similarities[
-                candidate_index
-            ]
+        embedding_similarity = float(embedding_similarities[candidate_index])
+
+        schema_context_score = calculate_schema_context_score(
+            question=cleaned_question,
+            database_value=database_value,
         )
 
-        schema_context_score = (
-            calculate_schema_context_score(
-                question=cleaned_question,
-                database_value=database_value,
-            )
-        )
-
-        passes_edit_threshold = (
-            best_normalized_distance
-            <= EDIT_DISTANCE_THRESHOLD
-        )
+        passes_edit_threshold = best_normalized_distance <= EDIT_DISTANCE_THRESHOLD
 
         passes_embedding_threshold = (
-            embedding_similarity
-            >= EMBEDDING_SIMILARITY_THRESHOLD
+            embedding_similarity >= EMBEDDING_SIMILARITY_THRESHOLD
         )
 
-        passes_explicit_value_match = (
-            is_explicit_database_value_mention(
-                question=cleaned_question,
-                database_value=database_value,
-            )
+        passes_explicit_value_match = is_explicit_database_value_mention(
+            question=cleaned_question,
+            database_value=database_value,
         )
 
         if not (
@@ -1541,28 +1356,16 @@ def retrieve_relevant_values(
                 database_value=database_value,
                 matched_phrase=best_phrase,
                 edit_distance=best_distance,
-                normalized_edit_distance=(
-                    best_normalized_distance
-                ),
-                edit_similarity=(
-                    best_edit_similarity
-                ),
-                embedding_similarity=(
-                    embedding_similarity
-                ),
-                schema_context_score=(
-                    schema_context_score
-                ),
+                normalized_edit_distance=(best_normalized_distance),
+                edit_similarity=(best_edit_similarity),
+                embedding_similarity=(embedding_similarity),
+                schema_context_score=(schema_context_score),
             )
         )
 
-    assign_ranks(
-        scored_candidates
-    )
+    assign_ranks(scored_candidates)
 
-    calculate_rank_fusion(
-        scored_candidates
-    )
+    calculate_rank_fusion(scored_candidates)
 
     # Prefer a strong multi-token ENTITY match over a weaker one-token
     # category/topic match.  This is intentionally applied only after the
@@ -1594,9 +1397,7 @@ def retrieve_relevant_values(
         reverse=True,
     )
 
-    return scored_candidates[
-        :maximum_results
-    ]
+    return scored_candidates[:maximum_results]
 
 
 def format_retrieved_values_for_prompt(
@@ -1606,19 +1407,13 @@ def format_retrieved_values_for_prompt(
     Format the final ranked values for A3, A5 and A6.
     """
 
-    referenced_tables = detect_referenced_tables(
-        question
-    )
+    referenced_tables = detect_referenced_tables(question)
 
-    candidates = retrieve_relevant_values(
-        question
-    )
+    candidates = retrieve_relevant_values(question)
 
     if not candidates:
         if referenced_tables:
-            table_list = ", ".join(
-                sorted(referenced_tables)
-            )
+            table_list = ", ".join(sorted(referenced_tables))
 
             return (
                 "No matching database value was found "
@@ -1671,28 +1466,15 @@ def format_retrieved_values_for_prompt(
         )
 
     for candidate in candidates:
-        lines.append(
-            f"- {candidate.to_prompt_text()}"
-        )
+        lines.append(f"- {candidate.to_prompt_text()}")
 
     lines.extend(
         [
             "",
-            (
-                "Use only relevant values from this "
-                "ranked list."
-            ),
-            (
-                "Copy their spelling and capitalization "
-                "exactly."
-            ),
-            (
-                "Do not use values from unrelated tables."
-            ),
-            (
-                "If no matching value exists in the "
-                "requested table, do not invent one."
-            ),
+            ("Use only relevant values from this ranked list."),
+            ("Copy their spelling and capitalization exactly."),
+            ("Do not use values from unrelated tables."),
+            ("If no matching value exists in the requested table, do not invent one."),
         ]
     )
 

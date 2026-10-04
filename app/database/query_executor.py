@@ -54,9 +54,7 @@ def execute_safe_query(
     connection = get_connection()
 
     try:
-        connection.execute(
-            "PRAGMA query_only = ON"
-        )
+        connection.execute("PRAGMA query_only = ON")
 
         cursor = connection.execute(
             sql,
@@ -70,10 +68,7 @@ def execute_safe_query(
         columns = []
 
         if cursor.description:
-            columns = [
-                column[0]
-                for column in cursor.description
-            ]
+            columns = [column[0] for column in cursor.description]
 
         return {
             "success": True,

@@ -49,9 +49,7 @@ def get_table_columns(table_name: str) -> list[dict[str, Any]]:
     try:
         quoted_table = quote_identifier(table_name)
 
-        rows = connection.execute(
-            f"PRAGMA table_info({quoted_table})"
-        ).fetchall()
+        rows = connection.execute(f"PRAGMA table_info({quoted_table})").fetchall()
 
         columns: list[dict[str, Any]] = []
 
@@ -86,9 +84,7 @@ def get_foreign_keys(table_name: str) -> list[dict[str, Any]]:
     try:
         quoted_table = quote_identifier(table_name)
 
-        rows = connection.execute(
-            f"PRAGMA foreign_key_list({quoted_table})"
-        ).fetchall()
+        rows = connection.execute(f"PRAGMA foreign_key_list({quoted_table})").fetchall()
 
         foreign_keys: list[dict[str, Any]] = []
 
@@ -114,9 +110,7 @@ def read_database_schema() -> dict[str, Any]:
     Read the complete database schema.
     """
 
-    schema: dict[str, Any] = {
-        "tables": {}
-    }
+    schema: dict[str, Any] = {"tables": {}}
 
     for table_name in get_table_names():
         schema["tables"][table_name] = {
@@ -209,10 +203,7 @@ def build_relationship_graph(
     if schema is None:
         schema = read_database_schema()
 
-    graph: dict[str, set[str]] = {
-        table_name: set()
-        for table_name in schema["tables"]
-    }
+    graph: dict[str, set[str]] = {table_name: set() for table_name in schema["tables"]}
 
     for relationship in get_foreign_key_relationships(schema):
         child_table = relationship["child_table"]
@@ -248,15 +239,10 @@ def find_shortest_table_path(
 
     graph = build_relationship_graph(schema)
 
-    if (
-        start_table not in graph
-        or target_table not in graph
-    ):
+    if start_table not in graph or target_table not in graph:
         return None
 
-    queue: deque[list[str]] = deque(
-        [[start_table]]
-    )
+    queue: deque[list[str]] = deque([[start_table]])
 
     visited = {start_table}
 
@@ -264,9 +250,7 @@ def find_shortest_table_path(
         path = queue.popleft()
         current = path[-1]
 
-        for neighbor in sorted(
-            graph.get(current, set())
-        ):
+        for neighbor in sorted(graph.get(current, set())):
             if neighbor in visited:
                 continue
 
@@ -298,9 +282,7 @@ def format_relationships_for_llm(
     if schema is None:
         schema = read_database_schema()
 
-    relationships = get_foreign_key_relationships(
-        schema
-    )
+    relationships = get_foreign_key_relationships(schema)
 
     if not relationships:
         return "RELATIONSHIPS:\n- None"
@@ -346,10 +328,7 @@ def format_schema_for_llm() -> str:
         lines.append("COLUMNS:")
 
         for column in table_info["columns"]:
-            column_details = (
-                f"- {column['column_name']} "
-                f"{column['data_type']}"
-            )
+            column_details = f"- {column['column_name']} {column['data_type']}"
 
             if column["primary_key"]:
                 column_details += " PRIMARY KEY"
@@ -377,10 +356,6 @@ def format_schema_for_llm() -> str:
 
         lines.append("")
 
-    lines.append(
-        format_relationships_for_llm(
-            schema
-        )
-    )
+    lines.append(format_relationships_for_llm(schema))
 
     return "\n".join(lines).strip()

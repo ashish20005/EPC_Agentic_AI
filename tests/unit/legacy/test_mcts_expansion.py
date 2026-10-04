@@ -41,9 +41,7 @@ def make_fake_action_executor():
     ) -> ReasoningState:
         child_state = deepcopy(state)
 
-        sample_number = (
-            sample_counters.get(action, 0) + 1
-        )
+        sample_number = sample_counters.get(action, 0) + 1
 
         sample_counters[action] = sample_number
 
@@ -60,10 +58,7 @@ def make_fake_action_executor():
         )
 
         if action == ActionType.SQL_GENERATION:
-            child_state.generated_sql = (
-                "SELECT project_name "
-                "FROM projects;"
-            )
+            child_state.generated_sql = "SELECT project_name FROM projects;"
 
         return child_state
 
@@ -72,10 +67,7 @@ def make_fake_action_executor():
 
 def test_expansion() -> None:
     root_state = ReasoningState(
-        question=(
-            "Show all active projects ordered "
-            "by approved budget."
-        ),
+        question=("Show all active projects ordered by approved budget."),
         database_schema=format_schema_for_llm(),
     )
 
@@ -99,11 +91,12 @@ def test_expansion() -> None:
     }
     assert counts == {"A1": 1, "A2": 1, "A3": 1, "A4": 1, "A5": 3}
 
-    assert [
-        action.value
-        for action
-        in root.get_actions_needing_samples(3)
-    ] == ["A1", "A2", "A3", "A4"]
+    assert [action.value for action in root.get_actions_needing_samples(3)] == [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+    ]
 
     assert root.is_expanded_for_sample_target(3) is False
 

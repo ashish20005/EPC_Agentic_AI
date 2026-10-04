@@ -21,9 +21,7 @@ pytestmark = pytest.mark.unit
 
 def test_simple_high_confidence_gets_6_rollouts():
     parsed = parse_complexity_response(
-        "COMPLEXITY: SIMPLE\n"
-        "CONFIDENCE: 0.93\n"
-        "REASON: One clear retrieval objective."
+        "COMPLEXITY: SIMPLE\nCONFIDENCE: 0.93\nREASON: One clear retrieval objective."
     )
     assert parsed.complexity == QueryComplexity.SIMPLE
     assert parsed.confidence == 0.93
@@ -58,9 +56,7 @@ def test_malformed_reply_falls_back_to_complex():
 
 def test_json_reply_is_tolerated():
     parsed = parse_complexity_response(
-        '{"complexity":"simple",'
-        '"confidence":0.91,'
-        '"reason":"Single objective."}'
+        '{"complexity":"simple","confidence":0.91,"reason":"Single objective."}'
     )
     assert parsed.complexity == QueryComplexity.SIMPLE
     assert choose_rollout_count(parsed) == 6
@@ -68,9 +64,7 @@ def test_json_reply_is_tolerated():
 
 def test_percentage_confidence_is_parsed():
     parsed = parse_complexity_response(
-        "COMPLEXITY: SIMPLE\n"
-        "CONFIDENCE: 95%\n"
-        "REASON: Direct filtering objective."
+        "COMPLEXITY: SIMPLE\nCONFIDENCE: 95%\nREASON: Direct filtering objective."
     )
     assert parsed.complexity == QueryComplexity.SIMPLE
     assert parsed.confidence == 0.95
@@ -79,9 +73,7 @@ def test_percentage_confidence_is_parsed():
 
 def test_whole_number_confidence_is_parsed():
     parsed = parse_complexity_response(
-        "COMPLEXITY: SIMPLE\n"
-        "CONFIDENCE: 95\n"
-        "REASON: Direct status lookup."
+        "COMPLEXITY: SIMPLE\nCONFIDENCE: 95\nREASON: Direct status lookup."
     )
     assert parsed.complexity == QueryComplexity.SIMPLE
     assert parsed.confidence == 0.95

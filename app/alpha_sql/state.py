@@ -1,5 +1,7 @@
 from dataclasses import dataclass, field
-from typing import Any                     #Stores the current state of the SQL-solving problem.(user question, database schema, current SQL and MCTS state)
+from typing import (
+    Any,
+)  # Stores the current state of the SQL-solving problem.(user question, database schema, current SQL and MCTS state)
 
 from app.alpha_sql.actions import ActionType
 
@@ -36,13 +38,9 @@ class ReasoningState:
     execution_result: dict[str, Any] | None = None
     execution_error: str | None = None
 
-    reasoning_history: list[ReasoningStep] = field(
-        default_factory=list
-    )
+    reasoning_history: list[ReasoningStep] = field(default_factory=list)
 
-    used_actions: set[ActionType] = field(
-        default_factory=set
-    )
+    used_actions: set[ActionType] = field(default_factory=set)
 
     is_terminal: bool = False
 

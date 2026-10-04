@@ -9,12 +9,7 @@ from app.settings import BASE_DIR, settings
 
 DATABASE_PATH = BASE_DIR / "data" / "epc_database.db"
 
-SCHEMA_PATH = (
-    BASE_DIR
-    / "app"
-    / "database"
-    / "schema.sql"
-)
+SCHEMA_PATH = BASE_DIR / "app" / "database" / "schema.sql"
 
 LLM_TIMEOUT_SECONDS = settings.llm_timeout_seconds
 
@@ -33,7 +28,9 @@ MCTS_COMPLEX_EARLY_STOP_MIN_ROLLOUTS = settings.mcts_complex_early_stop_min_roll
 
 MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING = settings.mcts_complex_early_stop_min_matching
 
-MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO = settings.mcts_complex_early_stop_min_match_ratio
+MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO = (
+    settings.mcts_complex_early_stop_min_match_ratio
+)
 
 MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY = (
     settings.mcts_complex_early_stop_min_semantic_quality

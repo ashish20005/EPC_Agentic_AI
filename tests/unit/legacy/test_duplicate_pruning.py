@@ -43,19 +43,14 @@ def duplicate_action_executor(
     )
 
     if action == ActionType.SQL_GENERATION:
-        child_state.generated_sql = (
-            "SELECT project_name FROM projects;"
-        )
+        child_state.generated_sql = "SELECT project_name FROM projects;"
 
     return child_state
 
 
 def test_duplicate_pruning() -> None:
     root_state = ReasoningState(
-        question=(
-            "Show all active projects ordered "
-            "by approved budget."
-        ),
+        question=("Show all active projects ordered by approved budget."),
         database_schema=format_schema_for_llm(),
     )
 
@@ -72,9 +67,7 @@ def test_duplicate_pruning() -> None:
     )
 
     assert len(created_children) == 1
-    assert root.count_children_for_action(
-        ActionType.SCHEMA_SELECTION
-    ) == 1
+    assert root.count_children_for_action(ActionType.SCHEMA_SELECTION) == 1
 
     child_details = [
         (

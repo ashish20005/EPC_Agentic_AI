@@ -16,8 +16,7 @@ from app.alpha_sql.semantic_validator import validate_sql_semantics
 pytestmark = pytest.mark.unit
 
 QUESTION = (
-    "Show each project with its approved budget, "
-    "total expenses, and remaining budget."
+    "Show each project with its approved budget, total expenses, and remaining budget."
 )
 
 
@@ -27,9 +26,7 @@ def validate(sql: str):
         question=QUESTION,
         identified_values="FILTERS:\n- None",
         identified_functions=(
-            "FUNCTIONS:\n"
-            "- SUM(project_expenses.amount)\n"
-            "- GROUP BY project\n"
+            "FUNCTIONS:\n- SUM(project_expenses.amount)\n- GROUP BY project\n"
         ),
     )
 

@@ -44,7 +44,6 @@ CONDITIONS:
 
 Do not generate SQL.
 """,
-
     ActionType.SCHEMA_SELECTION: """
 Identify the minimum database tables, columns and exact
 foreign-key relationships required to answer the user's
@@ -155,7 +154,6 @@ RELATIONSHIPS:
 Do not generate SQL.
 Do not repeat tables, columns or relationships.
 """,
-
     ActionType.COLUMN_VALUE_IDENTIFICATION: """
 Identify only WHERE-clause filters that are genuinely required
 by the user's question.
@@ -306,7 +304,6 @@ FILTERS:
 
 Do not generate SQL.
 """,
-
     ActionType.COLUMN_FUNCTION_IDENTIFICATION: """
 Identify only the SQL operations required by the user's
 question.
@@ -428,7 +425,6 @@ FUNCTIONS:
 
 Do not generate SQL.
 """,
-
     ActionType.SQL_GENERATION: """
 Generate one complete read-only SQLite query that answers
 the user's question.
@@ -498,7 +494,6 @@ SELECT project_name, approved_budget
 FROM projects
 ORDER BY approved_budget DESC;
 """,
-
     ActionType.SQL_REVISION: """
 Repair the failed SQL query using the ORIGINAL USER QUESTION,
 database schema, A3 filters, A4 operations, retrieved values,
@@ -633,7 +628,6 @@ FROM projects AS p;
 The failed query's ORDER BY is removed because the original question
 does not request ranking or sorting.
 """,
-
     ActionType.TERMINATION: """
 Return the latest validated SQL query unchanged.
 

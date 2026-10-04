@@ -84,10 +84,7 @@ def test_equivalent_output_aliases_agree():
 
     node_a = make_node(
         question=question,
-        sql=(
-            "SELECT material_name FROM materials "
-            "ORDER BY material_id LIMIT 1"
-        ),
+        sql=("SELECT material_name FROM materials ORDER BY material_id LIMIT 1"),
         columns=["material_name"],
         rows=[{"material_name": "Portland Cement"}],
     )
@@ -95,8 +92,7 @@ def test_equivalent_output_aliases_agree():
     node_b = make_node(
         question=question,
         sql=(
-            "SELECT material_name AS name FROM materials "
-            "ORDER BY material_id LIMIT 1"
+            "SELECT material_name AS name FROM materials ORDER BY material_id LIMIT 1"
         ),
         columns=["name"],
         rows=[{"name": "Portland Cement"}],

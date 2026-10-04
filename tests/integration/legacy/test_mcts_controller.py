@@ -37,7 +37,6 @@ SQL_CANDIDATES = [
     WHERE project_status = 'Active'
     ORDER BY approved_budget DESC;
     """.strip(),
-
     """
     SELECT
         project_name,
@@ -46,14 +45,12 @@ SQL_CANDIDATES = [
     WHERE project_status = "Active"
     ORDER BY approved_budget DESC;
     """.strip(),
-
     """
     SELECT
         project_name
     FROM projects
     WHERE project_status = 'Active';
     """.strip(),
-
     """
     SELECT
         invalid_column
@@ -101,84 +98,51 @@ def make_fake_controller_executor():
 
         child_state = deepcopy(state)
 
-        output = (
-            f"Simulated {ACTION_NAMES[action]} "
-            f"at temperature {temperature}"
-        )
+        output = f"Simulated {ACTION_NAMES[action]} at temperature {temperature}"
 
         if action == ActionType.QUESTION_REPHRASING:
             child_state.rephrased_question = (
-                "List all active projects ordered by "
-                "approved budget descending."
+                "List all active projects ordered by approved budget descending."
             )
 
         elif action == ActionType.SCHEMA_SELECTION:
             child_state.selected_schema = (
-                "projects("
-                "project_name, "
-                "approved_budget, "
-                "project_status"
-                ")"
+                "projects(project_name, approved_budget, project_status)"
             )
 
-        elif (
-            action
-            == ActionType.COLUMN_VALUE_IDENTIFICATION
-        ):
-            child_state.identified_values = (
-                "projects.project_status = 'Active'"
-            )
+        elif action == ActionType.COLUMN_VALUE_IDENTIFICATION:
+            child_state.identified_values = "projects.project_status = 'Active'"
 
-        elif (
-            action
-            == ActionType.COLUMN_FUNCTION_IDENTIFICATION
-        ):
-            child_state.identified_functions = (
-                "ORDER BY "
-                "projects.approved_budget DESC"
-            )
+        elif action == ActionType.COLUMN_FUNCTION_IDENTIFICATION:
+            child_state.identified_functions = "ORDER BY projects.approved_budget DESC"
 
         elif action == ActionType.SQL_GENERATION:
-            candidate_index = (
-                sql_generation_counter
-                % len(SQL_CANDIDATES)
-            )
+            candidate_index = sql_generation_counter % len(SQL_CANDIDATES)
 
             sql_generation_counter += 1
 
-            sql = SQL_CANDIDATES[
-                candidate_index
-            ]
+            sql = SQL_CANDIDATES[candidate_index]
 
             child_state.generated_sql = sql
             output = sql
 
             if candidate_index in (0, 1):
-                child_state.execution_result = (
-                    CORRECT_RESULT
-                )
+                child_state.execution_result = CORRECT_RESULT
                 child_state.execution_error = None
 
             elif candidate_index == 2:
-                child_state.execution_result = (
-                    PARTIAL_RESULT
-                )
+                child_state.execution_result = PARTIAL_RESULT
                 child_state.execution_error = None
 
             else:
                 child_state.execution_result = None
-                child_state.execution_error = (
-                    "no such column: invalid_column"
-                )
+                child_state.execution_error = "no such column: invalid_column"
 
         elif action == ActionType.SQL_REVISION:
             current_sql = child_state.current_sql()
 
             if not current_sql:
-                raise ValueError(
-                    "No SQL query is available "
-                    "for revision."
-                )
+                raise ValueError("No SQL query is available for revision.")
 
             child_state.revised_sql = current_sql
             output = current_sql
@@ -187,10 +151,7 @@ def make_fake_controller_executor():
             current_sql = child_state.current_sql()
 
             if not current_sql:
-                raise ValueError(
-                    "No SQL query is available "
-                    "for termination."
-                )
+                raise ValueError("No SQL query is available for termination.")
 
             child_state.is_terminal = True
             output = current_sql
@@ -208,10 +169,7 @@ def make_fake_controller_executor():
 
 def test_mcts_controller() -> None:
     initial_state = ReasoningState(
-        question=(
-            "Show all active projects ordered "
-            "by approved budget."
-        ),
+        question=("Show all active projects ordered by approved budget."),
         database_schema=format_schema_for_llm(),
     )
 
@@ -259,9 +217,7 @@ def test_mcts_controller() -> None:
     assert [candidate.sql for candidate in top_candidates] == SQL_CANDIDATES[:3]
     assert top_candidates[0].reward == top_candidates[1].reward
     assert top_candidates[1].reward > top_candidates[2].reward
-    assert all(
-        candidate.execution_error is None for candidate in top_candidates
-    )
+    assert all(candidate.execution_error is None for candidate in top_candidates)
     assert SQL_CANDIDATES[3] not in [
         candidate.sql for candidate in result.ranked_candidates
     ]

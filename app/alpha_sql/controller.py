@@ -134,8 +134,7 @@ def _raise_if_search_deadline_exceeded(
         return
 
     raise MCTSSearchDeadlineExceeded(
-        "Alpha-SQL backend time limit reached "
-        f"during {stage}."
+        f"Alpha-SQL backend time limit reached during {stage}."
     )
 
 
@@ -161,10 +160,7 @@ class RolloutResult:
         Return the terminal SQL query.
         """
 
-        return (
-            self.terminal_node.state.current_sql()
-            or ""
-        )
+        return self.terminal_node.state.current_sql() or ""
 
     @property
     def execution_result(self) -> Any:
@@ -172,11 +168,7 @@ class RolloutResult:
         Return the SQL execution result.
         """
 
-        return (
-            self.terminal_node
-            .state
-            .execution_result
-        )
+        return self.terminal_node.state.execution_result
 
     @property
     def execution_error(self) -> str | None:
@@ -184,11 +176,7 @@ class RolloutResult:
         Return the SQL execution error.
         """
 
-        return (
-            self.terminal_node
-            .state
-            .execution_error
-        )
+        return self.terminal_node.state.execution_error
 
     @property
     def path(self) -> list[str]:
@@ -196,11 +184,7 @@ class RolloutResult:
         Return the action path used by the rollout.
         """
 
-        return [
-            action.value
-            for action
-            in self.terminal_node.get_path_actions()
-        ]
+        return [action.value for action in self.terminal_node.get_path_actions()]
 
 
 @dataclass
@@ -217,27 +201,15 @@ class RankedCandidate:
 
     @property
     def execution_result(self) -> Any:
-        return (
-            self.terminal_node
-            .state
-            .execution_result
-        )
+        return self.terminal_node.state.execution_result
 
     @property
     def execution_error(self) -> str | None:
-        return (
-            self.terminal_node
-            .state
-            .execution_error
-        )
+        return self.terminal_node.state.execution_error
 
     @property
     def path(self) -> list[str]:
-        return [
-            action.value
-            for action
-            in self.terminal_node.get_path_actions()
-        ]
+        return [action.value for action in self.terminal_node.get_path_actions()]
 
 
 @dataclass
@@ -301,11 +273,7 @@ def get_single_table_reference(
         "except",
     }
 
-    if (
-        alias
-        and alias.lower()
-        in reserved_words
-    ):
+    if alias and alias.lower() in reserved_words:
         alias = None
 
     return table_name, alias
@@ -338,9 +306,7 @@ def normalize_sql(
     while normalized.endswith(";"):
         normalized = normalized[:-1].rstrip()
 
-    single_table = get_single_table_reference(
-        normalized
-    )
+    single_table = get_single_table_reference(normalized)
 
     if single_table is not None:
         table_name, alias = single_table
@@ -406,10 +372,7 @@ def is_select_query(
 
     normalized = sql.lstrip().upper()
 
-    return (
-        normalized.startswith("SELECT")
-        or normalized.startswith("WITH")
-    )
+    return normalized.startswith("SELECT") or normalized.startswith("WITH")
 
 
 def is_valid_real_execution_result(
@@ -439,10 +402,13 @@ def is_valid_real_execution_result(
     if semantic_errors:
         return False
 
-    if execution_result.get(
-        "value_grounding_success",
-        True,
-    ) is not True:
+    if (
+        execution_result.get(
+            "value_grounding_success",
+            True,
+        )
+        is not True
+    ):
         return False
 
     if execution_result.get(
@@ -486,9 +452,7 @@ def is_valid_terminal_node(
         return False
 
     if isinstance(execution_result, dict):
-        return is_valid_real_execution_result(
-            execution_result
-        )
+        return is_valid_real_execution_result(execution_result)
 
     if isinstance(
         execution_result,
@@ -509,13 +473,9 @@ def choose_representative_node(
     """
 
     if not matching_nodes:
-        raise ValueError(
-            "matching_nodes cannot be empty."
-        )
+        raise ValueError("matching_nodes cannot be empty.")
 
-    scored_nodes: list[
-        tuple[MCTSNode, float]
-    ] = []
+    scored_nodes: list[tuple[MCTSNode, float]] = []
 
     for node in matching_nodes:
         reward = calculate_terminal_reward(
@@ -558,9 +518,7 @@ def rank_valid_distinct_candidates(
         return []
 
     valid_terminal_nodes = [
-        node
-        for node in terminal_nodes
-        if is_valid_terminal_node(node)
+        node for node in terminal_nodes if is_valid_terminal_node(node)
     ]
 
     if not valid_terminal_nodes:
@@ -578,9 +536,7 @@ def rank_valid_distinct_candidates(
                 [],
             ).append(node)
 
-    candidate_data: list[
-        tuple[MCTSNode, float, int]
-    ] = []
+    candidate_data: list[tuple[MCTSNode, float, int]] = []
 
     for matching_nodes in grouped_nodes.values():
         # Final reward, not provisional MCTS reward, decides which execution
@@ -604,9 +560,7 @@ def rank_valid_distinct_candidates(
         reverse=True,
     )
 
-    top_three = candidate_data[
-        :REQUIRED_HITL_CANDIDATES
-    ]
+    top_three = candidate_data[:REQUIRED_HITL_CANDIDATES]
 
     return [
         RankedCandidate(
@@ -616,14 +570,14 @@ def rank_valid_distinct_candidates(
             terminal_node=node,
             occurrence_count=occurrence_count,
         )
-        for rank, (node, reward, occurrence_count)
-        in enumerate(top_three, start=1)
+        for rank, (node, reward, occurrence_count) in enumerate(top_three, start=1)
     ]
 
 
 # Recovery starts only after all 12 normal MCTS rollouts finish without
 # grounded convergence. Its three attempts run as one parallel batch and remain
 # protected by the backend deadline as an independent safety ceiling.
+
 
 def build_recovery_terminal_node(
     initial_state: ReasoningState,
@@ -665,9 +619,7 @@ def build_recovery_terminal_node(
         ),
     )
 
-    strategy = diversity_strategies[
-        recovery_attempt % len(diversity_strategies)
-    ]
+    strategy = diversity_strategies[recovery_attempt % len(diversity_strategies)]
 
     guidance = (
         "RECOVERY MODE. Answer the ORIGINAL USER QUESTION exactly. "
@@ -837,16 +789,10 @@ def _normalize_confidence_value(value: Any) -> Any:
         }
 
     if isinstance(value, (list, tuple)):
-        return [
-            _normalize_confidence_value(item)
-            for item in value
-        ]
+        return [_normalize_confidence_value(item) for item in value]
 
     if isinstance(value, set):
-        normalized = [
-            _normalize_confidence_value(item)
-            for item in value
-        ]
+        normalized = [_normalize_confidence_value(item) for item in value]
         return sorted(
             normalized,
             key=lambda item: json.dumps(
@@ -914,10 +860,11 @@ def _execution_rows_as_dicts(
     if not isinstance(rows, list):
         return None
 
-    normalized_columns = [
-        str(column).strip().lower()
-        for column in columns
-    ] if isinstance(columns, list) else []
+    normalized_columns = (
+        [str(column).strip().lower() for column in columns]
+        if isinstance(columns, list)
+        else []
+    )
 
     result: list[dict[str, Any]] = []
 
@@ -975,11 +922,7 @@ def _mixed_scope_execution_profile(
         if not scope:
             return None
 
-        payload = {
-            key: value
-            for key, value in row.items()
-            if key != "result_scope"
-        }
+        payload = {key: value for key, value in row.items() if key != "result_scope"}
         profile.setdefault(scope, []).append(payload)
 
     return profile
@@ -990,12 +933,7 @@ def _mixed_scope_signature(
 ) -> tuple[tuple[str, int], ...]:
     """Return scope names plus row counts; differing cardinality is disagreement."""
 
-    return tuple(
-        sorted(
-            (scope, len(rows))
-            for scope, rows in profile.items()
-        )
-    )
+    return tuple(sorted((scope, len(rows)) for scope, rows in profile.items()))
 
 
 def _informative_scope_columns(
@@ -1030,11 +968,7 @@ def _scope_profile_fingerprint(
     for scope in sorted(profile):
         columns = sorted(common_columns.get(scope, set()))
         projected_rows = [
-            {
-                column: row.get(column)
-                for column in columns
-            }
-            for row in profile[scope]
+            {column: row.get(column) for column in columns} for row in profile[scope]
         ]
 
         if not preserve_row_order:
@@ -1103,9 +1037,7 @@ def _build_confidence_evidence_groups(
             fingerprint = normalize_execution_result(
                 execution,
                 preserve_row_order=(
-                    question_requires_order_sensitive_result(
-                        node.state.question
-                    )
+                    question_requires_order_sensitive_result(node.state.question)
                 ),
             )
             if fingerprint is not None:
@@ -1131,8 +1063,7 @@ def _build_confidence_evidence_groups(
 
         for scope in scopes:
             per_candidate = [
-                _informative_scope_columns(profile[scope])
-                for _node, profile in entries
+                _informative_scope_columns(profile[scope]) for _node, profile in entries
             ]
             if per_candidate:
                 common = set(per_candidate[0])
@@ -1142,18 +1073,13 @@ def _build_confidence_evidence_groups(
 
         # Fail closed if any scope loses every informative column. This avoids
         # declaring agreement merely because candidates have the same row count.
-        if any(
-            not common_columns.get(scope)
-            for scope in scopes
-        ):
+        if any(not common_columns.get(scope) for scope in scopes):
             for node, _profile in entries:
                 execution = node.state.execution_result
                 fingerprint = normalize_execution_result(
                     execution,
                     preserve_row_order=(
-                        question_requires_order_sensitive_result(
-                            node.state.question
-                        )
+                        question_requires_order_sensitive_result(node.state.question)
                     ),
                 )
                 if fingerprint is not None:
@@ -1168,9 +1094,7 @@ def _build_confidence_evidence_groups(
                 profile,
                 common_columns=common_columns,
                 preserve_row_order=(
-                    question_requires_order_sensitive_result(
-                        node.state.question
-                    )
+                    question_requires_order_sensitive_result(node.state.question)
                 ),
             )
             semantic_groups.setdefault(fingerprint, []).append(node)
@@ -1194,8 +1118,8 @@ def _best_confidence_group(
 ) -> tuple[list[MCTSNode], int, bool]:
     """Return strongest high-quality agreement group and evidence diagnostics."""
 
-    groups, total_high_quality, _mixed_mode_used = (
-        _build_confidence_evidence_groups(terminal_nodes)
+    groups, total_high_quality, _mixed_mode_used = _build_confidence_evidence_groups(
+        terminal_nodes
     )
     if not groups:
         return [], total_high_quality, False
@@ -1203,19 +1127,20 @@ def _best_confidence_group(
     groups.sort(
         key=lambda group: (
             len(group),
-            len({
-                normalize_sql(node.state.current_sql() or "")
-                for node in group
-                if (node.state.current_sql() or "").strip()
-            }),
+            len(
+                {
+                    normalize_sql(node.state.current_sql() or "")
+                    for node in group
+                    if (node.state.current_sql() or "").strip()
+                }
+            ),
         ),
         reverse=True,
     )
 
     best_group = groups[0]
     best_is_mixed_scope = bool(best_group) and all(
-        _mixed_scope_execution_profile(node) is not None
-        for node in best_group
+        _mixed_scope_execution_profile(node) is not None for node in best_group
     )
 
     return best_group, total_high_quality, best_is_mixed_scope
@@ -1260,15 +1185,11 @@ def _recovery_confidence_snapshot(
         if _high_quality_confidence_node(node) is not None
     ]
 
-    best_nodes, total_high_quality, mixed_scope_mode = (
-        _best_confidence_group(terminal_nodes)
+    best_nodes, total_high_quality, mixed_scope_mode = _best_confidence_group(
+        terminal_nodes
     )
     matching = len(best_nodes)
-    match_ratio = (
-        matching / total_high_quality
-        if total_high_quality > 0
-        else 0.0
-    )
+    match_ratio = matching / total_high_quality if total_high_quality > 0 else 0.0
     distinct_sql = {
         normalize_sql(node.state.current_sql() or "")
         for node in best_nodes
@@ -1300,25 +1221,29 @@ def _format_recovery_confidence_snapshot(
     quality_max = snapshot["recovery_quality_max"]
     quality_latest = snapshot["recovery_quality_latest"]
     return (
-        f"recovery_valid={snapshot['recovery_valid']} | "
-        f"recovery_high_quality={snapshot['recovery_high_quality']} | "
-        f"latest_quality={quality_latest:.3f} | "
-        if quality_latest is not None
-        else (
+        (
             f"recovery_valid={snapshot['recovery_valid']} | "
             f"recovery_high_quality={snapshot['recovery_high_quality']} | "
-            "latest_quality=n/a | "
+            f"latest_quality={quality_latest:.3f} | "
+            if quality_latest is not None
+            else (
+                f"recovery_valid={snapshot['recovery_valid']} | "
+                f"recovery_high_quality={snapshot['recovery_high_quality']} | "
+                "latest_quality=n/a | "
+            )
         )
-    ) + (
-        f"max_quality={quality_max:.3f} | "
-        if quality_max is not None
-        else "max_quality=n/a | "
-    ) + (
-        f"threshold={MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY:.2f} | "
-        f"matching={snapshot['matching']}/{snapshot['total_high_quality']} | "
-        f"match_ratio={snapshot['match_ratio']:.2f} | "
-        f"distinct_sql={snapshot['distinct_sql']} | "
-        f"scope_aware={snapshot.get('mixed_scope_mode', False)}"
+        + (
+            f"max_quality={quality_max:.3f} | "
+            if quality_max is not None
+            else "max_quality=n/a | "
+        )
+        + (
+            f"threshold={MCTS_COMPLEX_EARLY_STOP_MIN_SEMANTIC_QUALITY:.2f} | "
+            f"matching={snapshot['matching']}/{snapshot['total_high_quality']} | "
+            f"match_ratio={snapshot['match_ratio']:.2f} | "
+            f"distinct_sql={snapshot['distinct_sql']} | "
+            f"scope_aware={snapshot.get('mixed_scope_mode', False)}"
+        )
     )
 
 
@@ -1550,11 +1475,7 @@ def run_recovery_until_confident(
 
         latest_quality = _semantic_quality_for_confidence(terminal_node)
         latest_high_quality = _high_quality_confidence_node(terminal_node) is not None
-        quality_text = (
-            f"{latest_quality:.3f}"
-            if latest_quality is not None
-            else "n/a"
-        )
+        quality_text = f"{latest_quality:.3f}" if latest_quality is not None else "n/a"
 
         logger.info(
             "[AlphaSQL recovery parallel] "
@@ -1720,17 +1641,15 @@ def rank_full_budget_hitl_candidates(
         if isinstance(execution, dict):
             execution["hitl_fallback_eligible"] = True
             execution["hitl_fallback_full_budget"] = True
-            execution["hitl_fallback_validation_bypassed"] = (
-                not is_valid_terminal_node(node)
+            execution["hitl_fallback_validation_bypassed"] = not is_valid_terminal_node(
+                node
             )
             execution["hitl_fallback_reason"] = (
                 "Full 15-attempt budget exhausted; surfaced for human review "
                 "even if semantic/value-grounding validation rejected it."
             )
 
-        reviewable.append(
-            (node, reward, _hitl_review_tiebreak(node), attempt_index)
-        )
+        reviewable.append((node, reward, _hitl_review_tiebreak(node), attempt_index))
 
     reviewable.sort(
         key=lambda item: (item[1], item[2], -item[3]),
@@ -1788,9 +1707,7 @@ def rank_distinct_candidates(
     No synthetic CTE/subquery variants are created here.
     """
 
-    return rank_valid_distinct_candidates(
-        terminal_nodes
-    )
+    return rank_valid_distinct_candidates(terminal_nodes)
 
 
 def get_runtime_expansion_samples(
@@ -1853,9 +1770,7 @@ def _high_quality_result_fingerprint(
     fingerprint = normalize_execution_result(
         execution,
         preserve_row_order=(
-            question_requires_order_sensitive_result(
-                node.state.question
-            )
+            question_requires_order_sensitive_result(node.state.question)
         ),
     )
 
@@ -1878,8 +1793,8 @@ def is_validated_confidence_healthy(
     force unnecessary temperature escalation.
     """
 
-    best_nodes, total_high_quality, mixed_scope_mode = (
-        _best_confidence_group(terminal_nodes)
+    best_nodes, total_high_quality, mixed_scope_mode = _best_confidence_group(
+        terminal_nodes
     )
     matching = len(best_nodes)
 
@@ -1890,9 +1805,7 @@ def is_validated_confidence_healthy(
         denominator = total_high_quality
     else:
         denominator = (
-            completed_rollouts
-            if completed_rollouts is not None
-            else total_high_quality
+            completed_rollouts if completed_rollouts is not None else total_high_quality
         )
 
     if denominator <= 0:
@@ -1940,8 +1853,8 @@ def should_stop_complex_search_early(
     if completed_rollouts < effective_min_rollouts:
         return False, "minimum-rollouts-not-reached"
 
-    best_nodes, total_high_quality, mixed_scope_mode = (
-        _best_confidence_group(terminal_nodes)
+    best_nodes, total_high_quality, mixed_scope_mode = _best_confidence_group(
+        terminal_nodes
     )
 
     if not best_nodes:
@@ -1952,11 +1865,7 @@ def should_stop_complex_search_early(
     if matching < MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING:
         return False, "insufficient-result-agreement"
 
-    denominator = (
-        total_high_quality
-        if mixed_scope_mode
-        else max(completed_rollouts, 1)
-    )
+    denominator = total_high_quality if mixed_scope_mode else max(completed_rollouts, 1)
     match_ratio = matching / max(denominator, 1)
 
     if match_ratio < MCTS_COMPLEX_EARLY_STOP_MIN_MATCH_RATIO:
@@ -1971,11 +1880,7 @@ def should_stop_complex_search_early(
     if len(distinct_sql) < 2 and matching < 4:
         return False, "needs-more-independent-evidence"
 
-    denominator_label = (
-        "high_quality"
-        if mixed_scope_mode
-        else "completed"
-    )
+    denominator_label = "high_quality" if mixed_scope_mode else "completed"
     reason = (
         f"matching={matching}/{denominator} {denominator_label}, "
         f"distinct_sql={len(distinct_sql)}, "
@@ -2063,9 +1968,7 @@ def _clone_worker_subtree(
     cloned.visits = source.visits
     cloned.total_reward = source.total_reward
     for child in source.children:
-        cloned.children.append(
-            _clone_worker_subtree(child, cloned)
-        )
+        cloned.children.append(_clone_worker_subtree(child, cloned))
     return cloned
 
 
@@ -2081,9 +1984,7 @@ def _merge_worker_tree_delta(
     """
 
     baseline_visits = baseline_node.visits if baseline_node is not None else 0
-    baseline_reward = (
-        baseline_node.total_reward if baseline_node is not None else 0.0
-    )
+    baseline_reward = baseline_node.total_reward if baseline_node is not None else 0.0
     visit_delta = max(0, worker_node.visits - baseline_visits)
     reward_delta = worker_node.total_reward - baseline_reward
 
@@ -2578,4 +2479,3 @@ def run_mcts_search(
         terminal_nodes=terminal_nodes,
         ranked_candidates=ranked_candidates,
     )
-

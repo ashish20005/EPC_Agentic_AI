@@ -58,9 +58,7 @@ def create_terminal_candidate(
 
     sql_state.add_reasoning_step(
         action=ActionType.SQL_GENERATION,
-        action_name=ACTION_NAMES[
-            ActionType.SQL_GENERATION
-        ],
+        action_name=ACTION_NAMES[ActionType.SQL_GENERATION],
         output=sql,
     )
 
@@ -75,9 +73,7 @@ def create_terminal_candidate(
 
     terminal_state.add_reasoning_step(
         action=ActionType.TERMINATION,
-        action_name=ACTION_NAMES[
-            ActionType.TERMINATION
-        ],
+        action_name=ACTION_NAMES[ActionType.TERMINATION],
         output=sql,
     )
 
@@ -97,10 +93,7 @@ def create_terminal_candidate(
 
 def test_human_selection() -> None:
     root_state = ReasoningState(
-        question=(
-            "Show all active projects ordered "
-            "by approved budget."
-        ),
+        question=("Show all active projects ordered by approved budget."),
         database_schema=format_schema_for_llm(),
     )
 
@@ -143,7 +136,7 @@ def test_human_selection() -> None:
             sql=(
                 "SELECT project_name, approved_budget "
                 "FROM projects "
-                "WHERE project_status = \"Active\" "
+                'WHERE project_status = "Active" '
                 "ORDER BY approved_budget DESC;"
             ),
             reward=0.92,
@@ -153,11 +146,7 @@ def test_human_selection() -> None:
         create_terminal_candidate(
             root=root,
             rank=3,
-            sql=(
-                "SELECT project_name "
-                "FROM projects "
-                "WHERE project_status = 'Active';"
-            ),
+            sql=("SELECT project_name FROM projects WHERE project_status = 'Active';"),
             reward=0.68,
             occurrence_count=2,
             execution_result=partial_result,
