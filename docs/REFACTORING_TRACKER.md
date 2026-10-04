@@ -14,8 +14,8 @@ Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at
 |---|---|---|---|---|
 | — | Baseline (CLAUDE.md "First session") | ✅ | Baseline recorded below | |
 | 0 | Safety net | ✅ | Golden suite passes 3× under different `PYTHONHASHSEED` | 2026-10-03 ("run phase 1") |
-| 1 | Hygiene | ✅ | Golden + replay unchanged; app starts; `/health`, `/docs` load | |
-| 2 | Boundaries: ports, adapters, context | ⬜ | Golden + replay unchanged; API tests pass with `FakeLLMClient` | |
+| 1 | Hygiene | ✅ | Golden + replay unchanged; app starts; `/health`, `/docs` load | 2026-10-04 ("run phase 2") |
+| 2 | Boundaries: ports, adapters, context | ✅ | Golden + replay unchanged; API tests pass with `FakeLLMClient` | |
 | 3 | Domain isolation | ⬜ | Golden + replay unchanged; contract test green | |
 | 4 | Decompose god modules | ⬜ | After **each** split: golden + replay unchanged, no new import cycles | |
 | 5 | Types and API polish | ⬜ | Golden + replay unchanged; mypy clean on new packages | |
@@ -68,14 +68,14 @@ Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at
 
 | Step | PR | What | Status | Notes |
 |---|---|---|---|---|
-| 2.1 | 13 | `LLMClient` port, `WrenchChatClient`, `FakeLLMClient`; split `response_shapes.py` | ⬜ | |
-| 2.2 | 14 | `Embedder` port + adapters; retriever receives an embedder | ⬜ | |
-| 2.3 | 15 | `Database` port (`SqliteDatabase`), per-process schema cache | ⬜ | |
-| 2.4 | 16 | `SearchContext` wrapping existing caches/deadline; remove globals one by one | ⬜ | |
-| 2.5 | 17 | `container.py` composition root + FastAPI `Depends` | ⬜ | |
-| 2.6 | 17 | `ChatService` + `AlphaSqlService` facades; thin routes | ⬜ | |
-| 2.7 | 17 | Migrate monkeypatching tests to injection (**before Phase 4**) | ⬜ | |
-| 2.G | — | **Gate** | ⬜ | |
+| 2.1 | 13 | `LLMClient` port, `WrenchChatClient`, `FakeLLMClient`; split `response_shapes.py` | ✅ | `app/ports/llm.py`, `adapters/llm/{wrench_chat,fake,response_shapes}.py`, `app/llm/errors.py`, `app/container.py`; 7 callers use `get_llm().complete`. Commit `8e7b7b6` |
+| 2.2 | 14 | `Embedder` port + adapters; retriever receives an embedder | ✅ | `app/ports/embeddings.py`, `adapters/embeddings/{sentence_transformer,hashing}.py`; real adapter verified identical to old `encode`. Commit `3b64fd9` |
+| 2.3 | 15 | `Database` port (`SqliteDatabase`), per-process schema cache | ✅ | `app/ports/database.py`, `adapters/database/sqlite.py`; schema read once per DB over one connection, deep-copied per call. Commit `5b801d7` |
+| 2.4 | 16 | `SearchContext` wrapping existing caches/deadline; remove globals one by one | ✅ | `app/alpha_sql/context.py`; reward/support caches (+ reward sample details) per search via `begin_search()`. Commit `5598a28` |
+| 2.5 | 17 | `container.py` composition root + FastAPI `Depends` | ✅ | `app/container.py`: lazy default, `override()` for tests, `get_*` providers incl. FastAPI dependencies. Commit `cda7af2` |
+| 2.6 | 17 | `ChatService` + `AlphaSqlService` facades; thin routes | ✅ | `app/services/chat_service.py` (`ChatService`), `app/services/alpha_sql_service.py` (`AlphaSqlService`), `search_store.py` moved; routes use `Depends`. Commit `cda7af2` |
+| 2.7 | 17 | Migrate monkeypatching tests to injection (**before Phase 4**) | ✅ | LLM/embedder/DB/search-service fakes injected via container / `dependency_overrides`; internal-seam patches listed below for Phase 4. Commit `cda7af2` |
+| 2.G | — | **Gate** | ✅ | 2026-10-04: lint clean; 343 passed / 8 skipped / 4 xfailed under default, 1, 2, 3 (OpenAPI snapshot unchanged; API tests use `FakeLLMClient`); real backend starts, `/health` `/docs` 200, `/chat` routes via `ChatService` |
 
 ### Phase 3 — Domain isolation
 
@@ -159,8 +159,23 @@ Run 2026-10-03, Windows 11, Python 3.12, offline (`WRENCH_CHAT_URL` pointed at a
 |---|---|---|---|---|
 | 2026-10-03 | 1.1, tracker created | 1.1 done | n/a (no golden suite yet) | |
 | 2026-10-03 | Baseline + Phase 0 (0.1–0.8) | Phase 0 gate green | Created (311 tests, 4 seeds) | Signed off; committed on branch `refactor/phase-0-1` |
-| 2026-10-03 | Phase 1 (1.2–1.9) | Phase 1 gate green | Yes — no snapshot changed | Awaiting lead sign-off before Phase 2 |
+| 2026-10-03 | Phase 1 (1.2–1.9) | Phase 1 gate green | Yes — no snapshot changed | Signed off 2026-10-04 |
 | 2026-10-04 | Follow-ups approved by lead | 45 ported scripts deleted (last commit that still has them: `c0836cd`; regenerate `corpus.json` from there). Old endpoint URL purged from all branches with git-filter-repo; all commit hashes changed (hashes in this file updated) | Yes — tree unchanged | |
+| 2026-10-04 | Phase 2 (2.1–2.7) | Phase 2 gate green | Yes — no snapshot changed (incl. OpenAPI) | Awaiting lead sign-off before Phase 3 |
+
+---
+
+## Phase 4 checklist: tests that still patch internal functions
+
+Phase 2 moved every *outside-world* fake (LLM, embedder, database, Alpha-SQL service) to injection. These tests still `monkeypatch` internal functions, because no port exists for them. pytest's `monkeypatch.setattr` raises if the attribute is missing, so a move fails loudly, **unless** a re-export shim is left at the old path, in which case the patch silently does nothing. When Phase 4 moves one of these functions, update the patch target in the same commit.
+
+| Test file | Patched attribute |
+|---|---|
+| `tests/unit/test_replaced_source_text_checks.py` | `action_executor.detect_referenced_tables`; `controller.build_recovery_terminal_node`, `.set_search_deadline`, `.clear_search_deadline`, `.should_stop_recovery_search_early` |
+| `tests/unit/legacy/test_failopen_hitl_v19.py` | `controller.should_stop_recovery_search_early` |
+| `tests/unit/legacy/test_entity_lookup_filter_guard.py` | `action_executor.retrieve_relevant_values` |
+| `tests/unit/legacy/test_backend_timeout_policy.py` | `services.alpha_sql_service.get_float_environment_value`, `._run_alpha_sql_search_unlocked` |
+| `tests/integration/test_api.py` | `random.SystemRandom` (search seed source) |
 
 ---
 
