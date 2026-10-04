@@ -34,7 +34,14 @@ from pathlib import Path
 
 import pytest
 
-from app.alpha_sql import semantic_validator
+from app.alpha_sql.validation import quality
+from app.alpha_sql.validation.rules import filters
+from app.alpha_sql.validation.rules import projection
+from app.alpha_sql.validation.rules import schema_lookup
+from app.alpha_sql.validation.rules import wildcards
+from app.alpha_sql.validation import sql_relations
+from app.alpha_sql.validation import sql_structure
+from app.alpha_sql.validation import validator
 from tests.golden.snapshot import assert_golden
 
 pytestmark = pytest.mark.golden
@@ -97,7 +104,7 @@ def corpus_sql_pairs() -> list[tuple[str, str]]:
 
 def validate(sql: str, question: str, identified_values: str | None):
     return call_safely(
-        semantic_validator.validate_sql_semantics,
+        validator.validate_sql_semantics,
         sql,
         question,
         identified_values,
@@ -105,11 +112,10 @@ def validate(sql: str, question: str, identified_values: str | None):
 
 
 def describe_sql_structure(sql: str) -> dict:
-    sv = semantic_validator
-    select_clause = call_safely(sv.extract_select_clause, sql)
+    select_clause = call_safely(sql_structure.extract_select_clause, sql)
 
     if isinstance(select_clause, str):
-        expressions = call_safely(sv.split_select_expressions, select_clause)
+        expressions = call_safely(sql_structure.split_select_expressions, select_clause)
     else:
         expressions = None
 
@@ -118,10 +124,10 @@ def describe_sql_structure(sql: str) -> dict:
             {
                 "expression": expression,
                 "strip_table_qualifier": call_safely(
-                    sv.strip_table_qualifier, expression
+                    sql_structure.strip_table_qualifier, expression
                 ),
                 "normalize_select_expression": call_safely(
-                    sv.normalize_select_expression, expression
+                    sql_structure.normalize_select_expression, expression
                 ),
             }
             for expression in expressions
@@ -130,29 +136,29 @@ def describe_sql_structure(sql: str) -> dict:
         per_expression = expressions
 
     return {
-        "normalize_text": call_safely(sv.normalize_sql_fragment, sql),
+        "normalize_text": call_safely(sql_structure.normalize_sql_fragment, sql),
         "extract_select_clause": select_clause,
         "split_select_expressions": per_expression,
-        "extract_where_clause": call_safely(sv.extract_where_clause, sql),
-        "extract_order_by_clause": call_safely(sv.extract_order_by_clause, sql),
-        "extract_group_by_clause": call_safely(sv.extract_group_by_clause, sql),
+        "extract_where_clause": call_safely(sql_structure.extract_where_clause, sql),
+        "extract_order_by_clause": call_safely(sql_structure.extract_order_by_clause, sql),
+        "extract_group_by_clause": call_safely(sql_structure.extract_group_by_clause, sql),
         "extract_simple_selected_columns": call_safely(
-            sv.extract_simple_selected_columns, sql
+            sql_structure.extract_simple_selected_columns, sql
         ),
         "extract_derived_selected_output_aliases": call_safely(
-            sv.extract_derived_selected_output_aliases, sql
+            sql_structure.extract_derived_selected_output_aliases, sql
         ),
-        "extract_cte_names": call_safely(sv.extract_cte_names, sql),
-        "extract_referenced_tables": call_safely(sv.extract_referenced_tables, sql),
-        "extract_table_aliases": call_safely(sv.extract_table_aliases, sql),
+        "extract_cte_names": call_safely(sql_structure.extract_cte_names, sql),
+        "extract_referenced_tables": call_safely(sql_structure.extract_referenced_tables, sql),
+        "extract_table_aliases": call_safely(sql_structure.extract_table_aliases, sql),
         "extract_derived_relation_sources": call_safely(
-            sv.extract_derived_relation_sources, sql
+            sql_relations.extract_derived_relation_sources, sql
         ),
         "extract_cte_relation_sources": call_safely(
-            sv.extract_cte_relation_sources, sql
+            sql_relations.extract_cte_relation_sources, sql
         ),
         "extract_qualified_column_equalities": call_safely(
-            sv.extract_qualified_column_equalities, sql
+            sql_relations.extract_qualified_column_equalities, sql
         ),
     }
 
@@ -160,22 +166,21 @@ def describe_sql_structure(sql: str) -> dict:
 def describe_question_builders(question: str, identified_values=None) -> dict:
     """Builders that depend only on the question (and identified values)."""
 
-    sv = semantic_validator
     return {
         "build_schema_wide_column_lookup_sql": call_safely(
-            sv.build_schema_wide_column_lookup_sql, question, identified_values
+            schema_lookup.build_schema_wide_column_lookup_sql, question, identified_values
         ),
         "build_schema_wide_column_lookup_statements": call_safely(
-            sv.build_schema_wide_column_lookup_statements, question, identified_values
+            schema_lookup.build_schema_wide_column_lookup_statements, question, identified_values
         ),
         "build_project_expense_vendor_projection_sql": call_safely(
-            sv.build_project_expense_vendor_projection_sql, question
+            projection.build_project_expense_vendor_projection_sql, question
         ),
         "infer_full_row_wildcard_tables": call_safely(
-            sv.infer_full_row_wildcard_tables, question, identified_values
+            wildcards.infer_full_row_wildcard_tables, question, identified_values
         ),
         "build_full_row_wildcard_constraint": call_safely(
-            sv.build_full_row_wildcard_constraint, question, identified_values
+            wildcards.build_full_row_wildcard_constraint, question, identified_values
         ),
     }
 
@@ -183,19 +188,18 @@ def describe_question_builders(question: str, identified_values=None) -> dict:
 def describe_sql_builders(question: str, sql: str, identified_values=None) -> dict:
     """Builders that also look at a candidate SQL."""
 
-    sv = semantic_validator
     return {
         "question": question,
         "sql": sql,
         "identified_values": identified_values,
         "infer_full_row_wildcard_tables": call_safely(
-            sv.infer_full_row_wildcard_tables, question, identified_values, sql
+            wildcards.infer_full_row_wildcard_tables, question, identified_values, sql
         ),
         "build_full_row_wildcard_constraint": call_safely(
-            sv.build_full_row_wildcard_constraint, question, identified_values, sql
+            wildcards.build_full_row_wildcard_constraint, question, identified_values, sql
         ),
         "force_full_row_wildcard_projection": call_safely(
-            sv.force_full_row_wildcard_projection, sql, question, identified_values
+            wildcards.force_full_row_wildcard_projection, sql, question, identified_values
         ),
     }
 
@@ -214,7 +218,7 @@ def test_validate_mined_pairs():
                 "identified_values": identified_values,
                 "validate_sql_semantics": validate(sql, question, identified_values),
                 "calculate_semantic_quality": call_safely(
-                    semantic_validator.calculate_semantic_quality,
+                    quality.calculate_semantic_quality,
                     sql,
                     question,
                     identified_values,
@@ -250,18 +254,18 @@ def test_text_helpers():
     )
     results = {
         "normalize_text": {
-            question: call_safely(semantic_validator.normalize_sql_fragment, question)
+            question: call_safely(sql_structure.normalize_sql_fragment, question)
             for question in questions
         },
         "normalize_text_none": call_safely(
-            semantic_validator.normalize_sql_fragment, None
+            sql_structure.normalize_sql_fragment, None
         ),
         "extract_filter_requirements": {
-            values: call_safely(semantic_validator.extract_filter_requirements, values)
+            values: call_safely(filters.extract_filter_requirements, values)
             for values in identified_values
         },
         "extract_filter_requirements_none": call_safely(
-            semantic_validator.extract_filter_requirements, None
+            filters.extract_filter_requirements, None
         ),
     }
     assert_golden("validation__text_helpers", results)

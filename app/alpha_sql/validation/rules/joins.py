@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import build_question_intent
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.validation.sql_relations import (
     _extract_simple_join_on_clauses,
     extract_cte_relation_sources,

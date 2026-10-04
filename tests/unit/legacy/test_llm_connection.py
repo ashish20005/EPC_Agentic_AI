@@ -11,7 +11,7 @@ with --run-live-llm.
 
 import pytest
 
-from app.llm.client import LLMConnectionError
+from app.llm.errors import LLMConnectionError
 
 MESSAGES = [
     {
@@ -41,7 +41,7 @@ def test_llm_connection_unreachable_endpoint_raises() -> None:
 
 @pytest.mark.live_llm
 def test_llm_connection_live() -> None:
-    from app.llm.client import generate_chat_completion
+    from app.llm.transport import generate_chat_completion
 
     response = generate_chat_completion(
         messages=MESSAGES,

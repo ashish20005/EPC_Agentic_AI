@@ -71,7 +71,7 @@ class FakeLLMClient:
         timeout_seconds: float | None = None,
         request_label: str | None = None,
     ) -> str:
-        from app.llm.client import LLMConnectionError
+        from app.llm.errors import LLMConnectionError
 
         # Mirror the real client's argument validation.
         if not messages:

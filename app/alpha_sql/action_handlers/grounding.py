@@ -9,14 +9,14 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
-from app.alpha_sql.question_intent import build_question_intent
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.state import ReasoningState
 from app.value_retrieval.retriever import (
-    detect_referenced_tables,
     format_retrieved_values_for_prompt,
-    is_strong_entity_grounding_candidate,
     retrieve_relevant_values,
 )
+from app.value_retrieval.phrases import detect_referenced_tables
+from app.value_retrieval.scoring import is_strong_entity_grounding_candidate
 from app.domain.catalog import ENTITY_LOOKUP_COLUMN_PATTERNS
 from app.domain.vocabulary import (
     FILTER_PREDICATE_FIELD_WORDS as _FILTER_PREDICATE_FIELD_WORDS,

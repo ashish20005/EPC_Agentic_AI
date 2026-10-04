@@ -30,7 +30,7 @@ import pytest
 from app.alpha_sql import query_complexity
 from app.services import chat_service as chat_api
 from app.database import sql_validator
-from app.llm import client as llm_client
+from app.adapters.llm import response_shapes
 from app.llm import response_parser
 from app.services import general_chat, intent_router
 from research import rollout_budget
@@ -518,7 +518,7 @@ RESPONSE_SHAPES: dict[str, Any] = {
 
 def test_extract_response_content():
     snapshot = {
-        name: run(llm_client.extract_response_content, shape)
+        name: run(response_shapes.extract_response_content, shape)
         for name, shape in RESPONSE_SHAPES.items()
     }
     assert_golden("services__extract_response_content", snapshot)

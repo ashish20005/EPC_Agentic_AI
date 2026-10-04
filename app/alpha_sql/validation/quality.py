@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import build_question_intent
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.validation.result_columns import _final_result_column_names
 from app.alpha_sql.validation.rules.filters import (
     detect_requested_ordering,

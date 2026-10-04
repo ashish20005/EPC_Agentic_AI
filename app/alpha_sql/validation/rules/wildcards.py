@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import build_question_intent
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.validation.schema import _schema_table_column_map
 from app.alpha_sql.validation.sql_structure import (
     extract_referenced_tables,

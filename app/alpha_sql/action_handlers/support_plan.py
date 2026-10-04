@@ -11,11 +11,11 @@ import re
 import threading
 
 from app.alpha_sql.actions import ActionType
-from app.alpha_sql.question_intent import build_question_intent
-from app.alpha_sql.query_planner import (
+from app.alpha_sql.intent.pipeline import build_question_intent
+from app.alpha_sql.planning.decomposition import build_question_decomposition_prompt
+from app.alpha_sql.planning.planner import (
     build_query_plan,
     build_query_plan_hard_constraints_prompt,
-    build_question_decomposition_prompt,
 )
 from app.alpha_sql.state import ReasoningState
 from app.alpha_sql.action_trace import trace_shared_support_plan

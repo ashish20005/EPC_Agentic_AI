@@ -29,7 +29,13 @@ from typing import Any
 import pytest
 
 from app import config
-from app.alpha_sql import controller, expansion, reward, selection
+from app.alpha_sql import expansion, reward, selection
+from app.alpha_sql.search import candidates as controller_candidates
+from app.alpha_sql.search import early_stop as controller_early_stop
+from app.alpha_sql.search import policy
+from app.alpha_sql.search import ranking
+from app.alpha_sql.search import recovery
+from app.common import sql_text
 from app.alpha_sql.actions import ACTION_NAMES, ActionType
 from app.alpha_sql.node import MCTSNode
 from app.alpha_sql.state import ReasoningState
@@ -537,14 +543,14 @@ def test_sql_text_helpers_over_corpus():
             "reward.sql_has_numeric_comparison_operator": run(
                 reward.sql_has_numeric_comparison_operator, sql
             ),
-            "controller.normalize_sql": run(controller.normalize_sql, sql),
-            "controller.remove_sql_comments": run(controller.remove_sql_comments, sql),
+            "controller.normalize_sql": run(controller_candidates.normalize_sql, sql),
+            "controller.remove_sql_comments": run(sql_text.remove_sql_comments, sql),
             "controller.get_single_table_reference": run(
-                controller.get_single_table_reference, sql
+                controller_candidates.get_single_table_reference, sql
             ),
-            "controller.is_select_query": run(controller.is_select_query, sql),
+            "controller.is_select_query": run(controller_candidates.is_select_query, sql),
             "controller.remove_final_semicolon": run(
-                controller.remove_final_semicolon, sql
+                controller_candidates.remove_final_semicolon, sql
             ),
         }
     assert_golden("scoring__sql_text_helpers", snapshot)
@@ -676,7 +682,7 @@ def test_execution_result_fingerprints():
         }
         if isinstance(result, dict):
             snapshot[name]["controller.is_valid_real_execution_result"] = run(
-                controller.is_valid_real_execution_result, result
+                controller_candidates.is_valid_real_execution_result, result
             )
     assert_golden("scoring__execution_result_fingerprints", snapshot)
 
@@ -695,7 +701,7 @@ def per_node_scores(s: NodeSet) -> dict[str, Any]:
         scores[s.label(node)] = {
             "sql": node.state.current_sql(),
             "path": [action.value for action in node.get_path_actions()],
-            "is_valid_terminal_node": controller.is_valid_terminal_node(node),
+            "is_valid_terminal_node": controller_candidates.is_valid_terminal_node(node),
             "get_result_fingerprint": run(reward.get_result_fingerprint, node),
             "get_sql_candidate_fingerprint": run(
                 reward.get_sql_candidate_fingerprint, node
@@ -742,20 +748,20 @@ def test_ranking_and_confidence_for_node_sets(scenario):
 
     s = SCENARIOS[scenario]()
     snapshot["rank_valid_distinct_candidates"] = describe_candidates(
-        s, controller.rank_valid_distinct_candidates(s.nodes)
+        s, ranking.rank_valid_distinct_candidates(s.nodes)
     )
 
     reward.clear_reward_cache()
     s = SCENARIOS[scenario]()
-    ranked = controller.rank_distinct_candidates(s.nodes)
+    ranked = ranking.rank_distinct_candidates(s.nodes)
     snapshot["rank_distinct_candidates"] = describe_candidates(s, ranked)
     snapshot["fill_with_independent_valid_rollouts"] = describe_candidates(
-        s, controller.fill_with_independent_valid_rollouts(s.nodes, ranked)
+        s, ranking.fill_with_independent_valid_rollouts(s.nodes, ranked)
     )
 
     reward.clear_reward_cache()
     s = SCENARIOS[scenario]()
-    representative = run(controller.choose_representative_node, s.nodes, s.nodes)
+    representative = run(controller_candidates.choose_representative_node, s.nodes, s.nodes)
     if isinstance(representative, tuple):
         representative = [s.label(representative[0]), representative[1]]
     snapshot["choose_representative_node(all)"] = representative
@@ -765,30 +771,30 @@ def test_ranking_and_confidence_for_node_sets(scenario):
     reward.clear_reward_cache()
     s = SCENARIOS[scenario]()
     snapshot["rank_full_budget_hitl_candidates"] = describe_candidates(
-        s, controller.rank_full_budget_hitl_candidates(s.nodes)
+        s, ranking.rank_full_budget_hitl_candidates(s.nodes)
     )
 
     s = SCENARIOS[scenario]()
     early_stop = {}
     for completed, requested in [(4, 12), (5, 12), (6, 12), (12, 12), (6, 6)]:
         early_stop[f"completed={completed},requested={requested}"] = run(
-            controller.should_stop_complex_search_early,
+            controller_early_stop.should_stop_complex_search_early,
             s.nodes,
             completed_rollouts=completed,
             requested_rollouts=requested,
         )
     snapshot["should_stop_complex_search_early"] = early_stop
     snapshot["should_stop_recovery_search_early(recovery=all)"] = run(
-        controller.should_stop_recovery_search_early, s.nodes, recovery_nodes=s.nodes
+        recovery.should_stop_recovery_search_early, s.nodes, recovery_nodes=s.nodes
     )
     snapshot["should_stop_recovery_search_early(recovery=last)"] = run(
-        controller.should_stop_recovery_search_early,
+        recovery.should_stop_recovery_search_early,
         s.nodes,
         recovery_nodes=s.nodes[-1:],
     )
     snapshot["is_validated_confidence_healthy"] = {
         str(completed): run(
-            controller.is_validated_confidence_healthy,
+            controller_early_stop.is_validated_confidence_healthy,
             s.nodes,
             completed_rollouts=completed,
         )
@@ -833,13 +839,13 @@ def test_reward_cache_and_errors():
         ),
     }
     snapshot["choose_representative_node(empty)"] = run(
-        controller.choose_representative_node, [], []
+        controller_candidates.choose_representative_node, [], []
     )
     snapshot["rank_valid_distinct_candidates(empty)"] = (
-        controller.rank_valid_distinct_candidates([])
+        ranking.rank_valid_distinct_candidates([])
     )
     snapshot["rank_full_budget_hitl_candidates(empty)"] = (
-        controller.rank_full_budget_hitl_candidates([])
+        ranking.rank_full_budget_hitl_candidates([])
     )
     assert_golden("scoring__reward_cache_and_errors", snapshot)
 
@@ -889,7 +895,7 @@ def test_controller_policy_helpers():
     temperatures = {}
     for rollout_number in range(0, 16):
         temperatures[str(rollout_number)] = (
-            controller.get_rollout_generation_temperatures(
+            policy.get_rollout_generation_temperatures(
                 rollout_number=rollout_number,
                 requested_rollouts=12,
                 expansion_temperature=0.8,
@@ -905,14 +911,14 @@ def test_controller_policy_helpers():
     for configured in [-1, 0, 1, 3]:
         for rollouts in [6, 12]:
             expansion_samples[f"configured={configured},rollouts={rollouts}"] = run(
-                controller.get_runtime_expansion_samples,
+                policy.get_runtime_expansion_samples,
                 "Which projects are active?",
                 configured,
                 rollouts,
             )
     for question in questions:
         expansion_samples[f"rollouts=8 | {question}"] = run(
-            controller.get_runtime_expansion_samples, question, 3, 8
+            policy.get_runtime_expansion_samples, question, 3, 8
         )
     snapshot["get_runtime_expansion_samples"] = expansion_samples
     assert_golden("scoring__controller_policy_helpers", snapshot)

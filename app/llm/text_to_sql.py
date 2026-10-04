@@ -6,9 +6,7 @@ from app.database.query_executor import (
 from app.database.schema_reader import (
     format_schema_for_llm,
 )
-from app.llm.client import (
-    LLMConnectionError,
-)
+from app.llm.errors import LLMConnectionError
 from app.llm.response_parser import (
     SQLParsingError,
     extract_sql_from_response,

@@ -9,10 +9,8 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import (
-    detect_direct_projection_columns,
-    QuestionIntent,
-)
+from app.alpha_sql.intent.detectors.projection import detect_direct_projection_columns
+from app.alpha_sql.intent.model import QuestionIntent
 from app.alpha_sql.validation.sql_structure import (
     extract_group_by_clause,
     extract_referenced_tables,

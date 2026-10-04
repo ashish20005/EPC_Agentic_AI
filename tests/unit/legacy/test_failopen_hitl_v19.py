@@ -26,11 +26,14 @@ from copy import deepcopy
 
 import pytest
 
-from app.alpha_sql import controller
+from app.alpha_sql.search import candidates
+from app.alpha_sql.search import engine
+from app.alpha_sql.search import ranking
+from app.alpha_sql.search import recovery as controller_recovery
 from app.alpha_sql.search import recovery
 from app.alpha_sql.actions import ACTION_NAMES, ActionType
 from app.alpha_sql.node import MCTSNode
-from app.alpha_sql.question_intent import build_question_intent
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.reward import calculate_terminal_reward, clear_reward_cache
 from app.alpha_sql.state import ReasoningState
 
@@ -198,13 +201,13 @@ def test_full_budget_ranking_does_not_gate_on_validity() -> None:
         add_terminal(root, SQL_B, valid=False),
         add_terminal(root, SQL_C, valid=False),
     ]
-    assert not any(controller.is_valid_terminal_node(node) for node in terminals)
+    assert not any(candidates.is_valid_terminal_node(node) for node in terminals)
 
     # The normal (pre-budget) ranking drops every invalid attempt ...
-    assert controller.rank_distinct_candidates(terminals) == []
+    assert ranking.rank_distinct_candidates(terminals) == []
 
     # ... the full-budget ranking still surfaces all three for the human.
-    ranked = controller.rank_full_budget_hitl_candidates(terminals)
+    ranked = ranking.rank_full_budget_hitl_candidates(terminals)
     assert [candidate.rank for candidate in ranked] == [1, 2, 3]
     assert {candidate.sql for candidate in ranked} == {SQL_A, SQL_B, SQL_C}
 
@@ -222,7 +225,7 @@ def test_full_budget_ranking_marks_valid_attempts_as_not_bypassed() -> None:
     valid_node = add_terminal(root, SQL_A, valid=True)
     invalid_node = add_terminal(root, SQL_B, valid=False)
 
-    controller.rank_full_budget_hitl_candidates([valid_node, invalid_node])
+    ranking.rank_full_budget_hitl_candidates([valid_node, invalid_node])
 
     assert (
         valid_node.state.execution_result["hitl_fallback_validation_bypassed"] is False
@@ -242,7 +245,7 @@ def test_full_budget_ranking_scores_with_calculate_terminal_reward() -> None:
         add_terminal(root, SQL_C, valid=True),
     ]
 
-    ranked = controller.rank_full_budget_hitl_candidates(terminals)
+    ranked = ranking.rank_full_budget_hitl_candidates(terminals)
 
     for candidate in ranked:
         expected = float(
@@ -267,7 +270,7 @@ def test_full_budget_ranking_prefers_different_sql_first() -> None:
         add_terminal(root, SQL_C, valid=False),
     ]
 
-    ranked = controller.rank_full_budget_hitl_candidates(terminals)
+    ranked = ranking.rank_full_budget_hitl_candidates(terminals)
 
     # Three distinct SQL strings exist, so three distinct cards are shown even
     # though SQL_A alone could fill every slot.
@@ -286,7 +289,7 @@ def test_full_budget_ranking_guarantees_three_real_attempt_cards() -> None:
         add_terminal(root, SQL_B, valid=False),
     ]
 
-    ranked = controller.rank_full_budget_hitl_candidates(terminals)
+    ranked = ranking.rank_full_budget_hitl_candidates(terminals)
 
     # Only two distinct SQL strings: the third card repeats a real attempt;
     # no SQL is invented.
@@ -307,7 +310,7 @@ def test_full_budget_ranking_skips_non_select_sql() -> None:
         add_terminal(root, "DELETE FROM projects", valid=False),
     ]
 
-    ranked = controller.rank_full_budget_hitl_candidates(terminals)
+    ranked = ranking.rank_full_budget_hitl_candidates(terminals)
 
     assert [candidate.sql for candidate in ranked] == [SQL_A]
 
@@ -319,7 +322,7 @@ def test_full_budget_ranking_skips_non_select_sql() -> None:
 def test_invalid_recovery_attempt_is_retained_for_hitl() -> None:
     root = new_root()
 
-    terminal_node = controller.build_recovery_terminal_node(
+    terminal_node = controller_recovery.build_recovery_terminal_node(
         initial_state=root.state,
         root=root,
         action_executor=make_executor([SQL_A], valid=False),
@@ -329,7 +332,7 @@ def test_invalid_recovery_attempt_is_retained_for_hitl() -> None:
     )
 
     assert terminal_node is not None
-    assert controller.is_valid_terminal_node(terminal_node) is False
+    assert candidates.is_valid_terminal_node(terminal_node) is False
     execution = terminal_node.state.execution_result
     assert execution["hitl_fallback_eligible"] is True
     assert execution["hitl_fallback_validation_bypassed"] is True
@@ -355,7 +358,7 @@ def test_only_valid_recovery_attempts_count_as_recovery_evidence(
     root = new_root()
     terminal_nodes: list[MCTSNode] = []
 
-    confident, _temperature, attempts = controller.run_recovery_until_confident(
+    confident, _temperature, attempts = controller_recovery.run_recovery_until_confident(
         initial_state=root.state,
         root=root,
         terminal_nodes=terminal_nodes,
@@ -377,7 +380,7 @@ def test_only_valid_recovery_attempts_count_as_recovery_evidence(
 
 
 def run_search_with_invalid_sql(deadline_monotonic):
-    return controller.run_mcts_search(
+    return engine.run_mcts_search(
         initial_state=ReasoningState(question=QUESTION, database_schema=""),
         action_executor=make_executor([SQL_A, SQL_B, SQL_C], valid=False),
         number_of_rollouts=12,
@@ -396,7 +399,7 @@ def test_full_fifteen_attempt_budget_fails_open_to_hitl() -> None:
     assert len(result.rollout_results) == 12
     assert len(result.terminal_nodes) == 15
     assert not any(
-        controller.is_valid_terminal_node(node) for node in result.terminal_nodes
+        candidates.is_valid_terminal_node(node) for node in result.terminal_nodes
     )
 
     # Validation rejected everything, yet three cards reach the reviewer.

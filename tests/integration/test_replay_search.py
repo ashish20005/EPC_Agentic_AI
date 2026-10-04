@@ -50,9 +50,11 @@ FAR_DEADLINE_SECONDS = 3600.0
 def clear_search_caches() -> None:
     """Reset every module-level cache that could leak between searches."""
 
-    from app.alpha_sql.action_executor import (
-        clear_intermediate_action_cache,
+    from app.alpha_sql.action_handlers.grounding import (
         get_cached_value_retrieval_context,
+    )
+    from app.alpha_sql.action_handlers.support_plan import (
+        clear_intermediate_action_cache,
     )
     from app.alpha_sql.reward import clear_reward_cache
     from app.value_retrieval import retriever
@@ -78,7 +80,7 @@ def _clean_caches():
 def choose_checkpoint(question: str, database_schema: str) -> tuple[dict, int]:
     """Mirror how ``alpha_sql_service`` picks the initial rollout checkpoint."""
 
-    from app.alpha_sql.controller import MCTS_MAX_ROLLOUTS
+    from app.alpha_sql.search.policy import MCTS_MAX_ROLLOUTS
     from app.alpha_sql.query_complexity import classify_query_complexity
 
     complexity = classify_query_complexity(
@@ -101,7 +103,7 @@ def choose_checkpoint(question: str, database_schema: str) -> tuple[dict, int]:
 
 
 def describe_rollout(rollout) -> dict:
-    from app.alpha_sql.controller import is_valid_terminal_node
+    from app.alpha_sql.search.candidates import is_valid_terminal_node
 
     return {
         "rollout_number": rollout.rollout_number,
@@ -114,7 +116,7 @@ def describe_rollout(rollout) -> dict:
 
 
 def describe_candidate(candidate) -> dict:
-    from app.alpha_sql.controller import is_valid_terminal_node
+    from app.alpha_sql.search.candidates import is_valid_terminal_node
 
     return {
         "rank": candidate.rank,
@@ -152,8 +154,9 @@ def describe_llm_calls(calls) -> dict:
 def run_search_for(question: str, fake_llm) -> dict:
     """Run one search the way the API does and describe the result."""
 
-    from app.alpha_sql.action_executor import execute_action
-    from app.alpha_sql.controller import MCTS_MAX_ROLLOUTS, run_mcts_search
+    from app.alpha_sql.action_handlers.executor import execute_action
+    from app.alpha_sql.search.engine import run_mcts_search
+    from app.alpha_sql.search.policy import MCTS_MAX_ROLLOUTS
     from app.alpha_sql.state import ReasoningState
     from app.database.schema_reader import format_schema_for_llm
 

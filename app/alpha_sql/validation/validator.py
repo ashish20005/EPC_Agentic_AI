@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from app.alpha_sql.question_intent import build_question_intent
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.validation.quality import calculate_semantic_quality
 from app.alpha_sql.validation.rules.aggregation import (
     validate_project_spending_aggregation_shape,

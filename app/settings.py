@@ -175,7 +175,7 @@ class Settings:
     environment at access time with the parser its consumer always used.
     """
 
-    # --- LLM endpoint (read once by app.llm.client at import) ----------
+    # --- LLM endpoint (read once by app.llm.transport at import) ----------
     @property
     def wrench_chat_url(self) -> str:
         """Organisation chat endpoint. Unset -> unroutable placeholder."""

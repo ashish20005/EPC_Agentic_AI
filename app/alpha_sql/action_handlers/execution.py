@@ -10,12 +10,12 @@ import logging
 import re
 
 from app.alpha_sql.actions import ActionType
-from app.alpha_sql.question_intent import build_question_intent
-from app.alpha_sql.semantic_validator import (
+from app.alpha_sql.intent.pipeline import build_question_intent
+from app.alpha_sql.validation.rules.schema_lookup import (
     build_schema_wide_column_lookup_sql,
     build_schema_wide_column_lookup_statements,
-    validate_sql_semantics,
 )
+from app.alpha_sql.validation.validator import validate_sql_semantics
 from app.alpha_sql.state import ReasoningState
 from app.database.query_executor import execute_safe_query
 from app.alpha_sql.action_handlers.grounding import (

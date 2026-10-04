@@ -43,7 +43,7 @@ def test_no_module_calls_the_http_client_directly():
 
 def test_default_fake_fails_like_an_unreachable_endpoint(fake_llm):
     from app.container import get_llm
-    from app.llm.client import LLMConnectionError
+    from app.llm.errors import LLMConnectionError
 
     with pytest.raises(LLMConnectionError):
         get_llm().complete(messages=[{"role": "user", "content": "hi"}])
@@ -61,7 +61,7 @@ def test_scripted_fake_records_calls(fake_llm):
 
 
 def test_replay_mode_reports_misses(tmp_path):
-    from app.llm.client import LLMConnectionError
+    from app.llm.errors import LLMConnectionError
 
     messages = [{"role": "user", "content": "q"}]
     recordings = tmp_path / "rec.json"

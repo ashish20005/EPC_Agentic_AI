@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from app.alpha_sql.final_answer import generate_candidate_preview
+from app.alpha_sql.answer.preview import generate_candidate_preview
 
 pytestmark = pytest.mark.unit
 

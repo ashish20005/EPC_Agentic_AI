@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import pytest
 
-from app.alpha_sql.question_intent import build_question_intent
-from app.alpha_sql.semantic_validator import _validate_po_expense_preaggregation
+from app.alpha_sql.intent.pipeline import build_question_intent
+from app.alpha_sql.validation.rules.contract_budget import (
+    _validate_po_expense_preaggregation,
+)
 
 pytestmark = pytest.mark.unit
 

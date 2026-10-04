@@ -1,11 +1,11 @@
 """
 Real LLM adapter: the organisation's Wrench chat endpoint (plan step 2.1).
 
-It delegates to ``app.llm.client.generate_chat_completion``, the existing,
+It delegates to ``app.llm.transport.generate_chat_completion``, the existing,
 unchanged HTTP transport (payload, timeouts, deadline handling, retries).
 """
 
-from app.llm import client
+from app.llm import transport
 
 
 class WrenchChatClient:
@@ -18,7 +18,7 @@ class WrenchChatClient:
         timeout_seconds: float | None = None,
         request_label: str | None = None,
     ) -> str:
-        return client.generate_chat_completion(
+        return transport.generate_chat_completion(
             messages=messages,
             temperature=temperature,
             max_tokens=max_tokens,

@@ -1,7 +1,7 @@
 """HTTP transport to the remote Wrench chat API: settings, lazy httpx client, payload, timeouts.
 
 generate_chat_completion is the single entry point; WrenchChatClient
-(app/adapters/llm/wrench_chat.py) and other callers reach it via app.llm.client.
+(app/adapters/llm/wrench_chat.py) and other callers import it from here.
 """
 
 from __future__ import annotations

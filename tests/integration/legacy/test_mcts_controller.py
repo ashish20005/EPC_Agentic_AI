@@ -17,9 +17,7 @@ from app.alpha_sql.actions import (
     ACTION_NAMES,
     ActionType,
 )
-from app.alpha_sql.controller import (
-    run_mcts_search,
-)
+from app.alpha_sql.search.engine import run_mcts_search
 from app.alpha_sql.state import ReasoningState
 from app.database.schema_reader import (
     format_schema_for_llm,

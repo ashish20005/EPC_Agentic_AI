@@ -17,7 +17,9 @@ from pathlib import Path
 
 import pytest
 
-from app.alpha_sql import question_intent
+from app.alpha_sql.intent.detectors import projection
+from app.alpha_sql.intent.detectors import relational
+from app.alpha_sql.intent import pipeline
 from tests.golden.snapshot import assert_golden
 
 pytestmark = pytest.mark.golden
@@ -41,7 +43,7 @@ def call_safely(function, *args):
 
 def describe_intent(question: str):
     try:
-        intent = question_intent.build_question_intent(question)
+        intent = pipeline.build_question_intent(question)
     except Exception as error:  # noqa: BLE001
         return {"raised": f"{type(error).__name__}: {error}"}
 
@@ -58,10 +60,10 @@ def test_build_question_intent_prompt_and_fields():
 
 def test_public_detectors():
     detectors = {
-        "detect_negated_projection_columns": question_intent.detect_negated_projection_columns,
-        "detect_filter_role_columns": question_intent.detect_filter_role_columns,
-        "detect_direct_projection_columns": question_intent.detect_direct_projection_columns,
-        "detect_relational_detail_outputs": question_intent.detect_relational_detail_outputs,
+        "detect_negated_projection_columns": projection.detect_negated_projection_columns,
+        "detect_filter_role_columns": projection.detect_filter_role_columns,
+        "detect_direct_projection_columns": projection.detect_direct_projection_columns,
+        "detect_relational_detail_outputs": relational.detect_relational_detail_outputs,
     }
 
     results = {}

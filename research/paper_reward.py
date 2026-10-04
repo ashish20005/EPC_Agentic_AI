@@ -8,7 +8,7 @@ import it; ``app/`` never does.
 
 from __future__ import annotations
 
-from app.alpha_sql.action_executor import execute_action
+from app.alpha_sql.action_handlers.executor import execute_action
 from app.alpha_sql.actions import ActionType
 from app.alpha_sql.node import MCTSNode
 from app.alpha_sql.state import ReasoningState

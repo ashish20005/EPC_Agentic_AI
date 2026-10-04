@@ -5,7 +5,3 @@ extend-exclude = ["scripts", "frontend", ".venv"]
 
 [lint]
 select = ["F", "E9"]
-
-[lint.per-file-ignores]
-# Unused import kept until Phase 1 hygiene (it may be re-exported).
-"app/alpha_sql/semantic_validator.py" = ["F401"]

@@ -9,11 +9,9 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import (
-    _direct_output_scope,
-    build_question_intent,
-    detect_direct_projection_columns,
-)
+from app.alpha_sql.intent.detectors.output_scope import _direct_output_scope
+from app.alpha_sql.intent.detectors.projection import detect_direct_projection_columns
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.validation.result_columns import _final_result_column_names
 from app.alpha_sql.validation.rules.wildcards import (
     infer_full_row_wildcard_tables,

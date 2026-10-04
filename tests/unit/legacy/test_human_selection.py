@@ -16,7 +16,7 @@ from app.alpha_sql.actions import (
     ACTION_NAMES,
     ActionType,
 )
-from app.alpha_sql.controller import RankedCandidate
+from app.alpha_sql.search.candidates import RankedCandidate
 from research.human_selection import (
     perform_human_selection,
 )

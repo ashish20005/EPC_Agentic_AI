@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from app.container import get_llm
-from app.llm.client import LLMConnectionError
+from app.llm.errors import LLMConnectionError
 from app.services.general_chat import generate_general_reply
 from app.services.intent_router import MessageIntent, classify_message
 

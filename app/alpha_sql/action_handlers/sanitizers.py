@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import build_question_intent
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.llm.response_parser import extract_sql_from_response
 from app.alpha_sql.action_handlers.grounding import (
     extract_retrieved_value_map,

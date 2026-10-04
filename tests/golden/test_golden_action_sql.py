@@ -26,27 +26,37 @@ from pathlib import Path
 
 import pytest
 
-from app.alpha_sql.action_executor import (
-    clean_filter_expression,
-    clear_intermediate_action_cache,
+from app.alpha_sql.action_handlers.execution import execute_sql_and_update_state
+from app.alpha_sql.action_handlers.executor import (
     execute_action,
-    execute_sql_and_update_state,
+    get_action_generation_settings,
+)
+from app.alpha_sql.action_handlers.grounding import (
     extract_retrieved_value_map,
     extract_sql_text_filters,
-    get_action_generation_settings,
     get_cached_value_retrieval_context,
     get_value_retrieval_context,
-    normalize_generated_aggregate_filter_shape,
-    prepare_shared_support_plan,
+    validate_required_retrieved_entity_filter,
+    validate_sql_value_grounding,
+)
+from app.alpha_sql.action_handlers.sanitizers import (
+    clean_filter_expression,
     remove_sorting_from_conditions,
     safely_extract_sql,
     sanitize_a3_output,
     sanitize_a4_output,
-    validate_required_retrieved_entity_filter,
-    validate_sql_value_grounding,
+)
+from app.alpha_sql.action_handlers.sql_repair import (
+    normalize_generated_aggregate_filter_shape,
+)
+from app.alpha_sql.action_handlers.support_plan import (
+    clear_intermediate_action_cache,
+    prepare_shared_support_plan,
 )
 from app.alpha_sql.actions import ActionType
-from app.alpha_sql.semantic_validator import build_schema_wide_column_lookup_sql
+from app.alpha_sql.validation.rules.schema_lookup import (
+    build_schema_wide_column_lookup_sql,
+)
 from app.alpha_sql.state import ReasoningState
 from app.database.schema_reader import format_schema_for_llm
 from app.value_retrieval import retriever

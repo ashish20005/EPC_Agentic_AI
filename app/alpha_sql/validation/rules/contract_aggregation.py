@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import QuestionIntent
+from app.alpha_sql.intent.model import QuestionIntent
 from app.alpha_sql.validation.sql_relations import extract_derived_relation_sources
 from app.alpha_sql.validation.sql_structure import (
     _top_level_sql_skeleton,

@@ -14,16 +14,16 @@ import threading
 
 import pytest
 
-from app.alpha_sql import action_executor as ae
-from app.alpha_sql import controller
+from app.alpha_sql.action_handlers import executor
+from app.alpha_sql.action_handlers import grounding as ae_grounding
+from app.alpha_sql.search import policy
+from app.alpha_sql.search import recovery as controller_recovery
 from app.alpha_sql.action_handlers import grounding
 from app.alpha_sql.search import recovery
 from app.alpha_sql.actions import ActionType
-from app.alpha_sql.question_intent import (
-    _direct_output_scope,
-    build_question_intent,
-    detect_direct_projection_columns,
-)
+from app.alpha_sql.intent.detectors.output_scope import _direct_output_scope
+from app.alpha_sql.intent.detectors.projection import detect_direct_projection_columns
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.state import ReasoningState
 from app.api.chat import ChatRequest, process_chat_message
 from app.services.chat_service import ChatService, looks_like_epc_database_query
@@ -97,9 +97,9 @@ def test_v15_filter_predicates_are_not_entity_lookups(monkeypatch):
     # The script ran these helpers with detect_referenced_tables stubbed out.
     monkeypatch.setattr(grounding, "detect_referenced_tables", lambda _question: set())
 
-    assert ae._looks_like_filter_predicate("location kochi") is True
-    assert ae._looks_like_filter_predicate("status Active") is True
-    assert ae._detect_explicit_named_entity_lookup(LOCATION_QUESTION) is None
+    assert ae_grounding._looks_like_filter_predicate("location kochi") is True
+    assert ae_grounding._looks_like_filter_predicate("status Active") is True
+    assert ae_grounding._detect_explicit_named_entity_lookup(LOCATION_QUESTION) is None
 
 
 def test_v15_typoed_vendor_name_uses_typed_fallback(monkeypatch):
@@ -111,7 +111,7 @@ def test_v15_typoed_vendor_name_uses_typed_fallback(monkeypatch):
         lambda q: {"vendors"} if "vender" in q.casefold() else set(),
     )
 
-    detected = ae._detect_explicit_named_entity_lookup(
+    detected = ae_grounding._detect_explicit_named_entity_lookup(
         "give me total amount and po statsu for vender nam Electrk sys inside database"
     )
     assert detected is not None
@@ -134,7 +134,7 @@ def test_v15_a6_skips_llm_for_ungrounded_explicit_entity(fake_llm):
         "Explicit entity lookup could not be grounded: vendor_name='Electrk sys'."
     )
 
-    result = ae.execute_action(state, ActionType.SQL_REVISION)
+    result = executor.execute_action(state, ActionType.SQL_REVISION)
 
     assert fake_llm.calls == []
     assert result.current_sql() == sql
@@ -218,8 +218,8 @@ def test_v17_location_filter_boundary():
 def test_v14_recovery_constants():
     """From test_parallel_mcts_v14: 3 recovery attempts at temperature 0.55."""
 
-    assert controller.MCTS_MAX_RECOVERY_ATTEMPTS == 3
-    assert controller.MCTS_RECOVERY_MAX_TEMPERATURE == 0.55
+    assert policy.MCTS_MAX_RECOVERY_ATTEMPTS == 3
+    assert policy.MCTS_RECOVERY_MAX_TEMPERATURE == 0.55
 
 
 def _record_recovery_workers(monkeypatch):
@@ -268,7 +268,7 @@ def test_v14_recovery_runs_all_attempts_as_one_parallel_batch(monkeypatch):
         recovery, "should_stop_recovery_search_early", fake_should_stop
     )
 
-    stopped, temperature, attempts = controller.run_recovery_until_confident(
+    stopped, temperature, attempts = controller_recovery.run_recovery_until_confident(
         initial_state=None,
         root=None,
         terminal_nodes=[],
@@ -294,7 +294,7 @@ def test_v14_recovery_workers_propagate_search_deadline(monkeypatch):
     )
 
     far_future = 10**12
-    controller.run_recovery_until_confident(
+    controller_recovery.run_recovery_until_confident(
         initial_state=None,
         root=None,
         terminal_nodes=[],
@@ -315,7 +315,7 @@ def test_v14_recovery_workers_propagate_search_deadline(monkeypatch):
 def test_mcts_only_default_rollouts_is_12():
     """From test_mcts_only_runtime: the 12-rollout MCTS budget is retained."""
 
-    assert controller.DEFAULT_NUMBER_OF_ROLLOUTS == 12
+    assert policy.DEFAULT_NUMBER_OF_ROLLOUTS == 12
 
 
 def test_mcts_only_a5_generates_sql_with_the_llm(fake_llm):
@@ -330,7 +330,7 @@ def test_mcts_only_a5_generates_sql_with_the_llm(fake_llm):
     question = "Show each project with its approved budget, total expenses, and remaining budget."
     state = ReasoningState(question=question, database_schema="")
 
-    result = ae.execute_action(state, ActionType.SQL_GENERATION)
+    result = executor.execute_action(state, ActionType.SQL_GENERATION)
 
     assert len(fake_llm.calls) >= 1
     assert result.generated_sql.strip().rstrip(";") == llm_sql

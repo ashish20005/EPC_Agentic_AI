@@ -10,22 +10,20 @@ import time
 
 import pytest
 
-from app.alpha_sql.controller import (
-    MCTSSearchDeadlineExceeded,
-    run_mcts_search,
-)
+from app.alpha_sql.search.engine import run_mcts_search
+from app.alpha_sql.search.policy import MCTSSearchDeadlineExceeded
 from app.alpha_sql.state import ReasoningState
 from app.services import alpha_sql_service as service
-from app.llm import client as llm_client
+from app.llm import deadline
 
 pytestmark = pytest.mark.unit
 
 
 @pytest.fixture(autouse=True)
 def _clear_llm_deadline():
-    llm_client.clear_search_deadline()
+    deadline.clear_search_deadline()
     yield
-    llm_client.clear_search_deadline()
+    deadline.clear_search_deadline()
 
 
 def test_expired_controller_deadline_stops_before_mcts_work() -> None:
@@ -45,8 +43,8 @@ def test_expired_controller_deadline_stops_before_mcts_work() -> None:
 
 
 def test_llm_request_timeout_is_clamped_by_search_deadline() -> None:
-    llm_client.set_search_deadline(time.perf_counter() + 2.0)
-    effective = llm_client._effective_llm_timeout_seconds(120.0)
+    deadline.set_search_deadline(time.perf_counter() + 2.0)
+    effective = deadline._effective_llm_timeout_seconds(120.0)
     assert 0.0 < effective <= 2.0
 
 

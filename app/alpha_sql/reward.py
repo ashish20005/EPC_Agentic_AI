@@ -5,11 +5,11 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from app.alpha_sql.action_executor import execute_action
+from app.alpha_sql.action_handlers.executor import execute_action
 from app.alpha_sql.actions import ActionType
 from app.alpha_sql.node import MCTSNode
-from app.alpha_sql.question_intent import build_question_intent
-from app.alpha_sql.semantic_validator import validate_sql_semantics
+from app.alpha_sql.intent.pipeline import build_question_intent
+from app.alpha_sql.validation.validator import validate_sql_semantics
 from app.alpha_sql.state import ReasoningState
 from app.alpha_sql.context import current_search_context
 

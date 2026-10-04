@@ -9,12 +9,9 @@ import it; ``app/`` never does.
 from __future__ import annotations
 
 import re
-from app.alpha_sql.question_intent import build_question_intent
-from app.alpha_sql.query_planner import (
-    _has,
-    _normalize_question_text,
-    build_query_plan,
-)
+from app.alpha_sql.intent.pipeline import build_question_intent
+from app.alpha_sql.planning.planner import build_query_plan
+from app.alpha_sql.planning.recognizers import _has, _normalize_question_text
 
 
 def _sql_candidates_all_projects(q: str) -> list[str]:

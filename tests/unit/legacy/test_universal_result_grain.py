@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from app.alpha_sql import action_executor as ae
+from app.alpha_sql.action_handlers import prompt_builders
 
 pytestmark = pytest.mark.unit
 
@@ -18,7 +18,7 @@ def test_contractor_outputs_recognized_without_promoting_filter():
     contractor_q = (
         "give me contractor name and specilisation for completion percent is 100"
     )
-    contract = ae.build_universal_result_grain_contract(contractor_q)
+    contract = prompt_builders.build_universal_result_grain_contract(contractor_q)
 
     assert "contractor_name" in contract
     assert "specialisation" in contract
@@ -27,16 +27,16 @@ def test_contractor_outputs_recognized_without_promoting_filter():
 
 
 def test_a5_universal_rules_protect_answer_grain():
-    assert "Prefer EXISTS" in ae.SYSTEM_PROMPT
-    assert "must NOT silently multiply rows" in ae.SYSTEM_PROMPT
-    assert "Do not add unrelated joins" in ae.SYSTEM_PROMPT
+    assert "Prefer EXISTS" in prompt_builders.SYSTEM_PROMPT
+    assert "must NOT silently multiply rows" in prompt_builders.SYSTEM_PROMPT
+    assert "Do not add unrelated joins" in prompt_builders.SYSTEM_PROMPT
 
 
 def test_a6_universal_rules_protect_answer_grain():
-    assert "Preserve the requested answer/result grain" in ae.SQL_REVISION_SYSTEM_PROMPT
+    assert "Preserve the requested answer/result grain" in prompt_builders.SQL_REVISION_SYSTEM_PROMPT
     assert (
         "Do not collapse legitimate detail-level multiplicity"
-        in ae.SQL_REVISION_SYSTEM_PROMPT
+        in prompt_builders.SQL_REVISION_SYSTEM_PROMPT
     )
 
 
@@ -46,7 +46,7 @@ def test_detail_level_questions_protected_from_blind_distinct():
         "the purchase order's expected delivery date, including PO number, "
         "material name, expected date, actual date, ordered quantity and delivered quantity."
     )
-    contract = ae.build_universal_result_grain_contract(po_item_q)
+    contract = prompt_builders.build_universal_result_grain_contract(po_item_q)
 
     assert "Do NOT add DISTINCT blindly" in contract
     assert "Preserve finer-grained rows" in contract
@@ -54,7 +54,7 @@ def test_detail_level_questions_protected_from_blind_distinct():
 
 def test_project_level_questions_receive_universal_contract():
     project_q = "Which projects have delayed activities? Show the project name."
-    contract = ae.build_universal_result_grain_contract(project_q)
+    contract = prompt_builders.build_universal_result_grain_contract(project_q)
 
     assert "UNIVERSAL CARDINALITY RULES:" in contract
     assert "project_name" in contract
@@ -62,7 +62,7 @@ def test_project_level_questions_receive_universal_contract():
 
 def test_material_questions_receive_universal_contract():
     material_q = "Find the material called Structural Steel Beam and show its material id and name."
-    contract = ae.build_universal_result_grain_contract(material_q)
+    contract = prompt_builders.build_universal_result_grain_contract(material_q)
 
     assert "UNIVERSAL CARDINALITY RULES:" in contract
     assert "material_id" in contract

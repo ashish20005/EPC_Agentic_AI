@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import build_question_intent
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.planning.model import ColumnBinding, QueryStage
 from app.alpha_sql.planning.query_plan import QueryPlan
 from app.alpha_sql.planning.recognizers import (

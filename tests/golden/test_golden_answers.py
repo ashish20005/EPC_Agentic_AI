@@ -20,7 +20,9 @@ from typing import Any
 
 import pytest
 
-from app.alpha_sql import final_answer
+from app.alpha_sql.answer import formatting
+from app.alpha_sql.answer import generate as final_answer_generate
+from app.alpha_sql.answer import preview
 from tests.golden.snapshot import assert_golden
 
 pytestmark = pytest.mark.golden
@@ -398,7 +400,7 @@ CASES: list[tuple[str, str, Any, str | None]] = [
 def test_generate_final_answer():
     snapshot = {}
     for name, question, result, error in CASES:
-        snapshot[name] = final_answer.generate_final_answer(
+        snapshot[name] = final_answer_generate.generate_final_answer(
             question=question,
             approved_sql="SELECT ...",
             execution_result=deepcopy(result),
@@ -410,7 +412,7 @@ def test_generate_final_answer():
 def test_generate_candidate_preview():
     snapshot = {}
     for name, question, result, error in CASES:
-        snapshot[name] = final_answer.generate_candidate_preview(
+        snapshot[name] = preview.generate_candidate_preview(
             question=question,
             sql="SELECT ...",
             execution_result=deepcopy(result),
@@ -422,13 +424,13 @@ def test_generate_candidate_preview():
 def test_final_answer_llm_summary_prompt(monkeypatch, fake_llm):
     """With the LLM flag on, record the exact summary prompt and fallbacks."""
 
-    monkeypatch.setenv(final_answer.FINAL_ANSWER_USE_LLM_ENV, "true")
+    monkeypatch.setenv(formatting.FINAL_ANSWER_USE_LLM_ENV, "true")
     snapshot: dict[str, Any] = {}
 
     def generate(name: str) -> str:
         case = {case[0]: case for case in CASES}[name]
         _, question, result, error = case
-        return final_answer.generate_final_answer(
+        return final_answer_generate.generate_final_answer(
             question=question,
             approved_sql="SELECT po_number, total_amount FROM purchase_orders",
             execution_result=deepcopy(result),

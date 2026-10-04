@@ -6,26 +6,30 @@ Checks full-row (SELECT *) intent detection and the semantic validator's wildcar
 
 import pytest
 
-from app.alpha_sql.question_intent import (
-    build_question_intent,
-    detect_direct_projection_columns,
-)
-from app.alpha_sql.semantic_validator import (
-    build_full_row_wildcard_constraint,
-    build_project_expense_vendor_projection_sql,
-    build_schema_wide_column_lookup_sql,
-    build_schema_wide_column_lookup_statements,
-    force_full_row_wildcard_projection,
-    get_schema_wide_lookup_owner_tables,
-    infer_full_row_wildcard_table,
-    infer_full_row_wildcard_tables,
+from app.alpha_sql.intent.detectors.projection import detect_direct_projection_columns
+from app.alpha_sql.intent.pipeline import build_question_intent
+from app.alpha_sql.validation.rules.joins import (
     validate_join_on_clause_coverage,
     validate_join_relationships,
-    validate_sql_semantics,
-    detect_direct_requested_output_columns,
-    detect_required_identifier_columns,
     validate_tautological_column_comparisons,
 )
+from app.alpha_sql.validation.rules.projection import (
+    build_project_expense_vendor_projection_sql,
+    detect_direct_requested_output_columns,
+    detect_required_identifier_columns,
+)
+from app.alpha_sql.validation.rules.schema_lookup import (
+    build_schema_wide_column_lookup_sql,
+    build_schema_wide_column_lookup_statements,
+    get_schema_wide_lookup_owner_tables,
+)
+from app.alpha_sql.validation.rules.wildcards import (
+    build_full_row_wildcard_constraint,
+    force_full_row_wildcard_projection,
+    infer_full_row_wildcard_table,
+    infer_full_row_wildcard_tables,
+)
+from app.alpha_sql.validation.validator import validate_sql_semantics
 
 pytestmark = pytest.mark.unit
 

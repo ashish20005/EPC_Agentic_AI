@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import pytest
 
-import app.alpha_sql.action_executor as action_executor
+from app.alpha_sql.action_handlers import grounding as action_executor_grounding
 from app.alpha_sql.action_handlers import grounding
 
 pytestmark = pytest.mark.unit
@@ -47,7 +47,7 @@ POSITIVE_ENTITY_CASES = (
 
 def test_filter_clauses_are_not_named_entities() -> None:
     for question in FILTER_VARIANTS:
-        detected = action_executor._detect_explicit_named_entity_lookup(question)
+        detected = action_executor_grounding._detect_explicit_named_entity_lookup(question)
         assert detected is None, (
             "filter predicate was misclassified as an explicit named entity: "
             f"question={question!r}, detected={detected!r}"
@@ -62,7 +62,7 @@ def test_completion_filter_no_longer_forces_contractor_grounding(monkeypatch) ->
         grounding, "retrieve_relevant_values", lambda **_kwargs: []
     )
     state = SimpleNamespace(question=FILTER_QUESTION)
-    errors = action_executor.validate_required_retrieved_entity_filter(
+    errors = action_executor_grounding.validate_required_retrieved_entity_filter(
         state,
         """
         SELECT c.contractor_name, c.specialisation
@@ -81,7 +81,7 @@ def test_completion_filter_no_longer_forces_contractor_grounding(monkeypatch) ->
 
 def test_real_named_entity_lookups_still_detected() -> None:
     for question, expected in POSITIVE_ENTITY_CASES:
-        detected = action_executor._detect_explicit_named_entity_lookup(question)
+        detected = action_executor_grounding._detect_explicit_named_entity_lookup(question)
         assert detected == expected, (
             f"real entity lookup changed: question={question!r}, "
             f"expected={expected!r}, detected={detected!r}"
@@ -98,7 +98,7 @@ def test_fail_closed_behavior_is_preserved_for_real_entity_lookup(monkeypatch) -
             "contractor name, and all activity ids"
         )
     )
-    errors = action_executor.validate_required_retrieved_entity_filter(
+    errors = action_executor_grounding.validate_required_retrieved_entity_filter(
         state,
         "SELECT contractor_id, contractor_name FROM contractors;",
     )

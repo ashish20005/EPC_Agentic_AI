@@ -4,9 +4,7 @@ import logging
 import re
 import unicodedata
 
-from app.llm.client import (
-    LLMConnectionError,
-)
+from app.llm.errors import LLMConnectionError
 from app.container import get_llm
 
 

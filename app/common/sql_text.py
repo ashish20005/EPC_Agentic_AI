@@ -13,7 +13,7 @@ def remove_sql_comments(sql: str) -> str:
     Remove single-line (``--``) and block (``/* */``) comments from SQL.
 
     Used before safety validation (``app.database.sql_validator``) and before
-    candidate comparison (``app.alpha_sql.controller``).
+    candidate comparison (``app.alpha_sql.search.candidates``).
     """
 
     without_single_line_comments = re.sub(

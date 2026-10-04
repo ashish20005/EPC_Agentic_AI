@@ -27,21 +27,25 @@ from pathlib import Path
 
 import pytest
 
-from app.alpha_sql.action_executor import (
+from app.alpha_sql.action_handlers.execution import execute_sql_and_update_state
+from app.alpha_sql.action_handlers.executor import execute_action
+from app.alpha_sql.action_handlers.grounding import get_cached_value_retrieval_context
+from app.alpha_sql.action_handlers.prompt_builders import (
     SQL_REVISION_SYSTEM_PROMPT,
     SYSTEM_PROMPT,
     build_a5_candidate_guidance,
     build_question_intent_constraints,
     build_reasoning_history,
-    build_sql_revision_prompt,
-    build_sql_revision_retry_prompt,
     build_standard_action_prompt,
     build_structured_query_plan,
     build_universal_result_grain_contract,
+)
+from app.alpha_sql.action_handlers.revision_prompts import (
+    build_sql_revision_prompt,
+    build_sql_revision_retry_prompt,
+)
+from app.alpha_sql.action_handlers.support_plan import (
     clear_intermediate_action_cache,
-    execute_action,
-    execute_sql_and_update_state,
-    get_cached_value_retrieval_context,
     prepare_shared_support_plan,
 )
 from app.alpha_sql.actions import ACTION_NAMES, ActionType
@@ -809,7 +813,7 @@ A6_CASES = [
 
 
 def llm_unavailable(label, messages):
-    from app.llm.client import LLMConnectionError
+    from app.llm.errors import LLMConnectionError
 
     raise LLMConnectionError("Offline test run: no LLM endpoint.")
 

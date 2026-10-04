@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import pytest
 
-from app.alpha_sql.semantic_validator import (
+from app.alpha_sql.validation.rules.joins import (
     detect_required_topic_tables,
     validate_question_topic_alignment,
 )

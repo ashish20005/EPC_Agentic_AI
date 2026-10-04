@@ -4,7 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from app.alpha_sql.controller import RankedCandidate
+from app.alpha_sql.search.candidates import RankedCandidate
 
 
 InputFunction = Callable[[str], str]

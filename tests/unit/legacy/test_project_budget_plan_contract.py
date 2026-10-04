@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pytest
 
-from app.alpha_sql.query_planner import build_query_plan_prompt
+from app.alpha_sql.planning.planner import build_query_plan_prompt
 from research.canonical_sql import build_canonical_sql_candidates
 
 pytestmark = pytest.mark.unit

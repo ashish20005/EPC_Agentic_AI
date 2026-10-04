@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import pytest
 
-from app.alpha_sql.question_intent import build_question_intent
-from app.alpha_sql.semantic_validator import validate_sql_semantics
+from app.alpha_sql.intent.pipeline import build_question_intent
+from app.alpha_sql.validation.validator import validate_sql_semantics
 
 pytestmark = pytest.mark.unit
 

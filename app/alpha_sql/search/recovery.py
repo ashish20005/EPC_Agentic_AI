@@ -24,11 +24,8 @@ from app.alpha_sql.node import (
 from app.alpha_sql.state import (
     ReasoningState,
 )
-from app.llm.client import (
-    LLMDeadlineExceeded,
-    clear_search_deadline,
-    set_search_deadline,
-)
+from app.llm.deadline import clear_search_deadline, set_search_deadline
+from app.llm.errors import LLMDeadlineExceeded
 from app.config import (
     MCTS_COMPLEX_EARLY_STOP_ENABLED,
     MCTS_COMPLEX_EARLY_STOP_MIN_MATCHING,

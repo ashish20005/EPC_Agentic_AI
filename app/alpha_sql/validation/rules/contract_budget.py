@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import QuestionIntent
+from app.alpha_sql.intent.model import QuestionIntent
 from app.alpha_sql.validation.rules.projection import (
     _select_expression_satisfies_output,
     sql_has_correct_budget_percentage_expression,

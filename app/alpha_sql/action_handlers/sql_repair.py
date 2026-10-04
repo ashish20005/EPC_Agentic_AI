@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import build_question_intent
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.state import ReasoningState
 from app.alpha_sql.action_handlers.sanitizers import (
     safely_extract_sql,

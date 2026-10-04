@@ -20,7 +20,8 @@ from pathlib import Path
 
 import pytest
 
-from app.alpha_sql import query_planner
+from app.alpha_sql.planning import decomposition
+from app.alpha_sql.planning import planner
 from tests.golden.snapshot import assert_golden
 
 pytestmark = pytest.mark.golden
@@ -44,7 +45,7 @@ def call_safely(function, *args):
 
 def describe_plan(question: str):
     try:
-        plan = query_planner.build_query_plan(question)
+        plan = planner.build_query_plan(question)
     except Exception as error:  # noqa: BLE001
         return {"raised": f"{type(error).__name__}: {error}"}
 
@@ -52,16 +53,16 @@ def describe_plan(question: str):
         "plan": plan,
         "to_prompt": call_safely(plan.to_prompt),
         "build_query_plan_prompt": call_safely(
-            query_planner.build_query_plan_prompt, question
+            planner.build_query_plan_prompt, question
         ),
         "hard_constraints_prompt": call_safely(
-            query_planner.build_query_plan_hard_constraints_prompt, question
+            planner.build_query_plan_hard_constraints_prompt, question
         ),
     }
 
 
 def describe_decomposition(question: str):
-    clauses = call_safely(query_planner.decompose_question, question)
+    clauses = call_safely(decomposition.decompose_question, question)
     if isinstance(clauses, list):
         clause_prompts = [clause.to_prompt() for clause in clauses]
     else:
@@ -71,7 +72,7 @@ def describe_decomposition(question: str):
         "clauses": clauses,
         "clause_prompts": clause_prompts,
         "decomposition_prompt": call_safely(
-            query_planner.build_question_decomposition_prompt, question
+            decomposition.build_question_decomposition_prompt, question
         ),
     }
 

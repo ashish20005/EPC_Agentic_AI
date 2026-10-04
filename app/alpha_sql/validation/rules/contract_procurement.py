@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import QuestionIntent
+from app.alpha_sql.intent.model import QuestionIntent
 from app.alpha_sql.validation.sql_structure import (
     extract_referenced_tables,
     extract_select_clause,

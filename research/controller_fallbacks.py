@@ -11,13 +11,11 @@ from __future__ import annotations
 import re
 from app.alpha_sql.actions import ActionType
 from app.alpha_sql.node import MCTSNode
-from app.alpha_sql.semantic_validator import validate_sql_semantics
+from app.alpha_sql.validation.validator import validate_sql_semantics
 from app.database.query_executor import execute_safe_query
 from copy import deepcopy
 from typing import Any
-from app.alpha_sql.controller import (
-    RankedCandidate,
-)
+from app.alpha_sql.search.candidates import RankedCandidate
 
 
 def strip_final_semicolon(

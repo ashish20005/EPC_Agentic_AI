@@ -20,9 +20,7 @@ from app.database.query_executor import (
 from app.llm.text_to_sql import (
     generate_baseline_sql,
 )
-from app.llm.client import (
-    LLMConnectionError,
-)
+from app.llm.errors import LLMConnectionError
 from app.value_retrieval.retriever import (
     get_value_index,
 )

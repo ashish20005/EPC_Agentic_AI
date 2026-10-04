@@ -13,12 +13,14 @@ from app.alpha_sql.actions import (
     ACTION_NAMES,
     ActionType,
 )
-from app.alpha_sql.query_planner import build_query_plan
-from app.alpha_sql.semantic_validator import (
+from app.alpha_sql.planning.planner import build_query_plan
+from app.alpha_sql.validation.rules.projection import (
     build_project_expense_vendor_projection_sql,
-    build_schema_wide_column_lookup_sql,
-    force_full_row_wildcard_projection,
 )
+from app.alpha_sql.validation.rules.schema_lookup import (
+    build_schema_wide_column_lookup_sql,
+)
+from app.alpha_sql.validation.rules.wildcards import force_full_row_wildcard_projection
 from app.alpha_sql.state import ReasoningState
 from app.alpha_sql.action_trace import (
     trace_action_error,

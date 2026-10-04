@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from threading import Lock
 
-from app.alpha_sql.controller import MCTSResult
+from app.alpha_sql.search.candidates import MCTSResult
 
 
 @dataclass

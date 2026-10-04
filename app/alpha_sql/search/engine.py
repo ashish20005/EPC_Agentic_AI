@@ -11,10 +11,8 @@ from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from typing import Optional
 
-from app.alpha_sql.action_executor import (
-    execute_action,
-    prepare_shared_support_plan,
-)
+from app.alpha_sql.action_handlers.executor import execute_action
+from app.alpha_sql.action_handlers.support_plan import prepare_shared_support_plan
 from app.alpha_sql.node import (
     MCTSNode,
 )

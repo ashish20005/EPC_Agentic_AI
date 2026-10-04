@@ -15,12 +15,12 @@ import pytest
 
 from app.value_retrieval import retriever
 from app.value_retrieval.retriever import (
-    filter_candidates_by_table_context,
-    is_strong_entity_grounding_candidate,
     rebuild_value_index,
     retrieve_lsh_candidates,
     retrieve_relevant_values,
 )
+from app.value_retrieval.candidates import filter_candidates_by_table_context
+from app.value_retrieval.scoring import is_strong_entity_grounding_candidate
 
 pytestmark = pytest.mark.unit
 

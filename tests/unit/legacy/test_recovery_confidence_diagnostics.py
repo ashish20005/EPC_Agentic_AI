@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 import pytest
 
-from app.alpha_sql.controller import should_stop_recovery_search_early
+from app.alpha_sql.search.recovery import should_stop_recovery_search_early
 
 pytestmark = pytest.mark.unit
 

@@ -5,10 +5,8 @@ executor. Prompt text is load-bearing (golden snapshots).
 
 from __future__ import annotations
 
-from app.alpha_sql.semantic_validator import (
-    build_full_row_wildcard_constraint,
-    build_relationship_scope_contract,
-)
+from app.alpha_sql.validation.rules.scope import build_relationship_scope_contract
+from app.alpha_sql.validation.rules.wildcards import build_full_row_wildcard_constraint
 from app.alpha_sql.state import ReasoningState
 from app.alpha_sql.action_handlers.grounding import (
     get_value_retrieval_context,

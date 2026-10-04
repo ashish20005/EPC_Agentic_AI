@@ -20,10 +20,7 @@ from app.alpha_sql.node import (
 from app.alpha_sql.rollout import (
     run_single_rollout,
 )
-from app.llm.client import (
-    clear_search_deadline,
-    set_search_deadline,
-)
+from app.llm.deadline import clear_search_deadline, set_search_deadline
 from app.alpha_sql.search.policy import (
     ActionExecutor,
     MCTS_PARALLEL_ROUND_SIZE,

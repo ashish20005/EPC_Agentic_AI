@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.alpha_sql.controller import _high_quality_result_fingerprint
+from app.alpha_sql.search.early_stop import _high_quality_result_fingerprint
 from app.alpha_sql.state import ReasoningState
 
 pytestmark = pytest.mark.unit

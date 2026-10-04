@@ -9,7 +9,7 @@ unreachable and every question returned the failure dict pinned below.
 
 import pytest
 
-from app.llm.client import LLMConnectionError
+from app.llm.errors import LLMConnectionError
 from app.llm.text_to_sql import generate_baseline_sql
 
 pytestmark = pytest.mark.unit

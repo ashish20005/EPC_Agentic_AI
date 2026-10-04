@@ -6,7 +6,7 @@ import random
 from collections.abc import Callable
 from typing import Optional
 
-from app.alpha_sql.action_executor import execute_action
+from app.alpha_sql.action_handlers.executor import execute_action
 from app.alpha_sql.actions import ActionType
 from app.alpha_sql.expansion import (
     DEFAULT_EXPANSION_SAMPLES,

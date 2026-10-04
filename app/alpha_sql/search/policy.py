@@ -14,9 +14,7 @@ from app.alpha_sql.actions import (
 from app.alpha_sql.node import (
     MCTSNode,
 )
-from app.alpha_sql.query_planner import (
-    build_query_plan,
-)
+from app.alpha_sql.planning.planner import build_query_plan
 from app.alpha_sql.state import (
     ReasoningState,
 )

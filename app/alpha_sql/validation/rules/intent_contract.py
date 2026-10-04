@@ -8,10 +8,8 @@ from __future__ import annotations
 
 import re
 
-from app.alpha_sql.question_intent import (
-    build_question_intent,
-    QuestionIntent,
-)
+from app.alpha_sql.intent.model import QuestionIntent
+from app.alpha_sql.intent.pipeline import build_question_intent
 from app.alpha_sql.validation.result_columns import _final_result_column_names
 from app.alpha_sql.validation.rules.contract_aggregation import (
     _validate_contract_expense_aggregation,

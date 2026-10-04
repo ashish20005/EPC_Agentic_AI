@@ -47,9 +47,11 @@ _UUID_PATTERN = re.compile(
 def clear_server_state() -> None:
     """Forget stored searches and every per-search cache."""
 
-    from app.alpha_sql.action_executor import (
-        clear_intermediate_action_cache,
+    from app.alpha_sql.action_handlers.grounding import (
         get_cached_value_retrieval_context,
+    )
+    from app.alpha_sql.action_handlers.support_plan import (
+        clear_intermediate_action_cache,
     )
     from app.alpha_sql.reward import clear_reward_cache
     from app.services.search_store import clear_searches
