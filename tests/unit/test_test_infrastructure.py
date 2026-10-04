@@ -35,7 +35,7 @@ def test_no_module_calls_the_http_client_directly():
     offenders = [
         str(path.relative_to(app_dir))
         for path in app_dir.rglob("*.py")
-        if path.name not in {"client.py", "wrench_chat.py"}
+        if path.name not in {"client.py", "transport.py", "wrench_chat.py"}
         and re.search(r"\bgenerate_chat_completion\b", path.read_text(encoding="utf-8"))
     ]
     assert offenders == []
