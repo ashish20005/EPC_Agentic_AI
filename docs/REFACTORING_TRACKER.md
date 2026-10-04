@@ -17,7 +17,7 @@ Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at
 | 1 | Hygiene | ✅ | Golden + replay unchanged; app starts; `/health`, `/docs` load | 2026-10-04 ("run phase 2") |
 | 2 | Boundaries: ports, adapters, context | ✅ | Golden + replay unchanged; API tests pass with `FakeLLMClient` | 2026-10-04 ("run phase 3") |
 | 3 | Domain isolation | ✅ (module-level data; inline literals deferred to Phase 4 — see 3.5a) | Golden + replay unchanged; contract test green | 2026-10-04 ("run phase 4") |
-| 4 | Decompose god modules | 🟡 Pass 1 (pure-move splits) in progress | After **each** split: golden + replay unchanged, no new import cycles | |
+| 4 | Decompose god modules | 🟡 Pass 1 ✅ (module splits); Pass 2 (function decomposition) in progress | After **each** split: golden + replay unchanged, no new import cycles | |
 | 5 | Types and API polish | ⬜ | Golden + replay unchanged; mypy clean on new packages | |
 | 6 | Frontend | ⬜ | `npm run build` + `npm run lint`; MSW UI tests (approve + reject flows) | |
 | 7 | Documentation and onboarding | ⬜ | Docs reviewed | |
@@ -97,15 +97,17 @@ Progress against [REFACTORING_PLAN.md](REFACTORING_PLAN.md). Update this file at
 
 | Step | PR | Module | Status | Notes |
 |---|---|---|---|---|
-| 4.1 | 22 | `action_executor.py` → `actions/` (Strategy + Registry) | ⬜ | |
-| 4.2 | 23 | `question_intent.py` → `intent/` (Pipeline) | ⬜ | |
-| 4.3 | 24 | `semantic_validator.py` → `validation/` (Rule Object) | ⬜ | |
-| 4.4 | 25 | `controller.py` → `search/` | ⬜ | |
-| 4.5 | 26 | `query_planner.py` → `planning/` | ⬜ | |
-| 4.6 | 27 | `final_answer.py` → `answer/` | ⬜ | |
-| 4.7 | 28 | `retriever.py` → `value_retrieval/*` | ⬜ | |
-| 4.8 | 29 | `client.py` → adapter modules | ⬜ | |
-| 4.9 | 30 | Remove re-export shims | ⬜ | |
+| 4.1 | 22 | `action_executor.py` → `actions/` (Strategy + Registry) | ✅ | Pass 1: `action_handlers/` (9 files ≤ 721 lines), 64 defs verbatim; patches retargeted to `grounding`. Commit `71cd5ee` |
+| 4.2 | 23 | `question_intent.py` → `intent/` (Pipeline) | ✅ | Pass 1: `intent/` (12 files); `pipeline.py` 1,283 lines = `build_question_intent` alone. Commit `158e39d` |
+| 4.3 | 24 | `semantic_validator.py` → `validation/` (Rule Object) | ✅ | Pass 1: `validation/` + `validation/rules/` (22 files ≤ 741 lines), 128 defs verbatim. Commit `06a93ec` |
+| 4.4 | 25 | `controller.py` → `search/` | ✅ | Pass 1: `search/` (8 files ≤ 679 lines); 6 patches retargeted to `search.recovery`, each proven effective. Commit `c55f5d6` |
+| 4.5 | 26 | `query_planner.py` → `planning/` | ✅ | Pass 1: `planning/` (6 files ≤ 642 lines). Commit `e86755f` |
+| 4.6 | 27 | `final_answer.py` → `answer/` | ✅ | Pass 1: `answer/` (5 files ≤ 663 lines). Commit `6c4ae66` |
+| 4.7 | 28 | `retriever.py` → `value_retrieval/*` | ✅ | Pass 1: `value_retrieval/{phrases,scoring,candidates,fusion}.py`; `retriever.py` 1,329 → 508 lines (index-reading code stays with the `global`). Commit `aedb50b` |
+| 4.8 | 29 | `client.py` → adapter modules | ✅ | Pass 1: `app/llm/{transport,deadline}.py`. Commit `a40eb05` |
+| 4.9 | 30 | Remove re-export shims | ✅ | All imports point at defining modules; 7 facades deleted; stale patches now fail loudly. Commit `6b182d2` |
+| 4.10 | — | Pass 2: decompose the giant functions (Pipeline / Strategy / Rule Object) | 🟡 | 6 functions in progress: `build_question_intent`, `_execute_action_impl`, `build_query_plan`, `QuestionIntent.to_prompt`, `run_mcts_search`, `validate_sql_semantics` + `calculate_semantic_quality` |
+| 4.11 | — | Replace inline table/column literals with `app/domain` references (deferred from 3.5) | ⬜ | |
 | 4.G | — | **Gate** (+ import-linter, no new cycles) | ⬜ | |
 
 ### Phase 5 — Types and API polish
