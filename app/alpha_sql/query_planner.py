@@ -4,22 +4,21 @@ import re
 from dataclasses import dataclass, field
 
 from app.alpha_sql.question_intent import build_question_intent
-
-
-@dataclass(frozen=True)
-class JoinEdge:
-    """One known EPC foreign-key relationship used by the planner."""
-
-    left_table: str
-    left_column: str
-    right_table: str
-    right_column: str
-
-    def to_prompt(self) -> str:
-        return (
-            f"{self.left_table}.{self.left_column} = "
-            f"{self.right_table}.{self.right_column}"
-        )
+from app.domain.catalog import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    JoinEdge,
+    PROJECT_PO,
+    PO_VENDOR,
+    PO_ITEM,
+    ITEM_MATERIAL,
+    PROJECT_EXPENSE,
+    PROJECT_ACTIVITY,
+    ACTIVITY_CONTRACTOR,
+    PROJECT_MILESTONE,
+    ITEM_DELIVERY,
+)
+from app.domain.vocabulary import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    CLAUSE_OUTPUT_PATTERNS as _CLAUSE_OUTPUT_PATTERNS,
+)
 
 
 @dataclass(frozen=True)
@@ -222,28 +221,6 @@ class QueryPlan:
         )
 
 
-# Canonical EPC relationship graph.  These are schema facts, not model guesses.
-PROJECT_PO = JoinEdge("projects", "project_id", "purchase_orders", "project_id")
-PO_VENDOR = JoinEdge("purchase_orders", "vendor_id", "vendors", "vendor_id")
-PO_ITEM = JoinEdge("purchase_orders", "po_id", "purchase_order_items", "po_id")
-ITEM_MATERIAL = JoinEdge(
-    "purchase_order_items", "material_id", "materials", "material_id"
-)
-PROJECT_EXPENSE = JoinEdge("projects", "project_id", "project_expenses", "project_id")
-PROJECT_ACTIVITY = JoinEdge(
-    "projects", "project_id", "construction_activities", "project_id"
-)
-ACTIVITY_CONTRACTOR = JoinEdge(
-    "construction_activities", "contractor_id", "contractors", "contractor_id"
-)
-PROJECT_MILESTONE = JoinEdge(
-    "projects", "project_id", "project_milestones", "project_id"
-)
-ITEM_DELIVERY = JoinEdge(
-    "purchase_order_items", "po_item_id", "material_deliveries", "po_item_id"
-)
-
-
 def _normalize_question_text(question: str) -> str:
     return " ".join(question.lower().strip().split())
 
@@ -349,71 +326,6 @@ def _asks_each_project_expenses(q: str) -> bool:
         _has(q, r"\b(each|every|per)\s+projects?\b")
         and _has(q, r"\b(total\s+)?(expense|expenses|spending|spent)\b")
     )
-
-
-_CLAUSE_OUTPUT_PATTERNS: tuple[
-    tuple[str, str, tuple[str, ...]],
-    ...,
-] = (
-    (
-        "project_name",
-        r"\bprojects?(?:\s+names?)?\b",
-        ("projects",),
-    ),
-    (
-        "po_number",
-        r"\bpo(?:\s+numbers?)?\b|\bpurchase\s+order\s+numbers?\b",
-        ("purchase_orders",),
-    ),
-    (
-        "vendor_name",
-        r"\bvendors?(?:\s+names?)?\b|\bsuppliers?(?:\s+names?)?\b",
-        ("vendors",),
-    ),
-    (
-        "material_name",
-        r"\bmaterials?(?:\s+names?)?\b",
-        ("materials",),
-    ),
-    (
-        "ordered_quantity",
-        r"\bordered\s+quantity\b",
-        ("purchase_order_items",),
-    ),
-    (
-        "delivered_quantity",
-        r"\bdelivered\s+quantity\b|\btotal\s+delivered\b",
-        ("material_deliveries",),
-    ),
-    (
-        "remaining_quantity",
-        r"\bremaining\s+quantity\b|\boutstanding\s+quantity\b",
-        (
-            "purchase_order_items",
-            "material_deliveries",
-        ),
-    ),
-    (
-        "approved_budget",
-        r"\bapproved\s+budgets?\b",
-        ("projects",),
-    ),
-    (
-        "project_status",
-        r"\bproject\s+status\b",
-        ("projects",),
-    ),
-    (
-        "performance_rating",
-        r"\bperformance\s+ratings?\b",
-        ("vendors",),
-    ),
-    (
-        "expense_category",
-        r"\bexpense\s+categor(?:y|ies)\b",
-        ("project_expenses",),
-    ),
-)
 
 
 def _split_question_into_instruction_units(

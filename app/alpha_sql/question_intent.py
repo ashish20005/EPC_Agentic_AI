@@ -5,6 +5,12 @@ import re
 from dataclasses import dataclass, field
 
 from rapidfuzz.distance import Levenshtein
+from app.domain.catalog import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    COLUMN_OWNER_TABLES as _DIRECT_COLUMN_OWNER_TABLES,
+)
+from app.domain.vocabulary import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    PROJECTION_ALIASES as _DIRECT_PROJECTION_ALIASES,
+)
 
 
 @dataclass(frozen=True)
@@ -1519,156 +1525,6 @@ def _direct_output_scopes(question: str) -> list[str]:
             scopes.append(trailing)
 
     return scopes
-
-
-_DIRECT_PROJECTION_ALIASES: tuple[tuple[tuple[str, ...], str], ...] = (
-    (
-        (
-            "expense category",
-            "expense catogery",
-            "expence category",
-            "expence catogery",
-        ),
-        "expense_category",
-    ),
-    (("expense date", "expence date"), "expense_date"),
-    (("location",), "location"),
-    (
-        (
-            "expense amount",
-            "expence amount",
-            "expense amont",
-            "expence amont",
-            "amount",
-        ),
-        "amount",
-    ),
-    (("description",), "description"),
-    (("project id", "project ids"), "project_id"),
-    (("expense id", "expense ids"), "expense_id"),
-    (("project name", "project", "projects"), "project_name"),
-    (("approved budget",), "approved_budget"),
-    (("project status",), "project_status"),
-    (("order date",), "order_date"),
-    (("start date",), "start_date"),
-    (("planned end date", "planned completion date"), "planned_end_date"),
-    (("actual end date", "actual completion date"), "actual_end_date"),
-    (("client name", "client"), "client_name"),
-    (("vendor id", "vendor ids"), "vendor_id"),
-    (("vendor name",), "vendor_name"),
-    (("vendor category",), "vendor_category"),
-    (("contact email",), "contact_email"),
-    (("performance rating",), "performance_rating"),
-    (("material id", "material ids"), "material_id"),
-    (("material category",), "material_category"),
-    (("material unit",), "unit"),
-    (("material name",), "material_name"),
-    (("standard cost",), "standard_cost"),
-    (("contractor id", "contractor ids"), "contractor_id"),
-    (("contractor name", "contractor", "contractors"), "contractor_name"),
-    (
-        ("specialisation", "specialization", "specilisation", "specilization"),
-        "specialisation",
-    ),
-    (("activity id", "activity ids"), "activity_id"),
-    (("activity status",), "activity_status"),
-    (("delay reason", "delay reasons"), "delay_reason"),
-    (("activity name", "activity", "activities"), "activity_name"),
-    (("milestone id", "milestone ids"), "milestone_id"),
-    (("milestone name", "milestone", "milestones"), "milestone_name"),
-    (("milestone planned date",), "planned_date"),
-    (("milestone actual date",), "actual_date"),
-    (("milestone status",), "milestone_status"),
-    (
-        (
-            "po item id",
-            "po item ids",
-            "purchase order item id",
-            "purchase order item ids",
-        ),
-        "po_item_id",
-    ),
-    (("po id", "po ids", "purchase order id", "purchase order ids"), "po_id"),
-    (
-        ("po number", "po numbers", "purchase order number", "purchase order numbers"),
-        "po_number",
-    ),
-    (("po status", "purchase order status"), "po_status"),
-    (
-        ("total amount", "po total amount", "purchase order total amount"),
-        "total_amount",
-    ),
-    (("affected purchase order",), "po_number"),
-    (("ordered quantity",), "ordered_quantity"),
-    (("unit price", "price per unit"), "unit_price"),
-    (("delivered quantity",), "delivered_quantity"),
-    (("expected delivery date",), "expected_delivery_date"),
-    (("actual delivery date",), "actual_delivery_date"),
-    (("delivery id", "delivery ids"), "delivery_id"),
-    (("delivery status",), "delivery_status"),
-    (("inspection status",), "inspection_status"),
-    (
-        ("average completion percentage", "avg completion percentage"),
-        "average_completion_percentage",
-    ),
-    (("completion percentage", "completion percent"), "completion_percentage"),
-)
-
-
-# Canonical ownership for explicit answer/filter fields. This is schema
-# vocabulary, not a list of typo spellings or query-specific values.
-_DIRECT_COLUMN_OWNER_TABLES: dict[str, str] = {
-    "project_id": "projects",
-    "project_name": "projects",
-    "approved_budget": "projects",
-    "project_status": "projects",
-    "start_date": "projects",
-    "planned_end_date": "projects",
-    "actual_end_date": "projects",
-    "client_name": "projects",
-    "location": "projects",
-    "vendor_id": "vendors",
-    "vendor_name": "vendors",
-    "vendor_category": "vendors",
-    "contact_email": "vendors",
-    "performance_rating": "vendors",
-    "material_id": "materials",
-    "material_name": "materials",
-    "material_category": "materials",
-    "unit": "materials",
-    "standard_cost": "materials",
-    "contractor_id": "contractors",
-    "contractor_name": "contractors",
-    "specialisation": "contractors",
-    "activity_name": "construction_activities",
-    "activity_status": "construction_activities",
-    "delay_reason": "construction_activities",
-    "completion_percentage": "construction_activities",
-    "activity_id": "construction_activities",
-    "expense_id": "project_expenses",
-    "expense_category": "project_expenses",
-    "expense_date": "project_expenses",
-    "description": "project_expenses",
-    "milestone_id": "project_milestones",
-    "milestone_name": "project_milestones",
-    "milestone_status": "project_milestones",
-    "planned_date": "project_milestones",
-    "actual_date": "project_milestones",
-    "po_id": "purchase_orders",
-    "po_number": "purchase_orders",
-    "po_status": "purchase_orders",
-    "order_date": "purchase_orders",
-    "expected_delivery_date": "purchase_orders",
-    "total_amount": "purchase_orders",
-    "po_item_id": "purchase_order_items",
-    "ordered_quantity": "purchase_order_items",
-    "unit_price": "purchase_order_items",
-    "delivery_id": "material_deliveries",
-    "delivery_status": "material_deliveries",
-    "inspection_status": "material_deliveries",
-    "actual_delivery_date": "material_deliveries",
-    "delivered_quantity": "material_deliveries",
-}
 
 
 def _schema_token_is_close(user_token: str, canonical_token: str) -> bool:

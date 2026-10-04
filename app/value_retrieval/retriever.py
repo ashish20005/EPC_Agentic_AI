@@ -25,19 +25,15 @@ MAX_QUERY_PHRASE_LENGTH = 4
 MAX_LSH_CANDIDATES = 100
 MAX_RESULTS = 15
 
-# Entity-name columns deserve special treatment when a longer user phrase
-# strongly matches a real database entity.  This lets a phrase such as
-# "solar comp" outrank the weaker single-token category value "Solar".
-ENTITY_NAME_COLUMNS = {
-    "project_name",
-    "vendor_name",
-    "material_name",
-    "contractor_name",
-    "activity_name",
-    "milestone_name",
-}
 
 from app.container import get_embedder
+from app.domain.catalog import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    ENTITY_NAME_COLUMNS,
+)
+from app.domain.vocabulary import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    TABLE_PHRASE_ALIASES,
+    SCHEMA_SYNONYMS,
+)
 
 
 # Reciprocal Rank Fusion configuration.
@@ -78,129 +74,6 @@ STOP_WORDS = {
     "which",
     "who",
     "with",
-}
-
-
-# Natural-language names that map directly
-# to actual database tables.
-TABLE_PHRASE_ALIASES = {
-    "projects": {
-        "project",
-        "projects",
-    },
-    "vendors": {
-        "vendor",
-        "vendors",
-        "supplier",
-        "suppliers",
-    },
-    "materials": {
-        "material",
-        "materials",
-    },
-    "purchase_orders": {
-        "purchase order",
-        "purchase orders",
-        "po",
-        "pos",
-    },
-    "purchase_order_items": {
-        "purchase order item",
-        "purchase order items",
-        "po item",
-        "po items",
-    },
-    "material_deliveries": {
-        # Keep only explicit table phrases here. Generic words such as
-        # "delivery" also occur in column names like expected_delivery_date
-        # and must not hard-restrict value retrieval to this table.
-        "material delivery",
-        "material deliveries",
-    },
-    "contractors": {
-        "contractor",
-        "contractors",
-    },
-    "construction_activities": {
-        "construction activity",
-        "construction activities",
-        "activity",
-        "activities",
-    },
-    "project_expenses": {
-        # Generic words such as "expense" and "cost" are useful semantic
-        # context, but they are too broad for a hard table restriction.
-        "project expense",
-        "project expenses",
-    },
-    "project_milestones": {
-        "project milestone",
-        "project milestones",
-        "milestone",
-        "milestones",
-    },
-}
-
-
-SCHEMA_SYNONYMS = {
-    "project": {
-        "project",
-        "projects",
-    },
-    "vendor": {
-        "vendor",
-        "vendors",
-        "supplier",
-        "suppliers",
-    },
-    "material": {
-        "material",
-        "materials",
-    },
-    "delivery": {
-        "delivery",
-        "deliveries",
-        "delivered",
-    },
-    "activity": {
-        "activity",
-        "activities",
-        "construction",
-    },
-    "milestone": {
-        "milestone",
-        "milestones",
-    },
-    "expense": {
-        "expense",
-        "expenses",
-        "cost",
-        "costs",
-    },
-    "purchase": {
-        "purchase",
-        "order",
-        "orders",
-        "po",
-    },
-    "contractor": {
-        "contractor",
-        "contractors",
-    },
-    "status": {
-        "status",
-        "active",
-        "completed",
-        "pending",
-        "delayed",
-        "cancelled",
-        "approved",
-    },
-    "name": {
-        "name",
-        "named",
-        "called",
-    },
 }
 
 

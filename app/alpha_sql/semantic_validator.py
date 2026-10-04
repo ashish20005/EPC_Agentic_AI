@@ -16,6 +16,12 @@ from app.database.schema_reader import (
     get_table_columns,
     read_database_schema,
 )
+from app.domain.catalog import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    ENTITY_IDENTIFIER_COLUMNS,
+)
+from app.domain.vocabulary import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    COLUMN_ALIASES,
+)
 
 
 @dataclass
@@ -41,79 +47,6 @@ class SQLSemanticValidationResult:
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     quality_score: float = 1.0
-
-
-COLUMN_ALIASES: dict[str, str] = {
-    "approved budget": "approved_budget",
-    "budget": "approved_budget",
-    "project status": "project_status",
-    "status": "project_status",
-    "project name": "project_name",
-    "name": "project_name",
-    "start date": "start_date",
-    "planned end date": "planned_end_date",
-    "planned completion date": "planned_end_date",
-    "actual end date": "actual_end_date",
-    "actual completion date": "actual_end_date",
-    "milestone planned date": "planned_date",
-    "milestone actual date": "actual_date",
-    "client name": "client_name",
-    "client": "client_name",
-    "location": "location",
-    "expense": "amount",
-    "expenses": "amount",
-    "expense amount": "amount",
-    "amount": "amount",
-    "expense date": "expense_date",
-    "expense category": "expense_category",
-    "description": "description",
-    "specialisation": "specialisation",
-    "specialization": "specialisation",
-    "specilisation": "specialisation",
-    "specilization": "specialisation",
-}
-
-
-ENTITY_IDENTIFIER_COLUMNS: tuple[
-    tuple[tuple[str, ...], str],
-    ...,
-] = (
-    (
-        (
-            "project",
-            "projects",
-        ),
-        "project_name",
-    ),
-    (
-        (
-            "material",
-            "materials",
-        ),
-        "material_name",
-    ),
-    (
-        (
-            "vendor",
-            "vendors",
-        ),
-        "vendor_name",
-    ),
-    (
-        (
-            "contractor",
-            "contractors",
-        ),
-        "contractor_name",
-    ),
-    (
-        (
-            "activity",
-            "activities",
-        ),
-        "activity_name",
-    ),
-)
 
 
 def normalize_sql_fragment(

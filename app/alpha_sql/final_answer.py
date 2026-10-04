@@ -8,6 +8,11 @@ from typing import Any
 
 from app.settings import env_bool
 from app.container import get_llm
+from app.domain.vocabulary import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    COLUMN_LABELS,
+    ANSWER_IDENTITY_COLUMNS as IDENTITY_COLUMNS,
+    PREFERRED_DETAIL_COLUMNS,
+)
 
 
 # ------------------------------------------------------------------
@@ -25,103 +30,6 @@ from app.container import get_llm
 FINAL_ANSWER_USE_LLM_ENV = "FINAL_ANSWER_USE_LLM"
 DEFAULT_LLM_MAX_TOKENS = 220
 DEFAULT_MAX_SUMMARY_ROWS = 8
-
-
-COLUMN_LABELS: dict[str, str] = {
-    "project_id": "project ID",
-    "project_name": "project",
-    "client_name": "client",
-    "location": "location",
-    "start_date": "start date",
-    "planned_start_date": "planned start date",
-    "actual_start_date": "actual start date",
-    "planned_end_date": "planned end date",
-    "actual_end_date": "actual end date",
-    "approved_budget": "approved budget",
-    "project_status": "project status",
-    "vendor_id": "vendor ID",
-    "vendor_name": "vendor",
-    "vendor_category": "vendor category",
-    "performance_rating": "performance rating",
-    "material_id": "material ID",
-    "material_name": "material",
-    "material_category": "material category",
-    "unit": "unit",
-    "standard_cost": "standard cost",
-    "po_id": "purchase order ID",
-    "po_number": "purchase order",
-    "order_date": "order date",
-    "expected_delivery_date": "expected delivery date",
-    "total_amount": "total amount",
-    "po_status": "purchase order status",
-    "ordered_quantity": "ordered quantity",
-    "unit_price": "unit price",
-    "delivery_status": "delivery status",
-    "inspection_status": "inspection status",
-    "actual_delivery_date": "actual delivery date",
-    "delivered_quantity": "delivered quantity",
-    "contractor_id": "contractor ID",
-    "contractor_name": "contractor",
-    "activity_id": "activity ID",
-    "activity_name": "activity",
-    "activity_status": "activity status",
-    "completion_percentage": "completion percentage",
-    "delay_reason": "delay reason",
-    "expense_category": "expense category",
-    "expense_date": "expense date",
-    "amount": "amount",
-    "total_expense": "total expense",
-    "total_expenses": "total expenses",
-    "total_po_amount": "total purchase order amount",
-    "difference": "difference",
-    "percentage_spent": "percentage spent",
-    "category_expense": "category expense",
-    "milestone_name": "milestone",
-    "milestone_status": "milestone status",
-    "result_scope": "result scope",
-    "project_material_name": "project-level material",
-    "project_po_number": "project-level purchase order",
-}
-
-
-IDENTITY_COLUMNS: tuple[str, ...] = (
-    "project_name",
-    "vendor_name",
-    "po_number",
-    "material_name",
-    "contractor_name",
-    "activity_name",
-    "milestone_name",
-    "expense_category",
-)
-
-
-PREFERRED_DETAIL_COLUMNS: tuple[str, ...] = (
-    "project_name",
-    "vendor_name",
-    "po_number",
-    "material_name",
-    "contractor_name",
-    "activity_name",
-    "activity_status",
-    "completion_percentage",
-    "planned_start_date",
-    "planned_end_date",
-    "actual_start_date",
-    "actual_end_date",
-    "delay_reason",
-    "expense_category",
-    "total_expenses",
-    "total_expense",
-    "approved_budget",
-    "percentage_spent",
-    "total_po_amount",
-    "difference",
-    "performance_rating",
-    "ordered_quantity",
-    "po_status",
-    "project_status",
-)
 
 
 def _environment_flag(

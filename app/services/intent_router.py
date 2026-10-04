@@ -1,52 +1,14 @@
 import re
 from enum import Enum
+from app.domain.vocabulary import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    DATABASE_KEYWORDS,
+)
 
 
 class MessageIntent(str, Enum):
     GENERAL_CHAT = "general_chat"
     DATABASE_QUERY = "database_query"
     CLASSIFICATION = "classification"
-
-
-DATABASE_KEYWORDS = {
-    "project",
-    "projects",
-    "budget",
-    "budgets",
-    "approved budget",
-    "actual cost",
-    "expense",
-    "expenses",
-    "vendor",
-    "vendors",
-    "supplier",
-    "suppliers",
-    "material",
-    "materials",
-    "activity",
-    "activities",
-    "milestone",
-    "milestones",
-    "purchase order",
-    "purchase orders",
-    "delivery",
-    "deliveries",
-    "incident",
-    "incidents",
-    "drawing",
-    "drawings",
-    "schedule",
-    "delayed",
-    "overdue",
-    "active projects",
-    "completed projects",
-    "pending projects",
-    "database",
-    "table",
-    "tables",
-    "record",
-    "records",
-}
 
 
 DATABASE_REQUEST_PATTERNS = {

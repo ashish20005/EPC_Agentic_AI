@@ -46,6 +46,13 @@ from app.value_retrieval.retriever import (
 )
 from app.container import get_llm
 from app.alpha_sql.context import current_search_context
+from app.domain.catalog import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    ENTITY_LOOKUP_COLUMN_PATTERNS,
+)
+from app.domain.vocabulary import (  # noqa: F401  (schema knowledge, plan step 3.5)
+    GENERIC_ENTITY_TARGET_WORDS as _GENERIC_ENTITY_TARGET_WORDS,
+    FILTER_PREDICATE_FIELD_WORDS as _FILTER_PREDICATE_FIELD_WORDS,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -1649,85 +1656,6 @@ def validate_sql_value_grounding(
         )
 
     return errors
-
-
-ENTITY_LOOKUP_COLUMN_PATTERNS: tuple[tuple[str, str], ...] = (
-    (r"\bmaterials?\b|\bmaterial[_\s]+(?:ids?|names?|cost)\b", "material_name"),
-    (r"\bvendors?\b|\bsuppliers?\b|\bvendor[_\s]+(?:ids?|names?)\b", "vendor_name"),
-    (r"\bcontractors?\b|\bcontractor[_\s]+(?:ids?|names?)\b", "contractor_name"),
-    (r"\bprojects?\b|\bproject[_\s]+(?:ids?|names?)\b", "project_name"),
-    (r"\bactivities?\b|\bactivity[_\s]+(?:ids?|names?)\b", "activity_name"),
-    (r"\bmilestones?\b|\bmilestone[_\s]+(?:ids?|names?)\b", "milestone_name"),
-)
-
-
-_GENERIC_ENTITY_TARGET_WORDS = {
-    "a",
-    "all",
-    "an",
-    "any",
-    "each",
-    "every",
-    "my",
-    "that",
-    "the",
-    "this",
-    "active",
-    "activity",
-    "activities",
-    "completed",
-    "contractor",
-    "contractors",
-    "delayed",
-    "details",
-    "highest",
-    "id",
-    "ids",
-    "least",
-    "lowest",
-    "material",
-    "materials",
-    "milestone",
-    "milestones",
-    "most",
-    "name",
-    "names",
-    "order",
-    "orders",
-    "project",
-    "projects",
-    "purchase",
-    "responsible",
-    "status",
-    "vendor",
-    "vendors",
-}
-
-
-_FILTER_PREDICATE_FIELD_WORDS = {
-    "amount",
-    "budget",
-    "category",
-    "completion",
-    "cost",
-    "count",
-    "date",
-    "duration",
-    "email",
-    "id",
-    "ids",
-    "location",
-    "number",
-    "percent",
-    "percentage",
-    "progress",
-    "quantity",
-    "rating",
-    "reason",
-    "specialisation",
-    "specialization",
-    "status",
-}
 
 
 _FILTER_PREDICATE_RELATION_WORDS = {
