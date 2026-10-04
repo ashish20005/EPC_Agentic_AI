@@ -2,9 +2,12 @@
 Build the golden corpus (plan step 0.5) from string literals in the legacy
 ``scripts/test_*.py`` files plus the UI example questions.
 
-Run once: ``python -m tests.fixtures.build_corpus``. The output,
-``tests/fixtures/corpus.json``, is committed and is itself part of the golden
-inputs, so only regenerate it in a change that is about the corpus.
+The output, ``tests/fixtures/corpus.json``, is committed and is itself part of
+the golden inputs: treat it as frozen. The 45 ported scripts were deleted from
+``scripts/`` after Phase 1, so running this builder today only sees
+``scripts/legacy/`` and would produce a SMALLER corpus. To regenerate the
+original, run it on a checkout from before that deletion (commit tagged in
+docs/REFACTORING_TRACKER.md), and only in a change that is about the corpus.
 """
 
 from __future__ import annotations
