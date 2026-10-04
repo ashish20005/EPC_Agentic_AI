@@ -16,6 +16,7 @@ import pytest
 
 from app.alpha_sql import action_executor as ae
 from app.alpha_sql import controller
+from app.alpha_sql.action_handlers import grounding
 from app.alpha_sql.search import recovery
 from app.alpha_sql.actions import ActionType
 from app.alpha_sql.question_intent import (
@@ -94,7 +95,7 @@ def test_v15_filter_predicates_are_not_entity_lookups(monkeypatch):
     """From test_intent_filter_v15: 'location kochi' is a filter, not a named entity."""
 
     # The script ran these helpers with detect_referenced_tables stubbed out.
-    monkeypatch.setattr(ae, "detect_referenced_tables", lambda _question: set())
+    monkeypatch.setattr(grounding, "detect_referenced_tables", lambda _question: set())
 
     assert ae._looks_like_filter_predicate("location kochi") is True
     assert ae._looks_like_filter_predicate("status Active") is True
@@ -105,7 +106,7 @@ def test_v15_typoed_vendor_name_uses_typed_fallback(monkeypatch):
     """From test_intent_filter_v15: a typoed 'vender nam X' still binds to vendor_name."""
 
     monkeypatch.setattr(
-        ae,
+        grounding,
         "detect_referenced_tables",
         lambda q: {"vendors"} if "vender" in q.casefold() else set(),
     )

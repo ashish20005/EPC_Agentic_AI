@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import pytest
 
 import app.alpha_sql.action_executor as action_executor
+from app.alpha_sql.action_handlers import grounding
 
 pytestmark = pytest.mark.unit
 
@@ -58,7 +59,7 @@ def test_completion_filter_no_longer_forces_contractor_grounding(monkeypatch) ->
     # still falsely treated as an explicit contractor lookup, the fail-closed
     # validator will emit the exact grounding error seen in the runtime log.
     monkeypatch.setattr(
-        action_executor, "retrieve_relevant_values", lambda **_kwargs: []
+        grounding, "retrieve_relevant_values", lambda **_kwargs: []
     )
     state = SimpleNamespace(question=FILTER_QUESTION)
     errors = action_executor.validate_required_retrieved_entity_filter(
@@ -89,7 +90,7 @@ def test_real_named_entity_lookups_still_detected() -> None:
 
 def test_fail_closed_behavior_is_preserved_for_real_entity_lookup(monkeypatch) -> None:
     monkeypatch.setattr(
-        action_executor, "retrieve_relevant_values", lambda **_kwargs: []
+        grounding, "retrieve_relevant_values", lambda **_kwargs: []
     )
     state = SimpleNamespace(
         question=(
