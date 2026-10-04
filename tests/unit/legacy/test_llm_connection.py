@@ -26,13 +26,13 @@ MESSAGES = [
 
 
 @pytest.mark.unit
-def test_llm_connection_unreachable_endpoint_raises(fake_llm) -> None:
-    # fake_llm keeps the real client in ``_real``. conftest points the real
-    # client at a closed loopback port, so no request leaves the machine.
-    real_generate_chat_completion = fake_llm._real
+def test_llm_connection_unreachable_endpoint_raises() -> None:
+    # The real adapter, pointed by conftest at a closed loopback port, so no
+    # request leaves the machine.
+    from app.adapters.llm.wrench_chat import WrenchChatClient
 
     with pytest.raises(LLMConnectionError):
-        real_generate_chat_completion(
+        WrenchChatClient().complete(
             messages=MESSAGES,
             temperature=0.0,
             max_tokens=50,

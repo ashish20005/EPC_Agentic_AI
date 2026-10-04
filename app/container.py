@@ -1,0 +1,61 @@
+"""
+Composition root (plan steps 2.1-2.5).
+
+The one place where the real adapters for the outside world are created and
+handed to the rest of the app. Nothing is built on import: the default
+container is created on first use. Tests replace parts of it with
+``override(llm=FakeLLMClient(...))`` instead of monkeypatching modules.
+"""
+
+from __future__ import annotations
+
+import threading
+from dataclasses import dataclass, replace
+from typing import Callable
+
+from app.ports.llm import LLMClient
+
+
+@dataclass(frozen=True)
+class Container:
+    llm: LLMClient
+
+
+def _build_default() -> Container:
+    from app.adapters.llm.wrench_chat import WrenchChatClient
+
+    return Container(llm=WrenchChatClient())
+
+
+_container: Container | None = None
+_lock = threading.Lock()
+
+
+def get_container() -> Container:
+    global _container
+
+    with _lock:
+        if _container is None:
+            _container = _build_default()
+        return _container
+
+
+def override(**parts) -> Callable[[], None]:
+    """Replace some adapters (tests). Returns a function that restores them."""
+
+    global _container
+
+    previous = get_container()
+    with _lock:
+        _container = replace(previous, **parts)
+
+    def restore() -> None:
+        global _container
+        with _lock:
+            _container = previous
+
+    return restore
+
+
+def get_llm() -> LLMClient:
+    return get_container().llm

@@ -23,12 +23,10 @@ def test_message_without_history_is_unchanged() -> None:
     assert used is False
 
 
-def test_follow_up_is_resolved_with_history(monkeypatch) -> None:
-    # Same patch as the script: the chat module's LLM function returns the rewrite.
-    monkeypatch.setattr(
-        chat_module,
-        "generate_chat_completion",
-        lambda **_: "show me the unit price for the material Gate Valve",
+def test_follow_up_is_resolved_with_history(fake_llm) -> None:
+    # The injected fake LLM returns the rewrite (was a module monkeypatch).
+    fake_llm.script = (
+        lambda _label, _messages: "show me the unit price for the material Gate Valve"
     )
 
     resolved, used = chat_module._resolve_message_with_history(

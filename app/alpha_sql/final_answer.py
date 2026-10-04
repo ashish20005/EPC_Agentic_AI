@@ -6,8 +6,8 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
-from app.llm.client import generate_chat_completion
 from app.settings import env_bool
+from app.container import get_llm
 
 
 # ------------------------------------------------------------------
@@ -1109,7 +1109,7 @@ Write the final user-facing answer now.
 """.strip()
 
     try:
-        response = generate_chat_completion(
+        response = get_llm().complete(
             messages=[
                 {
                     "role": "system",

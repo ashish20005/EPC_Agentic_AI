@@ -16,9 +16,7 @@ because several modules read them at import time.
 
 from __future__ import annotations
 
-import importlib
 import os
-import pkgutil
 import random
 import sqlite3
 import tempfile
@@ -47,7 +45,7 @@ os.environ["MCTS_RECOVERY_PARALLEL_WORKERS"] = "1"
 os.environ["ALPHASQL_ACTION_TRACE_DIR"] = _TRACE_DIR
 os.environ["FINAL_ANSWER_USE_LLM"] = "false"
 
-from tests.fakes.fake_llm import FakeLLMClient, install_fake_llm  # noqa: E402
+from app.adapters.llm.fake import FakeLLMClient  # noqa: E402
 from tests.fakes.hashing_embedder import HashingEmbedder  # noqa: E402
 from tests.golden import snapshot  # noqa: E402
 
@@ -90,13 +88,6 @@ def pytest_collection_modifyitems(config, items):
         for marker, option in _OPT_IN_MARKERS.items():
             if marker in item.keywords and not config.getoption(option):
                 item.add_marker(pytest.mark.skip(reason=f"needs {option}"))
-
-
-def _import_all_app_modules() -> None:
-    import app
-
-    for module_info in pkgutil.walk_packages(app.__path__, prefix="app."):
-        importlib.import_module(module_info.name)
 
 
 def build_test_database(path: Path) -> None:
@@ -202,11 +193,12 @@ def fake_llm(request):
         yield None
         return
 
-    _import_all_app_modules()
+    from app import container
+
     fake = FakeLLMClient(mode="scripted", script=_offline_script)
-    uninstall = install_fake_llm(fake)
+    restore = container.override(llm=fake)
     yield fake
-    uninstall()
+    restore()
 
 
 @pytest.fixture(autouse=True)

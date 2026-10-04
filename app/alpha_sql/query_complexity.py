@@ -6,8 +6,8 @@ import re
 from dataclasses import dataclass
 from enum import Enum
 from typing import Any
+from app.container import get_llm
 
-from app.llm.client import generate_chat_completion
 
 
 DEFAULT_SIMPLE_ROLLOUTS = 6
@@ -476,7 +476,7 @@ Do not generate SQL and do not answer the database question.
 """
 
     try:
-        response = generate_chat_completion(
+        response = get_llm().complete(
             messages=[
                 {
                     "role": "system",

@@ -7,9 +7,10 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from app.llm.client import LLMConnectionError, generate_chat_completion
+from app.llm.client import LLMConnectionError
 from app.services.general_chat import generate_general_reply
 from app.services.intent_router import MessageIntent, classify_message
+from app.container import get_llm
 
 
 logger = logging.getLogger(__name__)
@@ -185,7 +186,7 @@ def _resolve_message_with_history(
     )
 
     try:
-        generated = generate_chat_completion(
+        generated = get_llm().complete(
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},

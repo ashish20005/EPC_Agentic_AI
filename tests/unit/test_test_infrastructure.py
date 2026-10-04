@@ -17,29 +17,41 @@ def test_database_is_a_private_seeded_copy(test_database):
         assert db.execute("SELECT COUNT(*) FROM projects").fetchone()[0] > 0
 
 
-def test_every_llm_caller_is_patched(fake_llm):
-    import app.alpha_sql.action_executor as action_executor
-    import app.api.chat as chat
-    import app.llm.client as client
+def test_the_container_serves_the_fake_llm(fake_llm):
+    from app.container import get_llm
 
-    assert action_executor.generate_chat_completion == fake_llm.generate_chat_completion
-    assert chat.generate_chat_completion == fake_llm.generate_chat_completion
-    assert client.generate_chat_completion == fake_llm.generate_chat_completion
+    assert get_llm() is fake_llm
+
+
+def test_no_module_calls_the_http_client_directly():
+    """Every LLM call must go through the port (plan step 2.1)."""
+
+    import re
+    from pathlib import Path
+
+    app_dir = Path(__file__).resolve().parents[2] / "app"
+    offenders = [
+        str(path.relative_to(app_dir))
+        for path in app_dir.rglob("*.py")
+        if path.name not in {"client.py", "wrench_chat.py"}
+        and re.search(r"\bgenerate_chat_completion\b", path.read_text(encoding="utf-8"))
+    ]
+    assert offenders == []
 
 
 def test_default_fake_fails_like_an_unreachable_endpoint(fake_llm):
-    from app.llm.client import LLMConnectionError, generate_chat_completion  # noqa: F401
-    import app.alpha_sql.query_complexity as qc
+    from app.container import get_llm
+    from app.llm.client import LLMConnectionError
 
     with pytest.raises(LLMConnectionError):
-        qc.generate_chat_completion(messages=[{"role": "user", "content": "hi"}])
+        get_llm().complete(messages=[{"role": "user", "content": "hi"}])
 
 
 def test_scripted_fake_records_calls(fake_llm):
-    import app.api.chat as chat
+    from app.container import get_llm
 
     fake_llm.script = lambda label, messages: "pong"
-    reply = chat.generate_chat_completion(
+    reply = get_llm().complete(
         messages=[{"role": "user", "content": "ping"}], request_label="T"
     )
     assert reply == "pong"
@@ -56,9 +68,9 @@ def test_replay_mode_reports_misses(tmp_path):
     )
 
     fake = FakeLLMClient(mode="replay", recordings_path=recordings)
-    assert fake.generate_chat_completion(messages, request_label="A5") == "SELECT 1"
+    assert fake.complete(messages, request_label="A5") == "SELECT 1"
     with pytest.raises(LLMConnectionError):
-        fake.generate_chat_completion(messages, request_label="A6")
+        fake.complete(messages, request_label="A6")
     assert fake.misses == [request_key("A6", messages)]
 
 

@@ -6,8 +6,8 @@ import unicodedata
 
 from app.llm.client import (
     LLMConnectionError,
-    generate_chat_completion,
 )
+from app.container import get_llm
 
 
 logger = logging.getLogger(__name__)
@@ -293,7 +293,7 @@ def generate_general_reply(
         return instant_reply
 
     try:
-        response = generate_chat_completion(
+        response = get_llm().complete(
             messages=[
                 {
                     "role": "system",

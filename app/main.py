@@ -21,13 +21,13 @@ from app.llm.text_to_sql import (
     generate_baseline_sql,
 )
 from app.llm.client import (
-    generate_chat_completion,
     LLMConnectionError,
 )
 from app.value_retrieval.retriever import (
     get_embedding_model,
     get_value_index,
 )
+from app.container import get_llm
 
 
 configure_logging()
@@ -174,7 +174,7 @@ def llm_health_check() -> dict[str, str]:
 
     try:
         # A very small, fast request to verify connectivity.
-        response = generate_chat_completion(
+        response = get_llm().complete(
             messages=[
                 {"role": "system", "content": "You are a tiny health-check assistant."},
                 {"role": "user", "content": "Reply: ok"},

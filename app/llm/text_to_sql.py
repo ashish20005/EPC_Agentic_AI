@@ -8,12 +8,12 @@ from app.database.schema_reader import (
 )
 from app.llm.client import (
     LLMConnectionError,
-    generate_chat_completion,
 )
 from app.llm.response_parser import (
     SQLParsingError,
     extract_sql_from_response,
 )
+from app.container import get_llm
 
 
 SYSTEM_PROMPT = """
@@ -80,7 +80,7 @@ Return only SQL.
     ]
 
     try:
-        raw_response = generate_chat_completion(
+        raw_response = get_llm().complete(
             messages=messages,
             temperature=0.0,
             max_tokens=800,

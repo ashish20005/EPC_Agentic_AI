@@ -37,7 +37,6 @@ from app.alpha_sql.action_trace import (
 )
 from app.database.query_executor import execute_safe_query
 from app.database.schema_reader import read_database_schema
-from app.llm.client import generate_chat_completion
 from app.llm.response_parser import extract_sql_from_response
 from app.value_retrieval.retriever import (
     detect_referenced_tables,
@@ -45,6 +44,7 @@ from app.value_retrieval.retriever import (
     is_strong_entity_grounding_candidate,
     retrieve_relevant_values,
 )
+from app.container import get_llm
 
 
 logger = logging.getLogger(__name__)
@@ -440,7 +440,7 @@ def prepare_shared_support_plan(
         return True
 
     try:
-        response = generate_chat_completion(
+        response = get_llm().complete(
             messages=[
                 {
                     "role": "system",
@@ -546,7 +546,7 @@ def _generate_chat_completion_text(
     last_problem = "LLM returned no text."
 
     for attempt in range(2):
-        response = generate_chat_completion(
+        response = get_llm().complete(
             messages=messages,
             temperature=temperature,
             max_tokens=max_tokens,
