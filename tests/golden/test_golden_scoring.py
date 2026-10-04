@@ -29,7 +29,14 @@ from typing import Any
 import pytest
 
 from app import config
-from app.alpha_sql import expansion, reward, selection
+from app.alpha_sql import expansion, selection
+from app.alpha_sql.scoring import (
+    execution_results,
+    question_signals,
+    reward_cache,
+    sql_fingerprint,
+    terminal_reward,
+)
 from app.alpha_sql.search import candidates as controller_candidates
 from app.alpha_sql.search import early_stop as controller_early_stop
 from app.alpha_sql.search import policy
@@ -55,9 +62,9 @@ def load_corpus() -> dict[str, list[str]]:
 def _clear_reward_cache():
     """The reward cache is module-global; start every test empty."""
 
-    reward.clear_reward_cache()
+    reward_cache.clear_reward_cache()
     yield
-    reward.clear_reward_cache()
+    reward_cache.clear_reward_cache()
 
 
 def run(function, *args, **kwargs) -> Any:
@@ -539,9 +546,9 @@ def test_sql_text_helpers_over_corpus():
     snapshot = {}
     for sql in sql_list:
         snapshot[sql] = {
-            "reward.normalize_sql_text": run(reward.normalize_sql_text, sql),
+            "reward.normalize_sql_text": run(sql_fingerprint.normalize_sql_text, sql),
             "reward.sql_has_numeric_comparison_operator": run(
-                reward.sql_has_numeric_comparison_operator, sql
+                question_signals.sql_has_numeric_comparison_operator, sql
             ),
             "controller.normalize_sql": run(controller_candidates.normalize_sql, sql),
             "controller.remove_sql_comments": run(sql_text.remove_sql_comments, sql),
@@ -598,16 +605,16 @@ def test_question_helpers_over_corpus():
     for question in questions:
         snapshot[question] = {
             "question_requires_order_sensitive_result": run(
-                reward.question_requires_order_sensitive_result, question
+                execution_results.question_requires_order_sensitive_result, question
             ),
             "question_requires_grouped_total": run(
-                reward.question_requires_grouped_total, question
+                question_signals.question_requires_grouped_total, question
             ),
             "question_requires_ranked_total": run(
-                reward.question_requires_ranked_total, question
+                question_signals.question_requires_ranked_total, question
             ),
             "question_has_numeric_comparison": run(
-                reward.question_has_numeric_comparison, question
+                question_signals.question_has_numeric_comparison, question
             ),
         }
     assert_golden("scoring__question_helpers", snapshot)
@@ -629,7 +636,7 @@ def test_sql_contains_quoted_phrase():
         {
             "sql": sql,
             "phrase": phrase,
-            "result": run(reward.sql_contains_quoted_phrase, sql, phrase),
+            "result": run(question_signals.sql_contains_quoted_phrase, sql, phrase),
         }
         for sql, phrase in cases
     ]
@@ -671,13 +678,13 @@ def test_execution_result_fingerprints():
     snapshot = {}
     for name, result in EXECUTION_RESULTS.items():
         snapshot[name] = {
-            "execution_result_is_valid": run(reward.execution_result_is_valid, result),
-            "extract_execution_answer": run(reward.extract_execution_answer, result),
+            "execution_result_is_valid": run(execution_results.execution_result_is_valid, result),
+            "extract_execution_answer": run(execution_results.extract_execution_answer, result),
             "normalize_execution_result(ordered)": run(
-                reward.normalize_execution_result, result, preserve_row_order=True
+                execution_results.normalize_execution_result, result, preserve_row_order=True
             ),
             "normalize_execution_result(unordered)": run(
-                reward.normalize_execution_result, result, preserve_row_order=False
+                execution_results.normalize_execution_result, result, preserve_row_order=False
             ),
         }
         if isinstance(result, dict):
@@ -697,34 +704,34 @@ def per_node_scores(s: NodeSet) -> dict[str, Any]:
 
     scores = {}
     for node in s.nodes:
-        reward.clear_reward_cache()
+        reward_cache.clear_reward_cache()
         scores[s.label(node)] = {
             "sql": node.state.current_sql(),
             "path": [action.value for action in node.get_path_actions()],
             "is_valid_terminal_node": controller_candidates.is_valid_terminal_node(node),
-            "get_result_fingerprint": run(reward.get_result_fingerprint, node),
+            "get_result_fingerprint": run(execution_results.get_result_fingerprint, node),
             "get_sql_candidate_fingerprint": run(
-                reward.get_sql_candidate_fingerprint, node
+                sql_fingerprint.get_sql_candidate_fingerprint, node
             ),
             "calculate_semantic_quality_score": run(
-                reward.calculate_semantic_quality_score, node.state
+                terminal_reward.calculate_semantic_quality_score, node.state
             ),
             "calculate_legacy_test_reward": run(
-                reward.calculate_legacy_test_reward, node, s.nodes
+                terminal_reward.calculate_legacy_test_reward, node, s.nodes
             ),
             "calculate_provisional_rollout_reward(alone)": run(
-                reward.calculate_provisional_rollout_reward, node
+                terminal_reward.calculate_provisional_rollout_reward, node
             ),
             "calculate_provisional_rollout_reward(peers)": run(
-                reward.calculate_provisional_rollout_reward, node, s.nodes
+                terminal_reward.calculate_provisional_rollout_reward, node, s.nodes
             ),
             "calculate_terminal_reward(alone)": run(
-                reward.calculate_terminal_reward, node
+                terminal_reward.calculate_terminal_reward, node
             ),
             "calculate_terminal_reward(peers)": run(
-                reward.calculate_terminal_reward, node, s.nodes
+                terminal_reward.calculate_terminal_reward, node, s.nodes
             ),
-            "cached_reward_details": reward.get_cached_reward_details(node),
+            "cached_reward_details": reward_cache.get_cached_reward_details(node),
         }
     return scores
 
@@ -734,8 +741,8 @@ def test_rewards_for_node_sets(scenario):
     s = SCENARIOS[scenario]()
     snapshot = {"question": s.root.state.question, "nodes": per_node_scores(s)}
 
-    reward.clear_reward_cache()
-    scored = run(reward.score_terminal_nodes, s.nodes)
+    reward_cache.clear_reward_cache()
+    scored = run(terminal_reward.score_terminal_nodes, s.nodes)
     if isinstance(scored, list):
         scored = [[s.label(node), score] for node, score in scored]
     snapshot["score_terminal_nodes"] = scored
@@ -751,7 +758,7 @@ def test_ranking_and_confidence_for_node_sets(scenario):
         s, ranking.rank_valid_distinct_candidates(s.nodes)
     )
 
-    reward.clear_reward_cache()
+    reward_cache.clear_reward_cache()
     s = SCENARIOS[scenario]()
     ranked = ranking.rank_distinct_candidates(s.nodes)
     snapshot["rank_distinct_candidates"] = describe_candidates(s, ranked)
@@ -759,7 +766,7 @@ def test_ranking_and_confidence_for_node_sets(scenario):
         s, ranking.fill_with_independent_valid_rollouts(s.nodes, ranked)
     )
 
-    reward.clear_reward_cache()
+    reward_cache.clear_reward_cache()
     s = SCENARIOS[scenario]()
     representative = run(controller_candidates.choose_representative_node, s.nodes, s.nodes)
     if isinstance(representative, tuple):
@@ -768,7 +775,7 @@ def test_ranking_and_confidence_for_node_sets(scenario):
 
     # rank_full_budget_hitl_candidates writes hitl_* keys into the execution
     # payloads, so it gets its own fresh node set and runs last.
-    reward.clear_reward_cache()
+    reward_cache.clear_reward_cache()
     s = SCENARIOS[scenario]()
     snapshot["rank_full_budget_hitl_candidates"] = describe_candidates(
         s, ranking.rank_full_budget_hitl_candidates(s.nodes)
@@ -809,15 +816,15 @@ def test_reward_cache_and_errors():
     s = scenario_invalid_peers()
     target, peer = s.nodes[0], s.nodes[1]
     snapshot = {
-        "first_alone": reward.calculate_terminal_reward(target),
-        "with_peer": reward.calculate_terminal_reward(
+        "first_alone": terminal_reward.calculate_terminal_reward(target),
+        "with_peer": terminal_reward.calculate_terminal_reward(
             target, terminal_nodes=[target, peer]
         ),
-        "alone_after_peer_call(cached)": reward.calculate_terminal_reward(target),
-        "alone_forced": reward.calculate_terminal_reward(
+        "alone_after_peer_call(cached)": terminal_reward.calculate_terminal_reward(target),
+        "alone_forced": terminal_reward.calculate_terminal_reward(
             target, force_recalculate=True
         ),
-        "cached_details": reward.get_cached_reward_details(target),
+        "cached_details": reward_cache.get_cached_reward_details(target),
     }
 
     non_terminal = NodeSet(VENDORS_QUESTION).add(
@@ -828,14 +835,14 @@ def test_reward_cache_and_errors():
     )
     snapshot["non_terminal"] = {
         "calculate_terminal_reward": run(
-            reward.calculate_terminal_reward, non_terminal
+            terminal_reward.calculate_terminal_reward, non_terminal
         ),
         "calculate_provisional_rollout_reward": run(
-            reward.calculate_provisional_rollout_reward, non_terminal
+            terminal_reward.calculate_provisional_rollout_reward, non_terminal
         ),
-        "get_result_fingerprint": run(reward.get_result_fingerprint, non_terminal),
+        "get_result_fingerprint": run(execution_results.get_result_fingerprint, non_terminal),
         "get_sql_candidate_fingerprint": run(
-            reward.get_sql_candidate_fingerprint, non_terminal
+            sql_fingerprint.get_sql_candidate_fingerprint, non_terminal
         ),
     }
     snapshot["choose_representative_node(empty)"] = run(
@@ -856,14 +863,14 @@ def test_combine_runtime_reward_grid():
         for consistency in [-1.0, 0.0, 0.5, 1.0, 2.0]:
             for support in [0.0, 0.5, 1.0, 3.0]:
                 key = f"semantic={semantic},consistency={consistency},support={support}"
-                snapshot[key] = reward.combine_runtime_reward(
+                snapshot[key] = terminal_reward.combine_runtime_reward(
                     semantic, consistency, support
                 )
-    snapshot["default_support"] = reward.combine_runtime_reward(0.8, 0.5)
+    snapshot["default_support"] = terminal_reward.combine_runtime_reward(0.8, 0.5)
     snapshot["weights"] = [
-        reward.RUNTIME_SEMANTIC_BASE_WEIGHT,
-        reward.RUNTIME_CONSISTENCY_WEIGHT,
-        reward.RUNTIME_SQL_SUPPORT_WEIGHT,
+        terminal_reward.RUNTIME_SEMANTIC_BASE_WEIGHT,
+        terminal_reward.RUNTIME_CONSISTENCY_WEIGHT,
+        terminal_reward.RUNTIME_SQL_SUPPORT_WEIGHT,
     ]
     assert_golden("scoring__combine_runtime_reward", snapshot)
 

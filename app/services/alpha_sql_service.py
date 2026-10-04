@@ -16,7 +16,7 @@ from app.alpha_sql.query_complexity import (
 from app.alpha_sql.state import ReasoningState
 from app.alpha_sql.answer.generate import generate_final_answer
 from app.alpha_sql.answer.preview import generate_candidate_preview
-from app.alpha_sql.reward import clear_reward_cache
+from app.alpha_sql.scoring.reward_cache import clear_reward_cache
 from app.api.alpha_sql_schemas import (
     AlphaSQLSearchResponse,
     AlphaSQLSelectionResponse,

@@ -12,7 +12,7 @@ from typing import Any
 from app.alpha_sql.node import (
     MCTSNode,
 )
-from app.alpha_sql.reward import (
+from app.alpha_sql.scoring.terminal_reward import (
     calculate_terminal_reward,
 )
 from app.common.sql_text import (

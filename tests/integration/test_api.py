@@ -53,7 +53,7 @@ def clear_server_state() -> None:
     from app.alpha_sql.action_handlers.support_plan import (
         clear_intermediate_action_cache,
     )
-    from app.alpha_sql.reward import clear_reward_cache
+    from app.alpha_sql.scoring.reward_cache import clear_reward_cache
     from app.services.search_store import clear_searches
     from app.value_retrieval import retriever
 

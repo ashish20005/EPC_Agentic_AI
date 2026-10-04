@@ -18,7 +18,7 @@ from app.alpha_sql.actions import (
     ActionType,
 )
 from app.alpha_sql.node import MCTSNode
-from app.alpha_sql.reward import clear_reward_cache
+from app.alpha_sql.scoring.reward_cache import clear_reward_cache
 from app.alpha_sql.rollout import run_single_rollout
 from app.alpha_sql.state import ReasoningState
 from app.database.schema_reader import (

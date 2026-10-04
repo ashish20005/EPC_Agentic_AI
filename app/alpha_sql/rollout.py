@@ -14,7 +14,7 @@ from app.alpha_sql.expansion import (
     expand_node,
 )
 from app.alpha_sql.node import MCTSNode
-from app.alpha_sql.reward import (
+from app.alpha_sql.scoring.terminal_reward import (
     calculate_provisional_rollout_reward,
 )
 from app.alpha_sql.selection import (

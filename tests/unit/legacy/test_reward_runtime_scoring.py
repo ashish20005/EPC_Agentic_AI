@@ -12,11 +12,11 @@ from typing import Any
 
 import pytest
 
-from app.alpha_sql.reward import (
+from app.alpha_sql.scoring.execution_results import get_result_fingerprint
+from app.alpha_sql.scoring.reward_cache import clear_reward_cache
+from app.alpha_sql.scoring.terminal_reward import (
     calculate_terminal_reward,
-    clear_reward_cache,
     combine_runtime_reward,
-    get_result_fingerprint,
 )
 
 pytestmark = pytest.mark.unit

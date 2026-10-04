@@ -11,7 +11,7 @@ from typing import Any
 from app.alpha_sql.node import (
     MCTSNode,
 )
-from app.alpha_sql.reward import (
+from app.alpha_sql.scoring.execution_results import (
     normalize_execution_result,
     question_requires_order_sensitive_result,
 )

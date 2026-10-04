@@ -34,7 +34,8 @@ from app.alpha_sql.search import recovery
 from app.alpha_sql.actions import ACTION_NAMES, ActionType
 from app.alpha_sql.node import MCTSNode
 from app.alpha_sql.intent.pipeline import build_question_intent
-from app.alpha_sql.reward import calculate_terminal_reward, clear_reward_cache
+from app.alpha_sql.scoring.reward_cache import clear_reward_cache
+from app.alpha_sql.scoring.terminal_reward import calculate_terminal_reward
 from app.alpha_sql.state import ReasoningState
 
 QUESTION = "Show all active projects ordered by approved budget."

@@ -56,7 +56,7 @@ def clear_search_caches() -> None:
     from app.alpha_sql.action_handlers.support_plan import (
         clear_intermediate_action_cache,
     )
-    from app.alpha_sql.reward import clear_reward_cache
+    from app.alpha_sql.scoring.reward_cache import clear_reward_cache
     from app.value_retrieval import retriever
 
     clear_reward_cache()

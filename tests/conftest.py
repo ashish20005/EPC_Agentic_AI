@@ -162,7 +162,7 @@ def _clear_app_caches():
     not change what the code computes.
     """
 
-    from app.alpha_sql import reward
+    from app.alpha_sql.scoring import reward_cache
     from app.alpha_sql.action_handlers import grounding
     from app.alpha_sql.action_handlers import support_plan
     from app.value_retrieval import retriever
@@ -170,7 +170,7 @@ def _clear_app_caches():
     def clear() -> None:
         support_plan.clear_intermediate_action_cache()
         grounding.get_cached_value_retrieval_context.cache_clear()
-        reward.clear_reward_cache()
+        reward_cache.clear_reward_cache()
         retriever.retrieve_relevant_values.cache_clear()
 
     clear()

@@ -2,7 +2,7 @@
 
 import pytest
 
-from app.alpha_sql import reward
+from app.alpha_sql.scoring import reward_cache
 from app.alpha_sql.action_handlers import support_plan
 from app.alpha_sql.context import begin_search, current_search_context
 
@@ -32,7 +32,7 @@ def test_clear_functions_clear_the_current_search():
     ctx.shared_support_plan_cache[("q", "s", "v")] = {}
     ctx.shared_support_plan_failed_keys.add(("q", "s", "v"))
 
-    reward.clear_reward_cache()
+    reward_cache.clear_reward_cache()
     support_plan.clear_intermediate_action_cache()
 
     assert ctx.reward_cache == {} and ctx.reward_sample_details == {}
