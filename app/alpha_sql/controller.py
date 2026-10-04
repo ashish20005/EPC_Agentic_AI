@@ -13,7 +13,6 @@ from dataclasses import dataclass
 from typing import Any, Optional
 
 from app.alpha_sql.action_executor import (
-    clear_intermediate_action_cache,
     execute_action,
     prepare_shared_support_plan,
 )
@@ -27,7 +26,6 @@ from app.alpha_sql.expansion import create_state_fingerprint
 from app.alpha_sql.node import MCTSNode
 from app.alpha_sql.reward import (
     calculate_terminal_reward,
-    clear_reward_cache,
     normalize_execution_result,
     question_requires_order_sensitive_result,
 )
@@ -49,6 +47,7 @@ from app.config import (
 )
 from app.settings import settings
 from app.common.sql_text import remove_sql_comments
+from app.alpha_sql.context import begin_search
 
 
 logger = logging.getLogger(__name__)
@@ -2171,8 +2170,8 @@ def run_mcts_search(
             f"{effective_expansion_samples}."
         )
 
-    clear_intermediate_action_cache()
-    clear_reward_cache()
+    # Fresh per-search caches (replaces clearing module-level caches).
+    begin_search(deadline_monotonic)
 
     logger.info(
         "[AlphaSQL performance] rollout policy | "

@@ -26,7 +26,6 @@ from pathlib import Path
 
 import pytest
 
-from app.alpha_sql import action_executor
 from app.alpha_sql.action_executor import (
     clean_filter_expression,
     clear_intermediate_action_cache,
@@ -52,6 +51,7 @@ from app.alpha_sql.state import ReasoningState
 from app.database.schema_reader import format_schema_for_llm
 from app.value_retrieval import retriever
 from tests.golden.snapshot import assert_golden
+from app.alpha_sql.context import current_search_context
 
 pytestmark = pytest.mark.golden
 
@@ -662,7 +662,7 @@ def test_prepare_shared_support_plan_corpus(fake_llm):
 
         first = prepare_shared_support_plan(state)
         second = prepare_shared_support_plan(state)
-        plans = list(action_executor._SHARED_SUPPORT_PLAN_CACHE.values())
+        plans = list(current_search_context().shared_support_plan_cache.values())
 
         snapshot[question] = {
             "first_call": first,

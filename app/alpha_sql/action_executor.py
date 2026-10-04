@@ -45,6 +45,7 @@ from app.value_retrieval.retriever import (
     retrieve_relevant_values,
 )
 from app.container import get_llm
+from app.alpha_sql.context import current_search_context
 
 
 logger = logging.getLogger(__name__)
@@ -59,12 +60,7 @@ logger = logging.getLogger(__name__)
 # Individual MCTS actions still exist and still appear in paths; they simply
 # consume their section of the shared plan instead of issuing another LLM
 # request. A5/A6 are never served from the shared support-plan cache.
-_INTERMEDIATE_ACTION_RESPONSE_CACHE: dict[tuple[str, ...], str] = {}
-_SHARED_SUPPORT_PLAN_CACHE: dict[
-    tuple[str, str, str],
-    dict[ActionType, str],
-] = {}
-_SHARED_SUPPORT_PLAN_FAILED_KEYS: set[tuple[str, str, str]] = set()
+# The caches themselves live in the per-search SearchContext (app.alpha_sql.context).
 # A1-A4 may be read by three parallel rollout workers. The controller normally
 # pre-builds the shared plan before workers start; this re-entrant lock makes the
 # fallback path safe too. A5/A6 never take this lock and remain fully parallel.
@@ -416,15 +412,15 @@ def prepare_shared_support_plan(
 
     cache_key = _shared_support_plan_key(state)
 
-    if cache_key in _SHARED_SUPPORT_PLAN_CACHE:
+    if cache_key in current_search_context().shared_support_plan_cache:
         return True
 
-    if cache_key in _SHARED_SUPPORT_PLAN_FAILED_KEYS:
+    if cache_key in current_search_context().shared_support_plan_failed_keys:
         return False
 
     deterministic_plan = _build_deterministic_complex_support_plan(state)
     if deterministic_plan is not None:
-        _SHARED_SUPPORT_PLAN_CACHE[cache_key] = deterministic_plan
+        current_search_context().shared_support_plan_cache[cache_key] = deterministic_plan
         logger.info(
             "[AlphaSQL performance] shared A1-A4 plan | "
             "source=deterministic-complex-plan | llm_call=false"
@@ -461,7 +457,7 @@ def prepare_shared_support_plan(
             request_label="PLAN",
         )
     except Exception as error:
-        _SHARED_SUPPORT_PLAN_FAILED_KEYS.add(cache_key)
+        current_search_context().shared_support_plan_failed_keys.add(cache_key)
         logger.info(
             "[AlphaSQL performance] shared A1-A4 plan unavailable | "
             f"generation_error={error}"
@@ -470,7 +466,7 @@ def prepare_shared_support_plan(
 
     parsed = _parse_shared_support_plan(response)
     if parsed is None:
-        _SHARED_SUPPORT_PLAN_FAILED_KEYS.add(cache_key)
+        current_search_context().shared_support_plan_failed_keys.add(cache_key)
         logger.info(
             "[AlphaSQL performance] shared A1-A4 plan unavailable | parse_failed=true"
         )
@@ -489,7 +485,7 @@ def prepare_shared_support_plan(
             + hard_contract
         )
 
-    _SHARED_SUPPORT_PLAN_CACHE[cache_key] = parsed
+    current_search_context().shared_support_plan_cache[cache_key] = parsed
     trace_shared_support_plan(
         question=state.question,
         source="llm-shared-support-plan",
@@ -518,15 +514,15 @@ def _get_shared_support_action_response(
     if not prepare_shared_support_plan(state):
         return None
 
-    return _SHARED_SUPPORT_PLAN_CACHE[_shared_support_plan_key(state)].get(action)
+    return current_search_context().shared_support_plan_cache[_shared_support_plan_key(state)].get(action)
 
 
 def clear_intermediate_action_cache() -> None:
     """Clear all per-search support-action caches."""
     with _SUPPORT_CACHE_LOCK:
-        _INTERMEDIATE_ACTION_RESPONSE_CACHE.clear()
-        _SHARED_SUPPORT_PLAN_CACHE.clear()
-        _SHARED_SUPPORT_PLAN_FAILED_KEYS.clear()
+        current_search_context().action_response_cache.clear()
+        current_search_context().shared_support_plan_cache.clear()
+        current_search_context().shared_support_plan_failed_keys.clear()
 
 
 def _generate_chat_completion_text(
@@ -605,7 +601,7 @@ def _generate_or_reuse_action_response(
                 state,
                 action,
             )
-            cached = _INTERMEDIATE_ACTION_RESPONSE_CACHE.get(cache_key)
+            cached = current_search_context().action_response_cache.get(cache_key)
             if isinstance(cached, str) and cached.strip():
                 return cached
 
@@ -616,7 +612,7 @@ def _generate_or_reuse_action_response(
                 action,
             )
             if isinstance(shared_response, str) and shared_response.strip():
-                _INTERMEDIATE_ACTION_RESPONSE_CACHE[cache_key] = shared_response
+                current_search_context().action_response_cache[cache_key] = shared_response
                 return shared_response
 
             response = _generate_chat_completion_text(
@@ -625,7 +621,7 @@ def _generate_or_reuse_action_response(
                 max_tokens=max_tokens,
                 request_label=action.value,
             )
-            _INTERMEDIATE_ACTION_RESPONSE_CACHE[cache_key] = response
+            current_search_context().action_response_cache[cache_key] = response
             return response
 
     return _generate_chat_completion_text(

@@ -11,6 +11,7 @@ from app.alpha_sql.node import MCTSNode
 from app.alpha_sql.question_intent import build_question_intent
 from app.alpha_sql.semantic_validator import validate_sql_semantics
 from app.alpha_sql.state import ReasoningState
+from app.alpha_sql.context import current_search_context
 
 
 # ============================================================
@@ -63,11 +64,6 @@ ActionExecutor = Callable[
 # The cache key is based on effective SQL/reasoning context rather
 # than only node_id. This means repeated equivalent terminal nodes
 # reached by MCTS can reuse one N_reward=5 calculation.
-_REWARD_CACHE: dict[str, float] = {}
-_REWARD_SAMPLE_DETAILS: dict[
-    str,
-    list[dict[str, Any]],
-] = {}
 
 
 # ============================================================
@@ -751,7 +747,7 @@ def get_cached_reward(
     Return a previously computed paper reward.
     """
 
-    return _REWARD_CACHE.get(get_node_cache_key(node))
+    return current_search_context().reward_cache.get(get_node_cache_key(node))
 
 
 def get_cached_reward_details(
@@ -762,7 +758,7 @@ def get_cached_reward_details(
     """
 
     return list(
-        _REWARD_SAMPLE_DETAILS.get(
+        current_search_context().reward_sample_details.get(
             get_node_cache_key(node),
             [],
         )
@@ -780,9 +776,9 @@ def cache_reward(
 
     cache_key = get_node_cache_key(node)
 
-    _REWARD_CACHE[cache_key] = reward
+    current_search_context().reward_cache[cache_key] = reward
 
-    _REWARD_SAMPLE_DETAILS[cache_key] = list(details)
+    current_search_context().reward_sample_details[cache_key] = list(details)
 
 
 def clear_reward_cache() -> None:
@@ -792,8 +788,8 @@ def clear_reward_cache() -> None:
     Mostly useful for isolated tests.
     """
 
-    _REWARD_CACHE.clear()
-    _REWARD_SAMPLE_DETAILS.clear()
+    current_search_context().reward_cache.clear()
+    current_search_context().reward_sample_details.clear()
 
 
 # ============================================================
