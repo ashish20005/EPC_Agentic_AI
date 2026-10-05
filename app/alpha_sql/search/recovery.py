@@ -58,26 +58,8 @@ logger = logging.getLogger(__name__)
 # protected by the backend deadline as an independent safety ceiling.
 
 
-def build_recovery_terminal_node(
-    initial_state: ReasoningState,
-    root: MCTSNode,
-    action_executor: ActionExecutor,
-    temperature: float,
-    existing_sql_queries: list[str],
-    recovery_attempt: int,
-) -> MCTSNode | None:
-    """
-    Generate one genuine LLM recovery attempt.
-
-    Recovery never injects a canonical/prewritten SQL query.  It reuses the
-    original schema, question and custom value-retrieval grounding already
-    carried by the ReasoningState, then asks A5/A6 for another grounded SQL
-    formulation at the controller-selected adaptive temperature.
-    """
-
-    working_state = deepcopy(initial_state)
-
-    existing_sql_text = "\n\n".join(existing_sql_queries[-3:])
+def _recovery_strategy_text(recovery_attempt: int) -> str:
+    """Pick the diversity strategy so parallel attempts explore different formulations."""
 
     diversity_strategies = (
         (
@@ -98,7 +80,18 @@ def build_recovery_terminal_node(
         ),
     )
 
-    strategy = diversity_strategies[recovery_attempt % len(diversity_strategies)]
+    return diversity_strategies[recovery_attempt % len(diversity_strategies)]
+
+
+def _build_recovery_guidance(
+    existing_sql_queries: list[str],
+    recovery_attempt: int,
+) -> str:
+    """Compose the recovery prompt guidance (frozen text) from strategy and prior SQL."""
+
+    existing_sql_text = "\n\n".join(existing_sql_queries[-3:])
+
+    strategy = _recovery_strategy_text(recovery_attempt)
 
     guidance = (
         "RECOVERY MODE. Answer the ORIGINAL USER QUESTION exactly. "
@@ -121,22 +114,28 @@ def build_recovery_terminal_node(
             "confidence."
         )
 
-    working_state.add_reasoning_step(
-        action=ActionType.QUESTION_REPHRASING,
-        action_name="Grounded recovery guidance",
-        output=guidance,
-    )
+    return guidance
 
-    guidance_node = MCTSNode(
-        state=working_state,
-        parent=root,
-        action=ActionType.QUESTION_REPHRASING,
-    )
+
+def _run_recovery_step(
+    action_executor: ActionExecutor,
+    parent_node: MCTSNode,
+    action: ActionType,
+    temperature: float,
+    *,
+    recovery_attempt: int,
+    error_label: str,
+) -> MCTSNode | None:
+    """Run one action on the parent's state and attach the result as its child.
+
+    Returns None when the action fails with a non-deadline error (logged), which
+    abandons the recovery attempt; a deadline error is re-raised unchanged.
+    """
 
     try:
-        generated_state = action_executor(
-            working_state,
-            ActionType.SQL_GENERATION,
+        next_state = action_executor(
+            parent_node.state,
+            action,
             temperature,
         )
     except LLMDeadlineExceeded:
@@ -144,84 +143,132 @@ def build_recovery_terminal_node(
     except Exception as error:
         logger.info(
             "[AlphaSQL recovery] "
-            f"attempt={recovery_attempt + 1} | generation_error={error}"
+            f"attempt={recovery_attempt + 1} | {error_label}={error}"
         )
         return None
 
-    generated_node = MCTSNode(
-        state=generated_state,
-        parent=guidance_node,
-        action=ActionType.SQL_GENERATION,
+    return MCTSNode(
+        state=next_state,
+        parent=parent_node,
+        action=action,
     )
 
-    current_state = generated_state
-    current_node = generated_node
 
-    if current_state.execution_error:
-        try:
-            revised_state = action_executor(
-                current_state,
-                ActionType.SQL_REVISION,
-                0.0,
-            )
-        except LLMDeadlineExceeded:
-            raise
-        except Exception as error:
-            logger.info(
-                "[AlphaSQL recovery] "
-                f"attempt={recovery_attempt + 1} | revision_error={error}"
-            )
+def _build_recovery_guidance_node(
+    initial_state: ReasoningState,
+    root: MCTSNode,
+    existing_sql_queries: list[str],
+    recovery_attempt: int,
+) -> MCTSNode:
+    """Copy the initial state, add the recovery guidance step and wrap it in a node."""
+
+    working_state = deepcopy(initial_state)
+
+    guidance = _build_recovery_guidance(existing_sql_queries, recovery_attempt)
+
+    working_state.add_reasoning_step(
+        action=ActionType.QUESTION_REPHRASING,
+        action_name="Grounded recovery guidance",
+        output=guidance,
+    )
+
+    return MCTSNode(
+        state=working_state,
+        parent=root,
+        action=ActionType.QUESTION_REPHRASING,
+    )
+
+
+def _retain_invalid_recovery_for_hitl(
+    terminal_node: MCTSNode,
+    recovery_attempt: int,
+) -> None:
+    """Flag an invalid recovery result so the human reviewer can still see it."""
+
+    # V19 fail-open HITL policy: an invalid recovery attempt is still a real
+    # generated SQL attempt. Preserve it so the coordinator can surface it
+    # to the human reviewer after the complete 12+3 budget is exhausted.
+    # It does NOT count as valid confidence evidence and it is never
+    # auto-approved.
+    execution = terminal_node.state.execution_result
+    if isinstance(execution, dict):
+        execution["hitl_fallback_eligible"] = True
+        execution["hitl_fallback_validation_bypassed"] = True
+        execution["hitl_fallback_reason"] = (
+            "Retained for human review after validation failure; "
+            "not valid confidence evidence."
+        )
+    logger.info(
+        "[AlphaSQL recovery] "
+        f"attempt={recovery_attempt + 1} | rejected=invalid | "
+        "retained_for_hitl_fallback=True"
+    )
+
+
+def build_recovery_terminal_node(
+    initial_state: ReasoningState,
+    root: MCTSNode,
+    action_executor: ActionExecutor,
+    temperature: float,
+    existing_sql_queries: list[str],
+    recovery_attempt: int,
+) -> MCTSNode | None:
+    """
+    Generate one genuine LLM recovery attempt.
+
+    Recovery never injects a canonical/prewritten SQL query.  It reuses the
+    original schema, question and custom value-retrieval grounding already
+    carried by the ReasoningState, then asks A5/A6 for another grounded SQL
+    formulation at the controller-selected adaptive temperature.
+
+    Steps: guidance (A1) -> generation (A5) -> revision (A6, only on an
+    execution error) -> termination (A7). Any non-deadline step failure
+    abandons the attempt and returns None.
+    """
+
+    guidance_node = _build_recovery_guidance_node(
+        initial_state,
+        root,
+        existing_sql_queries,
+        recovery_attempt,
+    )
+
+    current_node = _run_recovery_step(
+        action_executor,
+        guidance_node,
+        ActionType.SQL_GENERATION,
+        temperature,
+        recovery_attempt=recovery_attempt,
+        error_label="generation_error",
+    )
+    if current_node is None:
+        return None
+
+    if current_node.state.execution_error:
+        current_node = _run_recovery_step(
+            action_executor,
+            current_node,
+            ActionType.SQL_REVISION,
+            0.0,
+            recovery_attempt=recovery_attempt,
+            error_label="revision_error",
+        )
+        if current_node is None:
             return None
 
-        revised_node = MCTSNode(
-            state=revised_state,
-            parent=current_node,
-            action=ActionType.SQL_REVISION,
-        )
-        current_state = revised_state
-        current_node = revised_node
-
-    try:
-        terminal_state = action_executor(
-            current_state,
-            ActionType.TERMINATION,
-            0.0,
-        )
-    except LLMDeadlineExceeded:
-        raise
-    except Exception as error:
-        logger.info(
-            "[AlphaSQL recovery] "
-            f"attempt={recovery_attempt + 1} | termination_error={error}"
-        )
+    terminal_node = _run_recovery_step(
+        action_executor,
+        current_node,
+        ActionType.TERMINATION,
+        0.0,
+        recovery_attempt=recovery_attempt,
+        error_label="termination_error",
+    )
+    if terminal_node is None:
         return None
 
-    terminal_node = MCTSNode(
-        state=terminal_state,
-        parent=current_node,
-        action=ActionType.TERMINATION,
-    )
-
     if not is_valid_terminal_node(terminal_node):
-        # V19 fail-open HITL policy: an invalid recovery attempt is still a real
-        # generated SQL attempt. Preserve it so the coordinator can surface it
-        # to the human reviewer after the complete 12+3 budget is exhausted.
-        # It does NOT count as valid confidence evidence and it is never
-        # auto-approved.
-        execution = terminal_node.state.execution_result
-        if isinstance(execution, dict):
-            execution["hitl_fallback_eligible"] = True
-            execution["hitl_fallback_validation_bypassed"] = True
-            execution["hitl_fallback_reason"] = (
-                "Retained for human review after validation failure; "
-                "not valid confidence evidence."
-            )
-        logger.info(
-            "[AlphaSQL recovery] "
-            f"attempt={recovery_attempt + 1} | rejected=invalid | "
-            "retained_for_hitl_fallback=True"
-        )
-        return terminal_node
+        _retain_invalid_recovery_for_hitl(terminal_node, recovery_attempt)
 
     return terminal_node
 
