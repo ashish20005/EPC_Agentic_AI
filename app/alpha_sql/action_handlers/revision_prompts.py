@@ -26,6 +26,9 @@ def build_sql_revision_prompt(
 ) -> str:
     """
     Build the focused A6 SQL repair prompt.
+
+    The prompt is assembled from small section builders, in order; the
+    resulting text is a frozen contract (golden snapshots).
     """
 
     failed_sql = state.current_sql()
@@ -33,9 +36,52 @@ def build_sql_revision_prompt(
     if not failed_sql:
         failed_sql = "No valid SQL was produced by A5."
 
+    semantic_warnings = _collect_semantic_warnings(state)
+    feedback = _build_revision_feedback(state, semantic_warnings)
+
+    retrieved_values = get_value_retrieval_context(state)
+
+    # ORDER IS LOAD-BEARING: section order is the prompt layout, and the
+    # section builders that call planning/scope/ownership code run in this order.
+    return _assemble_revision_prompt(
+        [
+            f"ORIGINAL USER QUESTION:\n\n{state.question}",
+            _revision_intent_section(state),
+            _revision_wildcard_section(state, failed_sql),
+            _revision_query_plan_section(state),
+            _revision_result_grain_section(state),
+            _revision_relationship_scope_section(state, failed_sql),
+            f"DATABASE SCHEMA:\n\n{state.database_schema}",
+            f"RETRIEVED DATABASE VALUES:\n\n{retrieved_values}",
+            f"A3 REQUIRED FILTERS:\n\n{state.identified_values or 'No filters identified.'}",
+            f"A4 REQUIRED OPERATIONS:\n\n{state.identified_functions or 'No operations identified.'}",
+            f"FAILED SQL OR A5 RESULT:\n\n{failed_sql}",
+            f"DATABASE OR SEMANTIC ERROR:\n\n{feedback}",
+            _revision_column_owner_hint_section(failed_sql, feedback),
+            _repair_requirements_section(),
+        ]
+    )
+
+
+# ----------------------------------------------------------------------
+# A6 repair feedback
+# ----------------------------------------------------------------------
+
+
+def _collect_semantic_warnings(state: ReasoningState) -> list[str]:
+    """Quality warnings from the last execution, which A6 should also repair."""
+
     semantic_warnings: list[str] = []
     if state.execution_result:
         semantic_warnings = list(state.execution_result.get("semantic_warnings") or [])
+    return semantic_warnings
+
+
+def _build_revision_feedback(
+    state: ReasoningState,
+    semantic_warnings: list[str],
+) -> str:
+    """The error A6 must fix: execution error first, then warnings, else 'keep it'."""
 
     if state.execution_error:
         feedback = state.execution_error
@@ -50,75 +96,91 @@ def build_sql_revision_prompt(
             "with no reported semantic warnings. Preserve its meaning and "
             "do not add unnecessary joins, filters, ordering, grouping or columns."
         )
+    return feedback
 
-    retrieved_values = get_value_retrieval_context(state)
 
-    return f"""
-ORIGINAL USER QUESTION:
+# ----------------------------------------------------------------------
+# Prompt assembly and context sections
+# ----------------------------------------------------------------------
 
-{state.question}
 
-CURRENT QUESTION INTENT CONSTRAINTS:
+def _assemble_revision_prompt(sections: list[str]) -> str:
+    """Join sections with one blank line and strip, like the old single template."""
 
-{build_question_intent_constraints(state.question)}
+    return "\n\n".join(sections).strip()
 
-RUNTIME FULL-ROW WILDCARD CONTRACT:
 
-{
-        build_full_row_wildcard_constraint(
-            question=state.question,
-            identified_values=state.identified_values,
-            sql=failed_sql,
-        )
-    }
+def _revision_intent_section(state: ReasoningState) -> str:
+    """Deterministic semantic contract the repair must keep."""
 
-STRUCTURED QUERY PLAN:
+    return f"CURRENT QUESTION INTENT CONSTRAINTS:\n\n{build_question_intent_constraints(state.question)}"
 
-{build_structured_query_plan(state.question)}
 
-UNIVERSAL RESULT-GRAIN / JOIN-CARDINALITY CONTRACT:
+def _revision_wildcard_section(state: ReasoningState, failed_sql: str) -> str:
+    """Full-row wildcard contract, evaluated against the failed SQL."""
 
-{build_universal_result_grain_contract(state.question)}
+    wildcard_constraint = build_full_row_wildcard_constraint(
+        question=state.question,
+        identified_values=state.identified_values,
+        sql=failed_sql,
+    )
+    return f"RUNTIME FULL-ROW WILDCARD CONTRACT:\n\n{wildcard_constraint}"
 
-RELATIONSHIP-SCOPE RUNTIME CONTRACT:
 
-{
-        build_relationship_scope_contract(
-            question=state.question,
-            identified_values=state.identified_values,
-            sql=failed_sql,
-        )
-    }
+def _revision_query_plan_section(state: ReasoningState) -> str:
+    """Deterministic staged plan the repair must follow."""
 
-DATABASE SCHEMA:
+    return f"STRUCTURED QUERY PLAN:\n\n{build_structured_query_plan(state.question)}"
 
-{state.database_schema}
 
-RETRIEVED DATABASE VALUES:
+def _revision_result_grain_section(state: ReasoningState) -> str:
+    """Cardinality contract so the repair cannot fan out answer rows."""
 
-{retrieved_values}
+    return f"UNIVERSAL RESULT-GRAIN / JOIN-CARDINALITY CONTRACT:\n\n{build_universal_result_grain_contract(state.question)}"
 
-A3 REQUIRED FILTERS:
 
-{state.identified_values or "No filters identified."}
+def _revision_relationship_scope_section(
+    state: ReasoningState,
+    failed_sql: str,
+) -> str:
+    """Scope contract, evaluated against the failed SQL."""
 
-A4 REQUIRED OPERATIONS:
+    scope_contract = build_relationship_scope_contract(
+        question=state.question,
+        identified_values=state.identified_values,
+        sql=failed_sql,
+    )
+    return f"RELATIONSHIP-SCOPE RUNTIME CONTRACT:\n\n{scope_contract}"
 
-{state.identified_functions or "No operations identified."}
 
-FAILED SQL OR A5 RESULT:
+def _revision_column_owner_hint_section(failed_sql: str, feedback: str) -> str:
+    """Schema-derived hint naming the real owner of a misattributed column."""
 
-{failed_sql}
+    return f"SCHEMA-DERIVED COLUMN OWNERSHIP HINT:\n\n{_column_owner_repair_hint(failed_sql, feedback)}"
 
-DATABASE OR SEMANTIC ERROR:
 
-{feedback}
+# ----------------------------------------------------------------------
+# Repair rules (prompt text is a frozen contract)
+# ----------------------------------------------------------------------
 
-SCHEMA-DERIVED COLUMN OWNERSHIP HINT:
 
-{_column_owner_repair_hint(failed_sql, feedback)}
+def _repair_requirements_section() -> str:
+    """The full A6 repair rule list, kept in its original order."""
 
-REPAIR REQUIREMENTS:
+    # ORDER IS LOAD-BEARING: the parts are consecutive slices of one rule list.
+    return "\n".join(
+        [
+            _repair_requirements_contracts(),
+            _repair_requirements_scope(),
+            _repair_requirements_grounding_and_shape(),
+        ]
+    )
+
+
+def _repair_requirements_contracts() -> str:
+    """Repair rules, part 1: fix every error and honour the wildcard/plan/grain contracts."""
+
+    return """REPAIR REQUIREMENTS:
 
 - Produce a complete corrected SQL query.
 - Correct every reported error.
@@ -141,8 +203,13 @@ REPAIR REQUIREMENTS:
 - Never place SUM/COUNT/AVG/MIN/MAX directly in WHERE.
 - Never reverse a requested ratio. For percentage of approved budget spent, expenses are the numerator and approved_budget is the denominator.
 - Remove any table, filter, value, aggregate or ordering not justified by the current question.
-- Use only tables and columns from the schema.
-- Include all valid A3 filters. Never repair a query by deleting the user's
+- Use only tables and columns from the schema."""
+
+
+def _repair_requirements_scope() -> str:
+    """Repair rules, part 2: keep anchored filters, requested outputs and result scopes."""
+
+    return """- Include all valid A3 filters. Never repair a query by deleting the user's
   anchored entity filter just to make another join/projection validate.
 - Preserve every required answer semantic from CURRENT QUESTION INTENT
   CONSTRAINTS. A6 may change SQL shape, but it must not silently drop requested
@@ -162,8 +229,13 @@ REPAIR REQUIREMENTS:
   branches must use the same aligned projection with NULL placeholders as needed.
 - If peer comparison is required, preserve a separate peer scan/context lookup;
   a repair that returns only the named target is incomplete, and a repair that
-  combines target + peers under one result_scope is also incomplete.
-- Use exact values from RETRIEVED DATABASE VALUES for filter literals.
+  combines target + peers under one result_scope is also incomplete."""
+
+
+def _repair_requirements_grounding_and_shape() -> str:
+    """Repair rules, part 3: grounded literals, exact projection and output format."""
+
+    return """- Use exact values from RETRIEVED DATABASE VALUES for filter literals.
 - Never substitute a natural-language synonym, misspelling, abbreviation, or
   raw user entity text for a retrieved database value.
 - Typo repair must happen through the grounded RETRIEVED DATABASE VALUES, not
@@ -183,8 +255,7 @@ REPAIR REQUIREMENTS:
   full-row wildcard request is NOT active.
 - Return one corrected SQLite SELECT query.
 - Do not return explanations.
-- Do not use Markdown code fences.
-""".strip()
+- Do not use Markdown code fences."""
 
 
 def build_sql_revision_retry_prompt(
