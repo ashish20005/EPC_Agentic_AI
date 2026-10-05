@@ -280,8 +280,13 @@ def build_standard_action_prompt(
     Each action now receives only the context it needs. Grounding rules are
     unchanged and A5 still receives the full database schema plus the
     deterministic intent/plan/filter/operation context.
+
+    Each prompt is assembled from small section builders, in order; the
+    resulting text is a frozen contract (golden snapshots).
     """
 
+    # These are computed for every action, before dispatch, exactly as the
+    # original single-function version did.
     action_prompt = get_action_prompt(action)
     question = state.question
     intent_constraints = build_question_intent_constraints(question)
@@ -292,121 +297,151 @@ def build_standard_action_prompt(
     )
 
     if action == ActionType.QUESTION_REPHRASING:
-        return f"""
-ORIGINAL USER QUESTION:
-{question}
-
-QUESTION DECOMPOSITION:
-{build_question_decomposition_prompt(question)}
-
-QUESTION INTENT CONSTRAINTS:
-{intent_constraints}
-
-CURRENT ACTION:
-{action.value} - {ACTION_NAMES[action]}
-
-ACTION INSTRUCTIONS:
-{action_prompt}
-
-RULES:
-- A1 is Question Decomposition + Rephrasing.
-- Preserve every clause. Do not let a later "show/return" sentence replace an
-  earlier condition, aggregation, ranking or filter sentence.
-- Rewrite the combined goal clearly.
-- Keep literal filtering conditions separate from sorting/aggregation.
-- Do not invent schema items or values.
-- Return only the requested A1 format.
-""".strip()
+        return _build_a1_prompt(question, intent_constraints, action, action_prompt)
 
     if action == ActionType.SCHEMA_SELECTION:
-        return f"""
-ORIGINAL USER QUESTION:
-{question}
-
-QUESTION DECOMPOSITION:
-{build_question_decomposition_prompt(question)}
-
-QUESTION DECOMPOSITION:
-{build_question_decomposition_prompt(question)}
-
-QUESTION INTENT CONSTRAINTS:
-{intent_constraints}
-
-STRUCTURED QUERY PLAN:
-{query_plan}
-
-DATABASE SCHEMA:
-{state.database_schema}
-
-CURRENT ACTION:
-{action.value} - {ACTION_NAMES[action]}
-
-ACTION INSTRUCTIONS:
-{action_prompt}
-
-RULES:
-- Select only the minimum real tables/columns required.
-- Preserve required bridge tables for schema-declared joins.
-- Never invent tables, columns, relationships or aliases.
-- Return only the requested A2 format.
-""".strip()
+        return _build_a2_prompt(
+            state, question, intent_constraints, query_plan, action, action_prompt
+        )
 
     if action == ActionType.COLUMN_VALUE_IDENTIFICATION:
-        retrieved_values = get_value_retrieval_context(state)
-        relevant_schema = state.selected_schema or state.database_schema
-        return f"""
-ORIGINAL USER QUESTION:
-{question}
-
-QUESTION INTENT CONSTRAINTS:
-{intent_constraints}
-
-RELEVANT SCHEMA:
-{relevant_schema}
-
-RETRIEVED DATABASE VALUES:
-{retrieved_values}
-
-CURRENT ACTION:
-{action.value} - {ACTION_NAMES[action]}
-
-ACTION INSTRUCTIONS:
-{action_prompt}
-
-RULES:
-- Return literal WHERE-clause filters only.
-- Copy categorical/text values exactly from RETRIEVED DATABASE VALUES.
-- Do not invent values.
-- Do not include ORDER BY, LIMIT or aggregate functions.
-- Return only the requested A3 format.
-""".strip()
+        return _build_a3_prompt(
+            state, question, intent_constraints, action, action_prompt
+        )
 
     if action == ActionType.COLUMN_FUNCTION_IDENTIFICATION:
-        return f"""
-ORIGINAL USER QUESTION:
-{question}
+        return _build_a4_prompt(
+            state, question, intent_constraints, query_plan, action, action_prompt
+        )
 
-QUESTION INTENT CONSTRAINTS:
-{intent_constraints}
+    # Any other action (A5, and anything unexpected) falls through to A5.
+    return _build_a5_prompt(
+        state,
+        question,
+        intent_constraints,
+        query_plan,
+        full_row_wildcard_constraint,
+        action,
+        action_prompt,
+    )
 
-STRUCTURED QUERY PLAN:
-{query_plan}
 
-A3 IDENTIFIED FILTERS:
-{state.identified_values or "No filters identified."}
+# ----------------------------------------------------------------------
+# Prompt assembly
+# ----------------------------------------------------------------------
 
-CURRENT ACTION:
-{action.value} - {ACTION_NAMES[action]}
 
-ACTION INSTRUCTIONS:
-{action_prompt}
+def _assemble_prompt(sections: list[str]) -> str:
+    """Join sections with one blank line and strip, like the old single template."""
 
-RULES:
-- Identify only operations required by the current question.
-- Keep filters in A3; do not turn them into operations.
-- Preserve aggregate direction, GROUP BY, ORDER BY and LIMIT semantics.
-- Return only the requested A4 format.
-""".strip()
+    return "\n\n".join(sections).strip()
+
+
+# ----------------------------------------------------------------------
+# Per-action prompt builders (section order is the frozen prompt layout)
+# ----------------------------------------------------------------------
+
+
+def _build_a1_prompt(
+    question: str,
+    intent_constraints: str,
+    action: ActionType,
+    action_prompt: str,
+) -> str:
+    """A1 needs only the question, its decomposition and the intent contract."""
+
+    return _assemble_prompt(
+        [
+            _question_section(question),
+            _decomposition_section(question),
+            _intent_section(intent_constraints),
+            _current_action_section(action, action_prompt),
+            _a1_rules_section(),
+        ]
+    )
+
+
+def _build_a2_prompt(
+    state: ReasoningState,
+    question: str,
+    intent_constraints: str,
+    query_plan: str,
+    action: ActionType,
+    action_prompt: str,
+) -> str:
+    """A2 selects schema items, so it also gets the plan and the full schema."""
+
+    return _assemble_prompt(
+        [
+            _question_section(question),
+            # The decomposition section is repeated on purpose: the duplicate
+            # is part of the frozen A2 prompt text.
+            _decomposition_section(question),
+            _decomposition_section(question),
+            _intent_section(intent_constraints),
+            _query_plan_section(query_plan),
+            _database_schema_section(state.database_schema),
+            _current_action_section(action, action_prompt),
+            _a2_rules_section(),
+        ]
+    )
+
+
+def _build_a3_prompt(
+    state: ReasoningState,
+    question: str,
+    intent_constraints: str,
+    action: ActionType,
+    action_prompt: str,
+) -> str:
+    """A3 grounds filter literals, so it gets the relevant schema and retrieved values."""
+
+    retrieved_values = get_value_retrieval_context(state)
+    relevant_schema = state.selected_schema or state.database_schema
+    return _assemble_prompt(
+        [
+            _question_section(question),
+            _intent_section(intent_constraints),
+            f"RELEVANT SCHEMA:\n{relevant_schema}",
+            _retrieved_values_section(retrieved_values),
+            _current_action_section(action, action_prompt),
+            _a3_rules_section(),
+        ]
+    )
+
+
+def _build_a4_prompt(
+    state: ReasoningState,
+    question: str,
+    intent_constraints: str,
+    query_plan: str,
+    action: ActionType,
+    action_prompt: str,
+) -> str:
+    """A4 identifies operations, so it gets the plan and the A3 filters."""
+
+    return _assemble_prompt(
+        [
+            _question_section(question),
+            _intent_section(intent_constraints),
+            _query_plan_section(query_plan),
+            f"A3 IDENTIFIED FILTERS:\n{state.identified_values or 'No filters identified.'}",
+            _current_action_section(action, action_prompt),
+            _a4_rules_section(),
+        ]
+    )
+
+
+def _build_a5_prompt(
+    state: ReasoningState,
+    question: str,
+    intent_constraints: str,
+    query_plan: str,
+    full_row_wildcard_constraint: str,
+    action: ActionType,
+    action_prompt: str,
+) -> str:
+    """A5 keeps all correctness-critical context, minus the full reasoning history."""
 
     # A5: keep all correctness-critical context, but remove duplicated full
     # reasoning history and irrelevant latest-SQL/feedback sections.
@@ -421,59 +456,182 @@ RULES:
         else ""
     )
 
-    return f"""
-ORIGINAL USER QUESTION:
-{question}
+    # ORDER IS LOAD-BEARING: section order is the prompt layout, and the
+    # section builders that call planning/scope code run in this order.
+    return _assemble_prompt(
+        [
+            _question_section(question),
+            _decomposition_section(question),
+            _intent_section(intent_constraints),
+            f"RUNTIME FULL-ROW WILDCARD CONTRACT:\n{full_row_wildcard_constraint}",
+            _query_plan_section(query_plan),
+            _result_grain_section(question),
+            _relationship_scope_section(state, question),
+            _database_schema_section(state.database_schema),
+            _a2_selected_schema_section(state),
+            _retrieved_values_section(retrieved_values),
+            f"A3 REQUIRED FILTERS:\n{state.identified_values or 'No filters identified.'}",
+            _a4_required_operations_section(state, candidate_guidance_section),
+            _current_action_section(action, action_prompt),
+            _a5_sql_rules_section(),
+        ]
+    )
 
-QUESTION DECOMPOSITION:
-{build_question_decomposition_prompt(question)}
 
-QUESTION INTENT CONSTRAINTS:
-{intent_constraints}
+# ----------------------------------------------------------------------
+# Context sections
+# ----------------------------------------------------------------------
 
-RUNTIME FULL-ROW WILDCARD CONTRACT:
-{full_row_wildcard_constraint}
 
-STRUCTURED QUERY PLAN:
-{query_plan}
+def _question_section(question: str) -> str:
+    """The original question always leads, so the model anchors on it."""
 
-UNIVERSAL RESULT-GRAIN / JOIN-CARDINALITY CONTRACT:
-{build_universal_result_grain_contract(question)}
+    return f"ORIGINAL USER QUESTION:\n{question}"
 
-RELATIONSHIP-SCOPE RUNTIME CONTRACT:
-{
-        build_relationship_scope_contract(
-            question=question,
-            identified_values=state.identified_values,
-            sql=state.current_sql(),
-        )
-    }
 
-DATABASE SCHEMA:
-{state.database_schema}
+def _decomposition_section(question: str) -> str:
+    """Clause-by-clause decomposition so later clauses cannot erase earlier ones."""
 
-A2 SELECTED SCHEMA:
-{
-        state.selected_schema
-        or "No separate A2 selection available; use the database schema above."
-    }
+    return f"QUESTION DECOMPOSITION:\n{build_question_decomposition_prompt(question)}"
 
-RETRIEVED DATABASE VALUES:
-{retrieved_values}
 
-A3 REQUIRED FILTERS:
-{state.identified_values or "No filters identified."}
+def _intent_section(intent_constraints: str) -> str:
+    """Deterministic semantic contract for the question."""
 
-A4 REQUIRED OPERATIONS:
-{state.identified_functions or "No operations identified."}{candidate_guidance_section}
+    return f"QUESTION INTENT CONSTRAINTS:\n{intent_constraints}"
 
-CURRENT ACTION:
+
+def _query_plan_section(query_plan: str) -> str:
+    """Deterministic staged plan for the question."""
+
+    return f"STRUCTURED QUERY PLAN:\n{query_plan}"
+
+
+def _database_schema_section(database_schema: str) -> str:
+    """The full live schema, the only source of real tables and columns."""
+
+    return f"DATABASE SCHEMA:\n{database_schema}"
+
+
+def _retrieved_values_section(retrieved_values: str) -> str:
+    """Grounded database values that SQL literals must be copied from."""
+
+    return f"RETRIEVED DATABASE VALUES:\n{retrieved_values}"
+
+
+def _current_action_section(action: ActionType, action_prompt: str) -> str:
+    """Names the action and carries its instruction text."""
+
+    return f"""CURRENT ACTION:
 {action.value} - {ACTION_NAMES[action]}
 
 ACTION INSTRUCTIONS:
-{action_prompt}
+{action_prompt}"""
 
-SQL RULES:
+
+def _result_grain_section(question: str) -> str:
+    """Cardinality contract that keeps filter/bridge joins from fanning out rows."""
+
+    return f"UNIVERSAL RESULT-GRAIN / JOIN-CARDINALITY CONTRACT:\n{build_universal_result_grain_contract(question)}"
+
+
+def _relationship_scope_section(state: ReasoningState, question: str) -> str:
+    """Scope contract that stops parent-scope rows being attached to entity rows."""
+
+    scope_contract = build_relationship_scope_contract(
+        question=question,
+        identified_values=state.identified_values,
+        sql=state.current_sql(),
+    )
+    return f"RELATIONSHIP-SCOPE RUNTIME CONTRACT:\n{scope_contract}"
+
+
+def _a2_selected_schema_section(state: ReasoningState) -> str:
+    """A2's schema selection, or a pointer back to the full schema."""
+
+    selected_schema = (
+        state.selected_schema
+        or "No separate A2 selection available; use the database schema above."
+    )
+    return f"A2 SELECTED SCHEMA:\n{selected_schema}"
+
+
+def _a4_required_operations_section(
+    state: ReasoningState,
+    candidate_guidance_section: str,
+) -> str:
+    """A4 operations, followed directly by any A5 diversity/recovery guidance."""
+
+    return f"A4 REQUIRED OPERATIONS:\n{state.identified_functions or 'No operations identified.'}{candidate_guidance_section}"
+
+
+# ----------------------------------------------------------------------
+# Rule sections (prompt text is a frozen contract)
+# ----------------------------------------------------------------------
+
+
+def _a1_rules_section() -> str:
+    """A1 rules: keep every clause and separate filters from sorting."""
+
+    return """RULES:
+- A1 is Question Decomposition + Rephrasing.
+- Preserve every clause. Do not let a later "show/return" sentence replace an
+  earlier condition, aggregation, ranking or filter sentence.
+- Rewrite the combined goal clearly.
+- Keep literal filtering conditions separate from sorting/aggregation.
+- Do not invent schema items or values.
+- Return only the requested A1 format."""
+
+
+def _a2_rules_section() -> str:
+    """A2 rules: minimal real schema items plus required bridges."""
+
+    return """RULES:
+- Select only the minimum real tables/columns required.
+- Preserve required bridge tables for schema-declared joins.
+- Never invent tables, columns, relationships or aliases.
+- Return only the requested A2 format."""
+
+
+def _a3_rules_section() -> str:
+    """A3 rules: literal grounded filters only."""
+
+    return """RULES:
+- Return literal WHERE-clause filters only.
+- Copy categorical/text values exactly from RETRIEVED DATABASE VALUES.
+- Do not invent values.
+- Do not include ORDER BY, LIMIT or aggregate functions.
+- Return only the requested A3 format."""
+
+
+def _a4_rules_section() -> str:
+    """A4 rules: operations only, filters stay in A3."""
+
+    return """RULES:
+- Identify only operations required by the current question.
+- Keep filters in A3; do not turn them into operations.
+- Preserve aggregate direction, GROUP BY, ORDER BY and LIMIT semantics.
+- Return only the requested A4 format."""
+
+
+def _a5_sql_rules_section() -> str:
+    """The full A5 SQL rule list, kept in its original order."""
+
+    # ORDER IS LOAD-BEARING: the parts are consecutive slices of one rule list.
+    return "\n".join(
+        [
+            _a5_sql_rules_projection_contracts(),
+            _a5_sql_rules_scope_and_cardinality(),
+            _a5_sql_rules_ownership_and_grounding(),
+            _a5_sql_rules_shape_and_final_check(),
+        ]
+    )
+
+
+def _a5_sql_rules_projection_contracts() -> str:
+    """A5 rules, part 1: answer the question and honour the wildcard/grain contracts."""
+
+    return """SQL RULES:
 - Return exactly one SQLite SELECT or WITH query and nothing else.
 - Answer ORIGINAL USER QUESTION exactly.
 - Merge ALL QUESTION DECOMPOSITION clauses into one SQL answer.
@@ -493,8 +651,13 @@ SQL RULES:
   DERIVATIONS inside STRUCTURED QUERY PLAN as hard constraints.
 - Apply UNIVERSAL RESULT-GRAIN / JOIN-CARDINALITY CONTRACT to EVERY question,
   not only recognized planner templates. Filtering/bridge tables must not
-  silently change the requested answer grain.
-- Follow RELATIONSHIP-SCOPE RUNTIME CONTRACT. If it identifies broader parent-
+  silently change the requested answer grain."""
+
+
+def _a5_sql_rules_scope_and_cardinality() -> str:
+    """A5 rules, part 2: relationship scope and one-to-many join cardinality."""
+
+    return """- Follow RELATIONSHIP-SCOPE RUNTIME CONTRACT. If it identifies broader parent-
   scope fallback outputs, never attach those rows to each entity/peer row as
   though entity-specific ownership were proven. Use the contract's explicit
   scope-qualified output aliases and, when mixed scopes are requested, separate
@@ -512,8 +675,13 @@ SQL RULES:
   a requested output or multiplicity-sensitive metric. If not, prefer EXISTS;
   if the JOIN is still necessary, protect the answer grain with DISTINCT or
   grain-correct GROUP BY.
-- Never collapse genuine detail rows merely because values repeat.
-- A column may only be qualified by a table/alias that actually owns it.
+- Never collapse genuine detail rows merely because values repeat."""
+
+
+def _a5_sql_rules_ownership_and_grounding() -> str:
+    """A5 rules, part 3: column ownership, declared join paths and value grounding."""
+
+    return """- A column may only be qualified by a table/alias that actually owns it.
 - If a required column owner is missing from FROM/JOIN, add that owner through
   the schema-declared relationship path before referencing the column.
 - Never attach a bound column to a different table alias. Example: if the
@@ -533,8 +701,13 @@ SQL RULES:
   QUESTION explicitly requests substring/contains/partial matching, never repair
   an uncertain entity with LIKE, wildcard fragments, LOWER(...)=LOWER(...), or
   other fuzzy SQL predicates. Never emit bind placeholders such as ? or :name;
-  candidates are executed directly by Alpha-SQL.
-- For a selective projection request, SELECT only the requested answer columns.
+  candidates are executed directly by Alpha-SQL."""
+
+
+def _a5_sql_rules_shape_and_final_check() -> str:
+    """A5 rules, part 4: projection, join clauses, aggregate shape and final check."""
+
+    return """- For a selective projection request, SELECT only the requested answer columns.
   Columns used only in WHERE/JOIN/GROUP eligibility remain internal unless the
   user also requested them. Do not add identifier/name columns merely because
   a table is joined.
@@ -566,5 +739,4 @@ SQL RULES:
   projected for selective requests, (3) every grounded filter uses the exact
   retrieved value and correct owner column, (4) every JOIN follows a declared
   schema path, and (5) aggregate/GROUP BY semantics match the requested grain.
-- Never invent values, joins, columns or tables.
-""".strip()
+- Never invent values, joins, columns or tables."""
