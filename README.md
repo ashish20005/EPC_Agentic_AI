@@ -122,6 +122,30 @@ WRENCH_CHAT_SEND_OPTIONAL_PARAMS=false   # true = also send temperature / max_to
 
 The client sends `{"model", "messages"}` and accepts several response shapes: OpenAI `choices[0].message.content`, `message.content`, `content`, `response`, `reply`, `text`, `answer`, or a plain-text body.
 
+#### Free alternative: a local model with llama.cpp
+
+Any OpenAI-compatible server works, so you can run the project with a free local model and no API key. This setup has been tested with Qwen2.5-3B Instruct on an RTX 4050 laptop GPU (6 GB): about 20–35 seconds per question, using about 4 GB of GPU memory.
+
+1. Download a llama.cpp Windows build with CUDA from the [llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases) (the `bin-win-cuda` zip, plus the matching `cudart` zip), and unzip both into one folder, e.g. `C:\models\llama.cpp`.
+2. Download `qwen2.5-3b-instruct-q4_k_m.gguf` (about 2 GB) from [Qwen/Qwen2.5-3B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF), e.g. into `C:\models\Qwen2.5-3B`.
+3. Start the server, and leave it running while you use the app:
+
+   ```bash
+   C:\models\llama.cpp\llama-server.exe -m C:\models\Qwen2.5-3B\qwen2.5-3b-instruct-q4_k_m.gguf -ngl 99 -c 49152 --parallel 3 --host 127.0.0.1 --port 8080
+   ```
+
+   `-ngl 99` puts the whole model on the GPU. `-c 49152 --parallel 3` gives three parallel slots of 16k tokens each, which matches `MCTS_PARALLEL_WORKERS=3`. Prompts are around 4–5k tokens, so do not go below 8k per slot.
+4. Use these values in `.env`:
+
+   ```dotenv
+   WRENCH_CHAT_URL=http://127.0.0.1:8080/v1/chat/completions
+   WRENCH_CHAT_MODEL=qwen2.5-3b-instruct
+   WRENCH_CHAT_API_KEY=
+   WRENCH_CHAT_SEND_OPTIONAL_PARAMS=true
+   ```
+
+A 3B model is weaker than a hosted model. In testing, a correct candidate was always among the three shown for approval, but it was not always ranked first, so check the candidates before approving one. A larger model such as Qwen2.5-Coder 7B gives better SQL. On a 6 GB GPU, run it with `-c 8192 --parallel 1` and set `MCTS_PARALLEL_WORKERS=1`.
+
 ### 3. Create and seed the database
 
 ```bash
